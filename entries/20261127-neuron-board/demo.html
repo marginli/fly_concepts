@@ -12,22 +12,18 @@ body{overflow:hidden}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;flex:0 0 auto}
 .bar button{font:inherit;font-size:.86rem;padding:2px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
 .bar button.on{border-color:var(--fg);font-weight:600}
-.lay{display:grid;grid-template-columns:240px minmax(0,1fr) 270px;gap:12px;flex:1 1 auto;min-height:0}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;flex:1 1 auto;min-height:0}
 .col{min-height:0;overflow:auto;overscroll-behavior:contain}
-.list{display:flex;flex-direction:column;gap:6px;padding-right:2px}
 .mid{display:flex;flex-direction:column;overflow:hidden}
-.vi{display:block;text-align:left;width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
-.vi:hover{border-color:var(--accent)}
-.vi.on{border-color:var(--fg);box-shadow:inset 3px 0 0 var(--accent)}
-.vi b{display:block;font-size:.95rem}
-.vi span{color:var(--muted);font-size:.8rem}
-.vi{position:relative;padding-right:30px}
-.vi .del{position:absolute;top:4px;right:6px;width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;color:var(--muted);font-size:1rem;border:1px solid transparent}
-.vi .del:hover{color:#c0392b;border-color:#c0392b;background:var(--bg)}
-.vi.gone{opacity:.5;border-style:dashed}
-.vi.gone .del{font-size:.75rem;width:auto;padding:0 6px;border-radius:6px;border-color:var(--line)}
-.hidbar{font-size:.8rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
-.hidbar button{font:inherit;font-size:.8rem;padding:1px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.bar select,.bar input{font:inherit;font-size:.88rem;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.bar select{max-width:min(46vw,520px)}
+.bar input{width:11em}
+.bar .lab{font-size:.82rem;color:var(--muted);margin-left:6px}
+.bar .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.bar button.del{color:#c0392b}
+.gonebox{position:absolute;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;box-shadow:0 4px 16px rgba(0,0,0,.15);max-height:60vh;overflow:auto;font-size:.85rem;min-width:280px}
+.gonebox div{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:2px 0;border-bottom:1px solid var(--line)}
+.gonebox button{font:inherit;font-size:.8rem;padding:1px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer;white-space:nowrap}
 #ttl{font-size:1.15rem;margin:0 0 6px;flex:0 0 auto}
 #view{flex:1 1 auto;height:auto;min-height:260px}
 #info{flex:0 0 auto;max-height:34%;overflow:auto;overscroll-behavior:contain;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
@@ -44,7 +40,7 @@ body{overflow:hidden}
   .wrap.board{height:auto;display:block}
   .lay{grid-template-columns:1fr}
   .col{overflow:visible}
-  .list{max-height:240px;overflow:auto}
+  .bar select{max-width:100%}
   .mid{overflow:visible}
   #view{height:60vh;flex:none}
   #info{max-height:none;overflow:visible}
@@ -53,9 +49,14 @@ body{overflow:hidden}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div class="wrap board" id="wrap">
-  <div class="bar" id="filt"></div>
+  <div class="bar" id="bar"><span id="filt" style="display:contents"></span><span class="sep"></span>
+    <input id="q" type="search" placeholder="搜尋編號或型別">
+    <span class="lab">神經元</span><select id="selN"></select>
+    <span class="lab">畫面</span><select id="selV"></select>
+    <button class="del" id="delCur" title="只影響這台瀏覽器，可還原">從選單刪除這個畫面</button>
+    <button id="goneBtn" style="display:none"></button>
+  </div>
   <div class="lay">
-    <div class="col list" id="list"></div>
     <div class="col mid">
       <h2 id="ttl"></h2>
       <div id="view"></div>
@@ -63,7 +64,7 @@ body{overflow:hidden}
     </div>
     <div class="col" id="side">
       <div id="panel"></div>
-      <p class="hint2">滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。上面的勾選框可以分別開關纖維、輸出點、輸入點、上下游與腦區。左邊清單每一項右上角的 × 可以把不想再看到的畫面從清單刪除（記在這台瀏覽器，換電腦或清除瀏覽資料會回來），按「顯示已刪除」可以逐一還原。三欄各自捲動；中間 3D 圖下方的文字說明也可以單獨捲動。</p>
+      <p class="hint2">滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。上面的勾選框可以分別開關纖維、輸出點、輸入點、上下游與腦區。上方先選「神經元」再選「畫面」；搜尋框可以打編號或型別名（例如 10515、GNG053）縮小選單，資料集按鈕也可以篩選。「從選單刪除這個畫面」會把不想再看到的畫面從選單拿掉（記在這台瀏覽器，換電腦或清除瀏覽資料會回來），按「已刪除」可以逐一還原。3D 圖、下方文字說明和這一欄各自捲動。</p>
     </div>
   </div>
 </div>
@@ -79,55 +80,90 @@ const hidden = new Set(JSON.parse(localStorage.getItem(HK) || "[]"));
 const saveHidden = () => localStorage.setItem(HK, JSON.stringify([...hidden]));
 const vis = () => views.filter((v) => !hidden.has(v.id));
 let ds = qs.get("ds") || "all";
-let showGone = false;
 const cur = vis().find((v) => v.id === qs.get("view")) || vis()[0];
-
+const SIDE = { R: "右", L: "左" };
+// 同一顆（或同一組）主角的畫面歸成一個「神經元」選項
+const nkey = (v) => v.ds + "|" + v.neurons.map((n) => n.id).join(",");
+function nlabel(v) {
+  const ns = v.neurons, t = ns[0] || {};
+  const who = ns.length === 1 ? `${t.id}（${t.type || "無型別"}${t.side ? "，" + (SIDE[t.side] || t.side) : ""}）`
+    : `${[...new Set(ns.map((n) => n.type || "無型別"))].join("、")}（${ns.length} 顆）`;
+  return `${DSN[v.ds] || v.ds} ${who}`;
+}
+function vlabel(v) {   // 畫面名稱：去掉開頭重複的資料集與神經元名
+  let t = v.title.replace(/^(MaleCNS|FlyWire|BANC)\s*/, "");
+  const k = t.indexOf("）");
+  if (k >= 0 && k < 40) t = t.slice(k + 1).replace(/^[：:]\s*/, "");
+  return (t || "纖維") + "　" + v.date;
+}
 function go(params) {
   const u = new URLSearchParams(location.search);
   for (const [k, v] of Object.entries(params)) v == null ? u.delete(k) : u.set(k, v);
   location.search = u.toString();
 }
-const filt = document.getElementById("filt");
+const filt = document.getElementById("filt"), q = document.getElementById("q");
+const selN = document.getElementById("selN"), selV = document.getElementById("selV");
+q.value = qs.get("q") || "";
+function pool() {      // 依資料集與搜尋字篩過、沒被刪除的畫面
+  const w = q.value.trim().toLowerCase();
+  return vis().filter((v) => (ds === "all" || v.ds === ds)
+    && (!w || (nlabel(v) + " " + v.title + " " + v.neurons.map((n) => n.id + " " + n.type).join(" ")).toLowerCase().includes(w)));
+}
 function drawFilt() {
   filt.innerHTML = "";
   for (const k of Object.keys(DSN)) {
     const n = vis().filter((v) => k === "all" || v.ds === k).length;
     const b = document.createElement("button");
     b.textContent = `${DSN[k]}（${n}）`; b.className = k === ds ? "on" : "";
-    b.onclick = () => { ds = k; drawFilt(); drawList(); };
+    b.onclick = () => { ds = k; drawFilt(); drawSel(); };
     filt.appendChild(b);
   }
 }
-function drawList() {
-  const L = document.getElementById("list"); L.innerHTML = "";
-  for (const v of views.filter((v) => (ds === "all" || v.ds === ds) && (showGone || !hidden.has(v.id)))) {
-    const gone = hidden.has(v.id);
-    const b = document.createElement("button"); b.className = "vi" + (v === cur ? " on" : "") + (gone ? " gone" : "");
-    b.innerHTML = `<b>${esc(v.title)}</b><span>${esc(v.dataset)}　${esc(v.date)}　${v.neurons.length} 顆</span>`
-      + `<span class="del" title="${gone ? "還原這個畫面" : "從清單刪除（只影響這台瀏覽器，可還原）"}">${gone ? "還原" : "×"}</span>`;
-    b.onclick = () => { if (!gone) go({ view: v.id, ds }); };
-    b.querySelector(".del").onclick = (e) => {
-      e.stopPropagation();
-      if (gone) hidden.delete(v.id); else hidden.add(v.id);
-      saveHidden();
-      if (!gone && v === cur) { go({ view: vis()[0]?.id ?? null, ds }); return; }
-      drawFilt(); drawList();
-    };
-    L.appendChild(b);
-  }
-  if (hidden.size) {
-    const h = document.createElement("div"); h.className = "hidbar";
-    h.innerHTML = `<span>已刪除 ${hidden.size} 個畫面</span>`;
-    const t = document.createElement("button"); t.textContent = showGone ? "收起已刪除" : "顯示已刪除";
-    t.onclick = () => { showGone = !showGone; drawList(); };
-    const r = document.createElement("button"); r.textContent = "全部還原";
-    r.onclick = () => { hidden.clear(); saveHidden(); if (!cur) go({ view: null }); else { drawFilt(); drawList(); } };
-    h.append(t, r); L.appendChild(h);
-  }
+function drawSel() {
+  const P = pool(), groups = new Map();
+  for (const v of P) { const k = nkey(v); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); }
+  const ck = cur && groups.has(nkey(cur)) ? nkey(cur) : null;
+  selN.innerHTML = (ck ? "" : `<option value="">（${P.length ? "選一顆神經元" : "沒有符合的畫面"}）</option>`)
+    + [...groups].map(([k, vs]) => `<option value="${esc(k)}"${k === ck ? " selected" : ""}>${esc(nlabel(vs[0]))}（${vs.length} 個畫面）</option>`).join("");
+  const vs = ck ? groups.get(ck) : [];
+  selV.innerHTML = vs.map((v) => `<option value="${esc(v.id)}"${v === cur ? " selected" : ""}>${esc(vlabel(v))}</option>`).join("");
+  selV.disabled = !vs.length;
+  selN.onchange = () => { const g = groups.get(selN.value); if (g) go({ view: g[0].id, ds, q: q.value.trim() || null }); };
+  selV.onchange = () => go({ view: selV.value, ds, q: q.value.trim() || null });
+  drawGone();
   report();
 }
+q.oninput = drawSel;
+document.getElementById("delCur").onclick = () => {
+  if (!cur) return;
+  hidden.add(cur.id); saveHidden();
+  const nxt = vis().find((v) => nkey(v) === nkey(cur)) || vis()[0];
+  go({ view: nxt?.id ?? null, ds });
+};
+const goneBtn = document.getElementById("goneBtn");
+let box = null;
+function drawGone() {
+  goneBtn.style.display = hidden.size ? "" : "none";
+  goneBtn.textContent = `已刪除（${hidden.size}）`;
+  if (box) { box.remove(); box = null; }
+}
+goneBtn.onclick = () => {
+  if (box) { box.remove(); box = null; return; }
+  box = document.createElement("div"); box.className = "gonebox";
+  const r = goneBtn.getBoundingClientRect(); box.style.left = Math.max(8, r.right - 320) + "px"; box.style.top = (r.bottom + 4) + "px";
+  for (const v of views.filter((v) => hidden.has(v.id))) {
+    const d = document.createElement("div");
+    d.innerHTML = `<span>${esc(v.title)}<br><small style="color:var(--muted)">${esc(v.dataset)}　${esc(v.date)}</small></span>`;
+    const b = document.createElement("button"); b.textContent = "還原";
+    b.onclick = () => { hidden.delete(v.id); saveHidden(); if (!cur) go({ view: v.id }); else { drawFilt(); drawSel(); } };
+    d.appendChild(b); box.appendChild(d);
+  }
+  const all = document.createElement("button"); all.textContent = "全部還原"; all.style.marginTop = "6px";
+  all.onclick = () => { hidden.clear(); saveHidden(); if (!cur) go({ view: null }); else { drawFilt(); drawSel(); } };
+  box.appendChild(all); document.body.appendChild(box);
+};
 drawFilt();
-drawList();
+drawSel();
 
 // 果蠅頭部正面示意圖（比例不準）：觸角、上顎鬚的位置與 ORN 纖維進腦的路線
 const HEAD_SVG = `<figure style="margin:4px 0 8px;max-width:400px"><svg viewBox="0 0 360 300" role="img" aria-label="果蠅頭部正面示意圖" style="width:100%;height:auto;font-size:11px">
@@ -197,7 +233,7 @@ if (cur) {
     + partnersHtml(cur.partners);
   await mount("views/" + cur.id + ".json?v=" + cur.date);
 } else {
-  document.getElementById("info").innerHTML = views.length ? "<p>清單上的畫面都刪除了；按左邊「全部還原」可以拿回來。</p>" : "<p>還沒有畫面。</p>";
+  document.getElementById("info").innerHTML = views.length ? "<p>選單上的畫面都刪除了；按上方「已刪除」可以還原。</p>" : "<p>還沒有畫面。</p>";
 }
 // 在 iframe 內：回報內容高度給條目頁（量容器的底，不用 scrollHeight；高度沒變就不送）
 var lastH = 0;
