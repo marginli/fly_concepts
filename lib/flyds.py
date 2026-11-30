@@ -359,3 +359,77 @@ def outline_mesh(ds, faces=4000):
     v, f = _mask_mesh(m, [0, 0, 0], DS[ds]["step"] * 2, faces, 1.5, origin(ds))
     np.savez_compressed(cp, v=v, f=f)
     return v, f
+
+
+# ---------- MaleCNS 腹神經索外形（2026-11-30） ----------
+MCNS_VNC_ROI = "/mnt/sda1/work1/male_cns/raw/rois/malecns-vnc-neuropil-roi-v0/1024_1024_1024"
+
+
+def mcns_vnc_mesh(faces=4000):
+    """MaleCNS 腹神經索（malecns-vnc-neuropil-roi-v0 全部 24 區聯集，含 CV-posterior）的粗輪廓，換到管線框，存快取。
+    原始 1024 nm 格；管線 µm = 原生 µm + d03_mcns/frame.json 的 shift_um（和骨架同一個換法）。
+    2026-11-30 用 11 顆腹神經索神經元的骨架核對：88% 的點落在輪廓內，z 位移 0 最好（±4 µm 以上變差）。"""
+    from scipy import ndimage
+    import compressed_segmentation as cs
+    os.makedirs(CACHE, exist_ok=True)
+    cp = os.path.join(CACHE, f"mcns__vnc_outline_{faces}.npz")
+    if os.path.exists(cp):
+        z = np.load(cp)
+        return z["v"], z["f"]
+    V = mcns_vnc_labels() > 0
+    idx = np.argwhere(V)
+    lo = np.maximum(idx.min(0) - 3, 0); hi = np.minimum(idx.max(0) + 4, V.shape)
+    m = V[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]].transpose(2, 1, 0) > 0          # mask_mesh 要 zyx
+    m = ndimage.binary_closing(m, iterations=2)
+    fr = json.load(open(f"{CMU}/A1_maleCNS/mcns/d03_mcns/frame.json"))
+    org = np.array(fr["shift_um"]) + 0.512                                       # 格心
+    v, f = _mask_mesh(m, list(lo[::-1]), 1.024, faces, 1.5, org)
+    np.savez_compressed(cp, v=v, f=f)
+    return v, f
+
+
+def mcns_vnc_labels():
+    """腹神經索分區標籤（原生 1024 nm 格，xyz 順序；值＝segment id 4–27，0＝區外），存快取。"""
+    import compressed_segmentation as cs
+    cp = os.path.join(CACHE, "mcns__vnc_labels_1024.npy")
+    if ("vnclab",) in _cache:
+        return _cache[("vnclab",)]
+    if not os.path.exists(cp):
+        os.makedirs(CACHE, exist_ok=True)
+        V = np.zeros((735, 603, 1051), np.uint8)
+        for fn in os.listdir(MCNS_VNC_ROI):
+            (x0, x1), (y0, y1), (z0, z1) = [tuple(map(int, p.split("-"))) for p in fn.split("_")]
+            a = cs.decompress(open(os.path.join(MCNS_VNC_ROI, fn), "rb").read(), (x1 - x0, y1 - y0, z1 - z0), np.uint64, (8, 8, 8), order="F")
+            V[x0:x1, y0:y1, z0:z1] = a.reshape(x1 - x0, y1 - y0, z1 - z0)
+        np.save(cp, V)
+    _cache[("vnclab",)] = np.load(cp, mmap_mode="r")
+    return _cache[("vnclab",)]
+
+
+def mcns_vnc_names():
+    """segment id → 腹神經索分區名（如 LegNp(T1)(L)、ANm）。"""
+    d = json.load(open(os.path.join(os.path.dirname(MCNS_VNC_ROI), "..", "malecns-vnc-neuropil-roi-v0_segment_properties.json")))
+    inl = d["inline"]
+    return dict(zip(map(int, inl["ids"]), inl["properties"][0]["values"]))
+
+
+def mcns_cns_region_names(pts):
+    """MaleCNS 座標（管線框）N×3 → 每點的腦區或腹神經索分區名（都不在＝""）。腦 80 區優先，其次腹神經索 24 區。"""
+    pts = np.asarray(pts, float)
+    out = np.array([""] * len(pts), dtype=object)
+    if not len(pts):
+        return out
+    nm = names("mcns"); b = region_at("mcns", pts)
+    for k in np.flatnonzero(b):
+        out[k] = nm[b[k] - 1]
+    rest = np.flatnonzero(b == 0)
+    if len(rest):
+        fr = json.load(open(f"{CMU}/A1_maleCNS/mcns/d03_mcns/frame.json"))
+        V = mcns_vnc_labels(); vn = mcns_vnc_names()
+        i = np.floor((pts[rest] - np.array(fr["shift_um"])) / 1.024).astype(int)
+        ok = (i >= 0).all(1) & (i < V.shape).all(1)
+        v = np.zeros(len(i), int); v[ok] = np.asarray(V)[tuple(i[ok].T)]
+        for j, k in enumerate(rest):
+            if v[j]:
+                out[k] = vn.get(int(v[j]), "")
+    return out

@@ -54,3 +54,10 @@
 - 版面（11-30）：demo.html 桌機固定一個螢幕高，三欄（清單／3D＋下方文字／面板）各自捲動、overscroll-behavior:contain；demo 送 demoH:"screen"，build.py 把 iframe 設成 calc(100vh - 8px)；寬度 ≤820px 改回上下排、照內容高度。
 - 上下游都畫時（11-30）：draw.py 把連結對象拆成「只在上游（綠）／只在下游（橙）／兩邊都是（紫，每顆只畫一次，標「上 a／下 b」）」三組，views.json 存 `partner_split`，demo 顯示重疊數。11-30 前畫的 mcns-10515-partners 仍是舊的上／下兩組。
 - 感覺／非感覺（11-30）：非出處模式的上下游畫面，三組各再分感覺（superclass 含 "sensory"）與非感覺，六色固定：綠/青、橙/洋紅、紫/藍（`SENS_COLORS`），`partner_split` 多 `*_sens` 欄。出處模式（ORN）不分。
+
+## 神經元迴路畫板（entries/20261130-neuron-loops，2026-11-30）
+使用者說「畫這些迴路」「把 N 節點的迴路畫上去」→ 在這個條目加畫面，不另開條目：
+1. 迴路來自 `~/claude_yilan/MB/neuron_loop`（`scripts/find_loops.py 門檻 data [sensory] [最大節點數]` 產生 `data/loops_k{K}_thr{THR}{_sensory}{_kMAX}.parquet`）。
+2. `cd entries/20261130-neuron-loops && python3 draw_loop.py --thr 150 --k 8 --sensory --kmax 10 --all`（或 `--rank 1,3`）；`--remove <id>`。一次掃 syn-partners 取每條迴路連結的突觸（約 1 分鐘）。每畫面約 0.75 MB；迴路很多時別用 --all。
+3. 畫面：每顆神經元一色（COLORS 15 色）、連結突觸點（畫在接收端位置、用送出端顏色）、腦＋腹神經索輪廓；demo 有迴路示意圖（方塊＝感覺神經元）與表格；預設視角 `mount(..., {initial: "上面腦在上"})`（viewer 11-30 加 opts.initial，其他條目不受影響）。
+- MaleCNS 腹神經索：`flyds.mcns_vnc_mesh()`（malecns-vnc-neuropil-roi-v0 1024 nm 解碼、管線 µm＝原生 µm＋frame shift，骨架 88% 落在內、位移 0 最好）、`flyds.mcns_cns_region_names(pts)`（腦 80 區優先，其次腹神經索 24 區）。左右已核對（LegNp(T1)(R) 與 AL_R 同側）。
