@@ -58,6 +58,6 @@
 ## 神經元迴路畫板（entries/20261130-neuron-loops，2026-11-30）
 使用者說「畫這些迴路」「把 N 節點的迴路畫上去」→ 在這個條目加畫面，不另開條目：
 1. 迴路來自 `~/claude_yilan/MB/neuron_loop`（`scripts/find_loops.py 門檻 data [sensory] [最大節點數]` 產生 `data/loops_k{K}_thr{THR}{_sensory}{_kMAX}.parquet`）。
-2. `cd entries/20261130-neuron-loops && python3 draw_loop.py --thr 150 --k 8 --sensory --kmax 10 --all`（或 `--rank 1,3`）；`--remove <id>`。一次掃 syn-partners 取每條迴路連結的突觸（約 1 分鐘）。11-30 起共用檔：纖維存 `neurons/<編號>.json`、輪廓存 `shared/outline.json`，`views/<id>.json` 只存引用（seg_src、src＋idx）與突觸點，demo.html 讀進來組成 scene 再用 Blob URL 交給 mount；每畫面約 25 KB（原本 0.75 MB，221 個畫面從 170 MB 降到 6.6 MB）。12-01 加 5 節點 264 個，共 485 個畫面。
+2. `cd entries/20261130-neuron-loops && python3 draw_loop.py --thr 150 --k 8 --sensory --kmax 10 --all`（或 `--rank 1,3`）；`--remove <id>`。一次掃 syn-partners 取每條迴路連結的突觸（約 1 分鐘）。11-30 起共用檔：纖維存 `neurons/<編號>.json`、輪廓存 `shared/outline.json`，`views/<id>.json` 只存引用（seg_src、src＋idx）與突觸點，demo.html 讀進來組成 scene 再用 Blob URL 交給 mount；每畫面約 25 KB（原本 0.75 MB，221 個畫面從 170 MB 降到 6.6 MB）。12-01 加 5 節點 264 個、4 節點 114 個，共 599 個畫面。
 3. 畫面：每顆神經元一色（COLORS 15 色）、連結突觸點（畫在接收端位置、用送出端顏色）、腦＋腹神經索輪廓；demo 有迴路示意圖（方塊＝感覺神經元）與表格；預設視角 `mount(..., {initial: "上面腦在上"})`（viewer 11-30 加 opts.initial，其他條目不受影響）。
 - MaleCNS 腹神經索：`flyds.mcns_vnc_mesh()`（malecns-vnc-neuropil-roi-v0 1024 nm 解碼、管線 µm＝原生 µm＋frame shift，骨架 88% 落在內、位移 0 最好）、`flyds.mcns_cns_region_names(pts)`（腦 80 區優先，其次腹神經索 24 區）。左右已核對（LegNp(T1)(R) 與 AL_R 同側）。
