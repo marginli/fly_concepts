@@ -53,3 +53,4 @@
 - 骨架來源（11-30 查）：mcns 用 swc_pipe（CMU_research/A1_maleCNS/mcns/m3_skeleton.py：原始 skeletons-swc 換管線框、以離 somaLocation 最近的節點為根、重取樣約 4–5 µm、半徑歸零）；沒有剪 soma 或主幹，soma 只剩根節點一點、不畫球。
 - 版面（11-30）：demo.html 桌機固定一個螢幕高，三欄（清單／3D＋下方文字／面板）各自捲動、overscroll-behavior:contain；demo 送 demoH:"screen"，build.py 把 iframe 設成 calc(100vh - 8px)；寬度 ≤820px 改回上下排、照內容高度。
 - 上下游都畫時（11-30）：draw.py 把連結對象拆成「只在上游（綠）／只在下游（橙）／兩邊都是（紫，每顆只畫一次，標「上 a／下 b」）」三組，views.json 存 `partner_split`，demo 顯示重疊數。11-30 前畫的 mcns-10515-partners 仍是舊的上／下兩組。
+- 感覺／非感覺（11-30）：非出處模式的上下游畫面，三組各再分感覺（superclass 含 "sensory"）與非感覺，六色固定：綠/青、橙/洋紅、紫/藍（`SENS_COLORS`），`partner_split` 多 `*_sens` 欄。出處模式（ORN）不分。
