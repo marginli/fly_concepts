@@ -35,6 +35,36 @@ def render(body, shift=0):
     return h.replace("<a href=\"http", "<a target=\"_blank\" rel=\"noopener\" href=\"http")
 
 
+def picker(prefix, current=None):
+    """日期下拉選單：選了就跳到那一天。prefix＝從目前頁面到 days/ 的相對路徑。"""
+    opts = ['<option value="">選日期看報告（共 %d 天）</option>' % len(ids)]
+    for f, d in reversed(list(zip(files, ids))):
+        _, _, papers = load(f)
+        sub = "；".join(re.sub(r"^第\s*\S{1,2}?\s*篇[：:]\s*", "", re.sub(r"[*_`]", "", p)) for p in papers)
+        if len(sub) > 46: sub = sub[:45] + "…"
+        sel = " selected" if d == current else ""
+        opts.append(f'<option value="{prefix}{d}.html"{sel}>{fmt(d)}　{html.escape(sub)}</option>')
+    return ('<p><select style="max-width:100%;font-size:1rem;padding:4px" '
+            'onchange="if(this.value)location.href=this.value">' + "".join(opts) + '</select></p>')
+
+
+def by_month(prefix):
+    """全部標題，依月份收合（預設收起）。"""
+    months = {}
+    for f, d in zip(files, ids):
+        months.setdefault(d[:6], []).append((f, d))
+    out = ["<h2>依月份看全部標題</h2>"]
+    for m in sorted(months, reverse=True):
+        items = months[m]
+        out.append(f'<details><summary>{m[:4]} 年 {int(m[4:])} 月（{len(items)} 天）</summary><ul>')
+        for f, d in reversed(items):
+            _, _, papers = load(f)
+            sub = "；".join(html.escape(re.sub(r"[*_`]", "", p)) for p in papers)
+            out.append(f'<li><a href="{prefix}{d}.html">{fmt(d)}</a>　{sub}</li>')
+        out.append("</ul></details>")
+    return "\n".join(out)
+
+
 files = sorted(glob.glob(os.path.join(DAYS, "*.md")))
 ids = [os.path.basename(f)[:8] for f in files]
 css = "../../../lib/style.css"
@@ -44,9 +74,10 @@ for i, (f, d) in enumerate(zip(files, ids)):
     if i > 0: nav.append(f'<a href="{ids[i-1]}.html">前一天（{fmt(ids[i-1])}）</a>')
     if i < len(ids) - 1: nav.append(f'<a href="{ids[i+1]}.html">後一天（{fmt(ids[i+1])}）</a>')
     navh = '<p>' + '　｜　'.join(nav) + '</p>'
+    top = navh + picker("", d)
     page = (f'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>'
-            f'<link rel="stylesheet" href="{css}"></head><body><div class="wrap">{navh}'
+            f'<link rel="stylesheet" href="{css}"></head><body><div class="wrap">{top}'
             f'<header><h1>{html.escape(title)}</h1></header><div class="desc">{render(body)}</div>{navh}</div></body></html>')
     open(os.path.join(DAYS, d + ".html"), "w", encoding="utf-8").write(page)
 
@@ -56,15 +87,11 @@ out = ["<p>每天介紹兩篇新找到的果蠅學習與記憶論文，寫給沒
        "最新一天的全文在下面，過去每一天各有一頁。</p>"]
 if files:
     title, body, _ = load(files[-1])
+    out.append(picker("days/"))
     out.append(f'<h2>最新：{html.escape(title)}</h2>')
     out.append(f'<p><a href="days/{ids[-1]}.html">單獨開這一天的頁面</a></p>')
     out.append(render(body, shift=1))
-    out.append("<h2>全部日期</h2><ul>")
-    for f, d in reversed(list(zip(files, ids))):
-        _, _, papers = load(f)
-        sub = "；".join(html.escape(re.sub(r"[*_`]", "", p)) for p in papers)
-        out.append(f'<li><a href="days/{d}.html">{fmt(d)}</a>　{sub}</li>')
-    out.append("</ul>")
+    out.append(by_month("days/"))
 else:
     out.append("<p>（還沒有報告。第一份會在排程第一次跑完後出現。）</p>")
 open(os.path.join(HERE, "desc.html"), "w", encoding="utf-8").write("\n".join(out))
