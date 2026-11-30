@@ -16,6 +16,13 @@ body{font-size:15px}
 .vi.on{border-color:var(--fg);box-shadow:inset 3px 0 0 var(--accent)}
 .vi b{display:block;font-size:.95rem}
 .vi span{color:var(--muted);font-size:.8rem}
+.vi{position:relative;padding-right:30px}
+.vi .del{position:absolute;top:4px;right:6px;width:22px;height:22px;line-height:20px;text-align:center;border-radius:50%;color:var(--muted);font-size:1rem;border:1px solid transparent}
+.vi .del:hover{color:#c0392b;border-color:#c0392b;background:var(--bg)}
+.vi.gone{opacity:.5;border-style:dashed}
+.vi.gone .del{font-size:.75rem;width:auto;padding:0 6px;border-radius:6px;border-color:var(--line)}
+.hidbar{font-size:.8rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.hidbar button{font:inherit;font-size:.8rem;padding:1px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
 .info h2{font-size:1.15rem;margin:0 0 2px}
 .info p{margin:0 0 6px;color:var(--muted);font-size:.9rem}
 .info table{border-collapse:collapse;font-size:.84rem;margin:2px 0 6px}
@@ -34,7 +41,7 @@ body{font-size:15px}
     <div>
       <div class="info" id="info"></div>
       <div class="stage"><div id="view"></div><div id="panel"></div></div>
-      <p class="hint" style="font-size:.84rem;color:var(--muted);margin:4px 0 0">滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。右邊的勾選框可以分別開關纖維、輸出點、輸入點與腦區。</p>
+      <p class="hint" style="font-size:.84rem;color:var(--muted);margin:4px 0 0">滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。右邊的勾選框可以分別開關纖維、輸出點、輸入點與腦區。清單每一項右上角的 × 可以把不想再看到的畫面從清單刪除（記在這台瀏覽器，換電腦或清除瀏覽資料會回來），按「顯示已刪除」可以逐一還原。</p>
     </div>
   </div>
 </div>
@@ -44,8 +51,14 @@ const DSN = { all: "全部", mcns: "MaleCNS", fw: "FlyWire", banc: "BANC" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const qs = new URLSearchParams(location.search);
 const views = await (await fetch("views.json?t=" + Date.now())).json();
+// 刪除（隱藏）的畫面記在這台瀏覽器的 localStorage；網站上的檔案不變，按「還原」就回來
+const HK = "neuron-board-hidden";
+const hidden = new Set(JSON.parse(localStorage.getItem(HK) || "[]"));
+const saveHidden = () => localStorage.setItem(HK, JSON.stringify([...hidden]));
+const vis = () => views.filter((v) => !hidden.has(v.id));
 let ds = qs.get("ds") || "all";
-const cur = views.find((v) => v.id === qs.get("view")) || views[0];
+let showGone = false;
+const cur = vis().find((v) => v.id === qs.get("view")) || vis()[0];
 
 function go(params) {
   const u = new URLSearchParams(location.search);
@@ -53,23 +66,45 @@ function go(params) {
   location.search = u.toString();
 }
 const filt = document.getElementById("filt");
-for (const k of Object.keys(DSN)) {
-  const n = k === "all" ? views.length : views.filter((v) => v.ds === k).length;
-  const b = document.createElement("button");
-  b.textContent = `${DSN[k]}（${n}）`; b.className = k === ds ? "on" : "";
-  b.onclick = () => { ds = k; drawList(); filt.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); };
-  filt.appendChild(b);
+function drawFilt() {
+  filt.innerHTML = "";
+  for (const k of Object.keys(DSN)) {
+    const n = vis().filter((v) => k === "all" || v.ds === k).length;
+    const b = document.createElement("button");
+    b.textContent = `${DSN[k]}（${n}）`; b.className = k === ds ? "on" : "";
+    b.onclick = () => { ds = k; drawFilt(); drawList(); };
+    filt.appendChild(b);
+  }
 }
 function drawList() {
   const L = document.getElementById("list"); L.innerHTML = "";
-  for (const v of views.filter((v) => ds === "all" || v.ds === ds)) {
-    const b = document.createElement("button"); b.className = "vi" + (v === cur ? " on" : "");
-    b.innerHTML = `<b>${esc(v.title)}</b><span>${esc(v.dataset)}　${esc(v.date)}　${v.neurons.length} 顆</span>`;
-    b.onclick = () => go({ view: v.id, ds });
+  for (const v of views.filter((v) => (ds === "all" || v.ds === ds) && (showGone || !hidden.has(v.id)))) {
+    const gone = hidden.has(v.id);
+    const b = document.createElement("button"); b.className = "vi" + (v === cur ? " on" : "") + (gone ? " gone" : "");
+    b.innerHTML = `<b>${esc(v.title)}</b><span>${esc(v.dataset)}　${esc(v.date)}　${v.neurons.length} 顆</span>`
+      + `<span class="del" title="${gone ? "還原這個畫面" : "從清單刪除（只影響這台瀏覽器，可還原）"}">${gone ? "還原" : "×"}</span>`;
+    b.onclick = () => { if (!gone) go({ view: v.id, ds }); };
+    b.querySelector(".del").onclick = (e) => {
+      e.stopPropagation();
+      if (gone) hidden.delete(v.id); else hidden.add(v.id);
+      saveHidden();
+      if (!gone && v === cur) { go({ view: vis()[0]?.id ?? null, ds }); return; }
+      drawFilt(); drawList();
+    };
     L.appendChild(b);
+  }
+  if (hidden.size) {
+    const h = document.createElement("div"); h.className = "hidbar";
+    h.innerHTML = `<span>已刪除 ${hidden.size} 個畫面</span>`;
+    const t = document.createElement("button"); t.textContent = showGone ? "收起已刪除" : "顯示已刪除";
+    t.onclick = () => { showGone = !showGone; drawList(); };
+    const r = document.createElement("button"); r.textContent = "全部還原";
+    r.onclick = () => { hidden.clear(); saveHidden(); if (!cur) go({ view: null }); else { drawFilt(); drawList(); } };
+    h.append(t, r); L.appendChild(h);
   }
   report();
 }
+drawFilt();
 drawList();
 
 function partnersHtml(P) {
@@ -104,7 +139,7 @@ if (cur) {
     + partnersHtml(cur.partners);
   await mount("views/" + cur.id + ".json?v=" + cur.date);
 } else {
-  document.getElementById("info").innerHTML = "<p>還沒有畫面。</p>";
+  document.getElementById("info").innerHTML = views.length ? "<p>清單上的畫面都刪除了；按左邊「全部還原」可以拿回來。</p>" : "<p>還沒有畫面。</p>";
 }
 // 在 iframe 內：回報內容高度給條目頁（量容器的底，不用 scrollHeight；高度沒變就不送）
 var lastH = 0;
