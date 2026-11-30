@@ -8,7 +8,7 @@
   python3 draw_loop.py --thr 150 --k 8 --sensory --kmax 10 --all            # 該檔每一個迴路各一個畫面
   python3 draw_loop.py --thr 150 --k 8 --sensory --kmax 10 --rank 1,3       # 只畫排第 1、3 個（依最弱連結排序，從 1 起算）
   python3 draw_loop.py --remove ID
-每個畫面：迴路上每顆神經元的纖維各一色（感覺神經元在名稱標「感覺」），每一條迴路連結的突觸位置畫成同色的點
+每個畫面（views/<id>.json 只存引用；纖維在 neurons/<編號>.json、輪廓在 shared/outline.json，各畫面共用，demo.html 載入時組合）：迴路上每顆神經元的纖維各一色（感覺神經元在名稱標「感覺」），每一條迴路連結的突觸位置畫成同色的點
 （A→B 的點＝A 送給 B 的突觸，顏色跟 A），再加腦和腹神經索的淡色輪廓。只支援 MaleCNS。
 """
 import argparse, datetime, json, os, sys
@@ -114,16 +114,24 @@ def main():
     scl = dict(zip(ann["id"].astype(str), ann["superclass"]))
     inst = dict(zip(ann["id"].astype(str), ann["instance"]))
     bv, bf = D.outline_mesh("mcns"); vv, vf = D.mcns_vnc_mesh()
+    os.makedirs(os.path.join(HERE, "shared"), exist_ok=True)
+    json.dump([mesh_item("腦輪廓", bv, bf, color="#999999", opacity=0.05, ref=True),
+               mesh_item("腹神經索輪廓", vv, vf, color="#999999", opacity=0.05, ref=True)],
+              open(os.path.join(HERE, "shared", "outline.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     for rk, ns, ws in loops:
         vid = f"mcns-thr{a.thr}{'-sens' if a.sensory else ''}-k{K}-{rk}"
         skel = {n: D.read_skeleton("mcns", n) for n in ns}
-        keep = max(1, int(np.ceil(sum(len(x) for x in skel.values()) / MAX_PTS)))
         nodes, fib, syn = [], [], []
         for i, n in enumerate(ns):
             t, sd = D.neuron_info("mcns", n)
             sens = is_sensory(scl.get(str(n)))
             lab = f"{i+1}. {t or '無型別'}{('（' + sd + '）') if sd else ''} {n}{'（感覺）' if sens else ''}"
-            fib.append(lines_item(lab, D.FL.swc_polylines(skel[n], keep_every=keep), color=COLORS[i % len(COLORS)], width=1.5))
+            npath = os.path.join(HERE, "neurons", f"{n}.json")   # 每顆神經元的纖維只存一次，各畫面共用
+            if not os.path.exists(npath):
+                os.makedirs(os.path.dirname(npath), exist_ok=True)
+                json.dump(lines_item("", D.FL.swc_polylines(skel[n], keep_every=1))["seg"], open(npath, "w"), separators=(",", ":"))
+            it = lines_item(lab, [], color=COLORS[i % len(COLORS)], width=1.5); del it["seg"]; it["seg_src"] = f"neurons/{n}.json"
+            fib.append(it)
             nodes.append(dict(id=n, type=t, side=sd, instance=inst.get(str(n)) or "", superclass=scl.get(str(n)) or "",
                               sensory=sens, color=COLORS[i % len(COLORS)],
                               top=fibre_top(skel[n])))
@@ -135,9 +143,9 @@ def main():
                 syn.append(points_item(f"{i+1}→{(i+1)%K+1}：{ws[i]} 個突觸", p, color=COLORS[i % len(COLORS)], size=6.0, opacity=0.95))
         groups = [{"name": "迴路上的神經元（纖維，依迴路順序編號）", "items": fib},
                   {"name": "迴路連結的突觸位置（顏色跟送出的那顆神經元）", "items": syn},
-                  {"name": "參考", "items": [mesh_item("腦輪廓", bv, bf, color="#999999", opacity=0.05, ref=True),
-                                             mesh_item("腹神經索輪廓", vv, vf, color="#999999", opacity=0.05, ref=True)]}]
+                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}]
         title = f"門檻 {a.thr}・{K} 節點迴路 第 {rk} 名"
+        os.makedirs(os.path.join(HERE, "views"), exist_ok=True)
         write_scene(os.path.join(HERE, "views", f"{vid}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])
         ix = [v for v in ix if v["id"] != vid]
         ix.append(dict(id=vid, title=title, thr=a.thr, k=K, rank=rk, of=total, sensory_only=a.sensory,

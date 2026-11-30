@@ -110,7 +110,16 @@ if (cur) {
     `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。這個迴路有 ${K} 顆神經元，其中感覺神經元 ${sens} 顆。訊號從 1 送到 2、2 送到 3……最後由 ${K} 送回 1，每一條連結都至少 ${cur.thr} 個突觸。這一組（門檻 ${cur.thr}、${K} 個節點${cur.sensory_only ? "、至少一顆感覺神經元" : ""}）共有 ${cur.of.toLocaleString()} 個迴路，依「最弱那條連結的突觸數」由大到小排，這是第 ${cur.rank} 名：最弱連結 ${cur.min_w}、合計 ${cur.sum_w.toLocaleString()} 個突觸。</p>`
     + `<div style="overflow-x:auto"><table><tr><th>順序</th><th>型別</th><th>編號</th><th>類別</th><th>纖維最多的區</th><th>送給下一顆的突觸數</th><th>這些突觸最多在的區</th></tr>${rows}</table></div>`
     + `<p>同一顆神經元可能出現在好幾個迴路裡；切換迴路時看編號就知道是不是同一顆。表格裡的「區」包含腦的 80 個腦區和腹神經索的 24 個分區，例如 LegNp(T1)(L)＝左前腳神經節，T2＝中腳、T3＝後腳、ANm＝腹部神經節、GNG＝咽下神經節，括號裡 L＝左、R＝右。「纖維最多的區」的百分比＝這顆神經元在該區的纖維長度 ÷ 它落在所有區內的纖維總長度；「這些突觸最多在的區」的百分比＝在該區的突觸個數 ÷ 落在所有區內的突觸個數。各區是資料發布團隊畫定的範圍，區和區之間、以及神經系統表面還有不屬於任何區的部分；落在那裡的少數纖維和突觸不算在分母裡，突觸的這部分在「這些突觸最多在的區」那一格下方以「另 N 個不在任何分區」寫出。</p>`;
-  await mount("views/" + cur.id + ".json?v=" + cur.date, { initial: "上面腦在上" });   // 迴路多在腹神經索：從上面看腦和腹神經索前後排開
+  // 畫面檔只存引用：纖維（seg_src）與輪廓（src＋idx）是共用檔，這裡讀進來組成完整的 scene 再交給 viewer
+  const sc = await (await fetch("views/" + cur.id + ".json?v=" + cur.date)).json();
+  const cache = {};
+  const get = (u) => (cache[u] ??= fetch(u + "?v=" + cur.date).then((r) => r.json()));
+  for (const g of sc.groups) g.items = await Promise.all(g.items.map(async (it) => {
+    if (it.seg_src) return { ...it, seg: await get(it.seg_src) };
+    if (it.src) return (await get(it.src))[it.idx];
+    return it;
+  }));
+  await mount(URL.createObjectURL(new Blob([JSON.stringify(sc)], { type: "application/json" })), { initial: "上面腦在上" });   // 迴路多在腹神經索：從上面看腦和腹神經索前後排開
 } else {
   document.getElementById("info").innerHTML = "<p>還沒有畫面。</p>";
 }
