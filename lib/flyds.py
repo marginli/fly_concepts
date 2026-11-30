@@ -257,6 +257,23 @@ def neuron_info(ds, nid):
     return tuple(t.loc[str(nid)]) if str(nid) in t.index else ("", "")
 
 
+def nerves(ds):
+    """{編號: 進腦的神經}；mcns 用 entryNerve、fw 用 nerve（例如 AN＝觸角神經、MxLbN＝上顎－下唇神經）。banc 沒有這一欄。"""
+    import pandas as pd
+    if ("nerve", ds) in _cache:
+        return _cache[("nerve", ds)]
+    if ds == "mcns":
+        a = pd.read_feather(FL.MCNS_ANN, columns=["bodyId", "entryNerve"]).rename(columns={"bodyId": "id", "entryNerve": "nerve"})
+    elif ds == "fw":
+        a = pd.read_csv("/mnt/sda1/work1/flywire_783/Supplemental_file1_neuron_annotations.tsv", sep="\t",
+                        usecols=["root_id", "nerve"], dtype=str).rename(columns={"root_id": "id"})
+    else:
+        raise ValueError("BANC 的註記沒有進腦神經的欄位")
+    m = {str(i): (n or "") for i, n in zip(a.id, a.nerve.fillna(""))}
+    _cache[("nerve", ds)] = m
+    return m
+
+
 # ---------- 骨架 ----------
 
 def swc_path(ds, nid):

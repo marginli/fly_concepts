@@ -15,6 +15,8 @@
   --partners    同時畫出和它有突觸相接的神經元（連結對象），逗號分隔：up（上游＝送訊號給它的，它們是突觸前 pre）、
                 down（下游＝接收它訊號的，它們是突觸後 post）；也可寫 pre＝up、post＝down、both＝兩者
                 上下游都畫時，面板分成「只在上游（綠）／只在下游（橙）／兩邊都是（紫）」三組，各自可開關
+  --partner-origin 連結對象依進腦的神經分出處上色（目前用於 ORN：AN＝觸角、MxLbN＝上顎鬚），並畫出每顆的纖維斷端
+                （資料只到腦，纖維在神經進腦處切斷；觸角的取最前端點、上顎鬚的取最下端點）。只支援 mcns、fw
   --partner-type 只畫型別名符合這個規則運算式的連結對象（例如 "^ORN_" 只畫嗅覺受器神經元）；總數仍列全部
   --syn-partner-type 只畫和這種型別相接的突觸（規則運算式，例如 "^ORN_"）：輸出點只留「接收方至少一顆符合」的，
                 輸入點只留「送出方符合」的；表上另列全部數量。資料來源 flyds.synapse_pairs()（mcns 約 15 秒、banc 約 1 分鐘）
@@ -42,6 +44,8 @@ MAX_SYN = 120_000          # 全部神經元合計畫出的突觸點數上限；
 PRE_COLOR, POST_COLOR = "#d62728", "#1f77b4"          # 輸出點紅、輸入點藍（所有畫面固定）
 UP_COLOR, DOWN_COLOR = "#2e8b3a", "#e08a00"         # 上游綠、下游橙（避開突觸的紅藍）
 BOTH_COLOR = "#7b4fb3"                              # 同時是上游與下游：紫
+ORIGIN = {"AN": ("觸角", "#0f8b8d", "#f2b800", "front"), "MxLbN": ("上顎鬚", "#c2185b", "#f2b800", "down")}
+OTHER_ORIGIN = ("其他或不明", "#888888", "#f2b800", None)   # 出處名、纖維色、斷端色、斷端方向
 GROUP_AT = 30                                      # 連結對象超過這麼多顆時，同型別合成一項
 MAIN_WITH_PARTNERS = "#222222"                     # 有畫連結對象時，主角用近黑色
 SYN_FIBRE_COLORS = ["#555555", "#1e7a3c", "#8e44ad", "#d35400", "#16a085", "#7f6000", "#c2185b", "#5d4037"]
@@ -76,6 +80,7 @@ def main():
     ap.add_argument("--partner-min", type=int, default=5)
     ap.add_argument("--partner-type", default="")
     ap.add_argument("--syn-partner-type", default="")
+    ap.add_argument("--partner-origin", action="store_true")
     ap.add_argument("--show", default="fibre")
     ap.add_argument("--title"); ap.add_argument("--id"); ap.add_argument("--note", default="")
     ap.add_argument("--no-outline", action="store_true")
@@ -241,7 +246,8 @@ def main():
         sections = [("上游：送訊號給它（綠）" if d == "up" else "下游：接收它的訊號（橙）",
                      UP_COLOR if d == "up" else DOWN_COLOR, part[d]["sel"]) for d in dirs]
     wl = lambda p: f"上 {p['wu']:,}／下 {p['wd']:,}" if "wu" in p else f"{p['w']:,}"
-    for name, col, sel in sections:
+
+    def add_group(name, col, sel):
         its = []
         if len(sel) <= GROUP_AT:
             for k, p in enumerate(sel):
@@ -260,6 +266,39 @@ def main():
                 its.append(lines_item(f"{t}（{len(ps)} 顆，連結 {wsum}）", pl, color=shade(col, k % 6, 6), width=1.0))
         if its:
             sc_groups.append({"name": name, "items": its})
+
+    origin_count = None
+    if a.partner_origin:
+        nv = D.nerves(ds)
+        up_v, fr_v = np.array(D.DS[ds]["up"], float), np.array(D.DS[ds]["front"], float)
+        origins = {}
+        for name, col, sel in sections:
+            for p in sel:
+                origins.setdefault(nv.get(str(p["id"]), ""), []).append(p["id"])
+        keys = [k for k in ORIGIN if k in origins] + sorted(k for k in origins if k not in ORIGIN)
+        origin_count, stubs = {}, []
+        for k in keys:
+            oname, ocol, scol, odir = ORIGIN.get(k, OTHER_ORIGIN)
+            ids = set(origins[k])
+            cnt = {}
+            for name, col, sel in sections:
+                sub = [p for p in sel if p["id"] in ids]
+                short = name.split("（")[0].split("：")[0]       # 「只在上游」「只在下游」「上下游都是」「上游」「下游」
+                cnt[short] = len(sub)
+                add_group(f"{oname}來的・{short}", ocol, sub)
+            origin_count[oname + (f"（{k}）" if k and k not in ORIGIN else "")] = cnt
+            if odir:                                           # 斷端：纖維在神經進腦處切斷的那一端
+                v = fr_v if odir == "front" else -up_v
+                pts = np.array([sk[i][np.argmax(sk[i][:, 2:5] @ v), 2:5] for i in ids if len(sk[i])])
+                if len(pts):
+                    stubs.append(points_item(f"{oname}神經的斷端（{len(pts):,} 顆 ORN，往外通到{oname}）", pts,
+                                             color=scol, size=12.0, opacity=1.0))
+        if stubs:
+            sc_groups.append({"name": "出處：纖維斷端（資料只到腦，纖維在這裡切斷）", "items": stubs})
+        print("  出處：", origin_count)
+    else:
+        for name, col, sel in sections:
+            add_group(name, col, sel)
     for e, nm in (("pre", "輸出點（pre，紅）"), ("post", "輸入點（post，藍）")):
         if syn_items[e]:
             sc_groups.append({"name": nm, "items": syn_items[e]})
@@ -280,7 +319,7 @@ def main():
                       note=a.note, show=[x for x in ("fibre", "pre", "post") if x in show], sampled=round(frac, 3),
                       regions=regs, region_basis=basis,
                       region_frac=[round(tot.get(names.index(r) + 1, 0) / (sum(tot.values()) or 1), 3) for r in regs],
-                      neurons=rows, partners=part or None, partner_split=split, syn_filter=a.syn_partner_type or None))
+                      neurons=rows, partners=part or None, partner_split=split, partner_origin=origin_count, syn_filter=a.syn_partner_type or None))
     save_index(ix)
     if split:
         print(f"  只在上游 {split['up_only']}、只在下游 {split['down_only']}、兩邊都是 {split['both']}")

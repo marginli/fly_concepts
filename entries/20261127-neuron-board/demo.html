@@ -129,6 +129,32 @@ function drawList() {
 drawFilt();
 drawList();
 
+// 果蠅頭部正面示意圖（比例不準）：觸角、上顎鬚的位置與 ORN 纖維進腦的路線
+const HEAD_SVG = `<figure style="margin:4px 0 8px;max-width:400px"><svg viewBox="0 0 360 300" role="img" aria-label="果蠅頭部正面示意圖" style="width:100%;height:auto;font-size:11px">
+<ellipse cx="180" cy="140" rx="150" ry="108" fill="none" stroke="currentColor" stroke-opacity=".45"/>
+<ellipse cx="62" cy="130" rx="46" ry="72" fill="#b5523b" fill-opacity=".22" stroke="#b5523b" stroke-opacity=".5"/>
+<ellipse cx="298" cy="130" rx="46" ry="72" fill="#b5523b" fill-opacity=".22" stroke="#b5523b" stroke-opacity=".5"/>
+<text x="62" y="134" text-anchor="middle" fill="currentColor" fill-opacity=".7">複眼</text><text x="298" y="134" text-anchor="middle" fill="currentColor" fill-opacity=".7">複眼</text>
+<ellipse cx="180" cy="160" rx="88" ry="52" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 3"/>
+<text x="122" y="152" text-anchor="middle" fill="currentColor" fill-opacity=".7">腦</text>
+<circle cx="158" cy="160" r="13" fill="none" stroke="currentColor" stroke-opacity=".7"/><circle cx="202" cy="160" r="13" fill="none" stroke="currentColor" stroke-opacity=".7"/>
+<text x="180" y="190" text-anchor="middle" fill="currentColor" fill-opacity=".8">嗅葉</text>
+<ellipse cx="180" cy="203" rx="34" ry="9" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 2"/>
+<path d="M150 252 L210 252 L200 292 L160 292 Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-opacity=".45"/>
+<text x="180" y="286" text-anchor="middle" fill="currentColor" fill-opacity=".7">口器</text>
+<g fill="#0f8b8d"><rect x="153" y="38" width="10" height="10" rx="2"/><ellipse cx="158" cy="66" rx="10" ry="17"/><rect x="197" y="38" width="10" height="10" rx="2"/><ellipse cx="202" cy="66" rx="10" ry="17"/></g>
+<path d="M150 60 Q120 40 112 18" fill="none" stroke="#0f8b8d" stroke-width="1.5"/><path d="M210 60 Q240 40 248 18" fill="none" stroke="#0f8b8d" stroke-width="1.5"/>
+<text x="180" y="24" text-anchor="middle" fill="#0f8b8d" font-weight="600">觸角</text>
+<g fill="#c2185b"><ellipse cx="138" cy="258" rx="7" ry="13" transform="rotate(25 138 258)"/><ellipse cx="222" cy="258" rx="7" ry="13" transform="rotate(-25 222 258)"/></g>
+<text x="100" y="272" text-anchor="middle" fill="#c2185b" font-weight="600">上顎鬚</text><text x="260" y="272" text-anchor="middle" fill="#c2185b" font-weight="600">上顎鬚</text>
+<path d="M158 83 L158 147" stroke="#0f8b8d" stroke-width="2.5"/><path d="M202 83 L202 147" stroke="#0f8b8d" stroke-width="2.5"/>
+<path d="M141 246 Q160 230 166 211" fill="none" stroke="#c2185b" stroke-width="2.5"/><path d="M219 246 Q200 230 194 211" fill="none" stroke="#c2185b" stroke-width="2.5"/>
+<path d="M166 211 Q168 190 160 173" fill="none" stroke="#c2185b" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M194 211 Q192 190 200 173" fill="none" stroke="#c2185b" stroke-width="1.5" stroke-dasharray="3 2"/>
+<g fill="#f2b800" stroke="#5a4500" stroke-width="1"><circle cx="158" cy="147" r="4.5"/><circle cx="202" cy="147" r="4.5"/><circle cx="166" cy="211" r="4.5"/><circle cx="194" cy="211" r="4.5"/></g>
+<text x="300" y="232" fill="currentColor" fill-opacity=".7" text-anchor="middle">咽下神經節</text><path d="M268 228 L215 205" stroke="currentColor" stroke-opacity=".4"/>
+<text x="152" y="104" text-anchor="end" fill="currentColor" fill-opacity=".8">觸角神經</text>
+<text x="138" y="234" text-anchor="end" fill="currentColor" fill-opacity=".8">上顎－下唇神經</text>
+</svg><figcaption style="font-size:.8rem;color:var(--muted)">示意圖：從正面看果蠅頭部，比例不準。藍綠線＝觸角的 ORN 經觸角神經直接進嗅葉；洋紅線＝上顎鬚的 ORN 經上顎－下唇神經從下方進咽下神經節，再往上到嗅葉（虛線）。虛線橢圓＝腦，也就是連結體資料的範圍；黃點＝纖維進腦處，也就是 3D 圖上斷端的位置。觸角神經＝AN，上顎－下唇神經＝MxLbN。</figcaption></figure>`;
 function partnersHtml(P) {
   if (!P) return "";
   const NM = { up: "上游（送訊號給它，綠）", down: "下游（接收它的訊號，橙）" };
@@ -143,6 +169,13 @@ function partnersHtml(P) {
   }
   const S = cur.partner_split;
   if (S) h += `<p><b>上下游重疊</b>：上面畫出的上游和下游裡，只在上游的 ${S.up_only.toLocaleString()} 顆（綠）、只在下游的 ${S.down_only.toLocaleString()} 顆（橙）、兩邊都是的 ${S.both.toLocaleString()} 顆（紫，和它互相送訊號）。右邊面板這三組可以分別開關；兩邊都是的每顆只畫一次，標示「上 a／下 b」＝它送給主角 a 個連結、從主角收到 b 個。</p>`;
+  const O = cur.partner_origin;
+  if (O) {
+    const cols = Object.keys(Object.values(O)[0] || {});
+    h += `<p><b>出處</b>（依纖維進腦的神經判斷：觸角神經 AN＝觸角，上顎－下唇神經 MxLbN＝上顎鬚）：</p><table><tr><th>出處</th>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}<th>合計</th></tr>`
+      + Object.entries(O).map(([k, v]) => `<tr><td>${esc(k)}</td>${cols.map((c) => `<td>${(v[c] ?? 0).toLocaleString()}</td>`).join("")}<td>${Object.values(v).reduce((x, y) => x + y, 0).toLocaleString()}</td></tr>`).join("") + `</table>`
+      + `<p>連結體只掃描了腦，觸角和上顎鬚本身不在資料裡；下面的示意圖說明它們在頭上的位置，以及 ORN 的纖維怎麼進腦。3D 圖上黃色的大點是每顆 ORN 纖維在資料邊界被切斷的地方（觸角來的在嗅葉前面，上顎鬚來的在腦最下方），從那裡往外就接到觸角或上顎鬚。</p>` + HEAD_SVG;
+  }
   return h + `<p>連結數＝兩顆神經元之間的突觸數。</p>`;
 }
 if (cur) {
@@ -154,7 +187,7 @@ if (cur) {
   const rows = cur.neurons.map((n) => `<tr><td>${esc(n.type || "無型別")}${n.side ? "（" + esc(n.side) + "）" : ""}</td><td>${esc(n.id)}</td>`
     + `<td>${top(n.top)}</td>` + ends.map((e) => `<td>${cnt(n, e)}</td><td>${top(n[e + "_top"])}</td>`).join("") + `</tr>`).join("");
   const head = `<tr><th>型別</th><th>編號</th><th>纖維最多的腦區</th>` + ends.map((e) => `<th>${EN[e]}數</th><th>${EN[e]}最多的腦區</th>`).join("") + `</tr>`;
-  const drawn = show.map((e) => ({ fibre: "纖維", pre: "輸出點（紅）", post: "輸入點（藍）" }[e])).concat(cur.partner_split ? ["只在上游的神經元（綠）", "只在下游的神經元（橙）", "上下游都是的神經元（紫）"] : cur.partners ? Object.keys(cur.partners).map((d) => d === "up" ? "上游神經元（綠）" : "下游神經元（橙）") : []).join("、");
+  const drawn = show.map((e) => ({ fibre: "纖維", pre: "輸出點（紅）", post: "輸入點（藍）" }[e])).concat(cur.partner_origin ? ["觸角來的 ORN（藍綠）", "上顎鬚來的 ORN（洋紅）", "纖維斷端（黃色大點）"] : cur.partner_split ? ["只在上游的神經元（綠）", "只在下游的神經元（橙）", "上下游都是的神經元（紫）"] : cur.partners ? Object.keys(cur.partners).map((d) => d === "up" ? "上游神經元（綠）" : "下游神經元（橙）") : []).join("、");
   const basis = cur.region_basis === "syn" ? "這個畫面全部神經元畫出的突觸點，落在腦區內的" : "這個畫面全部神經元落在腦區內的纖維";
   document.getElementById("ttl").textContent = cur.title;
   document.getElementById("info").innerHTML = `<p>資料：${esc(cur.dataset)}${cur.note ? "。" + esc(cur.note) : ""}</p>`
