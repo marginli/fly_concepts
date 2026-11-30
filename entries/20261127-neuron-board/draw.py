@@ -45,6 +45,9 @@ MAX_SYN = 120_000          # 全部神經元合計畫出的突觸點數上限；
 PRE_COLOR, POST_COLOR = "#d62728", "#1f77b4"          # 輸出點紅、輸入點藍（所有畫面固定）
 UP_COLOR, DOWN_COLOR = "#2e8b3a", "#e08a00"         # 上游綠、下游橙（避開突觸的紅藍）
 BOTH_COLOR = "#7b4fb3"                              # 同時是上游與下游：紫
+# 三組再分感覺／非感覺神經元：非感覺用原色，感覺換成同一冷暖系裡另一個明顯不同的色相
+SENS_COLORS = {"只在上游": ("#0b9a9a", "青"), "只在下游": ("#c2185b", "洋紅"), "上下游都是": ("#1f5fd6", "藍")}
+is_sensory = lambda sc: "sensory" in str(sc or "")   # superclass：cb_sensory、vnc_sensory、ol_sensory、sensory_ascending…
 ORIGIN = {"AN": ("觸角", "#0f8b8d", "#f2b800", "front"), "MxLbN": ("上顎鬚", "#c2185b", "#f2b800", "down")}
 OTHER_ORIGIN = ("其他或不明", "#888888", "#f2b800", None)   # 出處名、纖維色、斷端色、斷端方向
 # 出處 × 上下游：每組一個固定顏色（觸角冷色、上顎鬚暖色），組內不再調深淺，三組才分得開
@@ -340,6 +343,19 @@ def main():
         if stubs:
             sc_groups.append({"name": "出處：纖維斷端（資料只到腦，纖維在這裡切斷）", "items": stubs})
         print("  出處：", origin_count)
+    elif split:                                                # 三組各再分感覺／非感覺神經元
+        ann = D.annotations(ds)
+        scl = dict(zip(ann["id"].astype(str), ann["superclass"]))
+        for name, col, sel in sections:
+            short = name.split("：")[0]
+            cname = name.rsplit("（", 1)[1].rstrip("）")
+            scol, sname = SENS_COLORS[short]
+            ns = [p for p in sel if not is_sensory(scl.get(str(p["id"])))]
+            se = [p for p in sel if is_sensory(scl.get(str(p["id"])))]
+            add_group(f"{short}・非感覺神經元（{cname}，{len(ns)} 顆）", col, ns)
+            add_group(f"{short}・感覺神經元（{sname}，{len(se)} 顆）", scol, se)
+            key = {"只在上游": "up_only", "只在下游": "down_only", "上下游都是": "both"}[short]
+            split[key + "_sens"] = len(se)
     else:
         for name, col, sel in sections:
             add_group(name, col, sel)
@@ -366,7 +382,8 @@ def main():
                       neurons=rows, partners=part or None, partner_split=split, partner_origin=origin_count, syn_filter=a.syn_partner_type or None))
     save_index(ix)
     if split:
-        print(f"  只在上游 {split['up_only']}、只在下游 {split['down_only']}、兩邊都是 {split['both']}")
+        print(f"  只在上游 {split['up_only']}、只在下游 {split['down_only']}、兩邊都是 {split['both']}"
+              + (f"；其中感覺神經元 {split['up_only_sens']}／{split['down_only_sens']}／{split['both_sens']}" if "both_sens" in split else ""))
     n_total = n_main + len(sk)
     print(f"畫面 {vid}：{n_total} 顆神經元、{len(regs)} 個腦區 {regs}")
 
