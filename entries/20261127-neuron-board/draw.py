@@ -14,6 +14,7 @@
   --show        要畫哪些部分，逗號分隔：fibre（纖維＝骨架）、pre（輸出點）、post（輸入點）；syn＝pre,post。預設 fibre
   --partners    同時畫出和它有突觸相接的神經元（連結對象），逗號分隔：up（上游＝送訊號給它的，它們是突觸前 pre）、
                 down（下游＝接收它訊號的，它們是突觸後 post）；也可寫 pre＝up、post＝down、both＝兩者
+                上下游都畫時，面板分成「只在上游（綠）／只在下游（橙）／兩邊都是（紫）」三組，各自可開關
   --partner-type 只畫型別名符合這個規則運算式的連結對象（例如 "^ORN_" 只畫嗅覺受器神經元）；總數仍列全部
   --syn-partner-type 只畫和這種型別相接的突觸（規則運算式，例如 "^ORN_"）：輸出點只留「接收方至少一顆符合」的，
                 輸入點只留「送出方符合」的；表上另列全部數量。資料來源 flyds.synapse_pairs()（mcns 約 15 秒、banc 約 1 分鐘）
@@ -40,6 +41,7 @@ MAX_PTS = 150_000          # 全部神經元合計的骨架點數上限（控制
 MAX_SYN = 120_000          # 全部神經元合計畫出的突觸點數上限；超過就隨機抽樣（表上列實際數量）
 PRE_COLOR, POST_COLOR = "#d62728", "#1f77b4"          # 輸出點紅、輸入點藍（所有畫面固定）
 UP_COLOR, DOWN_COLOR = "#2e8b3a", "#e08a00"         # 上游綠、下游橙（避開突觸的紅藍）
+BOTH_COLOR = "#7b4fb3"                              # 同時是上游與下游：紫
 GROUP_AT = 30                                      # 連結對象超過這麼多顆時，同型別合成一項
 MAIN_WITH_PARTNERS = "#222222"                     # 有畫連結對象時，主角用近黑色
 SYN_FIBRE_COLORS = ["#555555", "#1e7a3c", "#8e44ad", "#d35400", "#16a085", "#7f6000", "#c2185b", "#5d4037"]
@@ -218,16 +220,33 @@ def main():
         v, f = D.region_mesh(ds, r, faces=1500)
         reg_items.append(mesh_item(r, v, f, color=REG_COLORS[i % len(REG_COLORS)], opacity=0.3))
     sc_groups = [{"name": "神經元（纖維）", "items": neu_items}] if neu_items else []
-    psk = {(d, p["id"]): D.read_skeleton(ds, p["id"]) for d in dirs for p in part[d]["sel"]}
-    pkeep = max(1, int(np.ceil(sum(len(x) for x in psk.values()) / MAX_PTS)))   # 連結對象另有一份點數上限，均勻抽點
+    # 上下游都畫時，拆成「只在上游／只在下游／兩邊都是」三組，各組可在面板單獨開關，重疊的只畫一次
+    sk = {}
     for d in dirs:
+        for p in part[d]["sel"]:
+            if p["id"] not in sk:
+                sk[p["id"]] = D.read_skeleton(ds, p["id"])
+    pkeep = max(1, int(np.ceil(sum(len(x) for x in sk.values()) / MAX_PTS)))   # 連結對象另有一份點數上限，均勻抽點
+    split = None
+    if len(dirs) == 2:
+        upw = {p["id"]: p for p in part["up"]["sel"]}
+        dnw = {p["id"]: p for p in part["down"]["sel"]}
+        both = [dict(upw[i], w=upw[i]["w"] + dnw[i]["w"], wu=upw[i]["w"], wd=dnw[i]["w"]) for i in upw if i in dnw]
+        both.sort(key=lambda x: -x["w"])
+        sections = [("只在上游：送訊號給它、不接收它的（綠）", UP_COLOR, [p for p in part["up"]["sel"] if p["id"] not in dnw]),
+                    ("只在下游：接收它的訊號、不送給它的（橙）", DOWN_COLOR, [p for p in part["down"]["sel"] if p["id"] not in upw]),
+                    ("上下游都是：和它互相送訊號（紫）", BOTH_COLOR, both)]
+        split = dict(up_only=len(sections[0][2]), down_only=len(sections[1][2]), both=len(both))
+    else:
+        sections = [("上游：送訊號給它（綠）" if d == "up" else "下游：接收它的訊號（橙）",
+                     UP_COLOR if d == "up" else DOWN_COLOR, part[d]["sel"]) for d in dirs]
+    wl = lambda p: f"上 {p['wu']:,}／下 {p['wd']:,}" if "wu" in p else f"{p['w']:,}"
+    for name, col, sel in sections:
         its = []
-        sel = part[d]["sel"]
-        col = UP_COLOR if d == "up" else DOWN_COLOR
         if len(sel) <= GROUP_AT:
             for k, p in enumerate(sel):
-                lab = f"{p['type'] or '無型別'}{('（' + p['side'] + '）') if p['side'] else ''} {p['id']}（{p['w']:,}）"
-                its.append(lines_item(lab, D.FL.swc_polylines(psk[(d, p["id"])], keep_every=pkeep),
+                lab = f"{p['type'] or '無型別'}{('（' + p['side'] + '）') if p['side'] else ''} {p['id']}（{wl(p)}）"
+                its.append(lines_item(lab, D.FL.swc_polylines(sk[p["id"]], keep_every=pkeep),
                                       color=shade(col, k, len(sel)), width=1.0))
         else:                                                  # 顆數多：同型別合成一項，面板才不會太長
             byt = {}
@@ -235,11 +254,12 @@ def main():
                 byt.setdefault(p["type"] or "無型別", []).append(p)
             order = sorted(byt.items(), key=lambda kv: -sum(x["w"] for x in kv[1]))
             for k, (t, ps) in enumerate(order):
-                pl = [l for p in ps for l in D.FL.swc_polylines(psk[(d, p["id"])], keep_every=pkeep)]
-                its.append(lines_item(f"{t}（{len(ps)} 顆，連結 {sum(x['w'] for x in ps):,}）", pl,
-                                      color=shade(col, k % 6, 6), width=1.0))
+                pl = [l for p in ps for l in D.FL.swc_polylines(sk[p["id"]], keep_every=pkeep)]
+                wsum = (f"上 {sum(x['wu'] for x in ps):,}／下 {sum(x['wd'] for x in ps):,}" if "wu" in ps[0]
+                        else f"{sum(x['w'] for x in ps):,}")
+                its.append(lines_item(f"{t}（{len(ps)} 顆，連結 {wsum}）", pl, color=shade(col, k % 6, 6), width=1.0))
         if its:
-            sc_groups.append({"name": "上游：送訊號給它（綠）" if d == "up" else "下游：接收它的訊號（橙）", "items": its})
+            sc_groups.append({"name": name, "items": its})
     for e, nm in (("pre", "輸出點（pre，紅）"), ("post", "輸入點（post，藍）")):
         if syn_items[e]:
             sc_groups.append({"name": nm, "items": syn_items[e]})
@@ -260,8 +280,11 @@ def main():
                       note=a.note, show=[x for x in ("fibre", "pre", "post") if x in show], sampled=round(frac, 3),
                       regions=regs, region_basis=basis,
                       region_frac=[round(tot.get(names.index(r) + 1, 0) / (sum(tot.values()) or 1), 3) for r in regs],
-                      neurons=rows, partners=part or None, syn_filter=a.syn_partner_type or None))
+                      neurons=rows, partners=part or None, partner_split=split, syn_filter=a.syn_partner_type or None))
     save_index(ix)
+    if split:
+        print(f"  只在上游 {split['up_only']}、只在下游 {split['down_only']}、兩邊都是 {split['both']}")
+    n_total = n_main + len(sk)
     print(f"畫面 {vid}：{n_total} 顆神經元、{len(regs)} 個腦區 {regs}")
 
 

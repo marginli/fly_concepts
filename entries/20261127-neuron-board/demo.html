@@ -119,6 +119,8 @@ function partnersHtml(P) {
       + (p.sel.length ? `畫出連結數最多的 ${p.sel.length.toLocaleString()} 顆（連結數至少 ${p.min ?? 1}）：${list}` : `沒有符合條件的可畫`)
       + (p.no_skel ? `；另有 ${p.no_skel} 顆沒有骨架、略過` : "") + `。</p>`;
   }
+  const S = cur.partner_split;
+  if (S) h += `<p><b>上下游重疊</b>：上面畫出的上游和下游裡，只在上游的 ${S.up_only.toLocaleString()} 顆（綠）、只在下游的 ${S.down_only.toLocaleString()} 顆（橙）、兩邊都是的 ${S.both.toLocaleString()} 顆（紫，和它互相送訊號）。右邊面板這三組可以分別開關；兩邊都是的每顆只畫一次，標示「上 a／下 b」＝它送給主角 a 個連結、從主角收到 b 個。</p>`;
   return h + `<p>連結數＝兩顆神經元之間的突觸數。</p>`;
 }
 if (cur) {
@@ -130,7 +132,7 @@ if (cur) {
   const rows = cur.neurons.map((n) => `<tr><td>${esc(n.type || "無型別")}${n.side ? "（" + esc(n.side) + "）" : ""}</td><td>${esc(n.id)}</td>`
     + `<td>${top(n.top)}</td>` + ends.map((e) => `<td>${cnt(n, e)}</td><td>${top(n[e + "_top"])}</td>`).join("") + `</tr>`).join("");
   const head = `<tr><th>型別</th><th>編號</th><th>纖維最多的腦區</th>` + ends.map((e) => `<th>${EN[e]}數</th><th>${EN[e]}最多的腦區</th>`).join("") + `</tr>`;
-  const drawn = show.map((e) => ({ fibre: "纖維", pre: "輸出點（紅）", post: "輸入點（藍）" }[e])).concat(cur.partners ? Object.keys(cur.partners).map((d) => d === "up" ? "上游神經元（綠）" : "下游神經元（橙）") : []).join("、");
+  const drawn = show.map((e) => ({ fibre: "纖維", pre: "輸出點（紅）", post: "輸入點（藍）" }[e])).concat(cur.partner_split ? ["只在上游的神經元（綠）", "只在下游的神經元（橙）", "上下游都是的神經元（紫）"] : cur.partners ? Object.keys(cur.partners).map((d) => d === "up" ? "上游神經元（綠）" : "下游神經元（橙）") : []).join("、");
   const basis = cur.region_basis === "syn" ? "這個畫面全部神經元畫出的突觸點，落在腦區內的" : "這個畫面全部神經元落在腦區內的纖維";
   document.getElementById("info").innerHTML = `<h2>${esc(cur.title)}</h2><p>資料：${esc(cur.dataset)}${cur.note ? "。" + esc(cur.note) : ""}</p>`
     + `<p>畫出：${drawn}。腦區百分比的分母都是「落在腦區內的部分」（纖維用長度，突觸用個數）。${cur.syn_filter ? `突觸只畫和型別符合「${esc(cur.syn_filter)}」的神經元相接的：輸出點是接收方至少有一顆符合的，輸入點是送出方符合的；表上的數量和腦區百分比都只算這些，括號內是全部數量。` : ""}${cur.sampled != null && cur.sampled < 1 ? `突觸點太多，隨機畫出其中約 ${(cur.sampled * 100).toFixed(0)}%；表上數量是全部。` : ""}</p>`
