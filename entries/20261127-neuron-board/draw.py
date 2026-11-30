@@ -17,7 +17,8 @@
                 上下游都畫時，面板分成「只在上游（綠）／只在下游（橙）／兩邊都是（紫）」三組，各自可開關
   --partner-origin 連結對象依進腦的神經分出處上色（目前用於 ORN：AN＝觸角、MxLbN＝上顎鬚），並畫出每顆的纖維斷端
                 （資料只到腦，纖維在神經進腦處切斷；觸角的取最前端點、上顎鬚的取最下端點）。只支援 mcns、fw
-  --partner-type 只畫型別名符合這個規則運算式的連結對象（例如 "^ORN_" 只畫嗅覺受器神經元）；總數仍列全部
+  --partner-type 只畫型別名符合這個規則運算式的連結對象（例如 "^ORN_" 只畫嗅覺受器神經元；"^(?!ORN_)"＝ORN 以外全部，含無型別）；總數仍列全部
+  --partner-type-desc 篩選條件的白話說明（例如 "ORN 以外"），頁面上用它代替規則運算式
   --syn-partner-type 只畫和這種型別相接的突觸（規則運算式，例如 "^ORN_"）：輸出點只留「接收方至少一顆符合」的，
                 輸入點只留「送出方符合」的；表上另列全部數量。資料來源 flyds.synapse_pairs()（mcns 約 15 秒、banc 約 1 分鐘）
   --partner-top 每一邊畫連結數最多的前幾顆（預設 10；0＝全部）；--partner-min 連結數至少多少才畫（預設 5）
@@ -56,6 +57,32 @@ SYN_FIBRE_COLORS = ["#555555", "#1e7a3c", "#8e44ad", "#d35400", "#16a085", "#7f6
 INDEX = os.path.join(HERE, "views.json")
 
 
+def prune_twigs(a, min_len):
+    """剪掉從末端到最近分支點、總長短於 min_len 的小枝（只剪一層）；畫大量分支多的神經元時用來控制點數。"""
+    ids = a[:, 0].astype(np.int64); par = a[:, 6].astype(np.int64); xyz = a[:, 2:5]
+    row = {i: k for k, i in enumerate(ids)}
+    nchild = {}
+    for p in par:
+        if p >= 0:
+            nchild[p] = nchild.get(p, 0) + 1
+    drop = np.zeros(len(a), bool)
+    for k, i in enumerate(ids):
+        if nchild.get(i, 0):
+            continue                                   # 不是末端
+        chain, length, kk = [k], 0.0, k
+        while par[kk] in row:
+            pk = row[par[kk]]
+            length += float(np.linalg.norm(xyz[kk] - xyz[pk]))
+            if nchild.get(par[kk], 0) != 1:
+                break                                  # 到分支點：分支點本身保留
+            chain.append(pk); kk = pk
+        else:
+            continue                                   # 一路走到根都沒分支：整顆就這一條，不剪
+        if length < min_len:
+            drop[chain] = True
+    return a[~drop]
+
+
 def shade(hexc, k, n):
     """同一型別的第 k 顆：同色、深淺略變。"""
     c = np.array([int(hexc[i:i + 2], 16) for i in (1, 3, 5)], float)
@@ -83,6 +110,7 @@ def main():
     ap.add_argument("--partner-top", type=int, default=10)
     ap.add_argument("--partner-min", type=int, default=5)
     ap.add_argument("--partner-type", default="")
+    ap.add_argument("--partner-type-desc", default="")   # 篩選條件的白話說明，頁面上取代規則運算式
     ap.add_argument("--syn-partner-type", default="")
     ap.add_argument("--partner-origin", action="store_true")
     ap.add_argument("--show", default="fibre")
@@ -142,7 +170,7 @@ def main():
                 continue
             sel.append(dict(id=pid, type=t, side=sd, w=w))
         part[d] = dict(n=len(allp), w=sum(w for _, w in allp), sel=sel, no_skel=skipped,
-                       min=a.partner_min, filt=a.partner_type)
+                       min=a.partner_min, filt=a.partner_type, filt_desc=a.partner_type_desc or None)
         if a.partner_type:
             m = [(pid, w) for pid, w in allp if re.search(a.partner_type, D.neuron_info(ds, pid)[0] or "")]
             part[d].update(n_f=len(m), w_f=sum(w for _, w in m))
@@ -236,6 +264,16 @@ def main():
             if p["id"] not in sk:
                 sk[p["id"]] = D.read_skeleton(ds, p["id"])
     pkeep = max(1, int(np.ceil(sum(len(x) for x in sk.values()) / MAX_PTS)))   # 連結對象另有一份點數上限，均勻抽點
+    # 分支多的神經元（如 LN）抽稀時分支點與末端都會保留，點數降不下來：剪掉短於門檻的末端小枝，門檻逐步加大到低於上限
+    npts = lambda d: sum(sum(len(l) for l in D.FL.swc_polylines(x, keep_every=pkeep)) // 3 for x in d.values())
+    twig = 0
+    for L in (1, 2, 4, 8, 16, 32):
+        if not sk or npts(sk) <= MAX_PTS * 1.2:
+            break
+        sk = {i: prune_twigs(x, L) for i, x in sk.items()}
+        twig = L
+    if twig:
+        print(f"  連結對象點數太多：剪掉短於 {twig} µm 的末端小枝（抽稀每 {pkeep} 點留 1 點）")
     split = None
     if len(dirs) == 2:
         upw = {p["id"]: p for p in part["up"]["sel"]}
