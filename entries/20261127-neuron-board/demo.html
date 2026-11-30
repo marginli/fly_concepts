@@ -187,7 +187,7 @@ if (cur) {
   const rows = cur.neurons.map((n) => `<tr><td>${esc(n.type || "無型別")}${n.side ? "（" + esc(n.side) + "）" : ""}</td><td>${esc(n.id)}</td>`
     + `<td>${top(n.top)}</td>` + ends.map((e) => `<td>${cnt(n, e)}</td><td>${top(n[e + "_top"])}</td>`).join("") + `</tr>`).join("");
   const head = `<tr><th>型別</th><th>編號</th><th>纖維最多的腦區</th>` + ends.map((e) => `<th>${EN[e]}數</th><th>${EN[e]}最多的腦區</th>`).join("") + `</tr>`;
-  const drawn = show.map((e) => ({ fibre: "纖維", pre: "輸出點（紅）", post: "輸入點（藍）" }[e])).concat(cur.partner_origin ? ["觸角來的 ORN（藍綠）", "上顎鬚來的 ORN（洋紅）", "纖維斷端（黃色大點）"] : cur.partner_split ? ["只在上游的神經元（綠）", "只在下游的神經元（橙）", "上下游都是的神經元（紫）"] : cur.partners ? Object.keys(cur.partners).map((d) => d === "up" ? "上游神經元（綠）" : "下游神經元（橙）") : []).join("、");
+  const drawn = show.map((e) => ({ fibre: "纖維", pre: "輸出點（紅）", post: "輸入點（藍）" }[e])).concat(cur.partner_origin ? ["觸角來的 ORN（冷色：只在上游綠、只在下游藍、上下游都是青）", "上顎鬚來的 ORN（暖色：只在上游橙、只在下游洋紅、上下游都是紫）", "纖維斷端（黃色大點）"] : cur.partner_split ? ["只在上游的神經元（綠）", "只在下游的神經元（橙）", "上下游都是的神經元（紫）"] : cur.partners ? Object.keys(cur.partners).map((d) => d === "up" ? "上游神經元（綠）" : "下游神經元（橙）") : []).join("、");
   const basis = cur.region_basis === "syn" ? "這個畫面全部神經元畫出的突觸點，落在腦區內的" : "這個畫面全部神經元落在腦區內的纖維";
   document.getElementById("ttl").textContent = cur.title;
   document.getElementById("info").innerHTML = `<p>資料：${esc(cur.dataset)}${cur.note ? "。" + esc(cur.note) : ""}</p>`

@@ -46,6 +46,10 @@ UP_COLOR, DOWN_COLOR = "#2e8b3a", "#e08a00"         # 上游綠、下游橙（�
 BOTH_COLOR = "#7b4fb3"                              # 同時是上游與下游：紫
 ORIGIN = {"AN": ("觸角", "#0f8b8d", "#f2b800", "front"), "MxLbN": ("上顎鬚", "#c2185b", "#f2b800", "down")}
 OTHER_ORIGIN = ("其他或不明", "#888888", "#f2b800", None)   # 出處名、纖維色、斷端色、斷端方向
+# 出處 × 上下游：每組一個固定顏色（觸角冷色、上顎鬚暖色），組內不再調深淺，三組才分得開
+CNAME = {"#2e9d3a": "綠", "#1f5fd6": "藍", "#0b9a9a": "青", "#e07b00": "橙", "#c2185b": "洋紅", "#7b3fb3": "紫"}
+ORIGIN_SPLIT_COLORS = {"觸角": {"只在上游": "#2e9d3a", "只在下游": "#1f5fd6", "上下游都是": "#0b9a9a"},
+                       "上顎鬚": {"只在上游": "#e07b00", "只在下游": "#c2185b", "上下游都是": "#7b3fb3"}}
 GROUP_AT = 30                                      # 連結對象超過這麼多顆時，同型別合成一項
 MAIN_WITH_PARTNERS = "#222222"                     # 有畫連結對象時，主角用近黑色
 SYN_FIBRE_COLORS = ["#555555", "#1e7a3c", "#8e44ad", "#d35400", "#16a085", "#7f6000", "#c2185b", "#5d4037"]
@@ -247,13 +251,13 @@ def main():
                      UP_COLOR if d == "up" else DOWN_COLOR, part[d]["sel"]) for d in dirs]
     wl = lambda p: f"上 {p['wu']:,}／下 {p['wd']:,}" if "wu" in p else f"{p['w']:,}"
 
-    def add_group(name, col, sel):
+    def add_group(name, col, sel, vary=True):
         its = []
         if len(sel) <= GROUP_AT:
             for k, p in enumerate(sel):
                 lab = f"{p['type'] or '無型別'}{('（' + p['side'] + '）') if p['side'] else ''} {p['id']}（{wl(p)}）"
                 its.append(lines_item(lab, D.FL.swc_polylines(sk[p["id"]], keep_every=pkeep),
-                                      color=shade(col, k, len(sel)), width=1.0))
+                                      color=shade(col, k, len(sel)) if vary else col, width=1.0))
         else:                                                  # 顆數多：同型別合成一項，面板才不會太長
             byt = {}
             for p in sel:
@@ -263,7 +267,7 @@ def main():
                 pl = [l for p in ps for l in D.FL.swc_polylines(sk[p["id"]], keep_every=pkeep)]
                 wsum = (f"上 {sum(x['wu'] for x in ps):,}／下 {sum(x['wd'] for x in ps):,}" if "wu" in ps[0]
                         else f"{sum(x['w'] for x in ps):,}")
-                its.append(lines_item(f"{t}（{len(ps)} 顆，連結 {wsum}）", pl, color=shade(col, k % 6, 6), width=1.0))
+                its.append(lines_item(f"{t}（{len(ps)} 顆，連結 {wsum}）", pl, color=shade(col, k % 6, 6) if vary else col, width=1.0))
         if its:
             sc_groups.append({"name": name, "items": its})
 
@@ -285,7 +289,9 @@ def main():
                 sub = [p for p in sel if p["id"] in ids]
                 short = name.split("（")[0].split("：")[0]       # 「只在上游」「只在下游」「上下游都是」「上游」「下游」
                 cnt[short] = len(sub)
-                add_group(f"{oname}來的・{short}", ocol, sub)
+                gcol = ORIGIN_SPLIT_COLORS.get(oname, {}).get(short)
+                add_group(f"{oname}來的・{short}（{CNAME.get(gcol, '')}）" if gcol else f"{oname}來的・{short}",
+                          gcol or ocol, sub, vary=gcol is None)
             origin_count[oname + (f"（{k}）" if k and k not in ORIGIN else "")] = cnt
             if odir:                                           # 斷端：纖維在神經進腦處切斷的那一端
                 v = fr_v if odir == "front" else -up_v
