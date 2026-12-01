@@ -1,5 +1,4653 @@
 [
  {
+  "id": "mcns-thr150-sens-k3-1",
+  "title": "門檻 150・3 節點迴路 第 1 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 1,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 801957,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "Ov(R)",
+      0.295
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.231
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.395
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.27
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.173
+     ]
+    ],
+    "out_n": 207,
+    "out_in_region": 185
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.304
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.232
+     ],
+     [
+      "Ov(R)",
+      0.228
+     ]
+    ],
+    "out_n": 253,
+    "out_in_region": 237
+   }
+  ],
+  "w": [
+   207,
+   198,
+   253
+  ],
+  "min_w": 198,
+  "sum_w": 658
+ },
+ {
+  "id": "mcns-thr150-sens-k3-2",
+  "title": "門檻 150・3 節點迴路 第 2 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 2,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 37147,
+    "type": "TRN_VP3a",
+    "side": "",
+    "instance": "TRN_VP3a_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "AL_L",
+      0.974
+     ],
+     [
+      "LAL_L",
+      0.026
+     ]
+    ],
+    "out_top": [
+     [
+      "AL_L",
+      0.971
+     ],
+     [
+      "LAL_L",
+      0.026
+     ],
+     [
+      "VES_L",
+      0.003
+     ]
+    ],
+    "out_n": 350,
+    "out_in_region": 347
+   },
+   {
+    "id": 512796,
+    "type": "l2LN22",
+    "side": "L",
+    "instance": "l2LN22_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "AL_L",
+      0.934
+     ],
+     [
+      "VES_L",
+      0.027
+     ],
+     [
+      "SAD",
+      0.025
+     ]
+    ],
+    "out_top": [
+     [
+      "AL_L",
+      0.98
+     ],
+     [
+      "LAL_L",
+      0.02
+     ]
+    ],
+    "out_n": 197,
+    "out_in_region": 197
+   },
+   {
+    "id": 436612,
+    "type": "TRN_VP3a",
+    "side": "",
+    "instance": "TRN_VP3a_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "AL_L",
+      0.983
+     ],
+     [
+      "LAL_L",
+      0.017
+     ]
+    ],
+    "out_top": [
+     [
+      "AL_L",
+      0.956
+     ],
+     [
+      "LAL_L",
+      0.044
+     ]
+    ],
+    "out_n": 206,
+    "out_in_region": 205
+   }
+  ],
+  "w": [
+   350,
+   197,
+   206
+  ],
+  "min_w": 197,
+  "sum_w": 753
+ },
+ {
+  "id": "mcns-thr150-sens-k3-3",
+  "title": "門檻 150・3 節點迴路 第 3 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 3,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 906519,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(R)",
+      0.608
+     ],
+     [
+      "ANm",
+      0.392
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.781
+     ],
+     [
+      "ANm",
+      0.219
+     ]
+    ],
+    "out_n": 196,
+    "out_in_region": 196
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.775
+     ],
+     [
+      "ANm",
+      0.225
+     ]
+    ],
+    "out_n": 189,
+    "out_in_region": 187
+   }
+  ],
+  "w": [
+   196,
+   198,
+   189
+  ],
+  "min_w": 189,
+  "sum_w": 583
+ },
+ {
+  "id": "mcns-thr150-sens-k3-4",
+  "title": "門檻 150・3 節點迴路 第 4 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 4,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 802282,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(R)",
+      0.993
+     ],
+     [
+      "ANm",
+      0.007
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      1.0
+     ]
+    ],
+    "out_n": 354,
+    "out_in_region": 353
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.995
+     ],
+     [
+      "ANm",
+      0.005
+     ]
+    ],
+    "out_n": 185,
+    "out_in_region": 182
+   }
+  ],
+  "w": [
+   354,
+   198,
+   185
+  ],
+  "min_w": 185,
+  "sum_w": 737
+ },
+ {
+  "id": "mcns-thr150-sens-k3-5",
+  "title": "門檻 150・3 節點迴路 第 5 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 5,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 801957,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "Ov(R)",
+      0.295
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.231
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.395
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.27
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.173
+     ]
+    ],
+    "out_n": 207,
+    "out_in_region": 185
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.345
+     ],
+     [
+      "ANm",
+      0.287
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.187
+     ]
+    ],
+    "out_n": 180,
+    "out_in_region": 171
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.302
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.261
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.257
+     ]
+    ],
+    "out_n": 238,
+    "out_in_region": 222
+   }
+  ],
+  "w": [
+   207,
+   180,
+   238
+  ],
+  "min_w": 180,
+  "sum_w": 625
+ },
+ {
+  "id": "mcns-thr150-sens-k3-6",
+  "title": "門檻 150・3 節點迴路 第 6 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 6,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905002,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(R)",
+      0.773
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.211
+     ],
+     [
+      "Ov(R)",
+      0.016
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(R)",
+      0.79
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.207
+     ],
+     [
+      "Ov(R)",
+      0.003
+     ]
+    ],
+    "out_n": 353,
+    "out_in_region": 348
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(R)",
+      0.81
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.184
+     ],
+     [
+      "Ov(R)",
+      0.006
+     ]
+    ],
+    "out_n": 174,
+    "out_in_region": 163
+   }
+  ],
+  "w": [
+   353,
+   198,
+   174
+  ],
+  "min_w": 174,
+  "sum_w": 725
+ },
+ {
+  "id": "mcns-thr150-sens-k3-7",
+  "title": "門檻 150・3 節點迴路 第 7 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 7,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 908138,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.985
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.015
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.985
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.015
+     ]
+    ],
+    "out_n": 196,
+    "out_in_region": 196
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.965
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.035
+     ]
+    ],
+    "out_n": 172,
+    "out_in_region": 172
+   }
+  ],
+  "w": [
+   196,
+   191,
+   172
+  ],
+  "min_w": 172,
+  "sum_w": 559
+ },
+ {
+  "id": "mcns-thr150-sens-k3-8",
+  "title": "門檻 150・3 節點迴路 第 8 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 8,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 40743,
+    "type": "LN-DN1",
+    "side": "",
+    "instance": "LN-DN1_L",
+    "superclass": "sensory_descending",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      0.598
+     ],
+     [
+      "CV-posterior",
+      0.225
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.148
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.726
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.205
+     ],
+     [
+      "Ov(L)",
+      0.068
+     ]
+    ],
+    "out_n": 171,
+    "out_in_region": 146
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.782
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.176
+     ],
+     [
+      "Ov(L)",
+      0.041
+     ]
+    ],
+    "out_n": 192,
+    "out_in_region": 170
+   }
+  ],
+  "w": [
+   171,
+   191,
+   192
+  ],
+  "min_w": 171,
+  "sum_w": 554
+ },
+ {
+  "id": "mcns-thr150-sens-k3-9",
+  "title": "門檻 150・3 節點迴路 第 9 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 9,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905074,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(R)",
+      0.371
+     ],
+     [
+      "Ov(R)",
+      0.337
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.106
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.553
+     ],
+     [
+      "Ov(R)",
+      0.165
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.15
+     ]
+    ],
+    "out_n": 215,
+    "out_in_region": 206
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.345
+     ],
+     [
+      "ANm",
+      0.287
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.187
+     ]
+    ],
+    "out_n": 180,
+    "out_in_region": 171
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.525
+     ],
+     [
+      "Ov(R)",
+      0.167
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.123
+     ]
+    ],
+    "out_n": 170,
+    "out_in_region": 162
+   }
+  ],
+  "w": [
+   215,
+   180,
+   170
+  ],
+  "min_w": 170,
+  "sum_w": 565
+ },
+ {
+  "id": "mcns-thr150-sens-k3-10",
+  "title": "門檻 150・3 節點迴路 第 10 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 10,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 40743,
+    "type": "LN-DN1",
+    "side": "",
+    "instance": "LN-DN1_L",
+    "superclass": "sensory_descending",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      0.598
+     ],
+     [
+      "CV-posterior",
+      0.225
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.148
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.726
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.205
+     ],
+     [
+      "Ov(L)",
+      0.068
+     ]
+    ],
+    "out_n": 171,
+    "out_in_region": 146
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.868
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.112
+     ],
+     [
+      "Ov(L)",
+      0.02
+     ]
+    ],
+    "out_n": 170,
+    "out_in_region": 152
+   }
+  ],
+  "w": [
+   171,
+   217,
+   170
+  ],
+  "min_w": 170,
+  "sum_w": 558
+ },
+ {
+  "id": "mcns-thr150-sens-k3-11",
+  "title": "門檻 150・3 節點迴路 第 11 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 11,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 803886,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.293
+     ],
+     [
+      "Ov(L)",
+      0.293
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.281
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.328
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.261
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.233
+     ]
+    ],
+    "out_n": 190,
+    "out_in_region": 180
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(L)",
+      0.394
+     ],
+     [
+      "Ov(L)",
+      0.303
+     ],
+     [
+      "ANm",
+      0.168
+     ]
+    ],
+    "out_n": 167,
+    "out_in_region": 155
+   }
+  ],
+  "w": [
+   190,
+   191,
+   167
+  ],
+  "min_w": 167,
+  "sum_w": 548
+ },
+ {
+  "id": "mcns-thr150-sens-k3-12",
+  "title": "門檻 150・3 節點迴路 第 12 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 12,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 803140,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(L)",
+      0.862
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.102
+     ],
+     [
+      "ANm",
+      0.035
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(L)",
+      0.851
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.11
+     ],
+     [
+      "ANm",
+      0.039
+     ]
+    ],
+    "out_n": 353,
+    "out_in_region": 335
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(L)",
+      0.82
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.18
+     ]
+    ],
+    "out_n": 166,
+    "out_in_region": 150
+   }
+  ],
+  "w": [
+   353,
+   191,
+   166
+  ],
+  "min_w": 166,
+  "sum_w": 710
+ },
+ {
+  "id": "mcns-thr150-sens-k3-13",
+  "title": "門檻 150・3 節點迴路 第 13 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 13,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 804528,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.734
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.266
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.749
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.251
+     ]
+    ],
+    "out_n": 231,
+    "out_in_region": 231
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.771
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.229
+     ]
+    ],
+    "out_n": 166,
+    "out_in_region": 166
+   }
+  ],
+  "w": [
+   231,
+   217,
+   166
+  ],
+  "min_w": 166,
+  "sum_w": 614
+ },
+ {
+  "id": "mcns-thr150-sens-k3-14",
+  "title": "門檻 150・3 節點迴路 第 14 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 14,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 48163,
+    "type": "LN-DN1",
+    "side": "",
+    "instance": "LN-DN1_R",
+    "superclass": "sensory_descending",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      0.56
+     ],
+     [
+      "CV-posterior",
+      0.211
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.209
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.8
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.2
+     ]
+    ],
+    "out_n": 206,
+    "out_in_region": 205
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.345
+     ],
+     [
+      "ANm",
+      0.287
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.187
+     ]
+    ],
+    "out_n": 180,
+    "out_in_region": 171
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.689
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.311
+     ]
+    ],
+    "out_n": 166,
+    "out_in_region": 161
+   }
+  ],
+  "w": [
+   206,
+   180,
+   166
+  ],
+  "min_w": 166,
+  "sum_w": 552
+ },
+ {
+  "id": "mcns-thr150-sens-k3-15",
+  "title": "門檻 150・3 節點迴路 第 15 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 15,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 906519,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(R)",
+      0.608
+     ],
+     [
+      "ANm",
+      0.392
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.781
+     ],
+     [
+      "ANm",
+      0.219
+     ]
+    ],
+    "out_n": 196,
+    "out_in_region": 196
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.345
+     ],
+     [
+      "ANm",
+      0.287
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.187
+     ]
+    ],
+    "out_n": 180,
+    "out_in_region": 171
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.729
+     ],
+     [
+      "ANm",
+      0.271
+     ]
+    ],
+    "out_n": 166,
+    "out_in_region": 166
+   }
+  ],
+  "w": [
+   196,
+   180,
+   166
+  ],
+  "min_w": 166,
+  "sum_w": 542
+ },
+ {
+  "id": "mcns-thr150-sens-k3-16",
+  "title": "門檻 150・3 節點迴路 第 16 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 16,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 908138,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.985
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.015
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.985
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.015
+     ]
+    ],
+    "out_n": 196,
+    "out_in_region": 196
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.994
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.006
+     ]
+    ],
+    "out_n": 163,
+    "out_in_region": 163
+   }
+  ],
+  "w": [
+   196,
+   217,
+   163
+  ],
+  "min_w": 163,
+  "sum_w": 576
+ },
+ {
+  "id": "mcns-thr150-sens-k3-17",
+  "title": "門檻 150・3 節點迴路 第 17 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 17,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905881,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.564
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.436
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.509
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.491
+     ]
+    ],
+    "out_n": 161,
+    "out_in_region": 159
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(L)",
+      0.598
+     ],
+     [
+      "ANm",
+      0.402
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 174
+   }
+  ],
+  "w": [
+   161,
+   191,
+   191
+  ],
+  "min_w": 161,
+  "sum_w": 543
+ },
+ {
+  "id": "mcns-thr150-sens-k3-18",
+  "title": "門檻 150・3 節點迴路 第 18 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 18,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905002,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(R)",
+      0.773
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.211
+     ],
+     [
+      "Ov(R)",
+      0.016
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(R)",
+      0.79
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.207
+     ],
+     [
+      "Ov(R)",
+      0.003
+     ]
+    ],
+    "out_n": 353,
+    "out_in_region": 348
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.345
+     ],
+     [
+      "ANm",
+      0.287
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.187
+     ]
+    ],
+    "out_n": 180,
+    "out_in_region": 171
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(R)",
+      0.844
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.156
+     ]
+    ],
+    "out_n": 160,
+    "out_in_region": 154
+   }
+  ],
+  "w": [
+   353,
+   180,
+   160
+  ],
+  "min_w": 160,
+  "sum_w": 693
+ },
+ {
+  "id": "mcns-thr150-sens-k3-19",
+  "title": "門檻 150・3 節點迴路 第 19 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 19,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 805587,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.939
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.061
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.93
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.07
+     ]
+    ],
+    "out_n": 229,
+    "out_in_region": 229
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.819
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.181
+     ]
+    ],
+    "out_n": 160,
+    "out_in_region": 160
+   }
+  ],
+  "w": [
+   229,
+   191,
+   160
+  ],
+  "min_w": 160,
+  "sum_w": 580
+ },
+ {
+  "id": "mcns-thr150-sens-k3-20",
+  "title": "門檻 150・3 節點迴路 第 20 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 20,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 906449,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(L)",
+      0.38
+     ],
+     [
+      "Ov(L)",
+      0.322
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.134
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.407
+     ],
+     [
+      "Ov(L)",
+      0.229
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.161
+     ]
+    ],
+    "out_n": 157,
+    "out_in_region": 118
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.377
+     ],
+     [
+      "Ov(L)",
+      0.34
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.151
+     ]
+    ],
+    "out_n": 222,
+    "out_in_region": 159
+   }
+  ],
+  "w": [
+   157,
+   217,
+   222
+  ],
+  "min_w": 157,
+  "sum_w": 596
+ },
+ {
+  "id": "mcns-thr150-sens-k3-21",
+  "title": "門檻 150・3 節點迴路 第 21 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 21,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 906449,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(L)",
+      0.38
+     ],
+     [
+      "Ov(L)",
+      0.322
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.134
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.407
+     ],
+     [
+      "Ov(L)",
+      0.229
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.161
+     ]
+    ],
+    "out_n": 157,
+    "out_in_region": 118
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "Ov(L)",
+      0.427
+     ],
+     [
+      "LegNp(T1)(L)",
+      0.229
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.214
+     ]
+    ],
+    "out_n": 197,
+    "out_in_region": 131
+   }
+  ],
+  "w": [
+   157,
+   191,
+   197
+  ],
+  "min_w": 157,
+  "sum_w": 545
+ },
+ {
+  "id": "mcns-thr150-sens-k3-22",
+  "title": "門檻 150・3 節點迴路 第 22 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 22,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905881,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.564
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.436
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.509
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.491
+     ]
+    ],
+    "out_n": 161,
+    "out_in_region": 159
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(L)",
+      0.515
+     ],
+     [
+      "ANm",
+      0.485
+     ]
+    ],
+    "out_n": 155,
+    "out_in_region": 136
+   }
+  ],
+  "w": [
+   161,
+   217,
+   155
+  ],
+  "min_w": 155,
+  "sum_w": 533
+ },
+ {
+  "id": "mcns-thr150-sens-k3-23",
+  "title": "門檻 150・3 節點迴路 第 23 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 23,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 805314,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      1.0
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      1.0
+     ]
+    ],
+    "out_n": 161,
+    "out_in_region": 161
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      1.0
+     ]
+    ],
+    "out_n": 155,
+    "out_in_region": 155
+   }
+  ],
+  "w": [
+   161,
+   191,
+   155
+  ],
+  "min_w": 155,
+  "sum_w": 507
+ },
+ {
+  "id": "mcns-thr150-sens-k3-24",
+  "title": "門檻 150・3 節點迴路 第 24 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 24,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 805587,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.939
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.061
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.93
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.07
+     ]
+    ],
+    "out_n": 229,
+    "out_in_region": 229
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.922
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.078
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 154
+   }
+  ],
+  "w": [
+   229,
+   217,
+   154
+  ],
+  "min_w": 154,
+  "sum_w": 600
+ },
+ {
+  "id": "mcns-thr150-sens-k3-25",
+  "title": "門檻 150・3 節點迴路 第 25 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 25,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 46750,
+    "type": "SAxx02",
+    "side": "",
+    "instance": "SAxx02_L",
+    "superclass": "sensory_ascending",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      0.345
+     ],
+     [
+      "ANm",
+      0.197
+     ],
+     [
+      "Ov(L)",
+      0.155
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "Ov(L)",
+      0.24
+     ],
+     [
+      "GNG",
+      0.204
+     ]
+    ],
+    "out_n": 286,
+    "out_in_region": 221
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.273
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.152
+     ],
+     [
+      "ANm",
+      0.144
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 132
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.374
+     ],
+     [
+      "Ov(L)",
+      0.195
+     ],
+     [
+      "ANm",
+      0.154
+     ]
+    ],
+    "out_n": 158,
+    "out_in_region": 123
+   }
+  ],
+  "w": [
+   286,
+   154,
+   158
+  ],
+  "min_w": 154,
+  "sum_w": 598
+ },
+ {
+  "id": "mcns-thr150-sens-k3-26",
+  "title": "門檻 150・3 節點迴路 第 26 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 26,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905002,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(R)",
+      0.773
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.211
+     ],
+     [
+      "Ov(R)",
+      0.016
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(R)",
+      0.807
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.193
+     ]
+    ],
+    "out_n": 275,
+    "out_in_region": 270
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.273
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.152
+     ],
+     [
+      "ANm",
+      0.144
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 132
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(R)",
+      0.844
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.156
+     ]
+    ],
+    "out_n": 160,
+    "out_in_region": 154
+   }
+  ],
+  "w": [
+   275,
+   154,
+   160
+  ],
+  "min_w": 154,
+  "sum_w": 589
+ },
+ {
+  "id": "mcns-thr150-sens-k3-27",
+  "title": "門檻 150・3 節點迴路 第 27 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 27,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 48163,
+    "type": "LN-DN1",
+    "side": "",
+    "instance": "LN-DN1_R",
+    "superclass": "sensory_descending",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      0.56
+     ],
+     [
+      "CV-posterior",
+      0.211
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.209
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.8
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.2
+     ]
+    ],
+    "out_n": 206,
+    "out_in_region": 205
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.708
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.292
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 154
+   }
+  ],
+  "w": [
+   206,
+   198,
+   154
+  ],
+  "min_w": 154,
+  "sum_w": 558
+ },
+ {
+  "id": "mcns-thr150-sens-k3-28",
+  "title": "門檻 150・3 節點迴路 第 28 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 28,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905074,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(R)",
+      0.371
+     ],
+     [
+      "Ov(R)",
+      0.337
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.106
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.464
+     ],
+     [
+      "Ov(R)",
+      0.255
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.111
+     ]
+    ],
+    "out_n": 159,
+    "out_in_region": 153
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.273
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.152
+     ],
+     [
+      "ANm",
+      0.144
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 132
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.525
+     ],
+     [
+      "Ov(R)",
+      0.167
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.123
+     ]
+    ],
+    "out_n": 170,
+    "out_in_region": 162
+   }
+  ],
+  "w": [
+   159,
+   154,
+   170
+  ],
+  "min_w": 154,
+  "sum_w": 483
+ },
+ {
+  "id": "mcns-thr150-sens-k3-29",
+  "title": "門檻 150・3 節點迴路 第 29 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 29,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 908138,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.985
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.015
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.981
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.019
+     ]
+    ],
+    "out_n": 155,
+    "out_in_region": 155
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.273
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.152
+     ],
+     [
+      "ANm",
+      0.144
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 132
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.994
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.006
+     ]
+    ],
+    "out_n": 163,
+    "out_in_region": 163
+   }
+  ],
+  "w": [
+   155,
+   154,
+   163
+  ],
+  "min_w": 154,
+  "sum_w": 472
+ },
+ {
+  "id": "mcns-thr150-sens-k3-30",
+  "title": "門檻 150・3 節點迴路 第 30 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 30,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 803903,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(L)",
+      0.864
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.07
+     ],
+     [
+      "Ov(L)",
+      0.053
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.928
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.044
+     ],
+     [
+      "Ov(L)",
+      0.028
+     ]
+    ],
+    "out_n": 306,
+    "out_in_region": 250
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.914
+     ],
+     [
+      "Ov(L)",
+      0.043
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.043
+     ]
+    ],
+    "out_n": 153,
+    "out_in_region": 116
+   }
+  ],
+  "w": [
+   306,
+   217,
+   153
+  ],
+  "min_w": 153,
+  "sum_w": 676
+ },
+ {
+  "id": "mcns-thr150-sens-k3-31",
+  "title": "門檻 150・3 節點迴路 第 31 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 31,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 803903,
+    "type": "SNxx29",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T2)(L)",
+      0.864
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.07
+     ],
+     [
+      "Ov(L)",
+      0.053
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.968
+     ],
+     [
+      "Ov(L)",
+      0.032
+     ]
+    ],
+    "out_n": 232,
+    "out_in_region": 190
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      0.273
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.152
+     ],
+     [
+      "ANm",
+      0.144
+     ]
+    ],
+    "out_n": 154,
+    "out_in_region": 132
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T2)(L)",
+      0.914
+     ],
+     [
+      "Ov(L)",
+      0.043
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.043
+     ]
+    ],
+    "out_n": 153,
+    "out_in_region": 116
+   }
+  ],
+  "w": [
+   232,
+   154,
+   153
+  ],
+  "min_w": 153,
+  "sum_w": 539
+ },
+ {
+  "id": "mcns-thr150-sens-k3-32",
+  "title": "門檻 150・3 節點迴路 第 32 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 32,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 804528,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.734
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.266
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.749
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.251
+     ]
+    ],
+    "out_n": 231,
+    "out_in_region": 231
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.743
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.257
+     ]
+    ],
+    "out_n": 152,
+    "out_in_region": 152
+   }
+  ],
+  "w": [
+   231,
+   191,
+   152
+  ],
+  "min_w": 152,
+  "sum_w": 574
+ },
+ {
+  "id": "mcns-thr150-sens-k3-33",
+  "title": "門檻 150・3 節點迴路 第 33 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 33,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 902929,
+    "type": "SNch01",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "ANm",
+      0.861
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.139
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.915
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.085
+     ]
+    ],
+    "out_n": 176,
+    "out_in_region": 176
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.783
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.217
+     ]
+    ],
+    "out_n": 152,
+    "out_in_region": 152
+   }
+  ],
+  "w": [
+   176,
+   198,
+   152
+  ],
+  "min_w": 152,
+  "sum_w": 526
+ },
+ {
+  "id": "mcns-thr150-sens-k3-34",
+  "title": "門檻 150・3 節點迴路 第 34 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 34,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 905074,
+    "type": "SNxx25",
+    "side": "",
+    "instance": "",
+    "superclass": "vnc_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "LegNp(T3)(R)",
+      0.371
+     ],
+     [
+      "Ov(R)",
+      0.337
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.106
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.553
+     ],
+     [
+      "Ov(R)",
+      0.165
+     ],
+     [
+      "LegNp(T1)(R)",
+      0.15
+     ]
+    ],
+    "out_n": 215,
+    "out_in_region": 206
+   },
+   {
+    "id": 512555,
+    "type": "AN09B018",
+    "side": "L",
+    "instance": "AN09B018_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.326
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.198
+     ],
+     [
+      "GNG",
+      0.197
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.368
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.276
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.205
+     ]
+    ],
+    "out_n": 198,
+    "out_in_region": 185
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "LegNp(T3)(R)",
+      0.39
+     ],
+     [
+      "Ov(R)",
+      0.305
+     ],
+     [
+      "LegNp(T2)(R)",
+      0.135
+     ]
+    ],
+    "out_n": 151,
+    "out_in_region": 141
+   }
+  ],
+  "w": [
+   215,
+   198,
+   151
+  ],
+  "min_w": 151,
+  "sum_w": 564
+ },
+ {
+  "id": "mcns-thr150-sens-k3-35",
+  "title": "門檻 150・3 節點迴路 第 35 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 35,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 512995,
+    "type": "GNG644",
+    "side": "",
+    "instance": "GNG644_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "out_n": 150,
+    "out_in_region": 127
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.44
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.194
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.143
+     ]
+    ],
+    "out_n": 191,
+    "out_in_region": 175
+   },
+   {
+    "id": 14026,
+    "type": "AN05B004",
+    "side": "L",
+    "instance": "AN05B004_L",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.384
+     ],
+     [
+      "GNG",
+      0.138
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.123
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "out_n": 231,
+    "out_in_region": 185
+   }
+  ],
+  "w": [
+   150,
+   191,
+   231
+  ],
+  "min_w": 150,
+  "sum_w": 572
+ },
+ {
+  "id": "mcns-thr150-sens-k3-36",
+  "title": "門檻 150・3 節點迴路 第 36 名",
+  "thr": 150,
+  "k": 3,
+  "rank": 36,
+  "of": 36,
+  "sensory_only": true,
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-01",
+  "nodes": [
+   {
+    "id": 512995,
+    "type": "GNG644",
+    "side": "",
+    "instance": "GNG644_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#d62728",
+    "top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "out_n": 150,
+    "out_in_region": 127
+   },
+   {
+    "id": 18325,
+    "type": "AN09B018",
+    "side": "R",
+    "instance": "AN09B018_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#1f77b4",
+    "top": [
+     [
+      "ANm",
+      0.378
+     ],
+     [
+      "GNG",
+      0.219
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.121
+     ]
+    ],
+    "out_top": [
+     [
+      "ANm",
+      0.43
+     ],
+     [
+      "LegNp(T3)(L)",
+      0.215
+     ],
+     [
+      "LegNp(T2)(L)",
+      0.192
+     ]
+    ],
+    "out_n": 217,
+    "out_in_region": 172
+   },
+   {
+    "id": 11604,
+    "type": "AN05B004",
+    "side": "R",
+    "instance": "AN05B004_R",
+    "superclass": "ascending_neuron",
+    "sensory": false,
+    "color": "#2ca02c",
+    "top": [
+     [
+      "ANm",
+      0.395
+     ],
+     [
+      "GNG",
+      0.149
+     ],
+     [
+      "LegNp(T3)(R)",
+      0.142
+     ]
+    ],
+    "out_top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "out_n": 196,
+    "out_in_region": 173
+   }
+  ],
+  "w": [
+   150,
+   217,
+   196
+  ],
+  "min_w": 150,
+  "sum_w": 563
+ },
+ {
   "id": "mcns-thr150-sens-k4-1",
   "title": "門檻 150・4 節點迴路 第 1 名",
   "thr": 150,
