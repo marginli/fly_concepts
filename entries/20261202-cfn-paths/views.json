@@ -336,5 +336,307 @@
     ]
    }
   ]
+ },
+ {
+  "id": "P5",
+  "name": "三段離心路徑：最弱一段的離心突觸數最多",
+  "note": "條件同 P3，三段；排名只算每段落在「符合站別順序那一站」的離心突觸（依序 145、87、26 個，在中央腦、LO 和 LOP、ME），所以和右邊自動欄的全部離心突觸數略有差距；最弱段 26 個的有 14 條並列，取三段合計最多的",
+  "title": "P5　三段離心路徑：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 10693,
+    "type": "LoVP101",
+    "side": "R",
+    "instance": "LoVP101_R",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 9469,
+    "top": [
+     [
+      "LO_R",
+      0.779
+     ],
+     [
+      "PLP_R",
+      0.073
+     ],
+     [
+      "PVLP_R",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": 11155,
+    "type": "OLVC5",
+    "side": "R",
+    "instance": "OLVC5(PS064)_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 14274,
+    "top": [
+     [
+      "GNG",
+      0.23
+     ],
+     [
+      "LO_R",
+      0.163
+     ],
+     [
+      "ME_R",
+      0.124
+     ]
+    ]
+   },
+   {
+    "id": 10072,
+    "type": "OA-AL2i1",
+    "side": "R",
+    "instance": "OA-AL2i1_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 28321,
+    "top": [
+     [
+      "ME_R",
+      0.449
+     ],
+     [
+      "LOP_R",
+      0.186
+     ],
+     [
+      "LO_R",
+      0.172
+     ]
+    ]
+   },
+   {
+    "id": 523062,
+    "type": "MeVP26",
+    "side": "R",
+    "instance": "MeVP26_R",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 6753,
+    "top": [
+     [
+      "ME_R",
+      0.839
+     ],
+     [
+      "PLP_R",
+      0.071
+     ],
+     [
+      "WED_R",
+      0.04
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 185,
+    "back": 174,
+    "frac": 0.018375752455380714,
+    "back_top": [
+     [
+      "GNG",
+      0.379
+     ],
+     [
+      "PLP(R)",
+      0.213
+     ],
+     [
+      "SAD",
+      0.126
+     ]
+    ]
+   },
+   {
+    "n": 118,
+    "back": 115,
+    "frac": 0.008056606417262155,
+    "back_top": [
+     [
+      "LO(R)",
+      0.565
+     ],
+     [
+      "ME(R)",
+      0.243
+     ],
+     [
+      "LOP(R)",
+      0.191
+     ]
+    ]
+   },
+   {
+    "n": 26,
+    "back": 26,
+    "frac": 0.0009180466791426856,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P6",
+  "name": "三段離心路徑：最弱一段的離心突觸比例最高",
+  "note": "條件同 P4，三段；第一段只有 1 個突觸，Lat2 全身只有 22 個輸出，比例高是因為分母小",
+  "title": "P6　三段離心路徑：最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 19494,
+    "type": "Lat2",
+    "side": "R",
+    "instance": "Lat2_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 22,
+    "top": [
+     [
+      "PLP_R",
+      0.491
+     ],
+     [
+      "LO_R",
+      0.28
+     ],
+     [
+      "AME_R",
+      0.224
+     ]
+    ]
+   },
+   {
+    "id": 10730,
+    "type": "LoVC21",
+    "side": "L",
+    "instance": "LoVC21_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 7250,
+    "top": [
+     [
+      "LO_R",
+      0.32
+     ],
+     [
+      "GNG",
+      0.23
+     ],
+     [
+      "SAD",
+      0.183
+     ]
+    ]
+   },
+   {
+    "id": 24477,
+    "type": "MeLo11",
+    "side": "R",
+    "instance": "MeLo11_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 1426,
+    "top": [
+     [
+      "LO_R",
+      0.818
+     ],
+     [
+      "ME_R",
+      0.179
+     ],
+     [
+      "AME_R",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": 15194,
+    "type": "TmY19a",
+    "side": "R",
+    "instance": "TmY19a_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 4754,
+    "top": [
+     [
+      "LO_R",
+      0.507
+     ],
+     [
+      "ME_R",
+      0.425
+     ],
+     [
+      "LOP_R",
+      0.068
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 1,
+    "back": 1,
+    "frac": 0.045454545454545456,
+    "back_top": [
+     [
+      "PLP(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 190,
+    "back": 190,
+    "frac": 0.02620689655172414,
+    "back_top": [
+     [
+      "LO(R)",
+      0.905
+     ],
+     [
+      "ME(R)",
+      0.095
+     ]
+    ]
+   },
+   {
+    "n": 112,
+    "back": 45,
+    "frac": 0.03155680224403927,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ]
  }
 ]
