@@ -1571,5 +1571,449 @@
   "pathways": [
    "視覺"
   ]
+ },
+ {
+  "id": "P13",
+  "name": "嗅覺一站一站往外：最弱一段的離心突觸數最多",
+  "note": "嗅覺二段，三顆的輸出各有 70% 以上集中在一站，依序是其他腦區、蕈狀體萼/側角、嗅葉；符合的只有 26 條，最弱段都只有 1 個突觸（26 條並列），取兩段合計最多的",
+  "title": "P13　嗅覺一站一站往外：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 13147,
+    "type": "SLP057",
+    "side": "L",
+    "instance": "SLP057_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 4232,
+    "top": [
+     [
+      "SLP_L",
+      0.625
+     ],
+     [
+      "LH_L",
+      0.128
+     ],
+     [
+      "SCL_L",
+      0.104
+     ]
+    ]
+   },
+   {
+    "id": 11190,
+    "type": "LHCENT4",
+    "side": "L",
+    "instance": "LHCENT4_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 5449,
+    "top": [
+     [
+      "LH_L",
+      0.29
+     ],
+     [
+      "SMP_L",
+      0.156
+     ],
+     [
+      "SLP_L",
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": 515801,
+    "type": "ALIN3",
+    "side": "L",
+    "instance": "ALIN3_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 1419,
+    "top": [
+     [
+      "PLP_L",
+      0.276
+     ],
+     [
+      "WED_L",
+      0.169
+     ],
+     [
+      "AL_L",
+      0.165
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 260,
+    "back": 260,
+    "frac": 0.06143667296786389,
+    "back_top": [
+     [
+      "SLP(L)",
+      0.538
+     ],
+     [
+      "LH(L)",
+      0.254
+     ],
+     [
+      "SCL(L)",
+      0.123
+     ]
+    ]
+   },
+   {
+    "n": 1,
+    "back": 1,
+    "frac": 0.00018351991191044228,
+    "back_top": [
+     [
+      "LH(L)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "嗅覺"
+  ]
+ },
+ {
+  "id": "P14",
+  "name": "嗅覺一站一站往外：最弱一段的離心突觸比例最高",
+  "note": "條件同 P13，改依比例排；最弱段 0.05% 的有 6 條並列，取兩段比例合計最高的；兩段只有 2、1 個突觸",
+  "title": "P14　嗅覺一站一站往外：最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 31083,
+    "type": "MBON15-like",
+    "side": "L",
+    "instance": "MBON15-like(a'1a'2)_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 793,
+    "top": [
+     [
+      "MB_apL_L",
+      0.191
+     ],
+     [
+      "SIP_L",
+      0.135
+     ],
+     [
+      "SMP_L",
+      0.135
+     ]
+    ]
+   },
+   {
+    "id": 12454,
+    "type": "LHCENT5",
+    "side": "L",
+    "instance": "LHCENT5_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 2172,
+    "top": [
+     [
+      "CRE_L",
+      0.308
+     ],
+     [
+      "SMP_L",
+      0.237
+     ],
+     [
+      "LH_L",
+      0.158
+     ]
+    ]
+   },
+   {
+    "id": 21736,
+    "type": "ALIN3",
+    "side": "L",
+    "instance": "ALIN3_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 1486,
+    "top": [
+     [
+      "PLP_L",
+      0.216
+     ],
+     [
+      "WED_L",
+      0.18
+     ],
+     [
+      "AL_L",
+      0.15
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 2,
+    "back": 2,
+    "frac": 0.0025220680958385876,
+    "back_top": [
+     [
+      "SMP(L)",
+      0.5
+     ],
+     [
+      "CRE(L)",
+      0.5
+     ]
+    ]
+   },
+   {
+    "n": 1,
+    "back": 1,
+    "frac": 0.00046040515653775324,
+    "back_top": [
+     [
+      "LH(L)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "嗅覺"
+  ]
+ },
+ {
+  "id": "P15",
+  "name": "聽覺與機械感覺一站一站往外：最弱一段的離心突觸數最多",
+  "note": "聽覺與機械感覺二段，三顆的輸出各有 70% 以上集中在一站，依序是其他腦區、WED、SAD；符合的有 178 條；最弱段 11 個的有 2 條並列，取兩段合計最多的",
+  "title": "P15　聽覺與機械感覺一站一站往外：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 514324,
+    "type": "WEDPN11",
+    "side": "L",
+    "instance": "WEDPN11_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 3315,
+    "top": [
+     [
+      "PLP_L",
+      0.581
+     ],
+     [
+      "WED_L",
+      0.307
+     ],
+     [
+      "LH_L",
+      0.058
+     ]
+    ]
+   },
+   {
+    "id": 134996,
+    "type": "",
+    "side": "R",
+    "instance": "",
+    "superclass": "cb_endocrine",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 1062,
+    "top": [
+     [
+      "PLP_L",
+      0.304
+     ],
+     [
+      "WED_L",
+      0.29
+     ],
+     [
+      "SMP_R",
+      0.268
+     ]
+    ]
+   },
+   {
+    "id": 25537,
+    "type": "WED204",
+    "side": "L",
+    "instance": "WED204_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 922,
+    "top": [
+     [
+      "SAD",
+      0.534
+     ],
+     [
+      "WED_L",
+      0.425
+     ],
+     [
+      "GNG",
+      0.042
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.0033182503770739064,
+    "back_top": [
+     [
+      "PLP(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 25,
+    "back": 25,
+    "frac": 0.023540489642184557,
+    "back_top": [
+     [
+      "WED(L)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P16",
+  "name": "聽覺與機械感覺一站一站往外：最弱一段的離心突觸比例最高",
+  "note": "條件同 P15，改依比例排；兩段各 4 個突觸",
+  "title": "P16　聽覺與機械感覺一站一站往外：最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 519077,
+    "type": "LPC2",
+    "side": "L",
+    "instance": "LPC2_L",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 503,
+    "top": [
+     [
+      "LOP_L",
+      0.952
+     ],
+     [
+      "PLP_L",
+      0.048
+     ]
+    ]
+   },
+   {
+    "id": 514421,
+    "type": "PLP103",
+    "side": "L",
+    "instance": "PLP103_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 498,
+    "top": [
+     [
+      "PLP_L",
+      0.661
+     ],
+     [
+      "WED_L",
+      0.292
+     ],
+     [
+      "SPS_L",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": 12566,
+    "type": "WED080",
+    "side": "L",
+    "instance": "WED080_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 2145,
+    "top": [
+     [
+      "WED_L",
+      0.405
+     ],
+     [
+      "LAL_L",
+      0.325
+     ],
+     [
+      "SAD",
+      0.194
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.007952286282306162,
+    "back_top": [
+     [
+      "PLP(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.008032128514056224,
+    "back_top": [
+     [
+      "WED(L)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
  }
 ]
