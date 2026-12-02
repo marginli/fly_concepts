@@ -638,5 +638,268 @@
     ]
    }
   ]
+ },
+ {
+  "id": "P7",
+  "name": "二段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
+  "note": "同 P4，但每段（符合站別順序那一站）至少 5 個離心突觸；最弱段 6.8% 的有 2 條並列（最弱段都是 OLVC3 → Am1），取兩段比例合計最高的",
+  "title": "P7　二段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 149525,
+    "type": "PS193b",
+    "side": "R",
+    "instance": "PS193b_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 716,
+    "top": [
+     [
+      "IPS_R",
+      0.393
+     ],
+     [
+      "PLP_R",
+      0.344
+     ],
+     [
+      "SPS_R",
+      0.157
+     ]
+    ]
+   },
+   {
+    "id": 10836,
+    "type": "OLVC3",
+    "side": "L",
+    "instance": "OLVC3_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 6925,
+    "top": [
+     [
+      "LOP_R",
+      0.304
+     ],
+     [
+      "IPS_R",
+      0.258
+     ],
+     [
+      "LO_R",
+      0.133
+     ]
+    ]
+   },
+   {
+    "id": 10093,
+    "type": "Am1",
+    "side": "R",
+    "instance": "Am1_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 49864,
+    "top": [
+     [
+      "LOP_R",
+      0.62
+     ],
+     [
+      "ME_R",
+      0.2
+     ],
+     [
+      "LO_R",
+      0.18
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 81,
+    "back": 77,
+    "frac": 0.10754189944134078,
+    "back_top": [
+     [
+      "IPS(R)",
+      0.961
+     ],
+     [
+      "GNG",
+      0.039
+     ]
+    ]
+   },
+   {
+    "n": 578,
+    "back": 507,
+    "frac": 0.07321299638989169,
+    "back_top": [
+     [
+      "LOP(R)",
+      0.842
+     ],
+     [
+      "LO(R)",
+      0.091
+     ],
+     [
+      "ME(R)",
+      0.067
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P8",
+  "name": "三段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
+  "note": "同 P6，但每段（符合站別順序那一站）至少 5 個離心突觸；最弱段 0.98% 的有 52 條並列（最弱段都是 LT35 → MeLo14），取三段比例合計最高的",
+  "title": "P8　三段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 115930,
+    "type": "PS150",
+    "side": "L",
+    "instance": "PS150_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 390,
+    "top": [
+     [
+      "PLP_L",
+      0.501
+     ],
+     [
+      "SPS_L",
+      0.349
+     ],
+     [
+      "ICL_L",
+      0.064
+     ]
+    ]
+   },
+   {
+    "id": 10787,
+    "type": "LT35",
+    "side": "L",
+    "instance": "LT35_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 9501,
+    "top": [
+     [
+      "LO_R",
+      0.479
+     ],
+     [
+      "PLP_R",
+      0.168
+     ],
+     [
+      "SPS_R",
+      0.104
+     ]
+    ]
+   },
+   {
+    "id": 29723,
+    "type": "MeLo14",
+    "side": "R",
+    "instance": "MeLo14_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 1555,
+    "top": [
+     [
+      "LO_R",
+      0.622
+     ],
+     [
+      "ME_R",
+      0.369
+     ],
+     [
+      "AME_R",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": 44060,
+    "type": "Y14",
+    "side": "R",
+    "instance": "Y14_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 514,
+    "top": [
+     [
+      "LO_R",
+      0.561
+     ],
+     [
+      "ME_R",
+      0.287
+     ],
+     [
+      "LOP_R",
+      0.153
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 23,
+    "back": 23,
+    "frac": 0.05897435897435897,
+    "back_top": [
+     [
+      "SPS(L)",
+      0.913
+     ],
+     [
+      "IB",
+      0.087
+     ]
+    ]
+   },
+   {
+    "n": 93,
+    "back": 93,
+    "frac": 0.009788443321755604,
+    "back_top": [
+     [
+      "LO(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 27,
+    "back": 19,
+    "frac": 0.012218649517684888,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ]
  }
 ]
