@@ -50,7 +50,7 @@ body{overflow:hidden}
     <div class="col" id="side">
       <div id="ring"></div>
       <div id="panel"></div>
-      <p class="hint2">最上面是路徑示意圖，由上往下是訊號方向。每個記號是一顆神經元：左邊寫型別（資料給的分類名稱）和編號（每顆神經元自己的號碼），右邊寫它的細胞本體在左側或右側，感覺神經元另標「感覺」；方塊＝感覺神經元、圓點＝其他神經元。箭頭旁第一行「離心 a／全部 b 個」：這一段共有 b 個突觸，其中 a 個是離心突觸；第二行是 a 占送出方全身輸出突觸的比例。3D 圖：滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。這一欄上方（示意圖下面）的勾選框可以分別開關每顆神經元、離心突觸、其他突觸和輪廓。</p>
+      <p class="hint2">最上面是路徑示意圖，由上往下是訊號方向。每個記號是一顆神經元：左邊寫型別（資料給的分類名稱）和編號（每顆神經元自己的號碼），右邊寫它的細胞本體在左側或右側，感覺神經元另標「感覺」；方塊＝感覺神經元、圓點＝其他神經元。箭頭旁前兩行「1 給 2 離心 a／1 給 2 全部 b 個」：1 送給 2 的突觸共有 b 個，其中 a 個是離心突觸；第三行是 a 占送出方全身輸出突觸的比例。3D 圖：滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。這一欄上方（示意圖下面）的勾選框可以分別開關每顆神經元、離心突觸、其他突觸和輪廓。</p>
     </div>
   </div>
 </div>
@@ -70,15 +70,17 @@ const top = (t) => (t && t.length ? t.map(([r, f]) => `${esc(r)} ${(f * 100).toF
 const pct = (f) => (f == null ? "—" : (f * 100).toFixed(1) + "%");
 
 function diagram(v) {   // 路徑示意圖：由上往下
-  const K = v.nodes.length, W = 330, gap = 92, r = 13, x = 95, H = 40 + gap * (K - 1) + 30;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="路徑示意圖" style="font-size:11px;max-width:330px">`
+  const K = v.nodes.length, W = 300, gap = 100, r = 13, x = 95, H = 40 + gap * (K - 1) + 30;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="路徑示意圖" style="font-size:11px;max-width:300px">`
     + `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>`;
   const Y = (i) => 25 + gap * i;
   for (let i = 0; i < K - 1; i++) {
     const c = v.nodes[i].color, sg = v.segs[i];
     s += `<line x1="${x}" y1="${Y(i) + r + 2}" x2="${x}" y2="${Y(i + 1) - r - 3}" stroke="${c}" stroke-width="2.5" marker-end="url(#ah)" style="color:${c}"/>`;
-    s += `<text x="${x + 12}" y="${(Y(i) + Y(i + 1)) / 2 - 2}" fill="currentColor">離心 ${sg.back.toLocaleString()}／全部 ${sg.n.toLocaleString()} 個</text>`
-      + `<text x="${x + 12}" y="${(Y(i) + Y(i + 1)) / 2 + 12}" fill="currentColor" fill-opacity=".65">占送出方輸出 ${pct(sg.frac)}</text>`;
+    const my = (Y(i) + Y(i + 1)) / 2;
+    s += `<text x="${x + 12}" y="${my - 9}" fill="currentColor">${i + 1} 給 ${i + 2} 離心 ${sg.back.toLocaleString()}／</text>`
+      + `<text x="${x + 12}" y="${my + 4}" fill="currentColor">${i + 1} 給 ${i + 2} 全部 ${sg.n.toLocaleString()} 個</text>`
+      + `<text x="${x + 12}" y="${my + 17}" fill="currentColor" fill-opacity=".65">占送出方輸出 ${pct(sg.frac)}</text>`;
   }
   v.nodes.forEach((n, i) => {
     const y = Y(i);
@@ -99,7 +101,7 @@ if (cur) {
     const sg = cur.segs[i];
     return `<tr><td><span class="sw${n.sensory ? " sq" : ""}" style="background:${n.color}"></span>${i + 1}</td><td>${esc(nm(n))}</td><td>${esc(n.id)}</td>`
       + `<td>${n.sensory ? "感覺神經元" : "非感覺"}<br><small>${esc(n.superclass)}</small></td><td>${n.out_all.toLocaleString()}</td><td>${top(n.top)}</td>`
-      + (sg ? `<td>${i + 1}→${i + 2}：離心 ${sg.back.toLocaleString()}／全部 ${sg.n.toLocaleString()} 個</td><td>${pct(sg.frac)}</td><td>${top(sg.back_top)}</td>` : `<td>終點</td><td></td><td></td>`) + `</tr>`;
+      + (sg ? `<td>${i + 1} 給 ${i + 2} 離心 ${sg.back.toLocaleString()}／${i + 1} 給 ${i + 2} 全部 ${sg.n.toLocaleString()} 個</td><td>${pct(sg.frac)}</td><td>${top(sg.back_top)}</td>` : `<td>終點</td><td></td><td></td>`) + `</tr>`;
   }).join("");
   document.getElementById("info").innerHTML =
     `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}這條路徑有 ${K} 顆神經元、${K - 1} 段，訊號${K > 2 ? "從 1 送到 2、2 送到 3，依序到 " + K : "從 1 送到 2"}。</p>`
