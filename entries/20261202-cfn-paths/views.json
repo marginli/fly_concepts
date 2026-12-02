@@ -2015,5 +2015,2043 @@
   "pathways": [
    "聽覺與機械感覺"
   ]
+ },
+ {
+  "id": "T1",
+  "kind": "tree",
+  "name": "視覺 3 段：加總 % 最高的起點",
+  "note": "能維持 3.87% 的起點有 24 顆並列（不含 Lat2），取起點自己第一段交棒比例最高的",
+  "title": "T1　視覺 3 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "pathways": [
+   "視覺"
+  ],
+  "L": 3,
+  "cap": 5,
+  "X": 0.03873586654663086,
+  "nodes": [
+   {
+    "id": 65480,
+    "layer": 0,
+    "k_in": 5,
+    "type": "PS194",
+    "side": "R",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 445,
+    "handoff_n": 68,
+    "handoff_f": 0.15280898876404495,
+    "top": [
+     [
+      "IPS_R",
+      0.541
+     ],
+     [
+      "GNG",
+      0.343
+     ],
+     [
+      "SPS_R",
+      0.117
+     ]
+    ]
+   },
+   {
+    "id": 10222,
+    "layer": 1,
+    "k_in": 4,
+    "type": "MeVCMe1",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "out_all": 24809,
+    "handoff_n": 961,
+    "handoff_f": 0.03873594260147527,
+    "top": [
+     [
+      "ME_R",
+      0.288
+     ],
+     [
+      "ME_L",
+      0.168
+     ],
+     [
+      "IPS_R",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": 32477,
+    "layer": 2,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 128,
+    "handoff_n": 16,
+    "handoff_f": 0.125,
+    "top": [
+     [
+      "ME_R",
+      0.948
+     ],
+     [
+      "LA_R",
+      0.052
+     ]
+    ]
+   },
+   {
+    "id": 34824,
+    "layer": 2,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#ff7f0e",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 122,
+    "handoff_n": 15,
+    "handoff_f": 0.12295081967213115,
+    "top": [
+     [
+      "ME_R",
+      0.932
+     ],
+     [
+      "LA_R",
+      0.068
+     ]
+    ]
+   },
+   {
+    "id": 35464,
+    "layer": 2,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#9467bd",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 96,
+    "handoff_n": 8,
+    "handoff_f": 0.08333333333333333,
+    "top": [
+     [
+      "ME_R",
+      0.953
+     ],
+     [
+      "LA_R",
+      0.047
+     ]
+    ]
+   },
+   {
+    "id": 25038,
+    "layer": 2,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#8c564b",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 218,
+    "handoff_n": 10,
+    "handoff_f": 0.045871559633027525,
+    "top": [
+     [
+      "ME_R",
+      0.936
+     ],
+     [
+      "LA_R",
+      0.064
+     ]
+    ]
+   },
+   {
+    "id": 27111,
+    "layer": 2,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 125,
+    "handoff_n": 22,
+    "handoff_f": 0.176,
+    "top": [
+     [
+      "ME_L",
+      0.878
+     ],
+     [
+      "LA_L",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": 60801,
+    "layer": 3,
+    "k_in": 1,
+    "type": "Lai",
+    "side": "R",
+    "color": "#17becf",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 105,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 195933,
+    "layer": 3,
+    "k_in": 1,
+    "type": "Lai",
+    "side": "R",
+    "color": "#bcbd22",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 354,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 35852,
+    "layer": 3,
+    "k_in": 1,
+    "type": "Lawf1",
+    "side": "R",
+    "color": "#393b79",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 326,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "ME_R",
+      0.889
+     ],
+     [
+      "LA_R",
+      0.111
+     ]
+    ]
+   },
+   {
+    "id": 97450,
+    "layer": 3,
+    "k_in": 1,
+    "type": "Lai",
+    "side": "R",
+    "color": "#ad494a",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 170,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 64281,
+    "layer": 3,
+    "k_in": 1,
+    "type": "C3",
+    "side": "L",
+    "color": "#637939",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 310,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "ME_L",
+      0.829
+     ],
+     [
+      "LA_L",
+      0.171
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 65480,
+    "a": 10222,
+    "k": 4,
+    "n": 68,
+    "shown": 70
+   },
+   {
+    "b": 10222,
+    "a": 32477,
+    "k": 2,
+    "n": 32,
+    "shown": 32
+   },
+   {
+    "b": 10222,
+    "a": 34824,
+    "k": 2,
+    "n": 30,
+    "shown": 30
+   },
+   {
+    "b": 10222,
+    "a": 35464,
+    "k": 2,
+    "n": 30,
+    "shown": 30
+   },
+   {
+    "b": 10222,
+    "a": 25038,
+    "k": 2,
+    "n": 28,
+    "shown": 28
+   },
+   {
+    "b": 10222,
+    "a": 27111,
+    "k": 2,
+    "n": 28,
+    "shown": 28
+   },
+   {
+    "b": 32477,
+    "a": 60801,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
+    "b": 34824,
+    "a": 195933,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 32477,
+    "a": 35852,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 35464,
+    "a": 35852,
+    "k": 1,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 25038,
+    "a": 35852,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 25038,
+    "a": 97450,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 27111,
+    "a": 64281,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 55,
+    "syn_more": 813
+   },
+   {
+    "n_more": 23,
+    "syn_more": 38
+   }
+  ]
+ },
+ {
+  "id": "T2",
+  "kind": "tree",
+  "name": "視覺 4 段：加總 % 最高的起點",
+  "note": "能維持 0.74% 的起點有 29 顆並列（不含 Lat2），取起點自己第一段交棒比例最高的",
+  "title": "T2　視覺 4 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "pathways": [
+   "視覺"
+  ],
+  "L": 4,
+  "cap": 5,
+  "X": 0.007444977760314941,
+  "nodes": [
+   {
+    "id": 115930,
+    "layer": 0,
+    "k_in": 5,
+    "type": "PS150",
+    "side": "L",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 390,
+    "handoff_n": 23,
+    "handoff_f": 0.05897435897435897,
+    "top": [
+     [
+      "PLP_L",
+      0.501
+     ],
+     [
+      "SPS_L",
+      0.349
+     ],
+     [
+      "ICL_L",
+      0.064
+     ]
+    ]
+   },
+   {
+    "id": 10787,
+    "layer": 1,
+    "k_in": 4,
+    "type": "LT35",
+    "side": "L",
+    "color": "#1f77b4",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "out_all": 9501,
+    "handoff_n": 125,
+    "handoff_f": 0.013156509841069362,
+    "top": [
+     [
+      "LO_R",
+      0.479
+     ],
+     [
+      "PLP_R",
+      0.168
+     ],
+     [
+      "SPS_R",
+      0.104
+     ]
+    ]
+   },
+   {
+    "id": 23360,
+    "layer": 2,
+    "k_in": 3,
+    "type": "MeLo14",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 2955,
+    "handoff_n": 22,
+    "handoff_f": 0.007445008460236886,
+    "top": [
+     [
+      "LO_R",
+      0.682
+     ],
+     [
+      "ME_R",
+      0.31
+     ],
+     [
+      "AME_R",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": 40045,
+    "layer": 3,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#ff7f0e",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 163,
+    "handoff_n": 4,
+    "handoff_f": 0.024539877300613498,
+    "top": [
+     [
+      "ME_R",
+      0.954
+     ],
+     [
+      "LA_R",
+      0.046
+     ]
+    ]
+   },
+   {
+    "id": 37319,
+    "layer": 3,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#9467bd",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 87,
+    "handoff_n": 6,
+    "handoff_f": 0.06896551724137931,
+    "top": [
+     [
+      "ME_R",
+      0.957
+     ],
+     [
+      "LA_R",
+      0.039
+     ],
+     [
+      "AME_R",
+      0.005
+     ]
+    ]
+   },
+   {
+    "id": 76045,
+    "layer": 3,
+    "k_in": 2,
+    "type": "C3",
+    "side": "R",
+    "color": "#8c564b",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 321,
+    "handoff_n": 6,
+    "handoff_f": 0.018691588785046728,
+    "top": [
+     [
+      "ME_R",
+      0.875
+     ],
+     [
+      "LA_R",
+      0.103
+     ],
+     [
+      "LO_R",
+      0.022
+     ]
+    ]
+   },
+   {
+    "id": 30850,
+    "layer": 3,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#e377c2",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 82,
+    "handoff_n": 3,
+    "handoff_f": 0.036585365853658534,
+    "top": [
+     [
+      "ME_R",
+      0.947
+     ],
+     [
+      "LA_R",
+      0.053
+     ]
+    ]
+   },
+   {
+    "id": 34824,
+    "layer": 3,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#17becf",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 122,
+    "handoff_n": 15,
+    "handoff_f": 0.12295081967213115,
+    "top": [
+     [
+      "ME_R",
+      0.932
+     ],
+     [
+      "LA_R",
+      0.068
+     ]
+    ]
+   },
+   {
+    "id": 195933,
+    "layer": 4,
+    "k_in": 1,
+    "type": "Lai",
+    "side": "R",
+    "color": "#bcbd22",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 354,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 95668,
+    "layer": 4,
+    "k_in": 1,
+    "type": "T1",
+    "side": "R",
+    "color": "#393b79",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 9,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "ME_R",
+      0.515
+     ],
+     [
+      "LA_R",
+      0.485
+     ]
+    ]
+   },
+   {
+    "id": 31866,
+    "layer": 4,
+    "k_in": 1,
+    "type": "Lawf1",
+    "side": "R",
+    "color": "#ad494a",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 264,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "ME_R",
+      0.952
+     ],
+     [
+      "LA_R",
+      0.048
+     ]
+    ]
+   },
+   {
+    "id": 55642,
+    "layer": 4,
+    "k_in": 1,
+    "type": "C3",
+    "side": "R",
+    "color": "#637939",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 297,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "ME_R",
+      0.807
+     ],
+     [
+      "LA_R",
+      0.103
+     ],
+     [
+      "AME_R",
+      0.072
+     ]
+    ]
+   },
+   {
+    "id": 34214,
+    "layer": 4,
+    "k_in": 1,
+    "type": "Lawf1",
+    "side": "R",
+    "color": "#7b4173",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 351,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "ME_R",
+      0.926
+     ],
+     [
+      "LA_R",
+      0.074
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 115930,
+    "a": 10787,
+    "k": 4,
+    "n": 23,
+    "shown": 23
+   },
+   {
+    "b": 10787,
+    "a": 23360,
+    "k": 3,
+    "n": 125,
+    "shown": 125
+   },
+   {
+    "b": 23360,
+    "a": 40045,
+    "k": 2,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 23360,
+    "a": 37319,
+    "k": 2,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 23360,
+    "a": 76045,
+    "k": 2,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 23360,
+    "a": 30850,
+    "k": 2,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 23360,
+    "a": 34824,
+    "k": 2,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 34824,
+    "a": 195933,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 76045,
+    "a": 95668,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 40045,
+    "a": 31866,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 34824,
+    "a": 31866,
+    "k": 1,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 37319,
+    "a": 55642,
+    "k": 1,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 40045,
+    "a": 34214,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 34824,
+    "a": 34214,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 2,
+    "syn_more": 2
+   },
+   {
+    "n_more": 9,
+    "syn_more": 12
+   }
+  ]
+ },
+ {
+  "id": "T3",
+  "kind": "tree",
+  "name": "嗅覺 2 段：加總 % 最高的起點",
+  "note": "能維持 5.60% 的起點有 4 顆並列，取起點自己第一段交棒比例最高的",
+  "title": "T3　嗅覺 2 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "pathways": [
+   "嗅覺"
+  ],
+  "L": 2,
+  "cap": 5,
+  "X": 0.055953264236450195,
+  "nodes": [
+   {
+    "id": 28622,
+    "layer": 0,
+    "k_in": 4,
+    "type": "MBON28",
+    "side": "L",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1564,
+    "handoff_n": 128,
+    "handoff_f": 0.08184143222506395,
+    "top": [
+     [
+      "SIP_L",
+      0.333
+     ],
+     [
+      "MB_apL_L",
+      0.188
+     ],
+     [
+      "SLP_L",
+      0.091
+     ]
+    ]
+   },
+   {
+    "id": 513601,
+    "layer": 1,
+    "k_in": 3,
+    "type": "LHCENT4",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 5308,
+    "handoff_n": 297,
+    "handoff_f": 0.05595327807083647,
+    "top": [
+     [
+      "LH_R",
+      0.321
+     ],
+     [
+      "SLP_R",
+      0.153
+     ],
+     [
+      "SMP_R",
+      0.115
+     ]
+    ]
+   },
+   {
+    "id": 11190,
+    "layer": 1,
+    "k_in": 3,
+    "type": "LHCENT4",
+    "side": "L",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 5449,
+    "handoff_n": 413,
+    "handoff_f": 0.07579372361901267,
+    "top": [
+     [
+      "LH_L",
+      0.29
+     ],
+     [
+      "SMP_L",
+      0.156
+     ],
+     [
+      "SLP_L",
+      0.14
+     ]
+    ]
+   },
+   {
+    "id": 20326,
+    "layer": 1,
+    "k_in": 3,
+    "type": "ALIN3",
+    "side": "R",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1513,
+    "handoff_n": 712,
+    "handoff_f": 0.47058823529411764,
+    "top": [
+     [
+      "PLP_R",
+      0.292
+     ],
+     [
+      "AL_R",
+      0.145
+     ],
+     [
+      "AL_L",
+      0.119
+     ]
+    ]
+   },
+   {
+    "id": 21736,
+    "layer": 1,
+    "k_in": 2,
+    "type": "ALIN3",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1486,
+    "handoff_n": 737,
+    "handoff_f": 0.4959623149394347,
+    "top": [
+     [
+      "PLP_L",
+      0.216
+     ],
+     [
+      "WED_L",
+      0.18
+     ],
+     [
+      "AL_L",
+      0.15
+     ]
+    ]
+   },
+   {
+    "id": 515801,
+    "layer": 1,
+    "k_in": 2,
+    "type": "ALIN3",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1419,
+    "handoff_n": 690,
+    "handoff_f": 0.48625792811839325,
+    "top": [
+     [
+      "PLP_L",
+      0.276
+     ],
+     [
+      "WED_L",
+      0.169
+     ],
+     [
+      "AL_L",
+      0.165
+     ]
+    ]
+   },
+   {
+    "id": 517359,
+    "layer": 2,
+    "k_in": 1,
+    "type": "M_lv2PN9t49_a",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2096,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      0.674
+     ],
+     [
+      "WED_L",
+      0.134
+     ],
+     [
+      "LAL_L",
+      0.091
+     ]
+    ]
+   },
+   {
+    "id": 20688,
+    "layer": 2,
+    "k_in": 1,
+    "type": "M_lv2PN9t49_b",
+    "side": "L",
+    "color": "#17becf",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2416,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      0.648
+     ],
+     [
+      "PLP_L",
+      0.143
+     ],
+     [
+      "WED_L",
+      0.105
+     ]
+    ]
+   },
+   {
+    "id": 12815,
+    "layer": 2,
+    "k_in": 1,
+    "type": "M_lv2PN9t49_a",
+    "side": "R",
+    "color": "#bcbd22",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2462,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.639
+     ],
+     [
+      "WED_R",
+      0.13
+     ],
+     [
+      "PLP_R",
+      0.083
+     ]
+    ]
+   },
+   {
+    "id": 521108,
+    "layer": 2,
+    "k_in": 1,
+    "type": "M_lv2PN9t49_b",
+    "side": "R",
+    "color": "#393b79",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2769,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.641
+     ],
+     [
+      "PLP_R",
+      0.142
+     ],
+     [
+      "WED_R",
+      0.107
+     ]
+    ]
+   },
+   {
+    "id": 23204,
+    "layer": 2,
+    "k_in": 1,
+    "type": "ALIN2",
+    "side": "R",
+    "color": "#ad494a",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 4245,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.446
+     ],
+     [
+      "SAD",
+      0.259
+     ],
+     [
+      "WED_R",
+      0.205
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 28622,
+    "a": 513601,
+    "k": 3,
+    "n": 84,
+    "shown": 84
+   },
+   {
+    "b": 28622,
+    "a": 11190,
+    "k": 3,
+    "n": 37,
+    "shown": 41
+   },
+   {
+    "b": 28622,
+    "a": 20326,
+    "k": 3,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 28622,
+    "a": 21736,
+    "k": 2,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 28622,
+    "a": 515801,
+    "k": 2,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 20326,
+    "a": 517359,
+    "k": 1,
+    "n": 76,
+    "shown": 76
+   },
+   {
+    "b": 21736,
+    "a": 517359,
+    "k": 1,
+    "n": 124,
+    "shown": 124
+   },
+   {
+    "b": 515801,
+    "a": 517359,
+    "k": 1,
+    "n": 105,
+    "shown": 105
+   },
+   {
+    "b": 20326,
+    "a": 20688,
+    "k": 1,
+    "n": 80,
+    "shown": 80
+   },
+   {
+    "b": 21736,
+    "a": 20688,
+    "k": 1,
+    "n": 96,
+    "shown": 96
+   },
+   {
+    "b": 515801,
+    "a": 20688,
+    "k": 1,
+    "n": 107,
+    "shown": 107
+   },
+   {
+    "b": 20326,
+    "a": 12815,
+    "k": 1,
+    "n": 108,
+    "shown": 108
+   },
+   {
+    "b": 21736,
+    "a": 12815,
+    "k": 1,
+    "n": 102,
+    "shown": 102
+   },
+   {
+    "b": 515801,
+    "a": 12815,
+    "k": 1,
+    "n": 59,
+    "shown": 59
+   },
+   {
+    "b": 20326,
+    "a": 521108,
+    "k": 1,
+    "n": 91,
+    "shown": 91
+   },
+   {
+    "b": 21736,
+    "a": 521108,
+    "k": 1,
+    "n": 60,
+    "shown": 60
+   },
+   {
+    "b": 515801,
+    "a": 521108,
+    "k": 1,
+    "n": 58,
+    "shown": 58
+   },
+   {
+    "b": 20326,
+    "a": 23204,
+    "k": 1,
+    "n": 44,
+    "shown": 44
+   },
+   {
+    "b": 21736,
+    "a": 23204,
+    "k": 1,
+    "n": 39,
+    "shown": 39
+   },
+   {
+    "b": 515801,
+    "a": 23204,
+    "k": 1,
+    "n": 40,
+    "shown": 40
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 88,
+    "syn_more": 1638
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "kind": "tree",
+  "name": "聽覺與機械感覺 2 段：加總 % 最高的起點",
+  "note": "只有這一顆能維持 7.20%",
+  "title": "T4　聽覺與機械感覺 2 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "pathways": [
+   "聽覺與機械感覺"
+  ],
+  "L": 2,
+  "cap": 5,
+  "X": 0.07203781604766846,
+  "nodes": [
+   {
+    "id": 29129,
+    "layer": 0,
+    "k_in": 4,
+    "type": "WEDPN16_d",
+    "side": "R",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1055,
+    "handoff_n": 76,
+    "handoff_f": 0.07203791469194312,
+    "top": [
+     [
+      "LAL_R",
+      0.689
+     ],
+     [
+      "WED_R",
+      0.22
+     ],
+     [
+      "PLP_R",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": 521698,
+    "layer": 1,
+    "k_in": 2,
+    "type": "LAL156_a",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 4122,
+    "handoff_n": 378,
+    "handoff_f": 0.09170305676855896,
+    "top": [
+     [
+      "WED_R",
+      0.421
+     ],
+     [
+      "LAL_R",
+      0.263
+     ],
+     [
+      "SAD",
+      0.108
+     ]
+    ]
+   },
+   {
+    "id": 513222,
+    "layer": 2,
+    "k_in": 1,
+    "type": "SAD110",
+    "side": "L",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 3661,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.979
+     ],
+     [
+      "GNG",
+      0.013
+     ],
+     [
+      "CAN_L",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": 80808,
+    "layer": 2,
+    "k_in": 1,
+    "type": "CB2270",
+    "side": "L",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1222,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.334
+     ],
+     [
+      "SPS_L",
+      0.23
+     ],
+     [
+      "IPS_L",
+      0.121
+     ]
+    ]
+   },
+   {
+    "id": 36532,
+    "layer": 2,
+    "k_in": 1,
+    "type": "CB0986",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 432,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.583
+     ],
+     [
+      "WED_L",
+      0.34
+     ],
+     [
+      "GNG",
+      0.055
+     ]
+    ]
+   },
+   {
+    "id": 19115,
+    "layer": 2,
+    "k_in": 1,
+    "type": "CB2270",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1091,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.255
+     ],
+     [
+      "SPS_L",
+      0.207
+     ],
+     [
+      "IPS_L",
+      0.188
+     ]
+    ]
+   },
+   {
+    "id": 529602,
+    "layer": 2,
+    "k_in": 1,
+    "type": "ALIN5",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 9569,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.5
+     ],
+     [
+      "SAD",
+      0.412
+     ],
+     [
+      "WED_L",
+      0.023
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 29129,
+    "a": 521698,
+    "k": 2,
+    "n": 76,
+    "shown": 76
+   },
+   {
+    "b": 521698,
+    "a": 513222,
+    "k": 1,
+    "n": 85,
+    "shown": 85
+   },
+   {
+    "b": 521698,
+    "a": 80808,
+    "k": 1,
+    "n": 41,
+    "shown": 41
+   },
+   {
+    "b": 521698,
+    "a": 36532,
+    "k": 1,
+    "n": 32,
+    "shown": 32
+   },
+   {
+    "b": 521698,
+    "a": 19115,
+    "k": 1,
+    "n": 30,
+    "shown": 30
+   },
+   {
+    "b": 521698,
+    "a": 529602,
+    "k": 1,
+    "n": 26,
+    "shown": 26
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 26,
+    "syn_more": 164
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "kind": "tree",
+  "name": "聽覺與機械感覺 3 段：加總 % 最高的起點",
+  "note": "能維持 1.55% 的起點有 2 顆並列，取起點自己第一段交棒比例最高的",
+  "title": "T5　聽覺與機械感覺 3 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "pathways": [
+   "聽覺與機械感覺"
+  ],
+  "L": 3,
+  "cap": 5,
+  "X": 0.015541434288024902,
+  "nodes": [
+   {
+    "id": 518903,
+    "layer": 0,
+    "k_in": 4,
+    "type": "WEDPN2B_a",
+    "side": "L",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1489,
+    "handoff_n": 29,
+    "handoff_f": 0.019476158495634655,
+    "top": [
+     [
+      "PLP_L",
+      0.553
+     ],
+     [
+      "WED_L",
+      0.269
+     ],
+     [
+      "LH_L",
+      0.131
+     ]
+    ]
+   },
+   {
+    "id": 12965,
+    "layer": 1,
+    "k_in": 3,
+    "type": "M_l2PN10t19",
+    "side": "L",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2059,
+    "handoff_n": 32,
+    "handoff_f": 0.015541525012141816,
+    "top": [
+     [
+      "AL_L",
+      0.499
+     ],
+     [
+      "AL_R",
+      0.297
+     ],
+     [
+      "WED_L",
+      0.144
+     ]
+    ]
+   },
+   {
+    "id": 11884,
+    "layer": 2,
+    "k_in": 2,
+    "type": "CB4118",
+    "side": "L",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1395,
+    "handoff_n": 24,
+    "handoff_f": 0.017204301075268817,
+    "top": [
+     [
+      "WED_L",
+      0.684
+     ],
+     [
+      "SAD",
+      0.277
+     ],
+     [
+      "PVLP_L",
+      0.039
+     ]
+    ]
+   },
+   {
+    "id": 15513,
+    "layer": 2,
+    "k_in": 2,
+    "type": "WED106",
+    "side": "L",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2119,
+    "handoff_n": 49,
+    "handoff_f": 0.023124115148655026,
+    "top": [
+     [
+      "WED_L",
+      0.507
+     ],
+     [
+      "SAD",
+      0.358
+     ],
+     [
+      "PVLP_L",
+      0.061
+     ]
+    ]
+   },
+   {
+    "id": 21623,
+    "layer": 2,
+    "k_in": 2,
+    "type": "CB4118",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1167,
+    "handoff_n": 21,
+    "handoff_f": 0.017994858611825194,
+    "top": [
+     [
+      "WED_L",
+      0.876
+     ],
+     [
+      "SAD",
+      0.119
+     ],
+     [
+      "PVLP_L",
+      0.004
+     ]
+    ]
+   },
+   {
+    "id": 30561,
+    "layer": 2,
+    "k_in": 2,
+    "type": "PS148",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 983,
+    "handoff_n": 21,
+    "handoff_f": 0.021363173957273652,
+    "top": [
+     [
+      "SPS_L",
+      0.359
+     ],
+     [
+      "PLP_L",
+      0.222
+     ],
+     [
+      "WED_L",
+      0.12
+     ]
+    ]
+   },
+   {
+    "id": 556037,
+    "layer": 2,
+    "k_in": 2,
+    "type": "WEDPN9",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 3601,
+    "handoff_n": 112,
+    "handoff_f": 0.03110247153568453,
+    "top": [
+     [
+      "WED_L",
+      0.504
+     ],
+     [
+      "SAD",
+      0.249
+     ],
+     [
+      "PLP_L",
+      0.218
+     ]
+    ]
+   },
+   {
+    "id": 45885,
+    "layer": 3,
+    "k_in": 1,
+    "type": "SAD011",
+    "side": "L",
+    "color": "#17becf",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 422,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "WED_L",
+      0.382
+     ],
+     [
+      "SAD",
+      0.372
+     ],
+     [
+      "PVLP_L",
+      0.197
+     ]
+    ]
+   },
+   {
+    "id": 11476,
+    "layer": 3,
+    "k_in": 1,
+    "type": "SAD112_b",
+    "side": "L",
+    "color": "#bcbd22",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 4569,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.942
+     ],
+     [
+      "WED_L",
+      0.046
+     ],
+     [
+      "GNG",
+      0.011
+     ]
+    ]
+   },
+   {
+    "id": 37308,
+    "layer": 3,
+    "k_in": 1,
+    "type": "CB2503",
+    "side": "L",
+    "color": "#393b79",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 518,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "WED_L",
+      0.436
+     ],
+     [
+      "PLP_L",
+      0.138
+     ],
+     [
+      "GNG",
+      0.13
+     ]
+    ]
+   },
+   {
+    "id": 35061,
+    "layer": 3,
+    "k_in": 1,
+    "type": "CB3739",
+    "side": "L",
+    "color": "#ad494a",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 454,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "WED_L",
+      0.522
+     ],
+     [
+      "SAD",
+      0.452
+     ],
+     [
+      "GNG",
+      0.026
+     ]
+    ]
+   },
+   {
+    "id": 11561,
+    "layer": 3,
+    "k_in": 1,
+    "type": "SAD112_a",
+    "side": "L",
+    "color": "#637939",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 3353,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.94
+     ],
+     [
+      "WED_L",
+      0.054
+     ],
+     [
+      "GNG",
+      0.006
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 518903,
+    "a": 12965,
+    "k": 3,
+    "n": 29,
+    "shown": 29
+   },
+   {
+    "b": 12965,
+    "a": 11884,
+    "k": 2,
+    "n": 14,
+    "shown": 14
+   },
+   {
+    "b": 12965,
+    "a": 15513,
+    "k": 2,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 12965,
+    "a": 21623,
+    "k": 2,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 12965,
+    "a": 30561,
+    "k": 2,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 12965,
+    "a": 556037,
+    "k": 2,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 556037,
+    "a": 45885,
+    "k": 1,
+    "n": 19,
+    "shown": 19
+   },
+   {
+    "b": 11884,
+    "a": 11476,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 15513,
+    "a": 11476,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 556037,
+    "a": 11476,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 30561,
+    "a": 37308,
+    "k": 1,
+    "n": 15,
+    "shown": 15
+   },
+   {
+    "b": 556037,
+    "a": 35061,
+    "k": 1,
+    "n": 14,
+    "shown": 14
+   },
+   {
+    "b": 11884,
+    "a": 11561,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 15513,
+    "a": 11561,
+    "k": 1,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 556037,
+    "a": 11561,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 3,
+    "syn_more": 4
+   },
+   {
+    "n_more": 53,
+    "syn_more": 144
+   }
+  ]
  }
 ]

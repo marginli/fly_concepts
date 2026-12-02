@@ -143,6 +143,7 @@ def main():
                mesh_item("腹神經索輪廓", vv, vf, color="#999999", opacity=0.05, ref=True)],
               open(os.path.join(HERE, "shared", "outline.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     ix = {v["id"]: v for v in (json.load(open(INDEX, encoding="utf-8")) if os.path.exists(INDEX) else [])}
+    trees = [v for v in ix.values() if v.get("kind") == "tree"]               # 加總樹由 draw_trees.py 管，這裡原樣保留
     ix = {k: v for k, v in ix.items() if k in {p["pid"] for p in paths}}      # xlsx 刪掉的路徑，網頁也拿掉
     auto = {}
     for p in paths:
@@ -193,7 +194,7 @@ def main():
                             date=str(datetime.date.today()), nodes=nodes, segs=segs, pathways=pw)
         print(f"畫面 {p['pid']}（{auto[p['row']][0]}）：{auto[p['row']][1]}，離心突觸 {auto[p['row']][3]}", flush=True)
     order = [p["pid"] for p in paths]
-    json.dump([ix[k] for k in order if k in ix], open(INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump([ix[k] for k in order if k in ix] + trees, open(INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # 自動欄寫回 xlsx（先備份）
     import openpyxl
     shutil.copy(XLSX, XLSX.replace(".xlsx", ".bak.xlsx"))

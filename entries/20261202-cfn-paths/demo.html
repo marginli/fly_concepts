@@ -64,7 +64,9 @@ const SIDE = { R: "右", L: "左" };
 const selV = document.getElementById("selV");
 const go = (id) => { const u = new URLSearchParams(location.search); u.set("view", id); location.search = u.toString(); };
 const pwl = (v) => (v.pathways && v.pathways.length ? v.pathways.join("、") : "無");
-selV.innerHTML = views.map((v) => `<option value="${esc(v.id)}"${v === cur ? " selected" : ""}>${esc(v.id + "【" + pwl(v) + "】" + v.name + "：" + v.nodes.map((n) => n.type || n.id).join(" → "))}</option>`).join("");
+const optl = (v) => v.kind === "tree" ? v.id + "【" + pwl(v) + "】" + v.name + "：起點 " + (v.nodes[0].type || v.nodes[0].id) : v.id + "【" + pwl(v) + "】" + v.name + "：" + v.nodes.map((n) => n.type || n.id).join(" → ");
+const og = (lab, vs) => vs.length ? `<optgroup label="${lab}">` + vs.map((v) => `<option value="${esc(v.id)}"${v === cur ? " selected" : ""}>${esc(optl(v))}</option>`).join("") + `</optgroup>` : "";
+selV.innerHTML = og("路徑（一條線）", views.filter((v) => v.kind !== "tree")) + og("加總 % 樹（往外分岔）", views.filter((v) => v.kind === "tree"));
 selV.onchange = () => go(selV.value);
 const nm = (n) => `${n.type || "無型別"}${n.side ? "（" + (SIDE[n.side] || n.side) + "）" : ""}`;
 const top = (t) => (t && t.length ? t.map(([r, f]) => `${esc(r)} ${(f * 100).toFixed(0)}%`).join("、") : "無");
@@ -94,7 +96,50 @@ function diagram(v) {   // 路徑示意圖：由上往下
   });
   return s + `</svg>`;
 }
-if (cur) {
+async function show3d() {
+  const sc = await (await fetch("views/" + cur.id + ".json?v=" + cur.date)).json();
+  const cache = {};
+  const get = (u) => (cache[u] ??= fetch(u + "?v=" + cur.date).then((r) => r.json()));
+  for (const g of sc.groups) g.items = await Promise.all(g.items.map(async (it) => {
+    if (it.seg_src) return { ...it, seg: await get(it.seg_src) };
+    if (it.src) return (await get(it.src))[it.idx];
+    return it;
+  }));
+  await mount(URL.createObjectURL(new Blob([JSON.stringify(sc)], { type: "application/json" })));
+}
+const STN = { "視覺": { 1: "LA", 2: "ME", 3: "LO/LOP", 4: "中央腦等" }, "嗅覺": { 1: "嗅葉", 2: "萼/側角", 3: "其他腦區" }, "聽覺與機械感覺": { 1: "SAD", 2: "WED", 3: "其他腦區" } };
+function treeDiagram(v) {   // 由上往下一層一層；連線＝這一段的離心突觸
+  const L = Math.max(...v.nodes.map((n) => n.layer)) + 1, W = 300, gap = 84, r = 9;
+  const P = {};
+  for (let l = 0; l < L; l++) { const ns = v.nodes.filter((n) => n.layer === l); ns.forEach((n, i) => { P[n.id] = [W * (i + 0.5) / ns.length, 22 + gap * l]; P[n.id].i = i; }); }
+  let s = `<svg viewBox="0 0 ${W} ${gap * (L - 1) + 52}" role="img" aria-label="樹狀示意圖" style="font-size:8.5px;max-width:300px">`;
+  const mx = Math.max(...v.edges.map((e) => e.n));
+  for (const e of v.edges) { const [x1, y1] = P[e.b], [x2, y2] = P[e.a]; const c = v.nodes.find((n) => n.id === e.b).color;
+    s += `<line x1="${x1}" y1="${y1 + r}" x2="${x2}" y2="${y2 - r}" stroke="${c}" stroke-opacity=".8" stroke-width="${0.6 + 3 * Math.sqrt(e.n / mx)}"/>`; }
+  for (const n of v.nodes) { const [x, y] = P[n.id];
+    s += n.sensory ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="2" fill="${n.color}"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${n.color}"/>`;
+    s += `<text x="${x}" y="${y + r + 9 + (P[n.id].i % 2) * 10}" text-anchor="middle" fill="currentColor">${esc(n.type || "無型別")}</text>`; }
+  return s + `</svg>`;
+}
+if (cur && cur.kind === "tree") {
+  const st = STN[cur.pathways[0]] || {};
+  document.getElementById("ttl").textContent = `${cur.id}【${pwl(cur)}】${cur.name}：起點 ${cur.nodes[0].type || cur.nodes[0].id}`;
+  document.getElementById("ring").innerHTML = treeDiagram(cur);
+  const byId = Object.fromEntries(cur.nodes.map((n) => [n.id, n]));
+  const rows = cur.nodes.map((n) => {
+    const inc = cur.edges.filter((e) => e.a === n.id).map((e) => `${esc(byId[e.b].type || e.b)}：${e.n}`).join("、");
+    return `<tr><td><span class="sw${n.sensory ? " sq" : ""}" style="background:${n.color}"></span>${n.layer}</td><td>${esc(nm(n))}</td><td>${esc(n.id)}</td>`
+      + `<td>${n.layer ? esc(st[n.k_in] || n.k_in) : "—"}</td><td>${n.layer ? inc : "起點"}</td><td>${n.out_all.toLocaleString()}</td>`
+      + `<td>${n.handoff_f == null ? "最後一層" : pct(n.handoff_f) + `（${n.handoff_n.toLocaleString()} 個）`}</td><td>${top(n.top)}</td></tr>`;
+  }).join("");
+  const rest = cur.rest.map((r, i) => `第 ${i + 1} 層另有 ${r.n_more} 顆、合計 ${r.syn_more.toLocaleString()} 個突觸`).join("；");
+  document.getElementById("info").innerHTML =
+    `<p>資料：${esc(cur.dataset)}。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}感覺路徑：<b>${esc(pwl(cur))}</b>。從起點（第 0 層）往感覺端展開 ${cur.L} 層，每層合計只畫從上一層收到最多離心突觸的 ${cur.cap} 顆。樹上每一顆（最後一層除外）的「交棒加總 %」都至少有 <b>${(cur.X * 100).toFixed(2)}%</b>。沒畫到的（第 1 層＝起點下面那一層；突觸數＝它們從上一層收到的離心突觸）：${esc(rest) || "無"}。最後一層不必再往下送，所以不算交棒比例。</p>`
+    + `<div style="overflow-x:auto"><table><tr><th>層</th><th>型別</th><th>編號</th><th>從上一層收到的站</th><th>從誰收到幾個離心突觸</th><th>全身輸出突觸</th><th>交棒加總 %（個數）</th><th>纖維最多的區</th></tr>${rows}</table></div>`
+    + `<p><b>交棒加總 %</b>＝這顆神經元送給「所有還能再往前（往感覺端）送下去的接收方」的離心突觸加總，除以它全身的輸出突觸；接收方不限於圖上畫出的那幾顆。示意圖的連線越粗，那一段的離心突觸越多。</p>`;
+  document.querySelector('.hint2').textContent = '最上面是樹狀示意圖：最上方的起點（第 0 層）一層一層往感覺端展開，每個圓點是一顆神經元、下面寫型別；方塊＝感覺神經元。連線＝上一層送給下一層的離心突觸，越粗突觸越多。3D 圖：滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。示意圖下面的勾選框可以分別開關每顆神經元、離心突觸和輪廓。';
+  await show3d();
+} else if (cur) {
   document.getElementById("ttl").textContent = `${cur.id}【${pwl(cur)}】${cur.name}：${cur.nodes.map((n) => n.type || n.id).join(" → ")}`;
   document.getElementById("ring").innerHTML = diagram(cur);
   const K = cur.nodes.length;
@@ -108,15 +153,7 @@ if (cur) {
     `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}感覺路徑：<b>${esc(pwl(cur))}</b>。這條路徑有 ${K} 顆神經元、${K - 1} 段，訊號${K > 2 ? "從 1 送到 2、2 送到 3，依序到 " + K : "從 1 送到 2"}。</p>`
     + `<div style="overflow-x:auto"><table><tr><th>順序</th><th>型別</th><th>編號</th><th>類別</th><th>全身輸出突觸</th><th>纖維最多的區</th><th>送給下一顆的突觸</th><th>離心突觸占全身輸出</th><th>離心突觸最多在的區</th></tr>${rows}</table></div>`
     + `<p><b>離心突觸</b>是「由內而外」的突觸：訊號從離感覺器官較遠的地方，送回較近的地方。這裡用的判定方式是：(1) 接收方是感覺神經元；或 (2) 送出方的輸入突觸有七成以上，位在比這個突觸更後面（離感覺器官更遠）的站；或 (3) 接收方的輸出突觸有七成以上，位在比這個突觸更前面的站。站是依感覺路徑替腦區排的順序，例如視覺由前到後是 LA → ME → LO、LOP → 其他腦區；詳細規則見下方說明。「離心突觸占全身輸出」＝這一段的離心突觸數 ÷ 送出方全身的輸出突觸總數。「纖維最多的區」的百分比＝這顆神經元在該區的纖維長度 ÷ 它落在所有區內的纖維總長度。區名例如 ME(R)＝右側視葉的髓質，括號裡 L＝左、R＝右。「類別」欄下方小字是資料裡的大類名稱，例如 visual_centrifugal＝視覺離心神經元。</p>`;
-  const sc = await (await fetch("views/" + cur.id + ".json?v=" + cur.date)).json();
-  const cache = {};
-  const get = (u) => (cache[u] ??= fetch(u + "?v=" + cur.date).then((r) => r.json()));
-  for (const g of sc.groups) g.items = await Promise.all(g.items.map(async (it) => {
-    if (it.seg_src) return { ...it, seg: await get(it.seg_src) };
-    if (it.src) return (await get(it.src))[it.idx];
-    return it;
-  }));
-  await mount(URL.createObjectURL(new Blob([JSON.stringify(sc)], { type: "application/json" })));
+  await show3d();
 } else {
   document.getElementById("info").innerHTML = "<p>還沒有畫面。</p>";
 }

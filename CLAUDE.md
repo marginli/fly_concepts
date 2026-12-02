@@ -68,3 +68,4 @@
 - 程式架構照迴路畫板（neurons/ 共用纖維、shared/outline.json）；大點＝離心突觸、小淡點＝同段其他突觸。只支援 MaleCNS。
 - 12-02 加：xlsx 自動欄「感覺路徑（自動）」由 draw_paths.py 的 pathways() 判定（各段離心突觸所在站，在同一路徑能逐段往前；聽覺與機械合一類），網頁標題與選單標【路徑】。
 - 「N 段離心路徑裡突觸數／% 最多」的挑法（P1–P10）：只用定義 3 主名單、每段指定一站（MB/centrifugal_neuron/scripts/chain_station.py 的 E 表，per (b,a,路徑,站)），站逐段往前；依最弱段排名、並列取合計最大；% 分母＝送出方全身輸出；「每段至少 5 個」版另列（P7、P8）。
+- 12-02 加「加總 % 樹」：xlsx 工作表「加總樹」（編號、名稱、起點、感覺路徑、段數、每層最多）→ `python3 draw_trees.py`（約 5–10 分鐘；樹計算在 MB/centrifugal_neuron/scripts/sum_tree.py：build_tree 依起點自己的最大 X 二分、每層挑收最多的 cap 顆；pick_root 找全體最大 X、並列取起點交棒最高）。views.json 裡 kind="tree"；demo 選單分兩組（optgroup），樹用 treeDiagram()。draw_paths.py 重寫 views.json 時原樣保留 tree 項目（排在路徑後面）；draw_trees.py 只動 tree 項目。
