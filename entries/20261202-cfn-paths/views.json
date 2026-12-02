@@ -1279,5 +1279,297 @@
   "pathways": [
    "視覺"
   ]
+ },
+ {
+  "id": "P11",
+  "name": "一站一站往外：最弱一段的離心突觸數最多",
+  "note": "視覺三段，四顆的輸出各有 70% 以上集中在一站，依序是中央腦、LO/LOP、ME、LA；每段在送出方所在的站；最弱段 6 個的有 41 條並列，取三段合計最多的",
+  "title": "P11　一站一站往外：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 12660,
+    "type": "SAD010",
+    "side": "R",
+    "instance": "SAD010_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 4016,
+    "top": [
+     [
+      "GNG",
+      0.351
+     ],
+     [
+      "SAD",
+      0.108
+     ],
+     [
+      "VES_R",
+      0.094
+     ]
+    ]
+   },
+   {
+    "id": 10787,
+    "type": "LT35",
+    "side": "L",
+    "instance": "LT35_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 9501,
+    "top": [
+     [
+      "LO_R",
+      0.479
+     ],
+     [
+      "PLP_R",
+      0.168
+     ],
+     [
+      "SPS_R",
+      0.104
+     ]
+    ]
+   },
+   {
+    "id": 23360,
+    "type": "MeLo14",
+    "side": "R",
+    "instance": "MeLo14_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 2955,
+    "top": [
+     [
+      "LO_R",
+      0.682
+     ],
+     [
+      "ME_R",
+      0.31
+     ],
+     [
+      "AME_R",
+      0.008
+     ]
+    ]
+   },
+   {
+    "id": 40045,
+    "type": "Lawf2",
+    "side": "R",
+    "instance": "Lawf2_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 163,
+    "top": [
+     [
+      "ME_R",
+      0.954
+     ],
+     [
+      "LA_R",
+      0.046
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 168,
+    "back": 139,
+    "frac": 0.034611553784860555,
+    "back_top": [
+     [
+      "SPS(L)",
+      0.345
+     ],
+     [
+      "SPS(R)",
+      0.338
+     ],
+     [
+      "IB",
+      0.079
+     ]
+    ]
+   },
+   {
+    "n": 125,
+    "back": 125,
+    "frac": 0.013156509841069362,
+    "back_top": [
+     [
+      "LO(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "back": 6,
+    "frac": 0.0020304568527918783,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P12",
+  "name": "一站一站往外：最弱一段的離心突觸比例最高",
+  "note": "條件同 P11，改依比例排；最弱段 0.31% 的有 3 條並列，取三段比例合計最高的；第二、三段只有 4、3 個突觸",
+  "title": "P12　一站一站往外：最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 523037,
+    "type": "PS359",
+    "side": "L",
+    "instance": "PS359_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 7472,
+    "top": [
+     [
+      "GNG",
+      0.156
+     ],
+     [
+      "SPS_L",
+      0.127
+     ],
+     [
+      "SAD",
+      0.121
+     ]
+    ]
+   },
+   {
+    "id": 38284,
+    "type": "LPT111",
+    "side": "R",
+    "instance": "LPT111_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 1115,
+    "top": [
+     [
+      "LOP_R",
+      0.558
+     ],
+     [
+      "WED_R",
+      0.211
+     ],
+     [
+      "PLP_R",
+      0.118
+     ]
+    ]
+   },
+   {
+    "id": 25068,
+    "type": "TmY14",
+    "side": "R",
+    "instance": "TmY14_R",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 198,
+    "top": [
+     [
+      "LOP_R",
+      0.54
+     ],
+     [
+      "ME_R",
+      0.338
+     ],
+     [
+      "LO_R",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": 23031,
+    "type": "Lawf2",
+    "side": "R",
+    "instance": "Lawf2_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 40,
+    "top": [
+     [
+      "ME_R",
+      0.959
+     ],
+     [
+      "LA_R",
+      0.041
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 29,
+    "back": 23,
+    "frac": 0.003078158458244111,
+    "back_top": [
+     [
+      "PLP(R)",
+      0.696
+     ],
+     [
+      "GNG",
+      0.304
+     ]
+    ]
+   },
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.003587443946188341,
+    "back_top": [
+     [
+      "LOP(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.015151515151515152,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
  }
 ]
