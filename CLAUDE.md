@@ -66,3 +66,5 @@
 使用者在 `~/claude_yilan/MB/centrifugal_neuron/paths/cfn_paths.xlsx`「路徑」工作表加列（編號、名稱、神經元 bodyId 用 → 分隔、備註）→ `cd entries/20261202-cfn-paths && python3 draw_paths.py`（掃 syn-partners 約 1 分鐘；會重算並覆寫 xlsx 的「自動」欄，原檔備份 .bak.xlsx；xlsx 刪掉的列網頁也拿掉）→ `python3 build.py` → `./publish.sh "cfn-paths: …"`。
 - 離心突觸依 MB/centrifugal_neuron 報告定義 1–3（data_chain/back_pairs70_minA5.parquet，看 (送出, 接收, 腦區)）；% 分母＝送出方全身輸出（data_def3/def3_counts_minA5.parquet out_all）。
 - 程式架構照迴路畫板（neurons/ 共用纖維、shared/outline.json）；大點＝離心突觸、小淡點＝同段其他突觸。只支援 MaleCNS。
+- 12-02 加：xlsx 自動欄「感覺路徑（自動）」由 draw_paths.py 的 pathways() 判定（各段離心突觸所在站，在同一路徑能逐段往前；聽覺與機械合一類），網頁標題與選單標【路徑】。
+- 「N 段離心路徑裡突觸數／% 最多」的挑法（P1–P10）：只用定義 3 主名單、每段指定一站（MB/centrifugal_neuron/scripts/chain_station.py 的 E 表，per (b,a,路徑,站)），站逐段往前；依最弱段排名、並列取合計最大；% 分母＝送出方全身輸出；「每段至少 5 個」版另列（P7、P8）。

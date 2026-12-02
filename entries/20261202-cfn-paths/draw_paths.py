@@ -22,8 +22,35 @@ SYN = "/mnt/sda1/work1/male_cns/raw/flat-connectome/syn-partners-male-cns-v1.0-m
 COLORS = ["#d62728", "#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd", "#8c564b", "#e377c2", "#17becf",
           "#bcbd22", "#393b79", "#ad494a", "#637939", "#7b4173", "#3182bd", "#e6550d"]
 INDEX = os.path.join(HERE, "views.json")
-AUTO = ["型別（自動）", "各段突觸總數（自動）", "各段離心突觸數（自動）", "各段離心突觸占送出方全身輸出（自動）", "各段離心突觸最多的腦區（自動）"]
+AUTO = ["感覺路徑（自動）", "型別（自動）", "各段突觸總數（自動）", "各段離心突觸數（自動）", "各段離心突觸占送出方全身輸出（自動）", "各段離心突觸最多的腦區（自動）"]
 is_sensory = lambda sc: "sensory" in str(sc or "")
+# 站別（同 centrifugal_station 報告 2.1、2.3；與 MB/centrifugal_neuron/scripts/chain_station.py 相同）
+ST = {"視覺": ({"LA": 1, "ME": 2, "AME": 2, "LO": 3, "LOP": 3}, 4), "嗅覺": ({"AL": 1, "CA": 2, "LH": 2}, 3), "聽覺與機械感覺": ({"SAD": 1, "WED": 2}, 3)}
+_base = lambda r: r[:-3] if r[-3:] in ("(L)", "(R)") else r
+def stations(r):
+    """一個腦區在各感覺路徑的站（明列＝只那條；GNG/PRW＝只算視覺第 4 站；其他＝各路徑最後一站）。"""
+    b = _base(r)
+    for m, (d, last) in ST.items():
+        if b in d:
+            return [(m, d[b])]
+    if b in ("GNG", "PRW"):
+        return [("視覺", 4)]
+    return [(m, last) for m, (d, last) in ST.items()]
+def pathways(seg_st):
+    """seg_st：每段一個集合 {(路徑, 站)}。回傳能讓各段的站在同一路徑一段比一段前面的路徑。"""
+    ok = []
+    for m in ST:
+        prev = [99]
+        for S in seg_st:
+            ks = sorted({k for mm, k in S if mm == m})
+            # 這一段可選的站：比上一段可選的最大站小
+            ks = [k for k in ks if k < max(prev)]
+            if not ks:
+                break
+            prev = ks
+        else:
+            ok.append(m)
+    return ok
 
 
 def read_paths():
@@ -120,7 +147,7 @@ def main():
     auto = {}
     for p in paths:
         ns = p["ids"]; K = len(ns)
-        nodes, fib, synb, syno, segs = [], [], [], [], []
+        nodes, fib, synb, syno, segs, seg_st = [], [], [], [], [], []
         for i, n in enumerate(ns):
             t, sd = D.neuron_info("mcns", n)
             col = COLORS[i % len(COLORS)]
@@ -140,6 +167,7 @@ def main():
             e = (ns[i], ns[i + 1]); xyz, rois = esyn[e]
             isb = np.array([(e[0], e[1], r) in back for r in rois], bool) if len(rois) else np.zeros(0, bool)
             nb = int(isb.sum()); oa = nodes[i]["out_all"]
+            seg_st.append({mk for r, f in zip(rois, isb) if f and r for mk in stations(r)})
             segs.append(dict(n=len(rois), back=nb, frac=(nb / oa if oa else None), back_top=roi_top([r for r, f in zip(rois, isb) if f])))
             if len(rois):
                 if nb:
@@ -147,7 +175,8 @@ def main():
                 if nb < len(rois):
                     syno.append(points_item(f"{i+1}→{i+2}：其他突觸 {len(rois)-nb} 個", xyz[~isb], color=nodes[i]["color"], size=2.5, opacity=0.35))
         fmt = lambda f: "—" if f is None else f"{f*100:.1f}%"
-        auto[p["row"]] = [" → ".join(nd["type"] or "無型別" for nd in nodes),
+        pw = pathways(seg_st)
+        auto[p["row"]] = ["、".join(pw) or "無（各段不在同一路徑逐段往前）"," → ".join(nd["type"] or "無型別" for nd in nodes),
                           "；".join(str(s["n"]) for s in segs), "；".join(str(s["back"]) for s in segs),
                           "；".join(fmt(s["frac"]) for s in segs),
                           "；".join("、".join(f"{r} {v*100:.0f}%" for r, v in s["back_top"]) or "—" for s in segs)]
@@ -161,8 +190,8 @@ def main():
         os.makedirs(os.path.join(HERE, "views"), exist_ok=True)
         write_scene(os.path.join(HERE, "views", f"{p['pid']}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])
         ix[p["pid"]] = dict(id=p["pid"], name=p["name"], note=p["note"], title=title, dataset=D.DS["mcns"]["label"],
-                            date=str(datetime.date.today()), nodes=nodes, segs=segs)
-        print(f"畫面 {p['pid']}：{auto[p['row']][0]}，離心突觸 {auto[p['row']][2]}", flush=True)
+                            date=str(datetime.date.today()), nodes=nodes, segs=segs, pathways=pw)
+        print(f"畫面 {p['pid']}（{auto[p['row']][0]}）：{auto[p['row']][1]}，離心突觸 {auto[p['row']][3]}", flush=True)
     order = [p["pid"] for p in paths]
     json.dump([ix[k] for k in order if k in ix], open(INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # 自動欄寫回 xlsx（先備份）

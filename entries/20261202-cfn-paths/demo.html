@@ -63,7 +63,8 @@ const cur = views.find((v) => v.id === qs.get("view")) || views[0];
 const SIDE = { R: "右", L: "左" };
 const selV = document.getElementById("selV");
 const go = (id) => { const u = new URLSearchParams(location.search); u.set("view", id); location.search = u.toString(); };
-selV.innerHTML = views.map((v) => `<option value="${esc(v.id)}"${v === cur ? " selected" : ""}>${esc(v.id + "　" + v.name + "：" + v.nodes.map((n) => n.type || n.id).join(" → "))}</option>`).join("");
+const pwl = (v) => (v.pathways && v.pathways.length ? v.pathways.join("、") : "無");
+selV.innerHTML = views.map((v) => `<option value="${esc(v.id)}"${v === cur ? " selected" : ""}>${esc(v.id + "【" + pwl(v) + "】" + v.name + "：" + v.nodes.map((n) => n.type || n.id).join(" → "))}</option>`).join("");
 selV.onchange = () => go(selV.value);
 const nm = (n) => `${n.type || "無型別"}${n.side ? "（" + (SIDE[n.side] || n.side) + "）" : ""}`;
 const top = (t) => (t && t.length ? t.map(([r, f]) => `${esc(r)} ${(f * 100).toFixed(0)}%`).join("、") : "無");
@@ -94,7 +95,7 @@ function diagram(v) {   // 路徑示意圖：由上往下
   return s + `</svg>`;
 }
 if (cur) {
-  document.getElementById("ttl").textContent = `${cur.id}　${cur.name}：${cur.nodes.map((n) => n.type || n.id).join(" → ")}`;
+  document.getElementById("ttl").textContent = `${cur.id}【${pwl(cur)}】${cur.name}：${cur.nodes.map((n) => n.type || n.id).join(" → ")}`;
   document.getElementById("ring").innerHTML = diagram(cur);
   const K = cur.nodes.length;
   const rows = cur.nodes.map((n, i) => {
@@ -104,7 +105,7 @@ if (cur) {
       + (sg ? `<td>${i + 1} 給 ${i + 2} 離心 ${sg.back.toLocaleString()}／${i + 1} 給 ${i + 2} 全部 ${sg.n.toLocaleString()} 個</td><td>${pct(sg.frac)}</td><td>${top(sg.back_top)}</td>` : `<td>終點</td><td></td><td></td>`) + `</tr>`;
   }).join("");
   document.getElementById("info").innerHTML =
-    `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}這條路徑有 ${K} 顆神經元、${K - 1} 段，訊號${K > 2 ? "從 1 送到 2、2 送到 3，依序到 " + K : "從 1 送到 2"}。</p>`
+    `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}感覺路徑：<b>${esc(pwl(cur))}</b>。這條路徑有 ${K} 顆神經元、${K - 1} 段，訊號${K > 2 ? "從 1 送到 2、2 送到 3，依序到 " + K : "從 1 送到 2"}。</p>`
     + `<div style="overflow-x:auto"><table><tr><th>順序</th><th>型別</th><th>編號</th><th>類別</th><th>全身輸出突觸</th><th>纖維最多的區</th><th>送給下一顆的突觸</th><th>離心突觸占全身輸出</th><th>離心突觸最多在的區</th></tr>${rows}</table></div>`
     + `<p><b>離心突觸</b>是「由內而外」的突觸：訊號從離感覺器官較遠的地方，送回較近的地方。這裡用的判定方式是：(1) 接收方是感覺神經元；或 (2) 送出方的輸入突觸有七成以上，位在比這個突觸更後面（離感覺器官更遠）的站；或 (3) 接收方的輸出突觸有七成以上，位在比這個突觸更前面的站。站是依感覺路徑替腦區排的順序，例如視覺由前到後是 LA → ME → LO、LOP → 其他腦區；詳細規則見下方說明。「離心突觸占全身輸出」＝這一段的離心突觸數 ÷ 送出方全身的輸出突觸總數。「纖維最多的區」的百分比＝這顆神經元在該區的纖維長度 ÷ 它落在所有區內的纖維總長度。區名例如 ME(R)＝右側視葉的髓質，括號裡 L＝左、R＝右。「類別」欄下方小字是資料裡的大類名稱，例如 visual_centrifugal＝視覺離心神經元。</p>`;
   const sc = await (await fetch("views/" + cur.id + ".json?v=" + cur.date)).json();

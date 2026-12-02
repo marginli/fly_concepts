@@ -68,6 +68,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -131,6 +134,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -245,6 +251,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -335,6 +344,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -492,6 +504,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -637,6 +652,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -755,6 +773,9 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
   ]
  },
  {
@@ -900,6 +921,363 @@
      ]
     ]
    }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P9",
+  "name": "四段離心路徑：最弱一段的離心突觸數最多",
+  "note": "條件同 P5，四段（只有視覺路徑有四站）；最弱段 8 個的有 24 條並列（最弱段都是 Lawf2 → T1），取四段合計最多的",
+  "title": "P9　四段離心路徑：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 12826,
+    "type": "CB0629",
+    "side": "L",
+    "instance": "CB0629_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1906,
+    "top": [
+     [
+      "VES_L",
+      0.499
+     ],
+     [
+      "SAD",
+      0.151
+     ],
+     [
+      "SPS_L",
+      0.073
+     ]
+    ]
+   },
+   {
+    "id": 10362,
+    "type": "LT36",
+    "side": "R",
+    "instance": "LT36_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 11739,
+    "top": [
+     [
+      "LO_L",
+      0.289
+     ],
+     [
+      "PLP_L",
+      0.174
+     ],
+     [
+      "VES_L",
+      0.13
+     ]
+    ]
+   },
+   {
+    "id": 66727,
+    "type": "TmY17",
+    "side": "L",
+    "instance": "TmY17_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 531,
+    "top": [
+     [
+      "LO_L",
+      0.476
+     ],
+     [
+      "ME_L",
+      0.384
+     ],
+     [
+      "LOP_L",
+      0.141
+     ]
+    ]
+   },
+   {
+    "id": 35725,
+    "type": "Lawf2",
+    "side": "L",
+    "instance": "Lawf2_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 108,
+    "top": [
+     [
+      "ME_L",
+      0.918
+     ],
+     [
+      "LA_L",
+      0.082
+     ]
+    ]
+   },
+   {
+    "id": 45986,
+    "type": "T1",
+    "side": "L",
+    "instance": "T1_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#9467bd",
+    "out_all": 24,
+    "top": [
+     [
+      "LA_L",
+      0.555
+     ],
+     [
+      "ME_L",
+      0.445
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 302,
+    "back": 302,
+    "frac": 0.1584470094438615,
+    "back_top": [
+     [
+      "VES(L)",
+      0.315
+     ],
+     [
+      "PLP(L)",
+      0.199
+     ],
+     [
+      "SPS(L)",
+      0.179
+     ]
+    ]
+   },
+   {
+    "n": 15,
+    "back": 15,
+    "frac": 0.001277791975466394,
+    "back_top": [
+     [
+      "LO(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 13,
+    "back": 13,
+    "frac": 0.02448210922787194,
+    "back_top": [
+     [
+      "ME(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 8,
+    "back": 8,
+    "frac": 0.07407407407407407,
+    "back_top": [
+     [
+      "LA(L)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P10",
+  "name": "四段離心路徑：最弱一段的離心突觸比例最高",
+  "note": "條件同 P6，四段；最弱段 0.51% 的有 62 條並列（最弱段都是 MeLo14 → Lawf1），取四段比例合計最高的；每段都至少 5 個突觸，所以加上「每段至少 5 個」的條件結果相同",
+  "title": "P10　四段離心路徑：最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 115930,
+    "type": "PS150",
+    "side": "L",
+    "instance": "PS150_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 390,
+    "top": [
+     [
+      "PLP_L",
+      0.501
+     ],
+     [
+      "SPS_L",
+      0.349
+     ],
+     [
+      "ICL_L",
+      0.064
+     ]
+    ]
+   },
+   {
+    "id": 10787,
+    "type": "LT35",
+    "side": "L",
+    "instance": "LT35_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 9501,
+    "top": [
+     [
+      "LO_R",
+      0.479
+     ],
+     [
+      "PLP_R",
+      0.168
+     ],
+     [
+      "SPS_R",
+      0.104
+     ]
+    ]
+   },
+   {
+    "id": 29723,
+    "type": "MeLo14",
+    "side": "R",
+    "instance": "MeLo14_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 1555,
+    "top": [
+     [
+      "LO_R",
+      0.622
+     ],
+     [
+      "ME_R",
+      0.369
+     ],
+     [
+      "AME_R",
+      0.009
+     ]
+    ]
+   },
+   {
+    "id": 22660,
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 216,
+    "top": [
+     [
+      "ME_R",
+      0.878
+     ],
+     [
+      "LA_R",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": 25264,
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#9467bd",
+    "out_all": 261,
+    "top": [
+     [
+      "ME_R",
+      0.888
+     ],
+     [
+      "LA_R",
+      0.112
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 23,
+    "back": 23,
+    "frac": 0.05897435897435897,
+    "back_top": [
+     [
+      "SPS(L)",
+      0.913
+     ],
+     [
+      "IB",
+      0.087
+     ]
+    ]
+   },
+   {
+    "n": 93,
+    "back": 93,
+    "frac": 0.009788443321755604,
+    "back_top": [
+     [
+      "LO(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 8,
+    "back": 8,
+    "frac": 0.005144694533762058,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "back": 6,
+    "frac": 0.027777777777777776,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
   ]
  }
 ]
