@@ -1,0 +1,136 @@
+[
+ {
+  "id": "P1",
+  "name": "單段離心路徑：離心突觸數最多",
+  "note": "兩顆都在離心神經元名單（2,956 顆）裡的單段中，離心突觸數最多",
+  "title": "P1　單段離心路徑：離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 10046,
+    "type": "MeVC11",
+    "side": "L",
+    "instance": "MeVC11_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 46425,
+    "top": [
+     [
+      "ME_R",
+      0.601
+     ],
+     [
+      "GNG",
+      0.081
+     ],
+     [
+      "IPS_R",
+      0.078
+     ]
+    ]
+   },
+   {
+    "id": 10072,
+    "type": "OA-AL2i1",
+    "side": "R",
+    "instance": "OA-AL2i1_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 28321,
+    "top": [
+     [
+      "ME_R",
+      0.449
+     ],
+     [
+      "LOP_R",
+      0.186
+     ],
+     [
+      "LO_R",
+      0.172
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 608,
+    "back": 607,
+    "frac": 0.013074851911685514,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P2",
+  "name": "單段離心路徑：離心突觸占送出方輸出比例最高",
+  "note": "同上，改依「離心突觸 ÷ 送出方全身輸出」排；接收方是 T1，T1 的輸出一般很少，判斷它在哪裡送出訊號的可靠性有限",
+  "title": "P2　單段離心路徑：離心突觸占送出方輸出比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 58386,
+    "type": "C3",
+    "side": "L",
+    "instance": "C3_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 310,
+    "top": [
+     [
+      "ME_L",
+      0.939
+     ],
+     [
+      "LA_L",
+      0.061
+     ]
+    ]
+   },
+   {
+    "id": 547819,
+    "type": "T1",
+    "side": "L",
+    "instance": "T1_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 10,
+    "top": [
+     [
+      "ME_L",
+      0.663
+     ],
+     [
+      "LA_L",
+      0.337
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 86,
+    "back": 86,
+    "frac": 0.27741935483870966,
+    "back_top": [
+     [
+      "ME(L)",
+      1.0
+     ]
+    ]
+   }
+  ]
+ }
+]

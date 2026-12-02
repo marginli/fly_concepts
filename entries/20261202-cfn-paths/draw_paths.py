@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""離心路徑畫板：依 MB/centrifugal_neuron/paths/cfn_paths.xlsx 的「路徑」工作表，把每一條路徑畫成 3D 畫面。
+
+每列一條路徑：神經元編號（MaleCNS bodyId，依訊號方向，用 → 分隔）。每一段＝前一顆送給後一顆的全部突觸；
+其中「離心突觸」依 centrifugal_station 報告的定義 1–3（X=70%、接收方至少 5 個輸出；資料 data_chain/back_pairs70_minA5.parquet）。
+用法（在本資料夾）：python3 draw_paths.py            # 全部重畫，並把 xlsx 的「自動」欄重算覆寫（原檔先備份成 .bak.xlsx）
+                   python3 draw_paths.py --only P3   # 只畫某幾條（逗號分隔），自動欄仍全部重算
+輸出：views/<編號>.json（引用 neurons/、shared/ 的共用檔）、views.json。只支援 MaleCNS。
+"""
+import argparse, datetime, json, os, re, shutil, sys
+import numpy as np, pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "..", "lib"))
+import flyds as D                                  # noqa: E402
+from flylib import mesh_item, lines_item, points_item, write_scene   # noqa: E402
+
+CFN = "/home/wanjuli/claude_yilan/MB/centrifugal_neuron"
+XLSX = f"{CFN}/paths/cfn_paths.xlsx"
+SYN = "/mnt/sda1/work1/male_cns/raw/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5-traced-only.feather"
+COLORS = ["#d62728", "#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd", "#8c564b", "#e377c2", "#17becf",
+          "#bcbd22", "#393b79", "#ad494a", "#637939", "#7b4173", "#3182bd", "#e6550d"]
+INDEX = os.path.join(HERE, "views.json")
+AUTO = ["型別（自動）", "各段突觸總數（自動）", "各段離心突觸數（自動）", "各段離心突觸占送出方全身輸出（自動）", "各段離心突觸最多的腦區（自動）"]
+is_sensory = lambda sc: "sensory" in str(sc or "")
+
+
+def read_paths():
+    import openpyxl
+    ws = openpyxl.load_workbook(XLSX)["路徑"]
+    hdr = [c.value for c in ws[1]]
+    out = []
+    for r in range(2, ws.max_row + 1):
+        row = {h: ws.cell(r, j + 1).value for j, h in enumerate(hdr) if h}
+        pid = str(row.get("編號") or "").strip()
+        ids = [int(x) for x in re.findall(r"\d+", str(row.get("神經元編號（依訊號方向，用 → 分隔）") or ""))]
+        if pid and len(ids) >= 2:
+            out.append(dict(pid=pid, name=str(row.get("名稱") or ""), note=str(row.get("備註") or ""), ids=ids, row=r))
+        elif pid or ids:
+            print(f"第 {r} 列略過：編號或神經元編號不完整（至少兩顆）")
+    return out, hdr
+
+
+def edge_synapses(edges):
+    """一次掃過 syn-partners：每條 (pre, post) 的突觸位置（管線框，取接收端 post 點）與所在腦區（primary_post）。"""
+    import pyarrow as pa, pyarrow.compute as pc, pyarrow.ipc as ipc
+    fr = json.load(open(f"{D.CMU}/A1_maleCNS/mcns/d03_mcns/frame.json"))
+    want = set(edges)
+    pres = pa.array(sorted({a for a, _ in edges}), pa.int64())
+    r = ipc.open_file(pa.memory_map(SYN))
+    out = {e: ([], []) for e in edges}
+    cols = ["body_pre", "body_post", "x_post", "y_post", "z_post", "primary_post"]
+    N = r.num_record_batches
+    for i in range(N):
+        b = r.get_batch(i).select(cols)
+        b = b.filter(pc.is_in(b.column("body_pre"), value_set=pres))
+        if b.num_rows:
+            pr, po = b.column(0).to_numpy(), b.column(1).to_numpy()
+            xyz = np.stack([b.column(c).to_numpy() for c in cols[2:5]], 1)
+            roi = b.column(5).to_pylist()
+            for k in range(len(pr)):
+                e = (int(pr[k]), int(po[k]))
+                if e in want:
+                    out[e][0].append(xyz[k]); out[e][1].append(roi[k])
+        if i % 200 == 0:
+            print(f"  讀突觸 第 {i}/{N} 批", flush=True)
+    sh = np.array(fr["shift_um"])
+    conv = lambda v: ((np.array(v, float) * fr["swc_voxel_nm"] / 1000.0)[:, fr["perm"]] + sh).astype(np.float32) if v else np.zeros((0, 3), np.float32)
+    return {e: (conv(v[0]), v[1]) for e, v in out.items()}
+
+
+def fibre_top(a):
+    ids = a[:, 0].astype(np.int64); par = a[:, 6].astype(np.int64); xyz = a[:, 2:5]
+    row = {i: k for k, i in enumerate(ids)}
+    ck = np.array([k for k in range(len(a)) if par[k] in row], int)
+    if not len(ck):
+        return []
+    pk = np.array([row[par[k]] for k in ck], int)
+    nm = D.mcns_cns_region_names((xyz[ck] + xyz[pk]) / 2); w = np.linalg.norm(xyz[ck] - xyz[pk], axis=1)
+    c = {}
+    for n, x in zip(nm, w):
+        if n:
+            c[n] = c.get(n, 0) + x
+    s = sum(c.values())
+    return [[n, round(v / s, 3)] for n, v in sorted(c.items(), key=lambda t: -t[1])[:3]] if s else []
+
+
+def roi_top(rois):
+    c = {}
+    for x in rois:
+        c[x or "未分區"] = c.get(x or "未分區", 0) + 1
+    s = sum(c.values())
+    return [[n, round(v / s, 3)] for n, v in sorted(c.items(), key=lambda t: -t[1])[:3]] if s else []
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    paths, hdr = read_paths()
+    if not paths:
+        print("xlsx 裡沒有可畫的路徑"); return
+    only = {x.strip() for x in a.only.split(",") if x.strip()}
+    edges = sorted({(p["ids"][i], p["ids"][i + 1]) for p in paths for i in range(len(p["ids"]) - 1)})
+    print(f"{len(paths)} 條路徑、{len(edges)} 段；讀突觸……", flush=True)
+    esyn = edge_synapses(edges)
+    bp = pd.read_parquet(f"{CFN}/data_chain/back_pairs70_minA5.parquet")
+    bp = bp[bp.b.isin({e[0] for e in edges}) & bp.a.isin({e[1] for e in edges})]
+    back = {(int(b), int(x), r) for b, x, r in zip(bp.b, bp.a, bp.roi)}
+    outall = pd.read_parquet(f"{CFN}/data_def3/def3_counts_minA5.parquet").out_all
+    ann = D.annotations("mcns")
+    scl = dict(zip(ann["id"].astype(str), ann["superclass"])); inst = dict(zip(ann["id"].astype(str), ann["instance"]))
+    bv, bf = D.outline_mesh("mcns"); vv, vf = D.mcns_vnc_mesh()
+    os.makedirs(os.path.join(HERE, "shared"), exist_ok=True)
+    json.dump([mesh_item("腦輪廓", bv, bf, color="#999999", opacity=0.05, ref=True),
+               mesh_item("腹神經索輪廓", vv, vf, color="#999999", opacity=0.05, ref=True)],
+              open(os.path.join(HERE, "shared", "outline.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    ix = {v["id"]: v for v in (json.load(open(INDEX, encoding="utf-8")) if os.path.exists(INDEX) else [])}
+    ix = {k: v for k, v in ix.items() if k in {p["pid"] for p in paths}}      # xlsx 刪掉的路徑，網頁也拿掉
+    auto = {}
+    for p in paths:
+        ns = p["ids"]; K = len(ns)
+        nodes, fib, synb, syno, segs = [], [], [], [], []
+        for i, n in enumerate(ns):
+            t, sd = D.neuron_info("mcns", n)
+            col = COLORS[i % len(COLORS)]
+            nd = dict(id=n, type=t or "", side=sd or "", instance=inst.get(str(n)) or "", superclass=scl.get(str(n)) or "",
+                      sensory=is_sensory(scl.get(str(n))), color=col, out_all=int(outall.get(n, 0) or 0))
+            if p["pid"] in only or not only:
+                sk = D.read_skeleton("mcns", n)
+                npath = os.path.join(HERE, "neurons", f"{n}.json")
+                if not os.path.exists(npath):
+                    os.makedirs(os.path.dirname(npath), exist_ok=True)
+                    json.dump(lines_item("", D.FL.swc_polylines(sk, keep_every=1))["seg"], open(npath, "w"), separators=(",", ":"))
+                lab = f"{i+1}. {t or '無型別'}{('（' + sd + '）') if sd else ''} {n}{'（感覺）' if nd['sensory'] else ''}"
+                it = lines_item(lab, [], color=col, width=1.5); del it["seg"]; it["seg_src"] = f"neurons/{n}.json"
+                fib.append(it); nd["top"] = fibre_top(sk)
+            nodes.append(nd)
+        for i in range(K - 1):
+            e = (ns[i], ns[i + 1]); xyz, rois = esyn[e]
+            isb = np.array([(e[0], e[1], r) in back for r in rois], bool) if len(rois) else np.zeros(0, bool)
+            nb = int(isb.sum()); oa = nodes[i]["out_all"]
+            segs.append(dict(n=len(rois), back=nb, frac=(nb / oa if oa else None), back_top=roi_top([r for r, f in zip(rois, isb) if f])))
+            if len(rois):
+                if nb:
+                    synb.append(points_item(f"{i+1}→{i+2}：離心突觸 {nb} 個", xyz[isb], color=nodes[i]["color"], size=6.0, opacity=0.95))
+                if nb < len(rois):
+                    syno.append(points_item(f"{i+1}→{i+2}：其他突觸 {len(rois)-nb} 個", xyz[~isb], color=nodes[i]["color"], size=2.5, opacity=0.35))
+        fmt = lambda f: "—" if f is None else f"{f*100:.1f}%"
+        auto[p["row"]] = [" → ".join(nd["type"] or "無型別" for nd in nodes),
+                          "；".join(str(s["n"]) for s in segs), "；".join(str(s["back"]) for s in segs),
+                          "；".join(fmt(s["frac"]) for s in segs),
+                          "；".join("、".join(f"{r} {v*100:.0f}%" for r, v in s["back_top"]) or "—" for s in segs)]
+        if only and p["pid"] not in only:
+            continue
+        groups = [{"name": "路徑上的神經元（纖維，依訊號方向編號）", "items": fib},
+                  {"name": "離心突觸（大點，顏色跟送出的那顆神經元）", "items": synb},
+                  {"name": "同一段的其他突觸（小淡點）", "items": syno},
+                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}]
+        title = f"{p['pid']}　{p['name']}"
+        os.makedirs(os.path.join(HERE, "views"), exist_ok=True)
+        write_scene(os.path.join(HERE, "views", f"{p['pid']}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])
+        ix[p["pid"]] = dict(id=p["pid"], name=p["name"], note=p["note"], title=title, dataset=D.DS["mcns"]["label"],
+                            date=str(datetime.date.today()), nodes=nodes, segs=segs)
+        print(f"畫面 {p['pid']}：{auto[p['row']][0]}，離心突觸 {auto[p['row']][2]}", flush=True)
+    order = [p["pid"] for p in paths]
+    json.dump([ix[k] for k in order if k in ix], open(INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 自動欄寫回 xlsx（先備份）
+    import openpyxl
+    shutil.copy(XLSX, XLSX.replace(".xlsx", ".bak.xlsx"))
+    wb = openpyxl.load_workbook(XLSX); ws = wb["路徑"]
+    hdr = [c.value for c in ws[1]]
+    for r, vals in auto.items():
+        for h, v in zip(AUTO, vals):
+            if h in hdr:
+                ws.cell(r, hdr.index(h) + 1, v)
+    wb.save(XLSX); print("xlsx 自動欄已更新")
+
+
+if __name__ == "__main__":
+    main()

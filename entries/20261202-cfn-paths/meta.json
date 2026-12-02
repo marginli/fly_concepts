@@ -1,0 +1,4 @@
+{"title": "離心路徑畫板", "date": "2026-12-02", "dataset": "MaleCNS v1.0",
+ "tags": ["神經元", "離心神經元", "3D", "平台", "視葉"],
+ "summary": "把「由內而外」傳訊號的離心路徑畫成 3D 圖和示意圖。路徑清單來自一份 xlsx，之後可以繼續加。目前有兩條：單段離心突觸數最多的 MeVC11 → OA-AL2i1，和離心突觸占送出方輸出比例最高的 C3 → T1。",
+ "embed": {"src": "demo.html", "height": 900}, "full_width": true}

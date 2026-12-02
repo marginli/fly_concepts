@@ -61,3 +61,8 @@
 2. `cd entries/20261130-neuron-loops && python3 draw_loop.py --thr 150 --k 8 --sensory --kmax 10 --all`（或 `--rank 1,3`）；`--remove <id>`。一次掃 syn-partners 取每條迴路連結的突觸（約 1 分鐘）。11-30 起共用檔：纖維存 `neurons/<編號>.json`、輪廓存 `shared/outline.json`，`views/<id>.json` 只存引用（seg_src、src＋idx）與突觸點，demo.html 讀進來組成 scene 再用 Blob URL 交給 mount；每畫面約 25 KB（原本 0.75 MB，221 個畫面從 170 MB 降到 6.6 MB）。12-01 加 5 節點 264 個、4 節點 114 個、3 節點 36 個，共 635 個畫面。
 3. 畫面：每顆神經元一色（COLORS 15 色）、連結突觸點（畫在接收端位置、用送出端顏色）、腦＋腹神經索輪廓；demo 有迴路示意圖（方塊＝感覺神經元）與表格；預設視角 `mount(..., {initial: "上面腦在上"})`（viewer 11-30 加 opts.initial，其他條目不受影響）。
 - MaleCNS 腹神經索：`flyds.mcns_vnc_mesh()`（malecns-vnc-neuropil-roi-v0 1024 nm 解碼、管線 µm＝原生 µm＋frame shift，骨架 88% 落在內、位移 0 最好）、`flyds.mcns_cns_region_names(pts)`（腦 80 區優先，其次腹神經索 24 區）。左右已核對（LegNp(T1)(R) 與 AL_R 同側）。
+
+## 離心路徑畫板（entries/20261202-cfn-paths，2026-12-02）
+使用者在 `~/claude_yilan/MB/centrifugal_neuron/paths/cfn_paths.xlsx`「路徑」工作表加列（編號、名稱、神經元 bodyId 用 → 分隔、備註）→ `cd entries/20261202-cfn-paths && python3 draw_paths.py`（掃 syn-partners 約 1 分鐘；會重算並覆寫 xlsx 的「自動」欄，原檔備份 .bak.xlsx；xlsx 刪掉的列網頁也拿掉）→ `python3 build.py` → `./publish.sh "cfn-paths: …"`。
+- 離心突觸依 MB/centrifugal_neuron 報告定義 1–3（data_chain/back_pairs70_minA5.parquet，看 (送出, 接收, 腦區)）；% 分母＝送出方全身輸出（data_def3/def3_counts_minA5.parquet out_all）。
+- 程式架構照迴路畫板（neurons/ 共用纖維、shared/outline.json）；大點＝離心突觸、小淡點＝同段其他突觸。只支援 MaleCNS。
