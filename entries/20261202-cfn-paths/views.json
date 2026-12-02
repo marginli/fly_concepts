@@ -132,5 +132,209 @@
     ]
    }
   ]
+ },
+ {
+  "id": "P3",
+  "name": "二段離心路徑：最弱一段的離心突觸數最多",
+  "note": "兩段都在同一條感覺路徑、第二段比第一段更前面一站以上，三顆都在離心神經元名單；依兩段中較少的那段排",
+  "title": "P3　二段離心路徑：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 10205,
+    "type": "GNG003",
+    "side": "",
+    "instance": "GNG003_M",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 9608,
+    "top": [
+     [
+      "GNG",
+      0.556
+     ],
+     [
+      "IPS_R",
+      0.153
+     ],
+     [
+      "IPS_L",
+      0.134
+     ]
+    ]
+   },
+   {
+    "id": 10046,
+    "type": "MeVC11",
+    "side": "L",
+    "instance": "MeVC11_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 46425,
+    "top": [
+     [
+      "ME_R",
+      0.601
+     ],
+     [
+      "GNG",
+      0.081
+     ],
+     [
+      "IPS_R",
+      0.078
+     ]
+    ]
+   },
+   {
+    "id": 10072,
+    "type": "OA-AL2i1",
+    "side": "R",
+    "instance": "OA-AL2i1_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 28321,
+    "top": [
+     [
+      "ME_R",
+      0.449
+     ],
+     [
+      "LOP_R",
+      0.186
+     ],
+     [
+      "LO_R",
+      0.172
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 277,
+    "back": 255,
+    "frac": 0.026540383014154872,
+    "back_top": [
+     [
+      "GNG",
+      0.235
+     ],
+     [
+      "IPS(R)",
+      0.18
+     ],
+     [
+      "SPS(R)",
+      0.153
+     ]
+    ]
+   },
+   {
+    "n": 608,
+    "back": 607,
+    "frac": 0.013074851911685514,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "P4",
+  "name": "二段離心路徑：最弱一段的離心突觸比例最高",
+  "note": "同 P3，改依兩段中較低的「離心突觸 ÷ 送出方全身輸出」排；第二段只有 4 個突觸，且經過輸出很少的 T1",
+  "title": "P4　二段離心路徑：最弱一段的離心突觸比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "nodes": [
+   {
+    "id": 108544,
+    "type": "C3",
+    "side": "L",
+    "instance": "C3_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 183,
+    "top": [
+     [
+      "ME_L",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 152033,
+    "type": "T1",
+    "side": "L",
+    "instance": "T1_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 22,
+    "top": [
+     [
+      "LA_L",
+      0.533
+     ],
+     [
+      "ME_L",
+      0.467
+     ]
+    ]
+   },
+   {
+    "id": 24147,
+    "type": "L1",
+    "side": "L",
+    "instance": "L1_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 194,
+    "top": [
+     [
+      "LA_L",
+      0.522
+     ],
+     [
+      "ME_L",
+      0.478
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 39,
+    "back": 37,
+    "frac": 0.20218579234972678,
+    "back_top": [
+     [
+      "ME(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 6,
+    "back": 4,
+    "frac": 0.18181818181818182,
+    "back_top": [
+     [
+      "LA(L)",
+      1.0
+     ]
+    ]
+   }
+  ]
  }
 ]
