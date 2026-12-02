@@ -4053,5 +4053,303 @@
     "syn_more": 144
    }
   ]
+ },
+ {
+  "id": "T6",
+  "kind": "tree",
+  "name": "嗅覺 3 段：加總 % 最高的起點",
+  "note": "能維持 0.35% 的起點有 2 顆並列（都是 LC43），取起點自己第一段交棒比例最高的",
+  "title": "T6　嗅覺 3 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-02",
+  "pathways": [
+   "嗅覺"
+  ],
+  "L": 3,
+  "cap": 5,
+  "X": 0.0034722089767456055,
+  "nodes": [
+   {
+    "id": 55412,
+    "layer": 0,
+    "k_in": 4,
+    "type": "LC43",
+    "side": "R",
+    "color": "#d62728",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "out_all": 494,
+    "handoff_n": 6,
+    "handoff_f": 0.012145748987854251,
+    "top": [
+     [
+      "LO_R",
+      0.777
+     ],
+     [
+      "LH_R",
+      0.139
+     ],
+     [
+      "PLP_R",
+      0.072
+     ]
+    ]
+   },
+   {
+    "id": 41152,
+    "layer": 1,
+    "k_in": 3,
+    "type": "LC43",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "out_all": 576,
+    "handoff_n": 2,
+    "handoff_f": 0.003472222222222222,
+    "top": [
+     [
+      "LO_R",
+      0.801
+     ],
+     [
+      "LH_R",
+      0.094
+     ],
+     [
+      "PLP_R",
+      0.09
+     ]
+    ]
+   },
+   {
+    "id": 521011,
+    "layer": 2,
+    "k_in": 2,
+    "type": "PLP096",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 4679,
+    "handoff_n": 52,
+    "handoff_f": 0.011113485787561444,
+    "top": [
+     [
+      "PLP_R",
+      0.415
+     ],
+     [
+      "VES_R",
+      0.138
+     ],
+     [
+      "PVLP_R",
+      0.131
+     ]
+    ]
+   },
+   {
+    "id": 33047,
+    "layer": 3,
+    "k_in": 1,
+    "type": "mALB1",
+    "side": "R",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 7196,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LH_L",
+      0.185
+     ],
+     [
+      "VES_L",
+      0.162
+     ],
+     [
+      "VES_R",
+      0.149
+     ]
+    ]
+   },
+   {
+    "id": 521108,
+    "layer": 3,
+    "k_in": 1,
+    "type": "M_lv2PN9t49_b",
+    "side": "R",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2769,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.641
+     ],
+     [
+      "PLP_R",
+      0.142
+     ],
+     [
+      "WED_R",
+      0.107
+     ]
+    ]
+   },
+   {
+    "id": 11156,
+    "layer": 3,
+    "k_in": 1,
+    "type": "GNG102",
+    "side": "R",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 3480,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "GNG",
+      0.723
+     ],
+     [
+      "SAD",
+      0.231
+     ],
+     [
+      "VES_R",
+      0.04
+     ]
+    ]
+   },
+   {
+    "id": 11741,
+    "layer": 3,
+    "k_in": 1,
+    "type": "mALB1",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 7083,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LH_R",
+      0.173
+     ],
+     [
+      "VES_L",
+      0.138
+     ],
+     [
+      "VES_R",
+      0.136
+     ]
+    ]
+   },
+   {
+    "id": 12815,
+    "layer": 3,
+    "k_in": 1,
+    "type": "M_lv2PN9t49_a",
+    "side": "R",
+    "color": "#17becf",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 2462,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.639
+     ],
+     [
+      "WED_R",
+      0.13
+     ],
+     [
+      "PLP_R",
+      0.083
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 55412,
+    "a": 41152,
+    "k": 3,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 41152,
+    "a": 521011,
+    "k": 2,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 521011,
+    "a": 33047,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 521011,
+    "a": 521108,
+    "k": 1,
+    "n": 10,
+    "shown": 10
+   },
+   {
+    "b": 521011,
+    "a": 11156,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 521011,
+    "a": 11741,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 521011,
+    "a": 12815,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 5,
+    "syn_more": 13
+   }
+  ]
  }
 ]
