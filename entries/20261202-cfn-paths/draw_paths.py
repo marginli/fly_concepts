@@ -36,15 +36,17 @@ def stations(r):
     if b in ("GNG", "PRW"):
         return [("視覺", 4)]
     return [(m, last) for m, (d, last) in ST.items()]
-def pathways(seg_st):
-    """seg_st：每段一個集合 {(路徑, 站)}。回傳能讓各段的站在同一路徑一段比一段前面的路徑。"""
+def pathways(seg_st, last_sens=False):
+    """seg_st：每段一個集合 {(路徑, 站)}。回傳能讓各段的站在同一路徑一段比一段前面的路徑。
+    last_sens：最後一段的接收方是感覺神經元時（規則 B），這一段的站可以等於上一段。"""
     ok = []
     for m in ST:
         prev = [99]
-        for S in seg_st:
+        for j, S in enumerate(seg_st):
             ks = sorted({k for mm, k in S if mm == m})
-            # 這一段可選的站：比上一段可選的最大站小
-            ks = [k for k in ks if k < max(prev)]
+            # 這一段可選的站：比上一段可選的最大站小（規則 B：最後一段送給感覺神經元時可以相等）
+            eq = last_sens and j == len(seg_st) - 1
+            ks = [k for k in ks if (k <= max(prev) if eq else k < max(prev))]
             if not ks:
                 break
             prev = ks
@@ -176,7 +178,7 @@ def main():
                 if nb < len(rois):
                     syno.append(points_item(f"{i+1}→{i+2}：其他突觸 {len(rois)-nb} 個", xyz[~isb], color=nodes[i]["color"], size=2.5, opacity=0.35))
         fmt = lambda f: "—" if f is None else f"{f*100:.1f}%"
-        pw = pathways(seg_st)
+        pw = pathways(seg_st, last_sens=nodes[-1]["sensory"])
         auto[p["row"]] = ["、".join(pw) or "無（各段不在同一路徑逐段往前）"," → ".join(nd["type"] or "無型別" for nd in nodes),
                           "；".join(str(s["n"]) for s in segs), "；".join(str(s["back"]) for s in segs),
                           "；".join(fmt(s["frac"]) for s in segs),

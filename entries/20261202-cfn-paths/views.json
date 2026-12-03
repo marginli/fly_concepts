@@ -2,10 +2,10 @@
  {
   "id": "P1",
   "name": "單段離心路徑：離心突觸數最多",
-  "note": "兩顆都在離心神經元名單（2,956 顆）裡的單段中，離心突觸數最多",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 607 個",
   "title": "P1　單段離心路徑：離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 10046,
@@ -76,60 +76,56 @@
  {
   "id": "P2",
   "name": "單段離心路徑：離心突觸占送出方輸出比例最高",
-  "note": "同上，改依「離心突觸 ÷ 送出方全身輸出」排；接收方是 T1，T1 的輸出一般很少，判斷它在哪裡送出訊號的可靠性有限",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 50.00%，有 3 條並列，取各段合計最高的；最後一段送給感覺神經元",
   "title": "P2　單段離心路徑：離心突觸占送出方輸出比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 58386,
-    "type": "C3",
-    "side": "L",
-    "instance": "C3_L",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
-    "color": "#d62728",
-    "out_all": 310,
-    "top": [
-     [
-      "ME_L",
-      0.939
-     ],
-     [
-      "LA_L",
-      0.061
-     ]
-    ]
-   },
-   {
-    "id": 547819,
+    "id": 41394,
     "type": "T1",
     "side": "L",
     "instance": "T1_L",
     "superclass": "ol_intrinsic",
     "sensory": false,
-    "color": "#1f77b4",
+    "color": "#d62728",
     "out_all": 10,
     "top": [
      [
-      "ME_L",
-      0.663
+      "LA_L",
+      0.635
      ],
      [
+      "ME_L",
+      0.365
+     ]
+    ]
+   },
+   {
+    "id": 147931,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_L",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#1f77b4",
+    "out_all": 0,
+    "top": [
+     [
       "LA_L",
-      0.337
+      1.0
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 86,
-    "back": 86,
-    "frac": 0.27741935483870966,
+    "n": 5,
+    "back": 5,
+    "frac": 0.5,
     "back_top": [
      [
-      "ME(L)",
+      "LA(L)",
       1.0
      ]
     ]
@@ -142,10 +138,10 @@
  {
   "id": "P3",
   "name": "二段離心路徑：最弱一段的離心突觸數最多",
-  "note": "兩段都在同一條感覺路徑、第二段比第一段更前面一站以上，三顆都在離心神經元名單；依兩段中較少的那段排",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 255 個",
   "title": "P3　二段離心路徑：最弱一段的離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 10205,
@@ -258,21 +254,21 @@
  },
  {
   "id": "P4",
-  "name": "二段離心路徑：最弱一段的離心突觸比例最高",
-  "note": "同 P3，改依兩段中較低的「離心突觸 ÷ 送出方全身輸出」排；第二段只有 4 個突觸，且經過輸出很少的 T1",
-  "title": "P4　二段離心路徑：最弱一段的離心突觸比例最高",
+  "name": "二段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 24.58%；最後一段送給感覺神經元",
+  "title": "P4　二段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 108544,
+    "id": 60499,
     "type": "C3",
     "side": "L",
     "instance": "C3_L",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 183,
+    "out_all": 240,
     "top": [
      [
       "ME_L",
@@ -281,51 +277,47 @@
     ]
    },
    {
-    "id": 152033,
+    "id": 41394,
     "type": "T1",
     "side": "L",
     "instance": "T1_L",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#1f77b4",
-    "out_all": 22,
+    "out_all": 10,
     "top": [
      [
       "LA_L",
-      0.533
+      0.635
      ],
      [
       "ME_L",
-      0.467
+      0.365
      ]
     ]
    },
    {
-    "id": 24147,
-    "type": "L1",
-    "side": "L",
-    "instance": "L1_L",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
+    "id": 147931,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_L",
+    "superclass": "ol_sensory",
+    "sensory": true,
     "color": "#2ca02c",
-    "out_all": 194,
+    "out_all": 0,
     "top": [
      [
       "LA_L",
-      0.522
-     ],
-     [
-      "ME_L",
-      0.478
+      1.0
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 39,
-    "back": 37,
-    "frac": 0.20218579234972678,
+    "n": 59,
+    "back": 59,
+    "frac": 0.24583333333333332,
     "back_top": [
      [
       "ME(L)",
@@ -334,9 +326,9 @@
     ]
    },
    {
-    "n": 6,
-    "back": 4,
-    "frac": 0.18181818181818182,
+    "n": 5,
+    "back": 5,
+    "frac": 0.5,
     "back_top": [
      [
       "LA(L)",
@@ -352,302 +344,254 @@
  {
   "id": "P5",
   "name": "三段離心路徑：最弱一段的離心突觸數最多",
-  "note": "條件同 P3，三段；排名只算每段落在「符合站別順序那一站」的離心突觸（依序 145、87、26 個，在中央腦、LO 和 LOP、ME），所以和右邊自動欄的全部離心突觸數略有差距；最弱段 26 個的有 14 條並列，取三段合計最多的",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 55 個，有 3 條並列，取各段合計最多的；最後一段送給感覺神經元",
   "title": "P5　三段離心路徑：最弱一段的離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 10693,
-    "type": "LoVP101",
+    "id": 11477,
+    "type": "LHPV6q1",
     "side": "R",
-    "instance": "LoVP101_R",
-    "superclass": "visual_projection",
+    "instance": "LHPV6q1_R",
+    "superclass": "cb_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 9469,
+    "out_all": 15876,
     "top": [
-     [
-      "LO_R",
-      0.779
-     ],
-     [
-      "PLP_R",
-      0.073
-     ],
-     [
-      "PVLP_R",
-      0.034
-     ]
-    ]
-   },
-   {
-    "id": 11155,
-    "type": "OLVC5",
-    "side": "R",
-    "instance": "OLVC5(PS064)_R",
-    "superclass": "visual_centrifugal",
-    "sensory": false,
-    "color": "#1f77b4",
-    "out_all": 14274,
-    "top": [
-     [
-      "GNG",
-      0.23
-     ],
-     [
-      "LO_R",
-      0.163
-     ],
-     [
-      "ME_R",
-      0.124
-     ]
-    ]
-   },
-   {
-    "id": 10072,
-    "type": "OA-AL2i1",
-    "side": "R",
-    "instance": "OA-AL2i1_R",
-    "superclass": "visual_centrifugal",
-    "sensory": false,
-    "color": "#2ca02c",
-    "out_all": 28321,
-    "top": [
-     [
-      "ME_R",
-      0.449
-     ],
-     [
-      "LOP_R",
-      0.186
-     ],
-     [
-      "LO_R",
-      0.172
-     ]
-    ]
-   },
-   {
-    "id": 523062,
-    "type": "MeVP26",
-    "side": "R",
-    "instance": "MeVP26_R",
-    "superclass": "visual_projection",
-    "sensory": false,
-    "color": "#ff7f0e",
-    "out_all": 6753,
-    "top": [
-     [
-      "ME_R",
-      0.839
-     ],
-     [
-      "PLP_R",
-      0.071
-     ],
      [
       "WED_R",
-      0.04
+      0.226
+     ],
+     [
+      "PLP_R",
+      0.19
+     ],
+     [
+      "WED_L",
+      0.129
+     ]
+    ]
+   },
+   {
+    "id": 521698,
+    "type": "LAL156_a",
+    "side": "R",
+    "instance": "LAL156_a_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 4122,
+    "top": [
+     [
+      "WED_R",
+      0.421
+     ],
+     [
+      "LAL_R",
+      0.263
+     ],
+     [
+      "SAD",
+      0.108
+     ]
+    ]
+   },
+   {
+    "id": 513222,
+    "type": "SAD110",
+    "side": "L",
+    "instance": "SAD110_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 3661,
+    "top": [
+     [
+      "SAD",
+      0.979
+     ],
+     [
+      "GNG",
+      0.013
+     ],
+     [
+      "CAN_L",
+      0.007
+     ]
+    ]
+   },
+   {
+    "id": 532627,
+    "type": "JO-EV3",
+    "side": "",
+    "instance": "JO-EV3_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      0.965
+     ],
+     [
+      "GNG",
+      0.035
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 185,
-    "back": 174,
-    "frac": 0.018375752455380714,
+    "n": 174,
+    "back": 109,
+    "frac": 0.006865709246661628,
     "back_top": [
      [
-      "GNG",
-      0.379
-     ],
-     [
-      "PLP(R)",
-      0.213
-     ],
+      "WED(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 88,
+    "back": 88,
+    "frac": 0.021348859776807377,
+    "back_top": [
      [
       "SAD",
-      0.126
+      0.966
+     ],
+     [
+      "CAN(L)",
+      0.034
      ]
     ]
    },
    {
-    "n": 118,
-    "back": 115,
-    "frac": 0.008056606417262155,
+    "n": 55,
+    "back": 55,
+    "frac": 0.015023217700081944,
     "back_top": [
      [
-      "LO(R)",
-      0.565
-     ],
-     [
-      "ME(R)",
-      0.243
-     ],
-     [
-      "LOP(R)",
-      0.191
-     ]
-    ]
-   },
-   {
-    "n": 26,
-    "back": 26,
-    "frac": 0.0009180466791426856,
-    "back_top": [
-     [
-      "ME(R)",
+      "SAD",
       1.0
      ]
     ]
    }
   ],
   "pathways": [
-   "視覺"
+   "聽覺與機械感覺"
   ]
  },
  {
   "id": "P6",
-  "name": "三段離心路徑：最弱一段的離心突觸比例最高",
-  "note": "條件同 P4，三段；第一段只有 1 個突觸，Lat2 全身只有 22 個輸出，比例高是因為分母小",
-  "title": "P6　三段離心路徑：最弱一段的離心突觸比例最高",
+  "name": "三段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 14.81%；最後一段送給感覺神經元",
+  "title": "P6　三段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 19494,
-    "type": "Lat2",
+    "id": 61910,
+    "type": "C3",
     "side": "R",
-    "instance": "Lat2_R",
-    "superclass": "visual_centrifugal",
+    "instance": "C3_R",
+    "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 22,
+    "out_all": 330,
     "top": [
      [
-      "PLP_R",
-      0.491
-     ],
-     [
-      "LO_R",
-      0.28
-     ],
-     [
-      "AME_R",
-      0.224
+      "ME_R",
+      1.0
      ]
     ]
    },
    {
-    "id": 10730,
-    "type": "LoVC21",
-    "side": "L",
-    "instance": "LoVC21_L",
-    "superclass": "visual_centrifugal",
+    "id": 37784,
+    "type": "T1",
+    "side": "R",
+    "instance": "T1_R",
+    "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#1f77b4",
-    "out_all": 7250,
+    "out_all": 27,
     "top": [
      [
-      "LO_R",
-      0.32
+      "ME_R",
+      0.648
      ],
      [
-      "GNG",
-      0.23
-     ],
-     [
-      "SAD",
-      0.183
+      "LA_R",
+      0.352
      ]
     ]
    },
    {
-    "id": 24477,
-    "type": "MeLo11",
+    "id": 79135,
+    "type": "Lai",
     "side": "R",
-    "instance": "MeLo11_R",
+    "instance": "Lai_R",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#2ca02c",
-    "out_all": 1426,
+    "out_all": 53,
     "top": [
      [
-      "LO_R",
-      0.818
-     ],
-     [
-      "ME_R",
-      0.179
-     ],
-     [
-      "AME_R",
-      0.003
+      "LA_R",
+      1.0
      ]
     ]
    },
    {
-    "id": 15194,
-    "type": "TmY19a",
-    "side": "R",
-    "instance": "TmY19a_R",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
+    "id": 159400,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
     "color": "#ff7f0e",
-    "out_all": 4754,
+    "out_all": 0,
     "top": [
      [
-      "LO_R",
-      0.507
-     ],
-     [
-      "ME_R",
-      0.425
-     ],
-     [
-      "LOP_R",
-      0.068
+      "LA_R",
+      1.0
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 1,
-    "back": 1,
-    "frac": 0.045454545454545456,
+    "n": 70,
+    "back": 70,
+    "frac": 0.21212121212121213,
     "back_top": [
      [
-      "PLP(R)",
+      "ME(R)",
       1.0
      ]
     ]
    },
    {
-    "n": 190,
-    "back": 190,
-    "frac": 0.02620689655172414,
+    "n": 4,
+    "back": 4,
+    "frac": 0.14814814814814814,
     "back_top": [
      [
-      "LO(R)",
-      0.905
-     ],
-     [
-      "ME(R)",
-      0.095
+      "LA(R)",
+      1.0
      ]
     ]
    },
    {
-    "n": 112,
-    "back": 45,
-    "frac": 0.03155680224403927,
+    "n": 8,
+    "back": 8,
+    "frac": 0.1509433962264151,
     "back_top": [
      [
-      "ME(R)",
+      "LA(R)",
       1.0
      ]
     ]
@@ -659,117 +603,85 @@
  },
  {
   "id": "P7",
-  "name": "二段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
-  "note": "同 P4，但每段（符合站別順序那一站）至少 5 個離心突觸；最弱段 6.8% 的有 2 條並列（最弱段都是 OLVC3 → Am1），取兩段比例合計最高的",
-  "title": "P7　二段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
+  "name": "二段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸占送出方輸出比例最高",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；每段至少 5 個離心突觸；最弱段 24.58%；最後一段送給感覺神經元",
+  "title": "P7　二段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸占送出方輸出比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 149525,
-    "type": "PS193b",
-    "side": "R",
-    "instance": "PS193b_R",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "color": "#d62728",
-    "out_all": 716,
-    "top": [
-     [
-      "IPS_R",
-      0.393
-     ],
-     [
-      "PLP_R",
-      0.344
-     ],
-     [
-      "SPS_R",
-      0.157
-     ]
-    ]
-   },
-   {
-    "id": 10836,
-    "type": "OLVC3",
+    "id": 60499,
+    "type": "C3",
     "side": "L",
-    "instance": "OLVC3_L",
-    "superclass": "visual_centrifugal",
-    "sensory": false,
-    "color": "#1f77b4",
-    "out_all": 6925,
-    "top": [
-     [
-      "LOP_R",
-      0.304
-     ],
-     [
-      "IPS_R",
-      0.258
-     ],
-     [
-      "LO_R",
-      0.133
-     ]
-    ]
-   },
-   {
-    "id": 10093,
-    "type": "Am1",
-    "side": "R",
-    "instance": "Am1_R",
+    "instance": "C3_L",
     "superclass": "ol_intrinsic",
     "sensory": false,
-    "color": "#2ca02c",
-    "out_all": 49864,
+    "color": "#d62728",
+    "out_all": 240,
     "top": [
      [
-      "LOP_R",
-      0.62
+      "ME_L",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 41394,
+    "type": "T1",
+    "side": "L",
+    "instance": "T1_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 10,
+    "top": [
+     [
+      "LA_L",
+      0.635
      ],
      [
-      "ME_R",
-      0.2
-     ],
+      "ME_L",
+      0.365
+     ]
+    ]
+   },
+   {
+    "id": 147931,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_L",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
      [
-      "LO_R",
-      0.18
+      "LA_L",
+      1.0
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 81,
-    "back": 77,
-    "frac": 0.10754189944134078,
+    "n": 59,
+    "back": 59,
+    "frac": 0.24583333333333332,
     "back_top": [
      [
-      "IPS(R)",
-      0.961
-     ],
-     [
-      "GNG",
-      0.039
+      "ME(L)",
+      1.0
      ]
     ]
    },
    {
-    "n": 578,
-    "back": 507,
-    "frac": 0.07321299638989169,
+    "n": 5,
+    "back": 5,
+    "frac": 0.5,
     "back_top": [
      [
-      "LOP(R)",
-      0.842
-     ],
-     [
-      "LO(R)",
-      0.091
-     ],
-     [
-      "ME(R)",
-      0.067
+      "LA(L)",
+      1.0
      ]
     ]
    }
@@ -780,143 +692,123 @@
  },
  {
   "id": "P8",
-  "name": "三段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
-  "note": "同 P6，但每段（符合站別順序那一站）至少 5 個離心突觸；最弱段 0.98% 的有 52 條並列（最弱段都是 LT35 → MeLo14），取三段比例合計最高的",
-  "title": "P8　三段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸比例最高",
+  "name": "三段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸占送出方輸出比例最高",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；每段至少 5 個離心突觸；最弱段 2.45%；最後一段送給感覺神經元",
+  "title": "P8　三段離心路徑：每段至少 5 個突觸時，最弱一段的離心突觸占送出方輸出比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 115930,
-    "type": "PS150",
+    "id": 66727,
+    "type": "TmY17",
     "side": "L",
-    "instance": "PS150_L",
-    "superclass": "cb_intrinsic",
+    "instance": "TmY17_L",
+    "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 390,
+    "out_all": 531,
     "top": [
      [
-      "PLP_L",
-      0.501
+      "LO_L",
+      0.476
      ],
      [
-      "SPS_L",
-      0.349
+      "ME_L",
+      0.384
      ],
      [
-      "ICL_L",
-      0.064
+      "LOP_L",
+      0.141
      ]
     ]
    },
    {
-    "id": 10787,
-    "type": "LT35",
+    "id": 35725,
+    "type": "Lawf2",
     "side": "L",
-    "instance": "LT35_L",
-    "superclass": "visual_centrifugal",
+    "instance": "Lawf2_L",
+    "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#1f77b4",
-    "out_all": 9501,
+    "out_all": 108,
     "top": [
      [
-      "LO_R",
-      0.479
+      "ME_L",
+      0.918
      ],
      [
-      "PLP_R",
-      0.168
-     ],
-     [
-      "SPS_R",
-      0.104
+      "LA_L",
+      0.082
      ]
     ]
    },
    {
-    "id": 29723,
-    "type": "MeLo14",
-    "side": "R",
-    "instance": "MeLo14_R",
+    "id": 45986,
+    "type": "T1",
+    "side": "L",
+    "instance": "T1_L",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#2ca02c",
-    "out_all": 1555,
+    "out_all": 24,
     "top": [
      [
-      "LO_R",
-      0.622
+      "LA_L",
+      0.555
      ],
      [
-      "ME_R",
-      0.369
-     ],
-     [
-      "AME_R",
-      0.009
+      "ME_L",
+      0.445
      ]
     ]
    },
    {
-    "id": 44060,
-    "type": "Y14",
-    "side": "R",
-    "instance": "Y14_R",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
+    "id": 546097,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_L",
+    "superclass": "ol_sensory",
+    "sensory": true,
     "color": "#ff7f0e",
-    "out_all": 514,
+    "out_all": 0,
     "top": [
      [
-      "LO_R",
-      0.561
-     ],
-     [
-      "ME_R",
-      0.287
-     ],
-     [
-      "LOP_R",
-      0.153
+      "LA_L",
+      1.0
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 23,
-    "back": 23,
-    "frac": 0.05897435897435897,
+    "n": 13,
+    "back": 13,
+    "frac": 0.02448210922787194,
     "back_top": [
      [
-      "SPS(L)",
-      0.913
-     ],
-     [
-      "IB",
-      0.087
-     ]
-    ]
-   },
-   {
-    "n": 93,
-    "back": 93,
-    "frac": 0.009788443321755604,
-    "back_top": [
-     [
-      "LO(R)",
+      "ME(L)",
       1.0
      ]
     ]
    },
    {
-    "n": 27,
-    "back": 19,
-    "frac": 0.012218649517684888,
+    "n": 8,
+    "back": 8,
+    "frac": 0.07407407407407407,
     "back_top": [
      [
-      "ME(R)",
+      "LA(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.4583333333333333,
+    "back_top": [
+     [
+      "LA(L)",
       1.0
      ]
     ]
@@ -929,10 +821,344 @@
  {
   "id": "P9",
   "name": "四段離心路徑：最弱一段的離心突觸數最多",
-  "note": "條件同 P5，四段（只有視覺路徑有四站）；最弱段 8 個的有 24 條並列（最弱段都是 Lawf2 → T1），取四段合計最多的",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 14 個，有 185 條並列，取各段合計最多的；最後一段送給感覺神經元",
   "title": "P9　四段離心路徑：最弱一段的離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "nodes": [
+   {
+    "id": 10205,
+    "type": "GNG003",
+    "side": "",
+    "instance": "GNG003_M",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 9608,
+    "top": [
+     [
+      "GNG",
+      0.556
+     ],
+     [
+      "IPS_R",
+      0.153
+     ],
+     [
+      "IPS_L",
+      0.134
+     ]
+    ]
+   },
+   {
+    "id": 10046,
+    "type": "MeVC11",
+    "side": "L",
+    "instance": "MeVC11_L",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 46425,
+    "top": [
+     [
+      "ME_R",
+      0.601
+     ],
+     [
+      "GNG",
+      0.081
+     ],
+     [
+      "IPS_R",
+      0.078
+     ]
+    ]
+   },
+   {
+    "id": 605725659,
+    "type": "Lawf2",
+    "side": "R",
+    "instance": "Lawf2_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 203,
+    "top": [
+     [
+      "ME_R",
+      0.937
+     ],
+     [
+      "LA_R",
+      0.063
+     ]
+    ]
+   },
+   {
+    "id": 197177,
+    "type": "Lai",
+    "side": "R",
+    "instance": "Lai_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 153,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 146782,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#9467bd",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 277,
+    "back": 255,
+    "frac": 0.026540383014154872,
+    "back_top": [
+     [
+      "GNG",
+      0.235
+     ],
+     [
+      "IPS(R)",
+      0.18
+     ],
+     [
+      "SPS(R)",
+      0.153
+     ]
+    ]
+   },
+   {
+    "n": 30,
+    "back": 30,
+    "frac": 0.0006462035541195477,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 25,
+    "back": 25,
+    "frac": 0.12315270935960591,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 14,
+    "back": 14,
+    "frac": 0.0915032679738562,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P10",
+  "name": "四段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 1.52%，有 2 條並列，取各段合計最高的；最後一段送給感覺神經元",
+  "title": "P10　四段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
+  "nodes": [
+   {
+    "id": 26721,
+    "type": "Y12",
+    "side": "R",
+    "instance": "Y12_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1204,
+    "top": [
+     [
+      "LOP_R",
+      0.715
+     ],
+     [
+      "LO_R",
+      0.17
+     ],
+     [
+      "ME_R",
+      0.115
+     ]
+    ]
+   },
+   {
+    "id": 25068,
+    "type": "TmY14",
+    "side": "R",
+    "instance": "TmY14_R",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 198,
+    "top": [
+     [
+      "LOP_R",
+      0.54
+     ],
+     [
+      "ME_R",
+      0.338
+     ],
+     [
+      "LO_R",
+      0.122
+     ]
+    ]
+   },
+   {
+    "id": 23031,
+    "type": "Lawf2",
+    "side": "R",
+    "instance": "Lawf2_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 40,
+    "top": [
+     [
+      "ME_R",
+      0.959
+     ],
+     [
+      "LA_R",
+      0.041
+     ]
+    ]
+   },
+   {
+    "id": 21784,
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 267,
+    "top": [
+     [
+      "ME_R",
+      0.852
+     ],
+     [
+      "LA_R",
+      0.148
+     ]
+    ]
+   },
+   {
+    "id": 307655,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#9467bd",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 23,
+    "back": 23,
+    "frac": 0.01910299003322259,
+    "back_top": [
+     [
+      "LOP(R)",
+      0.913
+     ],
+     [
+      "ME(R)",
+      0.087
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.015151515151515152,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 1,
+    "back": 1,
+    "frac": 0.025,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 5,
+    "back": 5,
+    "frac": 0.018726591760299626,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P17",
+  "name": "五段離心路徑：最弱一段的離心突觸數最多",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 8 個，有 24 條並列，取各段合計最多的；最後一段送給感覺神經元",
+  "title": "P17　五段離心路徑：最弱一段的離心突觸數最多",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 12826,
@@ -1045,6 +1271,22 @@
       0.445
      ]
     ]
+   },
+   {
+    "id": 546097,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_L",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#8c564b",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_L",
+      1.0
+     ]
+    ]
    }
   ],
   "segs": [
@@ -1099,6 +1341,17 @@
       1.0
      ]
     ]
+   },
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.4583333333333333,
+    "back_top": [
+     [
+      "LA(L)",
+      1.0
+     ]
+    ]
    }
   ],
   "pathways": [
@@ -1106,12 +1359,12 @@
   ]
  },
  {
-  "id": "P10",
-  "name": "四段離心路徑：最弱一段的離心突觸比例最高",
-  "note": "條件同 P6，四段；最弱段 0.51% 的有 62 條並列（最弱段都是 MeLo14 → Lawf1），取四段比例合計最高的；每段都至少 5 個突觸，所以加上「每段至少 5 個」的條件結果相同",
-  "title": "P10　四段離心路徑：最弱一段的離心突觸比例最高",
+  "id": "P18",
+  "name": "五段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段只算落在符合站別順序那一站的離心突觸；最弱段 0.51%，有 124 條並列，取各段合計最高的；最後一段送給感覺神經元",
+  "title": "P18　五段離心路徑：最弱一段的離心突觸占送出方輸出比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 115930,
@@ -1224,6 +1477,22 @@
       0.112
      ]
     ]
+   },
+   {
+    "id": 147722,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#8c564b",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
    }
   ],
   "segs": [
@@ -1274,6 +1543,17 @@
       1.0
      ]
     ]
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.011494252873563218,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ]
    }
   ],
   "pathways": [
@@ -1283,10 +1563,10 @@
  {
   "id": "P11",
   "name": "一站一站往外：最弱一段的離心突觸數最多",
-  "note": "視覺三段，四顆的輸出各有 70% 以上集中在一站，依序是中央腦、LO/LOP、ME、LA；每段在送出方所在的站；最弱段 6 個的有 41 條並列，取三段合計最多的",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；視覺四段；路徑上每顆非感覺神經元的有名稱輸出各有 70% 以上集中在一站（主站），主站一顆比一顆小，感覺神經元算第 0 站；每段只算送出方主站的離心突觸；最弱段 3 個，有 56 條並列，取各段合計最多的",
   "title": "P11　一站一站往外：最弱一段的離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 12660,
@@ -1361,22 +1641,38 @@
     ]
    },
    {
-    "id": 40045,
+    "id": 30850,
     "type": "Lawf2",
     "side": "R",
     "instance": "Lawf2_R",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#ff7f0e",
-    "out_all": 163,
+    "out_all": 82,
     "top": [
      [
       "ME_R",
-      0.954
+      0.947
      ],
      [
       "LA_R",
-      0.046
+      0.053
+     ]
+    ]
+   },
+   {
+    "id": 79144,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#9467bd",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
      ]
     ]
    }
@@ -1413,12 +1709,23 @@
     ]
    },
    {
-    "n": 6,
-    "back": 6,
-    "frac": 0.0020304568527918783,
+    "n": 3,
+    "back": 3,
+    "frac": 0.0010152284263959391,
     "back_top": [
      [
       "ME(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.036585365853658534,
+    "back_top": [
+     [
+      "LA(R)",
       1.0
      ]
     ]
@@ -1431,127 +1738,143 @@
  {
   "id": "P12",
   "name": "一站一站往外：最弱一段的離心突觸比例最高",
-  "note": "條件同 P11，改依比例排；最弱段 0.31% 的有 3 條並列，取三段比例合計最高的；第二、三段只有 4、3 個突觸",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；視覺四段；路徑上每顆非感覺神經元的有名稱輸出各有 70% 以上集中在一站（主站），主站一顆比一顆小，感覺神經元算第 0 站；每段只算送出方主站的離心突觸；最弱段 0.10%，有 62 條並列，取各段合計最高的",
   "title": "P12　一站一站往外：最弱一段的離心突觸比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 523037,
-    "type": "PS359",
+    "id": 115930,
+    "type": "PS150",
     "side": "L",
-    "instance": "PS359_L",
+    "instance": "PS150_L",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 7472,
+    "out_all": 390,
     "top": [
      [
-      "GNG",
-      0.156
+      "PLP_L",
+      0.501
      ],
      [
       "SPS_L",
-      0.127
+      0.349
      ],
      [
-      "SAD",
-      0.121
+      "ICL_L",
+      0.064
      ]
     ]
    },
    {
-    "id": 38284,
-    "type": "LPT111",
-    "side": "R",
-    "instance": "LPT111_R",
+    "id": 10787,
+    "type": "LT35",
+    "side": "L",
+    "instance": "LT35_L",
     "superclass": "visual_centrifugal",
     "sensory": false,
     "color": "#1f77b4",
-    "out_all": 1115,
+    "out_all": 9501,
     "top": [
      [
-      "LOP_R",
-      0.558
-     ],
-     [
-      "WED_R",
-      0.211
+      "LO_R",
+      0.479
      ],
      [
       "PLP_R",
-      0.118
+      0.168
+     ],
+     [
+      "SPS_R",
+      0.104
      ]
     ]
    },
    {
-    "id": 25068,
-    "type": "TmY14",
+    "id": 23360,
+    "type": "MeLo14",
     "side": "R",
-    "instance": "TmY14_R",
-    "superclass": "visual_projection",
+    "instance": "MeLo14_R",
+    "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#2ca02c",
-    "out_all": 198,
+    "out_all": 2955,
     "top": [
      [
-      "LOP_R",
-      0.54
+      "LO_R",
+      0.682
      ],
      [
       "ME_R",
-      0.338
+      0.31
      ],
      [
-      "LO_R",
-      0.122
+      "AME_R",
+      0.008
      ]
     ]
    },
    {
-    "id": 23031,
+    "id": 30850,
     "type": "Lawf2",
     "side": "R",
     "instance": "Lawf2_R",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "color": "#ff7f0e",
-    "out_all": 40,
+    "out_all": 82,
     "top": [
      [
       "ME_R",
-      0.959
+      0.947
      ],
      [
       "LA_R",
-      0.041
+      0.053
+     ]
+    ]
+   },
+   {
+    "id": 79144,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#9467bd",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 29,
+    "n": 23,
     "back": 23,
-    "frac": 0.003078158458244111,
+    "frac": 0.05897435897435897,
     "back_top": [
      [
-      "PLP(R)",
-      0.696
+      "SPS(L)",
+      0.913
      ],
      [
-      "GNG",
-      0.304
+      "IB",
+      0.087
      ]
     ]
    },
    {
-    "n": 4,
-    "back": 4,
-    "frac": 0.003587443946188341,
+    "n": 125,
+    "back": 125,
+    "frac": 0.013156509841069362,
     "back_top": [
      [
-      "LOP(R)",
+      "LO(R)",
       1.0
      ]
     ]
@@ -1559,10 +1882,21 @@
    {
     "n": 3,
     "back": 3,
-    "frac": 0.015151515151515152,
+    "frac": 0.0010152284263959391,
     "back_top": [
      [
       "ME(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.036585365853658534,
+    "back_top": [
+     [
+      "LA(R)",
       1.0
      ]
     ]
@@ -1575,111 +1909,107 @@
  {
   "id": "P13",
   "name": "嗅覺一站一站往外：最弱一段的離心突觸數最多",
-  "note": "嗅覺二段，三顆的輸出各有 70% 以上集中在一站，依序是其他腦區、蕈狀體萼/側角、嗅葉；符合的只有 26 條，最弱段都只有 1 個突觸（26 條並列），取兩段合計最多的",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；嗅覺二段；路徑上每顆非感覺神經元的有名稱輸出各有 70% 以上集中在一站（主站），主站一顆比一顆小，感覺神經元算第 0 站；每段只算送出方主站的離心突觸；三段的找不到；最弱段 12 個，有 42 條並列，取各段合計最多的",
   "title": "P13　嗅覺一站一站往外：最弱一段的離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 13147,
-    "type": "SLP057",
+    "id": 11972,
+    "type": "PLP178",
     "side": "L",
-    "instance": "SLP057_L",
+    "instance": "PLP178_L",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 4232,
-    "top": [
-     [
-      "SLP_L",
-      0.625
-     ],
-     [
-      "LH_L",
-      0.128
-     ],
-     [
-      "SCL_L",
-      0.104
-     ]
-    ]
-   },
-   {
-    "id": 11190,
-    "type": "LHCENT4",
-    "side": "L",
-    "instance": "LHCENT4_L",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "color": "#1f77b4",
-    "out_all": 5449,
-    "top": [
-     [
-      "LH_L",
-      0.29
-     ],
-     [
-      "SMP_L",
-      0.156
-     ],
-     [
-      "SLP_L",
-      0.14
-     ]
-    ]
-   },
-   {
-    "id": 515801,
-    "type": "ALIN3",
-    "side": "L",
-    "instance": "ALIN3_L",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "color": "#2ca02c",
-    "out_all": 1419,
+    "out_all": 2714,
     "top": [
      [
       "PLP_L",
-      0.276
+      0.219
      ],
      [
       "WED_L",
-      0.169
+      0.194
+     ],
+     [
+      "IPS_L",
+      0.187
+     ]
+    ]
+   },
+   {
+    "id": 529602,
+    "type": "ALIN5",
+    "side": "L",
+    "instance": "ALIN5_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 9569,
+    "top": [
+     [
+      "AL_R",
+      0.5
+     ],
+     [
+      "SAD",
+      0.412
+     ],
+     [
+      "WED_L",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": 155531,
+    "type": "ORN_VA1v",
+    "side": "",
+    "instance": "ORN_VA1v_R",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "AL_R",
+      0.656
      ],
      [
       "AL_L",
-      0.165
+      0.344
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 260,
-    "back": 260,
-    "frac": 0.06143667296786389,
+    "n": 12,
+    "back": 12,
+    "frac": 0.004421518054532056,
     "back_top": [
      [
-      "SLP(L)",
-      0.538
+      "SPS(L)",
+      0.417
      ],
      [
-      "LH(L)",
-      0.254
+      "CAN(L)",
+      0.333
      ],
      [
-      "SCL(L)",
-      0.123
+      "VES(L)",
+      0.25
      ]
     ]
    },
    {
-    "n": 1,
-    "back": 1,
-    "frac": 0.00018351991191044228,
+    "n": 23,
+    "back": 23,
+    "frac": 0.002403594942000209,
     "back_top": [
      [
-      "LH(L)",
+      "AL(R)",
       1.0
      ]
     ]
@@ -1692,107 +2022,107 @@
  {
   "id": "P14",
   "name": "嗅覺一站一站往外：最弱一段的離心突觸比例最高",
-  "note": "條件同 P13，改依比例排；最弱段 0.05% 的有 6 條並列，取兩段比例合計最高的；兩段只有 2、1 個突觸",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；嗅覺二段；路徑上每顆非感覺神經元的有名稱輸出各有 70% 以上集中在一站（主站），主站一顆比一顆小，感覺神經元算第 0 站；每段只算送出方主站的離心突觸；三段的找不到；最弱段 0.24%，有 2 條並列，取各段合計最高的",
   "title": "P14　嗅覺一站一站往外：最弱一段的離心突觸比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
-    "id": 31083,
-    "type": "MBON15-like",
+    "id": 11972,
+    "type": "PLP178",
     "side": "L",
-    "instance": "MBON15-like(a'1a'2)_L",
+    "instance": "PLP178_L",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "color": "#d62728",
-    "out_all": 793,
-    "top": [
-     [
-      "MB_apL_L",
-      0.191
-     ],
-     [
-      "SIP_L",
-      0.135
-     ],
-     [
-      "SMP_L",
-      0.135
-     ]
-    ]
-   },
-   {
-    "id": 12454,
-    "type": "LHCENT5",
-    "side": "L",
-    "instance": "LHCENT5_L",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "color": "#1f77b4",
-    "out_all": 2172,
-    "top": [
-     [
-      "CRE_L",
-      0.308
-     ],
-     [
-      "SMP_L",
-      0.237
-     ],
-     [
-      "LH_L",
-      0.158
-     ]
-    ]
-   },
-   {
-    "id": 21736,
-    "type": "ALIN3",
-    "side": "L",
-    "instance": "ALIN3_L",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "color": "#2ca02c",
-    "out_all": 1486,
+    "out_all": 2714,
     "top": [
      [
       "PLP_L",
-      0.216
+      0.219
      ],
      [
       "WED_L",
-      0.18
+      0.194
+     ],
+     [
+      "IPS_L",
+      0.187
+     ]
+    ]
+   },
+   {
+    "id": 529602,
+    "type": "ALIN5",
+    "side": "L",
+    "instance": "ALIN5_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 9569,
+    "top": [
+     [
+      "AL_R",
+      0.5
+     ],
+     [
+      "SAD",
+      0.412
+     ],
+     [
+      "WED_L",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": 155531,
+    "type": "ORN_VA1v",
+    "side": "",
+    "instance": "ORN_VA1v_R",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "AL_R",
+      0.656
      ],
      [
       "AL_L",
-      0.15
+      0.344
      ]
     ]
    }
   ],
   "segs": [
    {
-    "n": 2,
-    "back": 2,
-    "frac": 0.0025220680958385876,
+    "n": 12,
+    "back": 12,
+    "frac": 0.004421518054532056,
     "back_top": [
      [
-      "SMP(L)",
-      0.5
+      "SPS(L)",
+      0.417
      ],
      [
-      "CRE(L)",
-      0.5
+      "CAN(L)",
+      0.333
+     ],
+     [
+      "VES(L)",
+      0.25
      ]
     ]
    },
    {
-    "n": 1,
-    "back": 1,
-    "frac": 0.00046040515653775324,
+    "n": 23,
+    "back": 23,
+    "frac": 0.002403594942000209,
     "back_top": [
      [
-      "LH(L)",
+      "AL(R)",
       1.0
      ]
     ]
@@ -1805,10 +2135,10 @@
  {
   "id": "P15",
   "name": "聽覺與機械感覺一站一站往外：最弱一段的離心突觸數最多",
-  "note": "聽覺與機械感覺二段，三顆的輸出各有 70% 以上集中在一站，依序是其他腦區、WED、SAD；符合的有 178 條；最弱段 11 個的有 2 條並列，取兩段合計最多的",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；聽覺與機械感覺三段；路徑上每顆非感覺神經元的有名稱輸出各有 70% 以上集中在一站（主站），主站一顆比一顆小，感覺神經元算第 0 站；每段只算送出方主站的離心突觸；最弱段 11 個，有 6 條並列，取各段合計最多的",
   "title": "P15　聽覺與機械感覺一站一站往外：最弱一段的離心突觸數最多",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 514324,
@@ -1881,6 +2211,22 @@
       0.042
      ]
     ]
+   },
+   {
+    "id": 171008,
+    "type": "JO-CA1",
+    "side": "",
+    "instance": "JO-CA1_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
    }
   ],
   "segs": [
@@ -1905,6 +2251,17 @@
       1.0
      ]
     ]
+   },
+   {
+    "n": 17,
+    "back": 17,
+    "frac": 0.01843817787418655,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
    }
   ],
   "pathways": [
@@ -1914,10 +2271,10 @@
  {
   "id": "P16",
   "name": "聽覺與機械感覺一站一站往外：最弱一段的離心突觸比例最高",
-  "note": "條件同 P15，改依比例排；兩段各 4 個突觸",
+  "note": "規則 B：最後一段可以送給感覺神經元（站號可與上一段相同）；聽覺與機械感覺三段；路徑上每顆非感覺神經元的有名稱輸出各有 70% 以上集中在一站（主站），主站一顆比一顆小，感覺神經元算第 0 站；每段只算送出方主站的離心突觸；最弱段 0.80%，有 4 條並列，取各段合計最高的",
   "title": "P16　聽覺與機械感覺一站一站往外：最弱一段的離心突觸比例最高",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "nodes": [
    {
     "id": 519077,
@@ -1986,6 +2343,22 @@
       0.194
      ]
     ]
+   },
+   {
+    "id": 536217,
+    "type": "JO-EV2",
+    "side": "",
+    "instance": "JO-EV2_R",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
    }
   ],
   "segs": [
@@ -2010,6 +2383,17 @@
       1.0
      ]
     ]
+   },
+   {
+    "n": 34,
+    "back": 30,
+    "frac": 0.013986013986013986,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
    }
   ],
   "pathways": [
@@ -2020,16 +2404,202 @@
   "id": "T1",
   "kind": "tree",
   "name": "視覺 3 段：加總 % 最高的起點",
-  "note": "能維持 3.87% 的起點有 24 顆並列（不含 Lat2），取起點自己第一段交棒比例最高的",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；只有這一顆能維持 14.81%；第 1 層的 T1 全身只有 27 個輸出，比例高是因為分母小，可靠性有限",
   "title": "T1　視覺 3 段：加總 % 最高的起點",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pathways": [
    "視覺"
   ],
   "L": 3,
   "cap": 5,
-  "X": 0.03873586654663086,
+  "X": 0.1481480598449707,
+  "nodes": [
+   {
+    "id": 61910,
+    "layer": 0,
+    "k_in": 5,
+    "type": "C3",
+    "side": "R",
+    "color": "#d62728",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 330,
+    "handoff_n": 70,
+    "handoff_f": 0.21212121212121213,
+    "top": [
+     [
+      "ME_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 37784,
+    "layer": 1,
+    "k_in": 2,
+    "type": "T1",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 27,
+    "handoff_n": 4,
+    "handoff_f": 0.14814814814814814,
+    "top": [
+     [
+      "ME_R",
+      0.648
+     ],
+     [
+      "LA_R",
+      0.352
+     ]
+    ]
+   },
+   {
+    "id": 79135,
+    "layer": 2,
+    "k_in": 1,
+    "type": "Lai",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 53,
+    "handoff_n": 19,
+    "handoff_f": 0.3584905660377358,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 159400,
+    "layer": 3,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#ff7f0e",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 74538,
+    "layer": 3,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#9467bd",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 163502,
+    "layer": 3,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#8c564b",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 61910,
+    "a": 37784,
+    "k": 2,
+    "n": 70,
+    "shown": 70
+   },
+   {
+    "b": 37784,
+    "a": 79135,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 79135,
+    "a": 159400,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
+    "b": 79135,
+    "a": 74538,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 79135,
+    "a": 163502,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 0,
+    "syn_more": 0
+   }
+  ]
+ },
+ {
+  "id": "T2",
+  "kind": "tree",
+  "name": "視覺 4 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；能維持 3.50% 的起點有 24 顆並列（不含 Lat2），取起點自己第一段交棒比例最高的",
+  "title": "T2　視覺 4 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
+  "pathways": [
+   "視覺"
+  ],
+  "L": 4,
+  "cap": 5,
+  "X": 0.035027503967285156,
   "nodes": [
    {
     "id": 65480,
@@ -2068,8 +2638,8 @@
     "superclass": "visual_centrifugal",
     "sensory": false,
     "out_all": 24809,
-    "handoff_n": 961,
-    "handoff_f": 0.03873594260147527,
+    "handoff_n": 869,
+    "handoff_f": 0.03502761094763997,
     "top": [
      [
       "ME_R",
@@ -2118,8 +2688,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 122,
-    "handoff_n": 15,
-    "handoff_f": 0.12295081967213115,
+    "handoff_n": 14,
+    "handoff_f": 0.11475409836065574,
     "top": [
      [
       "ME_R",
@@ -2155,40 +2725,17 @@
     ]
    },
    {
-    "id": 25038,
-    "layer": 2,
-    "k_in": 2,
-    "type": "Lawf2",
-    "side": "R",
-    "color": "#8c564b",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
-    "out_all": 218,
-    "handoff_n": 10,
-    "handoff_f": 0.045871559633027525,
-    "top": [
-     [
-      "ME_R",
-      0.936
-     ],
-     [
-      "LA_R",
-      0.064
-     ]
-    ]
-   },
-   {
     "id": 27111,
     "layer": 2,
     "k_in": 2,
     "type": "Lawf2",
     "side": "L",
-    "color": "#e377c2",
+    "color": "#8c564b",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 125,
-    "handoff_n": 22,
-    "handoff_f": 0.176,
+    "handoff_n": 8,
+    "handoff_f": 0.064,
     "top": [
      [
       "ME_L",
@@ -2197,6 +2744,29 @@
      [
       "LA_L",
       0.122
+     ]
+    ]
+   },
+   {
+    "id": 25038,
+    "layer": 2,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#e377c2",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 218,
+    "handoff_n": 9,
+    "handoff_f": 0.04128440366972477,
+    "top": [
+     [
+      "ME_R",
+      0.936
+     ],
+     [
+      "LA_R",
+      0.064
      ]
     ]
    },
@@ -2210,8 +2780,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 105,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 22,
+    "handoff_f": 0.20952380952380953,
     "top": [
      [
       "LA_R",
@@ -2229,8 +2799,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 354,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 101,
+    "handoff_f": 0.2853107344632768,
     "top": [
      [
       "LA_R",
@@ -2248,8 +2818,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 326,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 30,
+    "handoff_f": 0.09202453987730061,
     "top": [
      [
       "ME_R",
@@ -2271,6 +2841,48 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 170,
+    "handoff_n": 41,
+    "handoff_f": 0.2411764705882353,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 39440,
+    "layer": 3,
+    "k_in": 1,
+    "type": "T1",
+    "side": "R",
+    "color": "#637939",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 9,
+    "handoff_n": 2,
+    "handoff_f": 0.2222222222222222,
+    "top": [
+     [
+      "LA_R",
+      0.669
+     ],
+     [
+      "ME_R",
+      0.331
+     ]
+    ]
+   },
+   {
+    "id": 183466,
+    "layer": 4,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#7b4173",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
     "handoff_n": null,
     "handoff_f": null,
     "top": [
@@ -2281,25 +2893,78 @@
     ]
    },
    {
-    "id": 64281,
-    "layer": 3,
+    "id": 230004,
+    "layer": 4,
     "k_in": 1,
-    "type": "C3",
-    "side": "L",
-    "color": "#637939",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
-    "out_all": 310,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#3182bd",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
     "handoff_n": null,
     "handoff_f": null,
     "top": [
      [
-      "ME_L",
-      0.829
-     ],
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 184798,
+    "layer": 4,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#e6550d",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
      [
-      "LA_L",
-      0.171
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 125377,
+    "layer": 4,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#31a354",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 122980,
+    "layer": 4,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#d62728",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
      ]
     ]
    }
@@ -2335,14 +3000,14 @@
    },
    {
     "b": 10222,
-    "a": 25038,
+    "a": 27111,
     "k": 2,
     "n": 28,
     "shown": 28
    },
    {
     "b": 10222,
-    "a": 27111,
+    "a": 25038,
     "k": 2,
     "n": 28,
     "shown": 28
@@ -2390,11 +3055,53 @@
     "shown": 6
    },
    {
-    "b": 27111,
-    "a": 64281,
+    "b": 32477,
+    "a": 39440,
     "k": 1,
-    "n": 6,
-    "shown": 6
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 97450,
+    "a": 183466,
+    "k": 1,
+    "n": 13,
+    "shown": 13
+   },
+   {
+    "b": 195933,
+    "a": 230004,
+    "k": 1,
+    "n": 12,
+    "shown": 12
+   },
+   {
+    "b": 195933,
+    "a": 184798,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 60801,
+    "a": 125377,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 35852,
+    "a": 125377,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 195933,
+    "a": 122980,
+    "k": 1,
+    "n": 10,
+    "shown": 10
    }
   ],
   "rest": [
@@ -2403,29 +3110,2133 @@
     "syn_more": 0
    },
    {
-    "n_more": 55,
-    "syn_more": 813
+    "n_more": 50,
+    "syn_more": 721
    },
    {
-    "n_more": 23,
-    "syn_more": 38
+    "n_more": 18,
+    "syn_more": 25
+   },
+   {
+    "n_more": 35,
+    "syn_more": 139
    }
   ]
  },
  {
-  "id": "T2",
+  "id": "T3",
   "kind": "tree",
-  "name": "視覺 4 段：加總 % 最高的起點",
-  "note": "能維持 0.74% 的起點有 29 顆並列（不含 Lat2），取起點自己第一段交棒比例最高的",
-  "title": "T2　視覺 4 段：加總 % 最高的起點",
+  "name": "嗅覺 2 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；只有這一顆能維持 22.61%",
+  "title": "T3　嗅覺 2 段：加總 % 最高的起點",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
+  "pathways": [
+   "嗅覺"
+  ],
+  "L": 2,
+  "cap": 5,
+  "X": 0.22614836692810059,
+  "nodes": [
+   {
+    "id": 560331,
+    "layer": 0,
+    "k_in": 4,
+    "type": "",
+    "side": "R",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 283,
+    "handoff_n": 64,
+    "handoff_f": 0.22614840989399293,
+    "top": [
+     [
+      "SMP_R",
+      0.666
+     ],
+     [
+      "AL_L",
+      0.231
+     ],
+     [
+      "IB",
+      0.065
+     ]
+    ]
+   },
+   {
+    "id": 10133,
+    "layer": 1,
+    "k_in": 1,
+    "type": "lLN2F_b",
+    "side": "L",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 27657,
+    "handoff_n": 14143,
+    "handoff_f": 0.5113714430343131,
+    "top": [
+     [
+      "AL_L",
+      0.999
+     ],
+     [
+      "LAL_L",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": 10376,
+    "layer": 1,
+    "k_in": 1,
+    "type": "lLN2F_b",
+    "side": "L",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 29935,
+    "handoff_n": 15650,
+    "handoff_f": 0.5227993986971772,
+    "top": [
+     [
+      "AL_L",
+      0.999
+     ],
+     [
+      "LAL_L",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": 20402,
+    "layer": 1,
+    "k_in": 1,
+    "type": "lLN2P_b",
+    "side": "L",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 5246,
+    "handoff_n": 1636,
+    "handoff_f": 0.3118566526877621,
+    "top": [
+     [
+      "AL_L",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 14243,
+    "layer": 1,
+    "k_in": 1,
+    "type": "lLN2T_b",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 10766,
+    "handoff_n": 3832,
+    "handoff_f": 0.3559353520341817,
+    "top": [
+     [
+      "AL_L",
+      0.999
+     ],
+     [
+      "LAL_L",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": 13431,
+    "layer": 1,
+    "k_in": 1,
+    "type": "lLN2T_b",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 12199,
+    "handoff_n": 4750,
+    "handoff_f": 0.38937617837527666,
+    "top": [
+     [
+      "AL_L",
+      1.0
+     ],
+     [
+      "LAL_L",
+      0.0
+     ],
+     [
+      "VES_L",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": 555319,
+    "layer": 2,
+    "k_in": 1,
+    "type": "TRN_VP2",
+    "side": "",
+    "color": "#e377c2",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 82328,
+    "layer": 2,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#17becf",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      0.611
+     ],
+     [
+      "AL_R",
+      0.367
+     ],
+     [
+      "LAL_L",
+      0.023
+     ]
+    ]
+   },
+   {
+    "id": 177417,
+    "layer": 2,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#bcbd22",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      0.577
+     ],
+     [
+      "AL_R",
+      0.406
+     ],
+     [
+      "LAL_L",
+      0.017
+     ]
+    ]
+   },
+   {
+    "id": 95196,
+    "layer": 2,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#393b79",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      0.548
+     ],
+     [
+      "AL_R",
+      0.408
+     ],
+     [
+      "LAL_L",
+      0.036
+     ]
+    ]
+   },
+   {
+    "id": 545182,
+    "layer": 2,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#ad494a",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_L",
+      0.619
+     ],
+     [
+      "AL_R",
+      0.342
+     ],
+     [
+      "LAL_L",
+      0.023
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 560331,
+    "a": 10133,
+    "k": 1,
+    "n": 20,
+    "shown": 20
+   },
+   {
+    "b": 560331,
+    "a": 10376,
+    "k": 1,
+    "n": 18,
+    "shown": 18
+   },
+   {
+    "b": 560331,
+    "a": 20402,
+    "k": 1,
+    "n": 9,
+    "shown": 9
+   },
+   {
+    "b": 560331,
+    "a": 14243,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 560331,
+    "a": 13431,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 10133,
+    "a": 555319,
+    "k": 1,
+    "n": 34,
+    "shown": 34
+   },
+   {
+    "b": 10376,
+    "a": 555319,
+    "k": 1,
+    "n": 78,
+    "shown": 78
+   },
+   {
+    "b": 14243,
+    "a": 555319,
+    "k": 1,
+    "n": 22,
+    "shown": 22
+   },
+   {
+    "b": 13431,
+    "a": 555319,
+    "k": 1,
+    "n": 22,
+    "shown": 22
+   },
+   {
+    "b": 10133,
+    "a": 82328,
+    "k": 1,
+    "n": 61,
+    "shown": 61
+   },
+   {
+    "b": 10376,
+    "a": 82328,
+    "k": 1,
+    "n": 74,
+    "shown": 74
+   },
+   {
+    "b": 14243,
+    "a": 82328,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 13431,
+    "a": 82328,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 10133,
+    "a": 177417,
+    "k": 1,
+    "n": 73,
+    "shown": 73
+   },
+   {
+    "b": 10376,
+    "a": 177417,
+    "k": 1,
+    "n": 59,
+    "shown": 59
+   },
+   {
+    "b": 14243,
+    "a": 177417,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 13431,
+    "a": 177417,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 10133,
+    "a": 95196,
+    "k": 1,
+    "n": 62,
+    "shown": 62
+   },
+   {
+    "b": 10376,
+    "a": 95196,
+    "k": 1,
+    "n": 56,
+    "shown": 56
+   },
+   {
+    "b": 14243,
+    "a": 95196,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
+    "b": 13431,
+    "a": 95196,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 10133,
+    "a": 545182,
+    "k": 1,
+    "n": 66,
+    "shown": 66
+   },
+   {
+    "b": 10376,
+    "a": 545182,
+    "k": 1,
+    "n": 48,
+    "shown": 48
+   },
+   {
+    "b": 14243,
+    "a": 545182,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 13431,
+    "a": 545182,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 3,
+    "syn_more": 7
+   },
+   {
+    "n_more": 2077,
+    "syn_more": 39313
+   }
+  ]
+ },
+ {
+  "id": "T4",
+  "kind": "tree",
+  "name": "聽覺與機械感覺 2 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；只有這一顆能維持 21.33%",
+  "title": "T4　聽覺與機械感覺 2 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
+  "pathways": [
+   "聽覺與機械感覺"
+  ],
+  "L": 2,
+  "cap": 5,
+  "X": 0.21333324909210205,
+  "nodes": [
+   {
+    "id": 12371,
+    "layer": 0,
+    "k_in": 4,
+    "type": "ALIN2",
+    "side": "L",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 5065,
+    "handoff_n": 1091,
+    "handoff_f": 0.21539980256663377,
+    "top": [
+     [
+      "AL_L",
+      0.384
+     ],
+     [
+      "SAD",
+      0.317
+     ],
+     [
+      "WED_L",
+      0.192
+     ]
+    ]
+   },
+   {
+    "id": 29818,
+    "layer": 1,
+    "k_in": 1,
+    "type": "AMMC019",
+    "side": "L",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 369,
+    "handoff_n": 157,
+    "handoff_f": 0.4254742547425474,
+    "top": [
+     [
+      "SAD",
+      0.764
+     ],
+     [
+      "WED_L",
+      0.158
+     ],
+     [
+      "GNG",
+      0.045
+     ]
+    ]
+   },
+   {
+    "id": 21235,
+    "layer": 1,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 914,
+    "handoff_n": 218,
+    "handoff_f": 0.23851203501094093,
+    "top": [
+     [
+      "SAD",
+      0.846
+     ],
+     [
+      "WED_R",
+      0.084
+     ],
+     [
+      "GNG",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": 24803,
+    "layer": 1,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "L",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1062,
+    "handoff_n": 473,
+    "handoff_f": 0.4453860640301318,
+    "top": [
+     [
+      "SAD",
+      0.884
+     ],
+     [
+      "WED_L",
+      0.068
+     ],
+     [
+      "GNG",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": 20039,
+    "layer": 1,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1002,
+    "handoff_n": 417,
+    "handoff_f": 0.4161676646706587,
+    "top": [
+     [
+      "SAD",
+      0.828
+     ],
+     [
+      "WED_L",
+      0.114
+     ],
+     [
+      "GNG",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": 29558,
+    "layer": 1,
+    "k_in": 1,
+    "type": "AMMC019",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 350,
+    "handoff_n": 149,
+    "handoff_f": 0.4257142857142857,
+    "top": [
+     [
+      "SAD",
+      0.806
+     ],
+     [
+      "WED_L",
+      0.125
+     ],
+     [
+      "GNG",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": 35332,
+    "layer": 2,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#e377c2",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 93383,
+    "layer": 2,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#17becf",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 77370,
+    "layer": 2,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#bcbd22",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 97025,
+    "layer": 2,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#393b79",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 89103,
+    "layer": 2,
+    "k_in": 1,
+    "type": "JO-EV1",
+    "side": "",
+    "color": "#ad494a",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 12371,
+    "a": 29818,
+    "k": 1,
+    "n": 69,
+    "shown": 69
+   },
+   {
+    "b": 12371,
+    "a": 21235,
+    "k": 1,
+    "n": 74,
+    "shown": 74
+   },
+   {
+    "b": 12371,
+    "a": 24803,
+    "k": 1,
+    "n": 63,
+    "shown": 63
+   },
+   {
+    "b": 12371,
+    "a": 20039,
+    "k": 1,
+    "n": 55,
+    "shown": 55
+   },
+   {
+    "b": 12371,
+    "a": 29558,
+    "k": 1,
+    "n": 48,
+    "shown": 48
+   },
+   {
+    "b": 21235,
+    "a": 35332,
+    "k": 1,
+    "n": 15,
+    "shown": 15
+   },
+   {
+    "b": 24803,
+    "a": 35332,
+    "k": 1,
+    "n": 23,
+    "shown": 23
+   },
+   {
+    "b": 20039,
+    "a": 35332,
+    "k": 1,
+    "n": 21,
+    "shown": 21
+   },
+   {
+    "b": 21235,
+    "a": 93383,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 24803,
+    "a": 93383,
+    "k": 1,
+    "n": 21,
+    "shown": 21
+   },
+   {
+    "b": 20039,
+    "a": 93383,
+    "k": 1,
+    "n": 28,
+    "shown": 28
+   },
+   {
+    "b": 21235,
+    "a": 77370,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 24803,
+    "a": 77370,
+    "k": 1,
+    "n": 13,
+    "shown": 13
+   },
+   {
+    "b": 20039,
+    "a": 77370,
+    "k": 1,
+    "n": 34,
+    "shown": 34
+   },
+   {
+    "b": 21235,
+    "a": 97025,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 24803,
+    "a": 97025,
+    "k": 1,
+    "n": 19,
+    "shown": 19
+   },
+   {
+    "b": 20039,
+    "a": 97025,
+    "k": 1,
+    "n": 10,
+    "shown": 10
+   },
+   {
+    "b": 24803,
+    "a": 89103,
+    "k": 1,
+    "n": 26,
+    "shown": 26
+   },
+   {
+    "b": 20039,
+    "a": 89103,
+    "k": 1,
+    "n": 12,
+    "shown": 12
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 41,
+    "syn_more": 750
+   },
+   {
+    "n_more": 135,
+    "syn_more": 1167
+   }
+  ]
+ },
+ {
+  "id": "T5",
+  "kind": "tree",
+  "name": "聽覺與機械感覺 3 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；只有這一顆能維持 6.42%",
+  "title": "T5　聽覺與機械感覺 3 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
+  "pathways": [
+   "聽覺與機械感覺"
+  ],
+  "L": 3,
+  "cap": 5,
+  "X": 0.0642397403717041,
+  "nodes": [
+   {
+    "id": 61536,
+    "layer": 0,
+    "k_in": 4,
+    "type": "WEDPN17_c",
+    "side": "L",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 467,
+    "handoff_n": 30,
+    "handoff_f": 0.06423982869379015,
+    "top": [
+     [
+      "LAL_L",
+      0.515
+     ],
+     [
+      "WED_L",
+      0.318
+     ],
+     [
+      "PLP_L",
+      0.167
+     ]
+    ]
+   },
+   {
+    "id": 12371,
+    "layer": 1,
+    "k_in": 2,
+    "type": "ALIN2",
+    "side": "L",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 5065,
+    "handoff_n": 908,
+    "handoff_f": 0.17926949654491608,
+    "top": [
+     [
+      "AL_L",
+      0.384
+     ],
+     [
+      "SAD",
+      0.317
+     ],
+     [
+      "WED_L",
+      0.192
+     ]
+    ]
+   },
+   {
+    "id": 21235,
+    "layer": 2,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 914,
+    "handoff_n": 218,
+    "handoff_f": 0.23851203501094093,
+    "top": [
+     [
+      "SAD",
+      0.846
+     ],
+     [
+      "WED_R",
+      0.084
+     ],
+     [
+      "GNG",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": 29818,
+    "layer": 2,
+    "k_in": 1,
+    "type": "AMMC019",
+    "side": "L",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 369,
+    "handoff_n": 157,
+    "handoff_f": 0.4254742547425474,
+    "top": [
+     [
+      "SAD",
+      0.764
+     ],
+     [
+      "WED_L",
+      0.158
+     ],
+     [
+      "GNG",
+      0.045
+     ]
+    ]
+   },
+   {
+    "id": 24803,
+    "layer": 2,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1062,
+    "handoff_n": 473,
+    "handoff_f": 0.4453860640301318,
+    "top": [
+     [
+      "SAD",
+      0.884
+     ],
+     [
+      "WED_L",
+      0.068
+     ],
+     [
+      "GNG",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": 24572,
+    "layer": 2,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1107,
+    "handoff_n": 533,
+    "handoff_f": 0.48148148148148145,
+    "top": [
+     [
+      "SAD",
+      0.839
+     ],
+     [
+      "CAN_L",
+      0.054
+     ],
+     [
+      "WED_L",
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": 20039,
+    "layer": 2,
+    "k_in": 1,
+    "type": "AMMC026",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1002,
+    "handoff_n": 417,
+    "handoff_f": 0.4161676646706587,
+    "top": [
+     [
+      "SAD",
+      0.828
+     ],
+     [
+      "WED_L",
+      0.114
+     ],
+     [
+      "GNG",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": 35332,
+    "layer": 3,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#17becf",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 77370,
+    "layer": 3,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#bcbd22",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 93383,
+    "layer": 3,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#393b79",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 89103,
+    "layer": 3,
+    "k_in": 1,
+    "type": "JO-EV1",
+    "side": "",
+    "color": "#ad494a",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 97025,
+    "layer": 3,
+    "k_in": 1,
+    "type": "JO-EV2",
+    "side": "",
+    "color": "#637939",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 61536,
+    "a": 12371,
+    "k": 2,
+    "n": 30,
+    "shown": 30
+   },
+   {
+    "b": 12371,
+    "a": 21235,
+    "k": 1,
+    "n": 74,
+    "shown": 74
+   },
+   {
+    "b": 12371,
+    "a": 29818,
+    "k": 1,
+    "n": 69,
+    "shown": 69
+   },
+   {
+    "b": 12371,
+    "a": 24803,
+    "k": 1,
+    "n": 63,
+    "shown": 63
+   },
+   {
+    "b": 12371,
+    "a": 24572,
+    "k": 1,
+    "n": 56,
+    "shown": 56
+   },
+   {
+    "b": 12371,
+    "a": 20039,
+    "k": 1,
+    "n": 55,
+    "shown": 55
+   },
+   {
+    "b": 21235,
+    "a": 35332,
+    "k": 1,
+    "n": 15,
+    "shown": 15
+   },
+   {
+    "b": 24803,
+    "a": 35332,
+    "k": 1,
+    "n": 23,
+    "shown": 23
+   },
+   {
+    "b": 24572,
+    "a": 35332,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 20039,
+    "a": 35332,
+    "k": 1,
+    "n": 21,
+    "shown": 21
+   },
+   {
+    "b": 21235,
+    "a": 77370,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 24803,
+    "a": 77370,
+    "k": 1,
+    "n": 13,
+    "shown": 13
+   },
+   {
+    "b": 24572,
+    "a": 77370,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 20039,
+    "a": 77370,
+    "k": 1,
+    "n": 34,
+    "shown": 34
+   },
+   {
+    "b": 21235,
+    "a": 93383,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 24803,
+    "a": 93383,
+    "k": 1,
+    "n": 21,
+    "shown": 21
+   },
+   {
+    "b": 24572,
+    "a": 93383,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 20039,
+    "a": 93383,
+    "k": 1,
+    "n": 28,
+    "shown": 28
+   },
+   {
+    "b": 24803,
+    "a": 89103,
+    "k": 1,
+    "n": 26,
+    "shown": 26
+   },
+   {
+    "b": 24572,
+    "a": 89103,
+    "k": 1,
+    "n": 19,
+    "shown": 19
+   },
+   {
+    "b": 20039,
+    "a": 89103,
+    "k": 1,
+    "n": 12,
+    "shown": 12
+   },
+   {
+    "b": 21235,
+    "a": 97025,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 24803,
+    "a": 97025,
+    "k": 1,
+    "n": 19,
+    "shown": 19
+   },
+   {
+    "b": 24572,
+    "a": 97025,
+    "k": 1,
+    "n": 16,
+    "shown": 16
+   },
+   {
+    "b": 20039,
+    "a": 97025,
+    "k": 1,
+    "n": 10,
+    "shown": 10
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 45,
+    "syn_more": 591
+   },
+   {
+    "n_more": 128,
+    "syn_more": 1495
+   }
+  ]
+ },
+ {
+  "id": "T6",
+  "kind": "tree",
+  "name": "嗅覺 3 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；只有這一顆能維持 5.42%",
+  "title": "T6　嗅覺 3 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
+  "pathways": [
+   "嗅覺"
+  ],
+  "L": 3,
+  "cap": 5,
+  "X": 0.05423939228057861,
+  "nodes": [
+   {
+    "id": 562782,
+    "layer": 0,
+    "k_in": 4,
+    "type": "MBON16",
+    "side": "R",
+    "color": "#d62728",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1604,
+    "handoff_n": 87,
+    "handoff_f": 0.05423940149625935,
+    "top": [
+     [
+      "MB_apL_R",
+      0.389
+     ],
+     [
+      "SIP_R",
+      0.111
+     ],
+     [
+      "PLP_R",
+      0.106
+     ]
+    ]
+   },
+   {
+    "id": 20326,
+    "layer": 1,
+    "k_in": 3,
+    "type": "ALIN3",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1513,
+    "handoff_n": 146,
+    "handoff_f": 0.09649702577660278,
+    "top": [
+     [
+      "PLP_R",
+      0.292
+     ],
+     [
+      "AL_R",
+      0.145
+     ],
+     [
+      "AL_L",
+      0.119
+     ]
+    ]
+   },
+   {
+    "id": 22457,
+    "layer": 1,
+    "k_in": 3,
+    "type": "ALIN3",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1428,
+    "handoff_n": 161,
+    "handoff_f": 0.11274509803921569,
+    "top": [
+     [
+      "PLP_R",
+      0.309
+     ],
+     [
+      "AL_R",
+      0.134
+     ],
+     [
+      "WED_R",
+      0.133
+     ]
+    ]
+   },
+   {
+    "id": 515801,
+    "layer": 1,
+    "k_in": 3,
+    "type": "ALIN3",
+    "side": "L",
+    "color": "#ff7f0e",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1419,
+    "handoff_n": 150,
+    "handoff_f": 0.10570824524312897,
+    "top": [
+     [
+      "PLP_L",
+      0.276
+     ],
+     [
+      "WED_L",
+      0.169
+     ],
+     [
+      "AL_L",
+      0.165
+     ]
+    ]
+   },
+   {
+    "id": 21736,
+    "layer": 1,
+    "k_in": 3,
+    "type": "ALIN3",
+    "side": "L",
+    "color": "#9467bd",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1486,
+    "handoff_n": 121,
+    "handoff_f": 0.08142664872139974,
+    "top": [
+     [
+      "PLP_L",
+      0.216
+     ],
+     [
+      "WED_L",
+      0.18
+     ],
+     [
+      "AL_L",
+      0.15
+     ]
+    ]
+   },
+   {
+    "id": 14243,
+    "layer": 2,
+    "k_in": 1,
+    "type": "lLN2T_b",
+    "side": "L",
+    "color": "#8c564b",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 10766,
+    "handoff_n": 3832,
+    "handoff_f": 0.3559353520341817,
+    "top": [
+     [
+      "AL_L",
+      0.999
+     ],
+     [
+      "LAL_L",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": 10376,
+    "layer": 2,
+    "k_in": 1,
+    "type": "lLN2F_b",
+    "side": "L",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 29935,
+    "handoff_n": 15650,
+    "handoff_f": 0.5227993986971772,
+    "top": [
+     [
+      "AL_L",
+      0.999
+     ],
+     [
+      "LAL_L",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": 13431,
+    "layer": 2,
+    "k_in": 1,
+    "type": "lLN2T_b",
+    "side": "L",
+    "color": "#17becf",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 12199,
+    "handoff_n": 4750,
+    "handoff_f": 0.38937617837527666,
+    "top": [
+     [
+      "AL_L",
+      1.0
+     ],
+     [
+      "LAL_L",
+      0.0
+     ],
+     [
+      "VES_L",
+      0.0
+     ]
+    ]
+   },
+   {
+    "id": 67052,
+    "layer": 2,
+    "k_in": 1,
+    "type": "lLN2T_b",
+    "side": "R",
+    "color": "#bcbd22",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 14952,
+    "handoff_n": 6236,
+    "handoff_f": 0.41706795077581593,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 10515,
+    "layer": 2,
+    "k_in": 1,
+    "type": "lLN2F_b",
+    "side": "R",
+    "color": "#393b79",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 33644,
+    "handoff_n": 18655,
+    "handoff_f": 0.5544822256568779,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 49886,
+    "layer": 3,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#ad494a",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.628
+     ],
+     [
+      "AL_L",
+      0.372
+     ]
+    ]
+   },
+   {
+    "id": 138101,
+    "layer": 3,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#637939",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.637
+     ],
+     [
+      "AL_L",
+      0.363
+     ]
+    ]
+   },
+   {
+    "id": 514688,
+    "layer": 3,
+    "k_in": 1,
+    "type": "TRN_VP2",
+    "side": "",
+    "color": "#7b4173",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 46300,
+    "layer": 3,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#3182bd",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.615
+     ],
+     [
+      "AL_L",
+      0.385
+     ]
+    ]
+   },
+   {
+    "id": 52159,
+    "layer": 3,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#e6550d",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.648
+     ],
+     [
+      "AL_L",
+      0.344
+     ],
+     [
+      "LAL_L",
+      0.008
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "b": 562782,
+    "a": 20326,
+    "k": 3,
+    "n": 29,
+    "shown": 29
+   },
+   {
+    "b": 562782,
+    "a": 22457,
+    "k": 3,
+    "n": 30,
+    "shown": 30
+   },
+   {
+    "b": 562782,
+    "a": 515801,
+    "k": 3,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 562782,
+    "a": 21736,
+    "k": 3,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 20326,
+    "a": 14243,
+    "k": 1,
+    "n": 19,
+    "shown": 19
+   },
+   {
+    "b": 22457,
+    "a": 14243,
+    "k": 1,
+    "n": 23,
+    "shown": 23
+   },
+   {
+    "b": 515801,
+    "a": 14243,
+    "k": 1,
+    "n": 31,
+    "shown": 31
+   },
+   {
+    "b": 21736,
+    "a": 14243,
+    "k": 1,
+    "n": 27,
+    "shown": 27
+   },
+   {
+    "b": 20326,
+    "a": 10376,
+    "k": 1,
+    "n": 22,
+    "shown": 22
+   },
+   {
+    "b": 22457,
+    "a": 10376,
+    "k": 1,
+    "n": 26,
+    "shown": 26
+   },
+   {
+    "b": 515801,
+    "a": 10376,
+    "k": 1,
+    "n": 30,
+    "shown": 30
+   },
+   {
+    "b": 21736,
+    "a": 10376,
+    "k": 1,
+    "n": 13,
+    "shown": 13
+   },
+   {
+    "b": 20326,
+    "a": 13431,
+    "k": 1,
+    "n": 18,
+    "shown": 18
+   },
+   {
+    "b": 22457,
+    "a": 13431,
+    "k": 1,
+    "n": 17,
+    "shown": 17
+   },
+   {
+    "b": 515801,
+    "a": 13431,
+    "k": 1,
+    "n": 25,
+    "shown": 25
+   },
+   {
+    "b": 21736,
+    "a": 13431,
+    "k": 1,
+    "n": 23,
+    "shown": 23
+   },
+   {
+    "b": 20326,
+    "a": 67052,
+    "k": 1,
+    "n": 21,
+    "shown": 21
+   },
+   {
+    "b": 22457,
+    "a": 67052,
+    "k": 1,
+    "n": 25,
+    "shown": 25
+   },
+   {
+    "b": 515801,
+    "a": 67052,
+    "k": 1,
+    "n": 15,
+    "shown": 15
+   },
+   {
+    "b": 21736,
+    "a": 67052,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 20326,
+    "a": 10515,
+    "k": 1,
+    "n": 15,
+    "shown": 15
+   },
+   {
+    "b": 22457,
+    "a": 10515,
+    "k": 1,
+    "n": 24,
+    "shown": 24
+   },
+   {
+    "b": 515801,
+    "a": 10515,
+    "k": 1,
+    "n": 13,
+    "shown": 13
+   },
+   {
+    "b": 21736,
+    "a": 10515,
+    "k": 1,
+    "n": 14,
+    "shown": 14
+   },
+   {
+    "b": 14243,
+    "a": 49886,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 10376,
+    "a": 49886,
+    "k": 1,
+    "n": 37,
+    "shown": 37
+   },
+   {
+    "b": 13431,
+    "a": 49886,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 67052,
+    "a": 49886,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 10515,
+    "a": 49886,
+    "k": 1,
+    "n": 86,
+    "shown": 86
+   },
+   {
+    "b": 14243,
+    "a": 138101,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 10376,
+    "a": 138101,
+    "k": 1,
+    "n": 36,
+    "shown": 36
+   },
+   {
+    "b": 13431,
+    "a": 138101,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 67052,
+    "a": 138101,
+    "k": 1,
+    "n": 9,
+    "shown": 9
+   },
+   {
+    "b": 10515,
+    "a": 138101,
+    "k": 1,
+    "n": 79,
+    "shown": 79
+   },
+   {
+    "b": 67052,
+    "a": 514688,
+    "k": 1,
+    "n": 40,
+    "shown": 40
+   },
+   {
+    "b": 10515,
+    "a": 514688,
+    "k": 1,
+    "n": 91,
+    "shown": 91
+   },
+   {
+    "b": 14243,
+    "a": 46300,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 10376,
+    "a": 46300,
+    "k": 1,
+    "n": 39,
+    "shown": 39
+   },
+   {
+    "b": 13431,
+    "a": 46300,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 67052,
+    "a": 46300,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
+    "b": 10515,
+    "a": 46300,
+    "k": 1,
+    "n": 75,
+    "shown": 75
+   },
+   {
+    "b": 14243,
+    "a": 52159,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 10376,
+    "a": 52159,
+    "k": 1,
+    "n": 36,
+    "shown": 36
+   },
+   {
+    "b": 13431,
+    "a": 52159,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 67052,
+    "a": 52159,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 10515,
+    "a": 52159,
+    "k": 1,
+    "n": 73,
+    "shown": 73
+   }
+  ],
+  "rest": [
+   {
+    "n_more": 0,
+    "syn_more": 0
+   },
+   {
+    "n_more": 16,
+    "syn_more": 164
+   },
+   {
+    "n_more": 2609,
+    "syn_more": 48466
+   }
+  ]
+ },
+ {
+  "id": "T7",
+  "kind": "tree",
+  "name": "視覺 5 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；能維持 0.61% 的起點有 29 顆並列（不含 Lat2），取起點自己第一段交棒比例最高的",
+  "title": "T7　視覺 5 段：加總 % 最高的起點",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-03",
   "pathways": [
    "視覺"
   ],
-  "L": 4,
+  "L": 5,
   "cap": 5,
-  "X": 0.007444977760314941,
+  "X": 0.00609135627746582,
   "nodes": [
    {
     "id": 115930,
@@ -2491,8 +5302,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 2955,
-    "handoff_n": 22,
-    "handoff_f": 0.007445008460236886,
+    "handoff_n": 18,
+    "handoff_f": 0.006091370558375634,
     "top": [
      [
       "LO_R",
@@ -2518,8 +5329,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 163,
-    "handoff_n": 4,
-    "handoff_f": 0.024539877300613498,
+    "handoff_n": 2,
+    "handoff_f": 0.012269938650306749,
     "top": [
      [
       "ME_R",
@@ -2541,8 +5352,8 @@
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 87,
-    "handoff_n": 6,
-    "handoff_f": 0.06896551724137931,
+    "handoff_n": 4,
+    "handoff_f": 0.04597701149425287,
     "top": [
      [
       "ME_R",
@@ -2559,39 +5370,12 @@
     ]
    },
    {
-    "id": 76045,
-    "layer": 3,
-    "k_in": 2,
-    "type": "C3",
-    "side": "R",
-    "color": "#8c564b",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
-    "out_all": 321,
-    "handoff_n": 6,
-    "handoff_f": 0.018691588785046728,
-    "top": [
-     [
-      "ME_R",
-      0.875
-     ],
-     [
-      "LA_R",
-      0.103
-     ],
-     [
-      "LO_R",
-      0.022
-     ]
-    ]
-   },
-   {
     "id": 30850,
     "layer": 3,
     "k_in": 2,
     "type": "Lawf2",
     "side": "R",
-    "color": "#e377c2",
+    "color": "#8c564b",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 82,
@@ -2614,12 +5398,12 @@
     "k_in": 2,
     "type": "Lawf2",
     "side": "R",
-    "color": "#17becf",
+    "color": "#e377c2",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 122,
-    "handoff_n": 15,
-    "handoff_f": 0.12295081967213115,
+    "handoff_n": 14,
+    "handoff_f": 0.11475409836065574,
     "top": [
      [
       "ME_R",
@@ -2632,7 +5416,30 @@
     ]
    },
    {
-    "id": 195933,
+    "id": 27339,
+    "layer": 3,
+    "k_in": 2,
+    "type": "Lawf2",
+    "side": "R",
+    "color": "#17becf",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 222,
+    "handoff_n": 21,
+    "handoff_f": 0.0945945945945946,
+    "top": [
+     [
+      "ME_R",
+      0.944
+     ],
+     [
+      "LA_R",
+      0.056
+     ]
+    ]
+   },
+   {
+    "id": 269446,
     "layer": 4,
     "k_in": 1,
     "type": "Lai",
@@ -2640,9 +5447,9 @@
     "color": "#bcbd22",
     "superclass": "ol_intrinsic",
     "sensory": false,
-    "out_all": 354,
-    "handoff_n": null,
-    "handoff_f": null,
+    "out_all": 81,
+    "handoff_n": 23,
+    "handoff_f": 0.2839506172839506,
     "top": [
      [
       "LA_R",
@@ -2651,25 +5458,44 @@
     ]
    },
    {
-    "id": 95668,
+    "id": 195933,
     "layer": 4,
     "k_in": 1,
-    "type": "T1",
+    "type": "Lai",
     "side": "R",
     "color": "#393b79",
     "superclass": "ol_intrinsic",
     "sensory": false,
-    "out_all": 9,
-    "handoff_n": null,
-    "handoff_f": null,
+    "out_all": 354,
+    "handoff_n": 101,
+    "handoff_f": 0.2853107344632768,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 40996,
+    "layer": 4,
+    "k_in": 1,
+    "type": "Lawf1",
+    "side": "R",
+    "color": "#ad494a",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "out_all": 299,
+    "handoff_n": 22,
+    "handoff_f": 0.07357859531772576,
     "top": [
      [
       "ME_R",
-      0.515
+      0.93
      ],
      [
       "LA_R",
-      0.485
+      0.07
      ]
     ]
    },
@@ -2679,12 +5505,12 @@
     "k_in": 1,
     "type": "Lawf1",
     "side": "R",
-    "color": "#ad494a",
+    "color": "#637939",
     "superclass": "ol_intrinsic",
     "sensory": false,
     "out_all": 264,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 21,
+    "handoff_f": 0.07954545454545454,
     "top": [
      [
       "ME_R",
@@ -2697,52 +5523,120 @@
     ]
    },
    {
-    "id": 55642,
+    "id": 24968,
     "layer": 4,
     "k_in": 1,
-    "type": "C3",
-    "side": "R",
-    "color": "#637939",
-    "superclass": "ol_intrinsic",
-    "sensory": false,
-    "out_all": 297,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "ME_R",
-      0.807
-     ],
-     [
-      "LA_R",
-      0.103
-     ],
-     [
-      "AME_R",
-      0.072
-     ]
-    ]
-   },
-   {
-    "id": 34214,
-    "layer": 4,
-    "k_in": 1,
-    "type": "Lawf1",
+    "type": "Lawf2",
     "side": "R",
     "color": "#7b4173",
     "superclass": "ol_intrinsic",
     "sensory": false,
-    "out_all": 351,
+    "out_all": 203,
+    "handoff_n": 4,
+    "handoff_f": 0.019704433497536946,
+    "top": [
+     [
+      "ME_R",
+      0.903
+     ],
+     [
+      "LA_R",
+      0.097
+     ]
+    ]
+   },
+   {
+    "id": 230004,
+    "layer": 5,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#3182bd",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
     "handoff_n": null,
     "handoff_f": null,
     "top": [
      [
-      "ME_R",
-      0.926
-     ],
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 126946,
+    "layer": 5,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#e6550d",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
      [
       "LA_R",
-      0.074
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 184798,
+    "layer": 5,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#31a354",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 122980,
+    "layer": 5,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#d62728",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 135953,
+    "layer": 5,
+    "k_in": 1,
+    "type": "R1-R6",
+    "side": "",
+    "color": "#1f77b4",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "LA_R",
+      1.0
      ]
     ]
    }
@@ -2778,13 +5672,6 @@
    },
    {
     "b": 23360,
-    "a": 76045,
-    "k": 2,
-    "n": 4,
-    "shown": 4
-   },
-   {
-    "b": 23360,
     "a": 30850,
     "k": 2,
     "n": 3,
@@ -2798,6 +5685,20 @@
     "shown": 2
    },
    {
+    "b": 23360,
+    "a": 27339,
+    "k": 2,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 27339,
+    "a": 269446,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
     "b": 34824,
     "a": 195933,
     "k": 1,
@@ -2805,11 +5706,11 @@
     "shown": 7
    },
    {
-    "b": 76045,
-    "a": 95668,
+    "b": 27339,
+    "a": 40996,
     "k": 1,
-    "n": 6,
-    "shown": 6
+    "n": 4,
+    "shown": 4
    },
    {
     "b": 40045,
@@ -2826,25 +5727,46 @@
     "shown": 2
    },
    {
-    "b": 37319,
-    "a": 55642,
+    "b": 27339,
+    "a": 24968,
     "k": 1,
     "n": 2,
     "shown": 2
    },
    {
-    "b": 40045,
-    "a": 34214,
+    "b": 195933,
+    "a": 230004,
     "k": 1,
-    "n": 1,
-    "shown": 1
+    "n": 12,
+    "shown": 12
    },
    {
-    "b": 34824,
-    "a": 34214,
+    "b": 269446,
+    "a": 126946,
     "k": 1,
-    "n": 1,
-    "shown": 1
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 195933,
+    "a": 184798,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 195933,
+    "a": 122980,
+    "k": 1,
+    "n": 10,
+    "shown": 10
+   },
+   {
+    "b": 269446,
+    "a": 135953,
+    "k": 1,
+    "n": 10,
+    "shown": 10
    }
   ],
   "rest": [
@@ -2857,755 +5779,33 @@
     "syn_more": 0
    },
    {
-    "n_more": 2,
-    "syn_more": 2
+    "n_more": 1,
+    "syn_more": 1
    },
    {
-    "n_more": 9,
-    "syn_more": 12
+    "n_more": 12,
+    "syn_more": 20
+   },
+   {
+    "n_more": 42,
+    "syn_more": 117
    }
   ]
  },
  {
-  "id": "T3",
+  "id": "T8",
   "kind": "tree",
-  "name": "嗅覺 2 段：加總 % 最高的起點",
-  "note": "能維持 5.60% 的起點有 4 顆並列，取起點自己第一段交棒比例最高的",
-  "title": "T3　嗅覺 2 段：加總 % 最高的起點",
+  "name": "聽覺與機械感覺 4 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；能維持 1.13% 的起點有 2 顆並列，取起點自己第一段交棒比例最高的",
+  "title": "T8　聽覺與機械感覺 4 段：加總 % 最高的起點",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
-  "pathways": [
-   "嗅覺"
-  ],
-  "L": 2,
-  "cap": 5,
-  "X": 0.055953264236450195,
-  "nodes": [
-   {
-    "id": 28622,
-    "layer": 0,
-    "k_in": 4,
-    "type": "MBON28",
-    "side": "L",
-    "color": "#d62728",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1564,
-    "handoff_n": 128,
-    "handoff_f": 0.08184143222506395,
-    "top": [
-     [
-      "SIP_L",
-      0.333
-     ],
-     [
-      "MB_apL_L",
-      0.188
-     ],
-     [
-      "SLP_L",
-      0.091
-     ]
-    ]
-   },
-   {
-    "id": 513601,
-    "layer": 1,
-    "k_in": 3,
-    "type": "LHCENT4",
-    "side": "R",
-    "color": "#1f77b4",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 5308,
-    "handoff_n": 297,
-    "handoff_f": 0.05595327807083647,
-    "top": [
-     [
-      "LH_R",
-      0.321
-     ],
-     [
-      "SLP_R",
-      0.153
-     ],
-     [
-      "SMP_R",
-      0.115
-     ]
-    ]
-   },
-   {
-    "id": 11190,
-    "layer": 1,
-    "k_in": 3,
-    "type": "LHCENT4",
-    "side": "L",
-    "color": "#2ca02c",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 5449,
-    "handoff_n": 413,
-    "handoff_f": 0.07579372361901267,
-    "top": [
-     [
-      "LH_L",
-      0.29
-     ],
-     [
-      "SMP_L",
-      0.156
-     ],
-     [
-      "SLP_L",
-      0.14
-     ]
-    ]
-   },
-   {
-    "id": 20326,
-    "layer": 1,
-    "k_in": 3,
-    "type": "ALIN3",
-    "side": "R",
-    "color": "#ff7f0e",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1513,
-    "handoff_n": 712,
-    "handoff_f": 0.47058823529411764,
-    "top": [
-     [
-      "PLP_R",
-      0.292
-     ],
-     [
-      "AL_R",
-      0.145
-     ],
-     [
-      "AL_L",
-      0.119
-     ]
-    ]
-   },
-   {
-    "id": 21736,
-    "layer": 1,
-    "k_in": 2,
-    "type": "ALIN3",
-    "side": "L",
-    "color": "#9467bd",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1486,
-    "handoff_n": 737,
-    "handoff_f": 0.4959623149394347,
-    "top": [
-     [
-      "PLP_L",
-      0.216
-     ],
-     [
-      "WED_L",
-      0.18
-     ],
-     [
-      "AL_L",
-      0.15
-     ]
-    ]
-   },
-   {
-    "id": 515801,
-    "layer": 1,
-    "k_in": 2,
-    "type": "ALIN3",
-    "side": "L",
-    "color": "#8c564b",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1419,
-    "handoff_n": 690,
-    "handoff_f": 0.48625792811839325,
-    "top": [
-     [
-      "PLP_L",
-      0.276
-     ],
-     [
-      "WED_L",
-      0.169
-     ],
-     [
-      "AL_L",
-      0.165
-     ]
-    ]
-   },
-   {
-    "id": 517359,
-    "layer": 2,
-    "k_in": 1,
-    "type": "M_lv2PN9t49_a",
-    "side": "L",
-    "color": "#e377c2",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 2096,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "AL_L",
-      0.674
-     ],
-     [
-      "WED_L",
-      0.134
-     ],
-     [
-      "LAL_L",
-      0.091
-     ]
-    ]
-   },
-   {
-    "id": 20688,
-    "layer": 2,
-    "k_in": 1,
-    "type": "M_lv2PN9t49_b",
-    "side": "L",
-    "color": "#17becf",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 2416,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "AL_L",
-      0.648
-     ],
-     [
-      "PLP_L",
-      0.143
-     ],
-     [
-      "WED_L",
-      0.105
-     ]
-    ]
-   },
-   {
-    "id": 12815,
-    "layer": 2,
-    "k_in": 1,
-    "type": "M_lv2PN9t49_a",
-    "side": "R",
-    "color": "#bcbd22",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 2462,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "AL_R",
-      0.639
-     ],
-     [
-      "WED_R",
-      0.13
-     ],
-     [
-      "PLP_R",
-      0.083
-     ]
-    ]
-   },
-   {
-    "id": 521108,
-    "layer": 2,
-    "k_in": 1,
-    "type": "M_lv2PN9t49_b",
-    "side": "R",
-    "color": "#393b79",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 2769,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "AL_R",
-      0.641
-     ],
-     [
-      "PLP_R",
-      0.142
-     ],
-     [
-      "WED_R",
-      0.107
-     ]
-    ]
-   },
-   {
-    "id": 23204,
-    "layer": 2,
-    "k_in": 1,
-    "type": "ALIN2",
-    "side": "R",
-    "color": "#ad494a",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 4245,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "AL_R",
-      0.446
-     ],
-     [
-      "SAD",
-      0.259
-     ],
-     [
-      "WED_R",
-      0.205
-     ]
-    ]
-   }
-  ],
-  "edges": [
-   {
-    "b": 28622,
-    "a": 513601,
-    "k": 3,
-    "n": 84,
-    "shown": 84
-   },
-   {
-    "b": 28622,
-    "a": 11190,
-    "k": 3,
-    "n": 37,
-    "shown": 41
-   },
-   {
-    "b": 28622,
-    "a": 20326,
-    "k": 3,
-    "n": 5,
-    "shown": 5
-   },
-   {
-    "b": 28622,
-    "a": 21736,
-    "k": 2,
-    "n": 1,
-    "shown": 1
-   },
-   {
-    "b": 28622,
-    "a": 515801,
-    "k": 2,
-    "n": 1,
-    "shown": 1
-   },
-   {
-    "b": 20326,
-    "a": 517359,
-    "k": 1,
-    "n": 76,
-    "shown": 76
-   },
-   {
-    "b": 21736,
-    "a": 517359,
-    "k": 1,
-    "n": 124,
-    "shown": 124
-   },
-   {
-    "b": 515801,
-    "a": 517359,
-    "k": 1,
-    "n": 105,
-    "shown": 105
-   },
-   {
-    "b": 20326,
-    "a": 20688,
-    "k": 1,
-    "n": 80,
-    "shown": 80
-   },
-   {
-    "b": 21736,
-    "a": 20688,
-    "k": 1,
-    "n": 96,
-    "shown": 96
-   },
-   {
-    "b": 515801,
-    "a": 20688,
-    "k": 1,
-    "n": 107,
-    "shown": 107
-   },
-   {
-    "b": 20326,
-    "a": 12815,
-    "k": 1,
-    "n": 108,
-    "shown": 108
-   },
-   {
-    "b": 21736,
-    "a": 12815,
-    "k": 1,
-    "n": 102,
-    "shown": 102
-   },
-   {
-    "b": 515801,
-    "a": 12815,
-    "k": 1,
-    "n": 59,
-    "shown": 59
-   },
-   {
-    "b": 20326,
-    "a": 521108,
-    "k": 1,
-    "n": 91,
-    "shown": 91
-   },
-   {
-    "b": 21736,
-    "a": 521108,
-    "k": 1,
-    "n": 60,
-    "shown": 60
-   },
-   {
-    "b": 515801,
-    "a": 521108,
-    "k": 1,
-    "n": 58,
-    "shown": 58
-   },
-   {
-    "b": 20326,
-    "a": 23204,
-    "k": 1,
-    "n": 44,
-    "shown": 44
-   },
-   {
-    "b": 21736,
-    "a": 23204,
-    "k": 1,
-    "n": 39,
-    "shown": 39
-   },
-   {
-    "b": 515801,
-    "a": 23204,
-    "k": 1,
-    "n": 40,
-    "shown": 40
-   }
-  ],
-  "rest": [
-   {
-    "n_more": 0,
-    "syn_more": 0
-   },
-   {
-    "n_more": 88,
-    "syn_more": 1638
-   }
-  ]
- },
- {
-  "id": "T4",
-  "kind": "tree",
-  "name": "聽覺與機械感覺 2 段：加總 % 最高的起點",
-  "note": "只有這一顆能維持 7.20%",
-  "title": "T4　聽覺與機械感覺 2 段：加總 % 最高的起點",
-  "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pathways": [
    "聽覺與機械感覺"
   ],
-  "L": 2,
+  "L": 4,
   "cap": 5,
-  "X": 0.07203781604766846,
-  "nodes": [
-   {
-    "id": 29129,
-    "layer": 0,
-    "k_in": 4,
-    "type": "WEDPN16_d",
-    "side": "R",
-    "color": "#d62728",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1055,
-    "handoff_n": 76,
-    "handoff_f": 0.07203791469194312,
-    "top": [
-     [
-      "LAL_R",
-      0.689
-     ],
-     [
-      "WED_R",
-      0.22
-     ],
-     [
-      "PLP_R",
-      0.035
-     ]
-    ]
-   },
-   {
-    "id": 521698,
-    "layer": 1,
-    "k_in": 2,
-    "type": "LAL156_a",
-    "side": "R",
-    "color": "#1f77b4",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 4122,
-    "handoff_n": 378,
-    "handoff_f": 0.09170305676855896,
-    "top": [
-     [
-      "WED_R",
-      0.421
-     ],
-     [
-      "LAL_R",
-      0.263
-     ],
-     [
-      "SAD",
-      0.108
-     ]
-    ]
-   },
-   {
-    "id": 513222,
-    "layer": 2,
-    "k_in": 1,
-    "type": "SAD110",
-    "side": "L",
-    "color": "#2ca02c",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 3661,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "SAD",
-      0.979
-     ],
-     [
-      "GNG",
-      0.013
-     ],
-     [
-      "CAN_L",
-      0.007
-     ]
-    ]
-   },
-   {
-    "id": 80808,
-    "layer": 2,
-    "k_in": 1,
-    "type": "CB2270",
-    "side": "L",
-    "color": "#ff7f0e",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1222,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "SAD",
-      0.334
-     ],
-     [
-      "SPS_L",
-      0.23
-     ],
-     [
-      "IPS_L",
-      0.121
-     ]
-    ]
-   },
-   {
-    "id": 36532,
-    "layer": 2,
-    "k_in": 1,
-    "type": "CB0986",
-    "side": "L",
-    "color": "#9467bd",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 432,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "SAD",
-      0.583
-     ],
-     [
-      "WED_L",
-      0.34
-     ],
-     [
-      "GNG",
-      0.055
-     ]
-    ]
-   },
-   {
-    "id": 19115,
-    "layer": 2,
-    "k_in": 1,
-    "type": "CB2270",
-    "side": "L",
-    "color": "#8c564b",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 1091,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "SAD",
-      0.255
-     ],
-     [
-      "SPS_L",
-      0.207
-     ],
-     [
-      "IPS_L",
-      0.188
-     ]
-    ]
-   },
-   {
-    "id": 529602,
-    "layer": 2,
-    "k_in": 1,
-    "type": "ALIN5",
-    "side": "L",
-    "color": "#e377c2",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 9569,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "AL_R",
-      0.5
-     ],
-     [
-      "SAD",
-      0.412
-     ],
-     [
-      "WED_L",
-      0.023
-     ]
-    ]
-   }
-  ],
-  "edges": [
-   {
-    "b": 29129,
-    "a": 521698,
-    "k": 2,
-    "n": 76,
-    "shown": 76
-   },
-   {
-    "b": 521698,
-    "a": 513222,
-    "k": 1,
-    "n": 85,
-    "shown": 85
-   },
-   {
-    "b": 521698,
-    "a": 80808,
-    "k": 1,
-    "n": 41,
-    "shown": 41
-   },
-   {
-    "b": 521698,
-    "a": 36532,
-    "k": 1,
-    "n": 32,
-    "shown": 32
-   },
-   {
-    "b": 521698,
-    "a": 19115,
-    "k": 1,
-    "n": 30,
-    "shown": 30
-   },
-   {
-    "b": 521698,
-    "a": 529602,
-    "k": 1,
-    "n": 26,
-    "shown": 26
-   }
-  ],
-  "rest": [
-   {
-    "n_more": 0,
-    "syn_more": 0
-   },
-   {
-    "n_more": 26,
-    "syn_more": 164
-   }
-  ]
- },
- {
-  "id": "T5",
-  "kind": "tree",
-  "name": "聽覺與機械感覺 3 段：加總 % 最高的起點",
-  "note": "能維持 1.55% 的起點有 2 顆並列，取起點自己第一段交棒比例最高的",
-  "title": "T5　聽覺與機械感覺 3 段：加總 % 最高的起點",
-  "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
-  "pathways": [
-   "聽覺與機械感覺"
-  ],
-  "L": 3,
-  "cap": 5,
-  "X": 0.015541434288024902,
+  "X": 0.011326074600219727,
   "nodes": [
    {
     "id": 518903,
@@ -3644,8 +5844,8 @@
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 2059,
-    "handoff_n": 32,
-    "handoff_f": 0.015541525012141816,
+    "handoff_n": 26,
+    "handoff_f": 0.012627489072365225,
     "top": [
      [
       "AL_L",
@@ -3671,8 +5871,8 @@
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 1395,
-    "handoff_n": 24,
-    "handoff_f": 0.017204301075268817,
+    "handoff_n": 18,
+    "handoff_f": 0.012903225806451613,
     "top": [
      [
       "WED_L",
@@ -3698,8 +5898,8 @@
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 2119,
-    "handoff_n": 49,
-    "handoff_f": 0.023124115148655026,
+    "handoff_n": 24,
+    "handoff_f": 0.011326097215667769,
     "top": [
      [
       "WED_L",
@@ -3725,8 +5925,8 @@
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 1167,
-    "handoff_n": 21,
-    "handoff_f": 0.017994858611825194,
+    "handoff_n": 20,
+    "handoff_f": 0.01713796058269066,
     "top": [
      [
       "WED_L",
@@ -3743,44 +5943,17 @@
     ]
    },
    {
-    "id": 30561,
-    "layer": 2,
-    "k_in": 2,
-    "type": "PS148",
-    "side": "L",
-    "color": "#8c564b",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 983,
-    "handoff_n": 21,
-    "handoff_f": 0.021363173957273652,
-    "top": [
-     [
-      "SPS_L",
-      0.359
-     ],
-     [
-      "PLP_L",
-      0.222
-     ],
-     [
-      "WED_L",
-      0.12
-     ]
-    ]
-   },
-   {
     "id": 556037,
     "layer": 2,
     "k_in": 2,
     "type": "WEDPN9",
     "side": "L",
-    "color": "#e377c2",
+    "color": "#8c564b",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 3601,
-    "handoff_n": 112,
-    "handoff_f": 0.03110247153568453,
+    "handoff_n": 49,
+    "handoff_f": 0.013607331296861983,
     "top": [
      [
       "WED_L",
@@ -3797,29 +5970,29 @@
     ]
    },
    {
-    "id": 45885,
-    "layer": 3,
-    "k_in": 1,
-    "type": "SAD011",
+    "id": 521666,
+    "layer": 2,
+    "k_in": 2,
+    "type": "WED092",
     "side": "L",
-    "color": "#17becf",
+    "color": "#e377c2",
     "superclass": "cb_intrinsic",
     "sensory": false,
-    "out_all": 422,
-    "handoff_n": null,
-    "handoff_f": null,
+    "out_all": 3205,
+    "handoff_n": 50,
+    "handoff_f": 0.015600624024960999,
     "top": [
      [
       "WED_L",
-      0.382
+      0.408
+     ],
+     [
+      "PLP_L",
+      0.144
      ],
      [
       "SAD",
-      0.372
-     ],
-     [
-      "PVLP_L",
-      0.197
+      0.13
      ]
     ]
    },
@@ -3829,12 +6002,12 @@
     "k_in": 1,
     "type": "SAD112_b",
     "side": "L",
-    "color": "#bcbd22",
+    "color": "#17becf",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 4569,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 948,
+    "handoff_f": 0.20748522652659226,
     "top": [
      [
       "SAD",
@@ -3851,44 +6024,17 @@
     ]
    },
    {
-    "id": 37308,
-    "layer": 3,
-    "k_in": 1,
-    "type": "CB2503",
-    "side": "L",
-    "color": "#393b79",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 518,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "WED_L",
-      0.436
-     ],
-     [
-      "PLP_L",
-      0.138
-     ],
-     [
-      "GNG",
-      0.13
-     ]
-    ]
-   },
-   {
     "id": 35061,
     "layer": 3,
     "k_in": 1,
     "type": "CB3739",
     "side": "L",
-    "color": "#ad494a",
+    "color": "#bcbd22",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 454,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 6,
+    "handoff_f": 0.013215859030837005,
     "top": [
      [
       "WED_L",
@@ -3910,12 +6056,12 @@
     "k_in": 1,
     "type": "SAD112_a",
     "side": "L",
-    "color": "#637939",
+    "color": "#393b79",
     "superclass": "cb_intrinsic",
     "sensory": false,
     "out_all": 3353,
-    "handoff_n": null,
-    "handoff_f": null,
+    "handoff_n": 1111,
+    "handoff_f": 0.3313450641216821,
     "top": [
      [
       "SAD",
@@ -3928,6 +6074,163 @@
      [
       "GNG",
       0.006
+     ]
+    ]
+   },
+   {
+    "id": 14995,
+    "layer": 3,
+    "k_in": 1,
+    "type": "WED205",
+    "side": "L",
+    "color": "#ad494a",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 1218,
+    "handoff_n": 283,
+    "handoff_f": 0.23234811165845648,
+    "top": [
+     [
+      "WED_L",
+      0.523
+     ],
+     [
+      "SAD",
+      0.442
+     ],
+     [
+      "GNG",
+      0.033
+     ]
+    ]
+   },
+   {
+    "id": 25857,
+    "layer": 3,
+    "k_in": 1,
+    "type": "CB1918",
+    "side": "L",
+    "color": "#637939",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 515,
+    "handoff_n": 174,
+    "handoff_f": 0.3378640776699029,
+    "top": [
+     [
+      "GNG",
+      0.51
+     ],
+     [
+      "SAD",
+      0.267
+     ],
+     [
+      "IPS_L",
+      0.178
+     ]
+    ]
+   },
+   {
+    "id": 123650,
+    "layer": 4,
+    "k_in": 1,
+    "type": "JO-B3",
+    "side": "",
+    "color": "#7b4173",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 97354,
+    "layer": 4,
+    "k_in": 1,
+    "type": "JO-CA2",
+    "side": "",
+    "color": "#3182bd",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.929
+     ],
+     [
+      "WED_L",
+      0.071
+     ]
+    ]
+   },
+   {
+    "id": 111277,
+    "layer": 4,
+    "k_in": 1,
+    "type": "JO-B3",
+    "side": "",
+    "color": "#e6550d",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 91617,
+    "layer": 4,
+    "k_in": 1,
+    "type": "JO-B4_a",
+    "side": "",
+    "color": "#31a354",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 144112,
+    "layer": 4,
+    "k_in": 1,
+    "type": "JO-B4_a",
+    "side": "",
+    "color": "#d62728",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "SAD",
+      0.97
+     ],
+     [
+      "WED_L",
+      0.03
      ]
     ]
    }
@@ -3963,24 +6266,17 @@
    },
    {
     "b": 12965,
-    "a": 30561,
-    "k": 2,
-    "n": 3,
-    "shown": 3
-   },
-   {
-    "b": 12965,
     "a": 556037,
     "k": 2,
     "n": 3,
     "shown": 3
    },
    {
-    "b": 556037,
-    "a": 45885,
-    "k": 1,
-    "n": 19,
-    "shown": 19
+    "b": 12965,
+    "a": 521666,
+    "k": 2,
+    "n": 1,
+    "shown": 1
    },
    {
     "b": 11884,
@@ -4002,13 +6298,6 @@
     "k": 1,
     "n": 4,
     "shown": 4
-   },
-   {
-    "b": 30561,
-    "a": 37308,
-    "k": 1,
-    "n": 15,
-    "shown": 15
    },
    {
     "b": 556037,
@@ -4037,6 +6326,139 @@
     "k": 1,
     "n": 6,
     "shown": 6
+   },
+   {
+    "b": 15513,
+    "a": 14995,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 21623,
+    "a": 14995,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 521666,
+    "a": 14995,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
+    "b": 15513,
+    "a": 25857,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 11476,
+    "a": 123650,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 11561,
+    "a": 123650,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 14995,
+    "a": 123650,
+    "k": 1,
+    "n": 39,
+    "shown": 39
+   },
+   {
+    "b": 25857,
+    "a": 123650,
+    "k": 1,
+    "n": 4,
+    "shown": 4
+   },
+   {
+    "b": 11476,
+    "a": 97354,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 14995,
+    "a": 97354,
+    "k": 1,
+    "n": 45,
+    "shown": 45
+   },
+   {
+    "b": 25857,
+    "a": 97354,
+    "k": 1,
+    "n": 2,
+    "shown": 2
+   },
+   {
+    "b": 11476,
+    "a": 111277,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 11561,
+    "a": 111277,
+    "k": 1,
+    "n": 7,
+    "shown": 7
+   },
+   {
+    "b": 14995,
+    "a": 111277,
+    "k": 1,
+    "n": 24,
+    "shown": 24
+   },
+   {
+    "b": 25857,
+    "a": 111277,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 11476,
+    "a": 91617,
+    "k": 1,
+    "n": 15,
+    "shown": 15
+   },
+   {
+    "b": 25857,
+    "a": 91617,
+    "k": 1,
+    "n": 25,
+    "shown": 25
+   },
+   {
+    "b": 11476,
+    "a": 144112,
+    "k": 1,
+    "n": 13,
+    "shown": 13
+   },
+   {
+    "b": 25857,
+    "a": 144112,
+    "k": 1,
+    "n": 23,
+    "shown": 23
    }
   ],
   "rest": [
@@ -4045,296 +6467,522 @@
     "syn_more": 0
    },
    {
-    "n_more": 3,
-    "syn_more": 4
+    "n_more": 0,
+    "syn_more": 0
    },
    {
-    "n_more": 53,
-    "syn_more": 144
+    "n_more": 40,
+    "syn_more": 93
+   },
+   {
+    "n_more": 324,
+    "syn_more": 2304
    }
   ]
  },
  {
-  "id": "T6",
+  "id": "T9",
   "kind": "tree",
-  "name": "嗅覺 3 段：加總 % 最高的起點",
-  "note": "能維持 0.35% 的起點有 2 顆並列（都是 LC43），取起點自己第一段交棒比例最高的",
-  "title": "T6　嗅覺 3 段：加總 % 最高的起點",
+  "name": "嗅覺 4 段：加總 % 最高的起點",
+  "note": "規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；能維持 0.30% 的起點有 2 顆並列，取起點自己第一段交棒比例最高的",
+  "title": "T9　嗅覺 4 段：加總 % 最高的起點",
   "dataset": "MaleCNS v1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pathways": [
    "嗅覺"
   ],
-  "L": 3,
+  "L": 4,
   "cap": 5,
-  "X": 0.0034722089767456055,
+  "X": 0.002967357635498047,
   "nodes": [
    {
-    "id": 55412,
+    "id": 17800,
     "layer": 0,
     "k_in": 4,
-    "type": "LC43",
+    "type": "",
     "side": "R",
     "color": "#d62728",
-    "superclass": "visual_projection",
-    "sensory": false,
-    "out_all": 494,
-    "handoff_n": 6,
-    "handoff_f": 0.012145748987854251,
-    "top": [
-     [
-      "LO_R",
-      0.777
-     ],
-     [
-      "LH_R",
-      0.139
-     ],
-     [
-      "PLP_R",
-      0.072
-     ]
-    ]
-   },
-   {
-    "id": 41152,
-    "layer": 1,
-    "k_in": 3,
-    "type": "LC43",
-    "side": "R",
-    "color": "#1f77b4",
-    "superclass": "visual_projection",
-    "sensory": false,
-    "out_all": 576,
-    "handoff_n": 2,
-    "handoff_f": 0.003472222222222222,
-    "top": [
-     [
-      "LO_R",
-      0.801
-     ],
-     [
-      "LH_R",
-      0.094
-     ],
-     [
-      "PLP_R",
-      0.09
-     ]
-    ]
-   },
-   {
-    "id": 521011,
-    "layer": 2,
-    "k_in": 2,
-    "type": "PLP096",
-    "side": "R",
-    "color": "#2ca02c",
     "superclass": "cb_intrinsic",
     "sensory": false,
-    "out_all": 4679,
-    "handoff_n": 52,
-    "handoff_f": 0.011113485787561444,
+    "out_all": 2025,
+    "handoff_n": 16,
+    "handoff_f": 0.007901234567901235,
     "top": [
      [
+      "AL_R",
+      0.708
+     ],
+     [
       "PLP_R",
-      0.415
+      0.126
      ],
      [
-      "VES_R",
-      0.138
-     ],
-     [
-      "PVLP_R",
-      0.131
+      "WED_R",
+      0.106
      ]
     ]
    },
    {
-    "id": 33047,
+    "id": 40473,
+    "layer": 1,
+    "k_in": 3,
+    "type": "LHAV3e6",
+    "side": "R",
+    "color": "#1f77b4",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 674,
+    "handoff_n": 2,
+    "handoff_f": 0.002967359050445104,
+    "top": [
+     [
+      "PLP_R",
+      0.528
+     ],
+     [
+      "LH_R",
+      0.41
+     ],
+     [
+      "SCL_R",
+      0.037
+     ]
+    ]
+   },
+   {
+    "id": 524968,
+    "layer": 2,
+    "k_in": 2,
+    "type": "DNp32",
+    "side": "R",
+    "color": "#2ca02c",
+    "superclass": "descending_neuron",
+    "sensory": false,
+    "out_all": 6443,
+    "handoff_n": 130,
+    "handoff_f": 0.020176936209840138,
+    "top": [
+     [
+      "SLP_R",
+      0.165
+     ],
+     [
+      "SCL_R",
+      0.121
+     ],
+     [
+      "AVLP_R",
+      0.109
+     ]
+    ]
+   },
+   {
+    "id": 67052,
     "layer": 3,
     "k_in": 1,
-    "type": "mALB1",
+    "type": "lLN2T_b",
     "side": "R",
     "color": "#ff7f0e",
     "superclass": "cb_intrinsic",
     "sensory": false,
-    "out_all": 7196,
-    "handoff_n": null,
-    "handoff_f": null,
+    "out_all": 14952,
+    "handoff_n": 6236,
+    "handoff_f": 0.41706795077581593,
     "top": [
      [
-      "LH_L",
-      0.185
-     ],
-     [
-      "VES_L",
-      0.162
-     ],
-     [
-      "VES_R",
-      0.149
+      "AL_R",
+      1.0
      ]
     ]
    },
    {
-    "id": 521108,
+    "id": 16460,
     "layer": 3,
     "k_in": 1,
-    "type": "M_lv2PN9t49_b",
+    "type": "lLN2T_b",
     "side": "R",
     "color": "#9467bd",
     "superclass": "cb_intrinsic",
     "sensory": false,
-    "out_all": 2769,
-    "handoff_n": null,
-    "handoff_f": null,
+    "out_all": 11659,
+    "handoff_n": 4773,
+    "handoff_f": 0.4093833090316494,
     "top": [
      [
       "AL_R",
-      0.641
+      0.979
      ],
      [
-      "PLP_R",
-      0.142
-     ],
-     [
-      "WED_R",
-      0.107
+      "AL_L",
+      0.021
      ]
     ]
    },
    {
-    "id": 11156,
+    "id": 13431,
     "layer": 3,
     "k_in": 1,
-    "type": "GNG102",
-    "side": "R",
+    "type": "lLN2T_b",
+    "side": "L",
     "color": "#8c564b",
     "superclass": "cb_intrinsic",
     "sensory": false,
-    "out_all": 3480,
-    "handoff_n": null,
-    "handoff_f": null,
+    "out_all": 12199,
+    "handoff_n": 4750,
+    "handoff_f": 0.38937617837527666,
     "top": [
      [
-      "GNG",
-      0.723
+      "AL_L",
+      1.0
      ],
      [
-      "SAD",
-      0.231
-     ],
-     [
-      "VES_R",
-      0.04
-     ]
-    ]
-   },
-   {
-    "id": 11741,
-    "layer": 3,
-    "k_in": 1,
-    "type": "mALB1",
-    "side": "L",
-    "color": "#e377c2",
-    "superclass": "cb_intrinsic",
-    "sensory": false,
-    "out_all": 7083,
-    "handoff_n": null,
-    "handoff_f": null,
-    "top": [
-     [
-      "LH_R",
-      0.173
+      "LAL_L",
+      0.0
      ],
      [
       "VES_L",
-      0.138
-     ],
-     [
-      "VES_R",
-      0.136
+      0.0
      ]
     ]
    },
    {
-    "id": 12815,
+    "id": 10515,
     "layer": 3,
     "k_in": 1,
-    "type": "M_lv2PN9t49_a",
+    "type": "lLN2F_b",
+    "side": "R",
+    "color": "#e377c2",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "out_all": 33644,
+    "handoff_n": 18655,
+    "handoff_f": 0.5544822256568779,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 11379,
+    "layer": 3,
+    "k_in": 1,
+    "type": "lLN2T_e",
     "side": "R",
     "color": "#17becf",
     "superclass": "cb_intrinsic",
     "sensory": false,
-    "out_all": 2462,
+    "out_all": 10866,
+    "handoff_n": 4758,
+    "handoff_f": 0.43787962451684154,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 514688,
+    "layer": 4,
+    "k_in": 1,
+    "type": "TRN_VP2",
+    "side": "",
+    "color": "#bcbd22",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
     "handoff_n": null,
     "handoff_f": null,
     "top": [
      [
       "AL_R",
-      0.639
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 514687,
+    "layer": 4,
+    "k_in": 1,
+    "type": "TRN_VP2",
+    "side": "",
+    "color": "#393b79",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 70171,
+    "layer": 4,
+    "k_in": 1,
+    "type": "TRN_VP2",
+    "side": "",
+    "color": "#ad494a",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": 46300,
+    "layer": 4,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#637939",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.615
      ],
      [
-      "WED_R",
-      0.13
+      "AL_L",
+      0.385
+     ]
+    ]
+   },
+   {
+    "id": 49886,
+    "layer": 4,
+    "k_in": 1,
+    "type": "ORN_DP1m",
+    "side": "",
+    "color": "#7b4173",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "out_all": 0,
+    "handoff_n": null,
+    "handoff_f": null,
+    "top": [
+     [
+      "AL_R",
+      0.628
      ],
      [
-      "PLP_R",
-      0.083
+      "AL_L",
+      0.372
      ]
     ]
    }
   ],
   "edges": [
    {
-    "b": 55412,
-    "a": 41152,
+    "b": 17800,
+    "a": 40473,
     "k": 3,
-    "n": 6,
-    "shown": 6
+    "n": 16,
+    "shown": 16
    },
    {
-    "b": 41152,
-    "a": 521011,
+    "b": 40473,
+    "a": 524968,
     "k": 2,
     "n": 2,
     "shown": 2
    },
    {
-    "b": 521011,
-    "a": 33047,
+    "b": 524968,
+    "a": 67052,
     "k": 1,
-    "n": 11,
-    "shown": 11
+    "n": 36,
+    "shown": 36
    },
    {
-    "b": 521011,
-    "a": 521108,
+    "b": 524968,
+    "a": 16460,
+    "k": 1,
+    "n": 14,
+    "shown": 14
+   },
+   {
+    "b": 524968,
+    "a": 13431,
+    "k": 1,
+    "n": 12,
+    "shown": 12
+   },
+   {
+    "b": 524968,
+    "a": 10515,
     "k": 1,
     "n": 10,
     "shown": 10
    },
    {
-    "b": 521011,
-    "a": 11156,
+    "b": 524968,
+    "a": 11379,
     "k": 1,
-    "n": 7,
-    "shown": 7
+    "n": 8,
+    "shown": 8
    },
    {
-    "b": 521011,
-    "a": 11741,
+    "b": 67052,
+    "a": 514688,
     "k": 1,
-    "n": 7,
-    "shown": 7
+    "n": 40,
+    "shown": 40
    },
    {
-    "b": 521011,
-    "a": 12815,
+    "b": 16460,
+    "a": 514688,
+    "k": 1,
+    "n": 22,
+    "shown": 22
+   },
+   {
+    "b": 10515,
+    "a": 514688,
+    "k": 1,
+    "n": 91,
+    "shown": 91
+   },
+   {
+    "b": 67052,
+    "a": 514687,
+    "k": 1,
+    "n": 37,
+    "shown": 37
+   },
+   {
+    "b": 16460,
+    "a": 514687,
+    "k": 1,
+    "n": 18,
+    "shown": 18
+   },
+   {
+    "b": 10515,
+    "a": 514687,
+    "k": 1,
+    "n": 77,
+    "shown": 77
+   },
+   {
+    "b": 11379,
+    "a": 514687,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 67052,
+    "a": 70171,
+    "k": 1,
+    "n": 34,
+    "shown": 34
+   },
+   {
+    "b": 16460,
+    "a": 70171,
+    "k": 1,
+    "n": 22,
+    "shown": 22
+   },
+   {
+    "b": 10515,
+    "a": 70171,
+    "k": 1,
+    "n": 77,
+    "shown": 77
+   },
+   {
+    "b": 11379,
+    "a": 70171,
+    "k": 1,
+    "n": 1,
+    "shown": 1
+   },
+   {
+    "b": 67052,
+    "a": 46300,
+    "k": 1,
+    "n": 8,
+    "shown": 8
+   },
+   {
+    "b": 16460,
+    "a": 46300,
+    "k": 1,
+    "n": 11,
+    "shown": 11
+   },
+   {
+    "b": 13431,
+    "a": 46300,
+    "k": 1,
+    "n": 3,
+    "shown": 3
+   },
+   {
+    "b": 10515,
+    "a": 46300,
+    "k": 1,
+    "n": 75,
+    "shown": 75
+   },
+   {
+    "b": 11379,
+    "a": 46300,
+    "k": 1,
+    "n": 6,
+    "shown": 6
+   },
+   {
+    "b": 67052,
+    "a": 49886,
     "k": 1,
     "n": 4,
     "shown": 4
+   },
+   {
+    "b": 16460,
+    "a": 49886,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 13431,
+    "a": 49886,
+    "k": 1,
+    "n": 5,
+    "shown": 5
+   },
+   {
+    "b": 10515,
+    "a": 49886,
+    "k": 1,
+    "n": 86,
+    "shown": 86
+   },
+   {
+    "b": 11379,
+    "a": 49886,
+    "k": 1,
+    "n": 2,
+    "shown": 2
    }
   ],
   "rest": [
@@ -4347,8 +6995,12 @@
     "syn_more": 0
    },
    {
-    "n_more": 5,
-    "syn_more": 13
+    "n_more": 22,
+    "syn_more": 50
+   },
+   {
+    "n_more": 2547,
+    "syn_more": 38545
    }
   ]
  }
