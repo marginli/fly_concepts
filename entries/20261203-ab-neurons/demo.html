@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非對稱體三連結體</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5d6670;--line:#dcd8cf;--card:#fff;--view:#f1efe9;--accent:#2f6f9f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--fg:#e6e6e3;--muted:#9aa1a9;--line:#33373d;--card:#1e2126;--view:#e9e7e1;--accent:#7db3dc}}
+:root[data-theme="dark"]{--bg:#16181c;--fg:#e6e6e3;--muted:#9aa1a9;--line:#33373d;--card:#1e2126;--view:#e9e7e1;--accent:#7db3dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{padding:4px 2px 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tabs button{font:inherit;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer}
+.tabs button.on{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);font-weight:700}
+.stage{display:none;grid-template-columns:minmax(0,1fr) 250px;gap:12px}
+.stage.on{display:grid}
+.view{position:relative;height:640px;background:var(--view);border-radius:10px;overflow:hidden;border:1px solid var(--line);touch-action:none}
+.panel{font-size:.88rem;max-height:640px;overflow:auto}
+.panel ul{list-style:none;padding-left:14px;margin:4px 0 10px}
+.panel summary{cursor:pointer;font-weight:600}
+.panel .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:4px}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.views button{flex:1;padding:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;cursor:pointer;font:inherit}
+.legend{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.88);color:#222;border-radius:6px;padding:6px 9px;font-size:12.5px;line-height:1.45;pointer-events:none;max-width:230px}
+.legend b{display:block;margin-bottom:2px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.blk{height:11px;width:11px;margin-right:13px}
+.orient{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.88);color:#222;border-radius:6px;padding:5px 9px;font-size:12.5px;line-height:1.45;pointer-events:none;max-width:330px}
+.note{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+@media (max-width:760px){.stage.on{grid-template-columns:1fr}.view{height:480px}.panel{max-height:none}.legend{font-size:11px;max-width:170px}}
+</style></head><body>
+<div class="wrap" id="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div id="stages"></div>
+  <p class="note">剛打開時是從正面看（果蠅的臉朝向你、背側朝上）並放大在非對稱體附近，所以果蠅的右側在畫面左邊；按「縮小」或滾輪可看到神經元的完整形狀。FS4A 預設不顯示（它很密，會擋住非對稱體），可在右邊勾選打開。旋轉後看黑色箭頭判斷方向：箭頭一律指向果蠅的右側。</p>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import { mount } from "../../lib/viewer.js";
+// 數字由 make.py 算出（info.json）
+const TYPES = [["SA1","SA1（Janus 神經元）","#d62728"],["SA2","SA2（Janus 神經元）","#ff7f0e"],["SA3","SA3","#b8860b"],
+  ["SAF","SAF","#9467bd"],["vDeltaA_a","vDeltaA_a（dFB 神經元）","#2ca02c"],["FS4A","FS4A","#17becf"],
+  ["FB1B","FB1B","#1f5fbf"],["FB1G","FB1G","#e377c2"]];
+// 在條目頁的 iframe 裡時，告訴外層內容高度（量 .wrap 的底，不用 scrollHeight），高度沒變就不送
+let lastH = 0;
+function send() {
+  if (parent === window) return;
+  const h = Math.ceil(document.getElementById("wrap").getBoundingClientRect().bottom + 8);
+  if (h !== lastH) { lastH = h; parent.postMessage({ demoH: h }, "*"); }
+}
+window.send = send;
+const info = await (await fetch("info.json")).json();
+const tabs = document.getElementById("tabs"), stages = document.getElementById("stages");
+const mounted = {};
+function show(ds) {
+  for (const b of tabs.children) b.classList.toggle("on", b.dataset.ds === ds);
+  for (const s of stages.children) s.classList.toggle("on", s.dataset.ds === ds);
+  if (!mounted[ds]) { mounted[ds] = true; mount(`scene_${ds}.json`, { view: `view-${ds}`, panel: `panel-${ds}` }); }
+  send();
+}
+for (const r of info) {
+  const b = document.createElement("button"); b.textContent = r.name; b.dataset.ds = r.dataset;
+  b.onclick = () => show(r.dataset); tabs.appendChild(b);
+  const st = document.createElement("div"); st.className = "stage"; st.dataset.ds = r.dataset;
+  let leg = `<b>${r.name}</b>`;
+  for (const [t, lab, c] of TYPES) {
+    const n = r.counts[t] || 0;
+    leg += `<div${n ? "" : ' style="opacity:.5"'}><i style="background:${c}"></i>${lab}：${n ? n + " 個" : "這份資料拿不到形狀"}</div>`;
+  }
+  leg += `<div><i class="blk" style="background:#3a3a3a"></i>右側 AB</div><div><i class="blk" style="background:#b5b5b5"></i>左側 AB</div>`;
+  leg += `<div style="margin-top:3px">AB 內突觸：右 ${r.synR.toLocaleString()}、左 ${r.synL.toLocaleString()}（右是左的 ${r.ratio} 倍）</div>`;
+  st.innerHTML = `<div class="view" id="view-${r.dataset}"><div class="legend">${leg}</div>
+      <div class="orient">從正面看：← 果蠅右側｜果蠅左側 →</div></div><div class="panel" id="panel-${r.dataset}"></div>`;
+  stages.appendChild(st);
+}
+const want = new URLSearchParams(location.search).get("ds");
+show(info.some(r => r.dataset === want) ? want : info[0].dataset);
+addEventListener("resize", send); setTimeout(send, 300);
+</script>
+</body></html>

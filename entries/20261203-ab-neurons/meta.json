@@ -1,0 +1,4 @@
+{"title": "三個連結體的非對稱體（AB）與經過它的神經元", "date": "2026-12-03", "dataset": "FlyWire 783、MaleCNS v1.0、BANC 888",
+ "tags": ["非對稱體", "AB", "中央複合體", "左右不對稱", "Janus 神經元", "SA1", "SA2", "vDeltaA_a", "3D"],
+ "summary": "果蠅腦中央有一對左右大小不同的小構造「非對稱體」。三隻果蠅的連結體裡，右邊都比較大；這裡把它和經過它的 8 類神經元的完整形狀畫成可旋轉的 3D，三份資料各一個分頁。",
+ "embed": {"src": "demo.html", "height": 780}, "full_width": true}

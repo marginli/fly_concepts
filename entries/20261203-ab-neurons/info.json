@@ -1,0 +1,59 @@
+[
+ {
+  "dataset": "flywire",
+  "name": "FlyWire 783",
+  "synR": 17521,
+  "synL": 5263,
+  "ratio": 3.33,
+  "counts": {
+   "SA1": 12,
+   "SA2": 9,
+   "SA3": 7,
+   "SAF": 8,
+   "vDeltaA_a": 55,
+   "FS4A": 70,
+   "FB1B": 7,
+   "FB1G": 2
+  },
+  "brain_faces": 11439,
+  "mb": 3.7
+ },
+ {
+  "dataset": "malecns",
+  "name": "MaleCNS v1.0",
+  "synR": 9892,
+  "synL": 2388,
+  "ratio": 4.14,
+  "counts": {
+   "SA1": 9,
+   "SA2": 9,
+   "SA3": 8,
+   "SAF": 8,
+   "vDeltaA_a": 70,
+   "FS4A": 57,
+   "FB1B": 4,
+   "FB1G": 2
+  },
+  "brain_faces": 10482,
+  "mb": 1.85
+ },
+ {
+  "dataset": "banc",
+  "name": "BANC 888",
+  "synR": 20838,
+  "synL": 7007,
+  "ratio": 2.97,
+  "counts": {
+   "SA1": 8,
+   "SA2": 9,
+   "SA3": 8,
+   "SAF": 5,
+   "vDeltaA_a": 41,
+   "FS4A": 42,
+   "FB1B": 3,
+   "FB1G": 0
+  },
+  "brain_faces": 8108,
+  "mb": 4.01
+ }
+]
