@@ -14,6 +14,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "lib"))
 import flyds as D                                  # noqa: E402
+import regions   # noqa: E402  12-09 MaleCNS 腦區底圖
 from flylib import mesh_item, lines_item, points_item, write_scene   # noqa: E402
 
 CFN = "/home/wanjuli/claude_yilan/MB/centrifugal_neuron"
@@ -188,7 +189,7 @@ def main():
         groups = [{"name": "路徑上的神經元（纖維，依訊號方向編號）", "items": fib},
                   {"name": "離心突觸（大點，顏色跟送出的那顆神經元）", "items": synb},
                   {"name": "同一段的其他突觸（小淡點）", "items": syno},
-                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}]
+                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}, regions.group()]
         title = f"{p['pid']}　{p['name']}"
         os.makedirs(os.path.join(HERE, "views"), exist_ok=True)
         write_scene(os.path.join(HERE, "views", f"{p['pid']}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])

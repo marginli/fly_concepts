@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, "/home/wanjuli/claude_yilan/MB/centrifugal_neuron/scripts")
 import draw_paths as P                                   # noqa: E402
 from draw_paths import D, lines_item, points_item, write_scene   # noqa: E402
-import sum_tree as T                                     # noqa: E402
+import regions; import sum_tree as T                                     # noqa: E402
 
 COLORS = P.COLORS + ["#31a354"]
 SHEET = "加總樹"
@@ -74,7 +74,7 @@ def main():
             continue
         groups = [{"name": "樹上的神經元（纖維，依層編號）", "items": fib},
                   {"name": "各段離心突觸（顏色跟送出的那顆神經元）", "items": synb},
-                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}]
+                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}, regions.group()]
         title = f"{t['tid']}　{t['name']}"
         write_scene(os.path.join(HERE, "views", f"{t['tid']}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])
         ix = [v for v in ix if v["id"] != t["tid"]]
