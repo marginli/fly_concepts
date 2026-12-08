@@ -2657,6 +2657,344 @@
   ]
  },
  {
+  "id": "P21",
+  "name": "最接近突觸前增益的離心路徑",
+  "note": "最接近突觸前增益：每段 ≥8 個離心突觸、站號逐段變小、最後一段送給感覺神經元（可同站）；中間各段的離心突觸 100% 落在接收方的軸突（MaleCNS 突觸部位標籤）；同一感覺路徑取段數最多的，再依最後一段落在感覺神經元「軸突」標籤的比例、中間段突觸數挑選；最後一段 11 個中 4 個標在軸突",
+  "title": "P21　最接近突觸前增益的離心路徑",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-08",
+  "nodes": [
+   {
+    "id": 35725,
+    "type": "Lawf2",
+    "side": "L",
+    "instance": "Lawf2_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 108,
+    "top": [
+     [
+      "ME_L",
+      0.918
+     ],
+     [
+      "LA_L",
+      0.082
+     ]
+    ]
+   },
+   {
+    "id": 45986,
+    "type": "T1",
+    "side": "L",
+    "instance": "T1_L",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 24,
+    "top": [
+     [
+      "LA_L",
+      0.555
+     ],
+     [
+      "ME_L",
+      0.445
+     ]
+    ]
+   },
+   {
+    "id": 546097,
+    "type": "R1-R6",
+    "side": "",
+    "instance": "R1-R6_L",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_L",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 8,
+    "back": 8,
+    "frac": 0.07407407407407407,
+    "back_top": [
+     [
+      "LA(L)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.4583333333333333,
+    "back_top": [
+     [
+      "LA(L)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P22",
+  "name": "最接近突觸前增益的離心路徑",
+  "note": "最接近突觸前增益：每段 ≥8 個離心突觸、站號逐段變小、最後一段送給感覺神經元（可同站）；中間各段的離心突觸 100% 落在接收方的軸突（MaleCNS 突觸部位標籤）；同一感覺路徑取段數最多的，再依最後一段落在感覺神經元「軸突」標籤的比例、中間段突觸數挑選；最後一段 10 個全部標在軸突",
+  "title": "P22　最接近突觸前增益的離心路徑",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-08",
+  "nodes": [
+   {
+    "id": 21736,
+    "type": "ALIN3",
+    "side": "L",
+    "instance": "ALIN3_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1486,
+    "top": [
+     [
+      "PLP_L",
+      0.216
+     ],
+     [
+      "WED_L",
+      0.18
+     ],
+     [
+      "AL_L",
+      0.15
+     ]
+    ]
+   },
+   {
+    "id": 16460,
+    "type": "lLN2T_b",
+    "side": "R",
+    "instance": "lLN2T_b(Tortuous)_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 11659,
+    "top": [
+     [
+      "AL_R",
+      0.979
+     ],
+     [
+      "AL_L",
+      0.021
+     ]
+    ]
+   },
+   {
+    "id": 117824,
+    "type": "ORN_D",
+    "side": "",
+    "instance": "ORN_D_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "AL_L",
+      0.644
+     ],
+     [
+      "AL_R",
+      0.356
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.007402422611036339,
+    "back_top": [
+     [
+      "AL(R)",
+      1.0
+     ]
+    ]
+   },
+   {
+    "n": 10,
+    "back": 10,
+    "frac": 0.0008577064928381508,
+    "back_top": [
+     [
+      "AL(R)",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "嗅覺"
+  ]
+ },
+ {
+  "id": "P23",
+  "name": "最接近突觸前增益的離心路徑",
+  "note": "最接近突觸前增益：每段 ≥8 個離心突觸、站號逐段變小、最後一段送給感覺神經元（可同站）；中間各段的離心突觸 100% 落在接收方的軸突（MaleCNS 突觸部位標籤）；同一感覺路徑取段數最多的，再依最後一段落在感覺神經元「軸突」標籤的比例、中間段突觸數挑選；最後一段 11 個中 8 個標在軸突",
+  "title": "P23　最接近突觸前增益的離心路徑",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-08",
+  "nodes": [
+   {
+    "id": 15323,
+    "type": "PVLP123",
+    "side": "R",
+    "instance": "PVLP123_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1718,
+    "top": [
+     [
+      "PVLP_R",
+      0.206
+     ],
+     [
+      "WED_R",
+      0.199
+     ],
+     [
+      "ICL_R",
+      0.195
+     ]
+    ]
+   },
+   {
+    "id": 531985,
+    "type": "PVLP010",
+    "side": "R",
+    "instance": "PVLP010_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 10259,
+    "top": [
+     [
+      "AVLP_R",
+      0.295
+     ],
+     [
+      "PVLP_R",
+      0.248
+     ],
+     [
+      "ICL_R",
+      0.137
+     ]
+    ]
+   },
+   {
+    "id": 19389,
+    "type": "SAD117",
+    "side": "R",
+    "instance": "SAD117_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 344,
+    "top": [
+     [
+      "SAD",
+      0.819
+     ],
+     [
+      "WED_R",
+      0.178
+     ],
+     [
+      "GNG",
+      0.003
+     ]
+    ]
+   },
+   {
+    "id": 248488,
+    "type": "JO-B2",
+    "side": "",
+    "instance": "JO-B2_R",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 74,
+    "back": 43,
+    "frac": 0.025029103608847497,
+    "back_top": [
+     [
+      "WED(R)",
+      0.651
+     ],
+     [
+      "SAD",
+      0.349
+     ]
+    ]
+   },
+   {
+    "n": 14,
+    "back": 14,
+    "frac": 0.0013646554245053124,
+    "back_top": [
+     [
+      "SAD",
+      0.714
+     ],
+     [
+      "WED(R)",
+      0.286
+     ]
+    ]
+   },
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.03197674418604651,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
   "id": "T1",
   "kind": "tree",
   "name": "視覺 3 段：加總 % 最高的起點",
