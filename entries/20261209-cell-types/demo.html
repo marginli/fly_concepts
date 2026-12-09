@@ -24,6 +24,7 @@ h2{margin:.2em 0 .4em}
 .tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:6px;color:var(--muted);vertical-align:.15em}
 .muted{color:var(--muted);font-size:.85rem}
 a.ty{cursor:pointer}
+.gloss{margin:.6em 0 1em;font-size:.9rem}.gloss summary{cursor:pointer;font-weight:600}.gloss dt{font-weight:600;margin-top:.5em}.gloss dd{margin:0 0 0 1em;color:var(--fg)}
 @media (min-width:821px){.card{max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain}#list{max-height:calc(100vh - 150px)}}
 @media (max-width:820px){.lay{grid-template-columns:1fr}.side{border-right:0}#list{max-height:240px}}
 </style></head>
@@ -57,6 +58,23 @@ const shards = {};
 const shard = (k) => (shards[k] ??= fetch(`data/cards_${String(k).padStart(3, "0")}.json`).then((r) => r.json()));
 const link = (t) => BY[t] ? `<a class="ty" href="?t=${encodeURIComponent(t)}" data-t="${esc(t)}">${esc(t)}</a>` : esc(t);
 
+const GLOSS = `<details class="gloss"><summary>名詞小辭典</summary><dl>
+<dt>連結體</dt><dd>用電子顯微鏡把整個神經系統切片拍下來，描出每個神經元的形狀和每個突觸，得到的「誰連到誰」資料。本頁用 MaleCNS v1.0（2025，雄果蠅腦＋腹神經索）；另兩套常見的是 hemibrain（2020，約半個中央腦，幾乎不含視葉和顎神經節）和 FlyWire（2024，雌果蠅全腦）。</dd>
+<dt>視葉連結體</dt><dd>大型連結體論文常把視葉部分另外發表：「MaleCNS 視葉連結體」指 Nern 2025，是 MaleCNS 這套資料的視葉部分；「FlyWire 視葉連結體」指 Matsliah 2024，是 FlyWire 這套資料的視葉部分。它們不是另外的資料。</dd>
+<dt>突觸</dt><dd>兩個神經元之間傳訊號的接點。</dd>
+<dt>樹突、軸突</dt><dd>樹突是神經元接收訊號的分支；軸突是把訊號送出去的分支，末端和下一個神經元形成突觸。</dd>
+<dt>細胞體、細胞體纖維</dt><dd>細胞體是神經元含細胞核的部分。果蠅的細胞體大多在腦的表面，用一條細纖維（細胞體纖維）連到裡面的分支；很多條細胞體纖維聚在一起，就成為一條纖維束。</dd>
+<dt>中央腦、視葉、腹神經索</dt><dd>果蠅的腦分成中間的中央腦和兩側處理視覺的一對視葉。腦的下方接到腹神經索，功能類似脊椎動物的脊髓。原腦（protocerebrum）是中央腦上半部的大區。</dd>
+<dt>腹側、背側</dt><dd>腹側＝靠近身體腹面的一側，在果蠅頭裡大致是朝下；背側＝朝上。</dd>
+<dt>複眼、小眼</dt><dd>果蠅的複眼由幾百個小眼排列而成，每個小眼看視野裡的一小塊。</dd>
+<dt>視葉的分層</dt><dd>由外往內依序是薄層（lamina）、髓質（medulla）、小葉（lobula）和小葉板（lobula plate）。</dd>
+<dt>柱狀神經元、寬視野神經元</dt><dd>視葉依小眼排成一根根「柱」。柱狀神經元只負責一柱或少數幾柱，也就是視野裡的一小塊；寬視野（或切向）神經元的分支橫跨很多柱。</dd>
+<dt>嗅葉、小球</dt><dd>嗅葉是果蠅處理氣味的第一站，由幾十個一團一團的「小球」組成。同一種受器的嗅覺受器神經元都送到同一個小球；ORN_DP1m 這類名稱中的 DP1m 就是小球的名字。</dd>
+<dt>蕈狀體</dt><dd>果蠅學習與記憶的中心。</dd>
+<dt>感覺神經元、第二級神經元</dt><dd>感覺神經元把外界的訊號帶進中樞；直接接收感覺神經元輸出的神經元稱為第二級神經元，再下一站是第三級。</dd>
+<dt>神經傳遞物質</dt><dd>神經元在突觸放出的化學物質。在果蠅中樞，乙醯膽鹼通常讓下一個神經元興奮，GABA 和麩胺酸通常讓它受到抑制。資料卡上的是從電子顯微影像預測的，不是直接測量。</dd>
+<dt>型別名稱裡的 CB 加數字</dt><dd>FlyWire 型別論文（Schlegel 2024）替還沒有正式名稱的型別編的暫用名稱；數字只是流水號，不代表腦區或功能。</dd>
+</dl></details>`;
 async function show(t) {
   const e = BY[t]; const card = document.getElementById("card");
   if (!e) { card.innerHTML = `<p class="muted">找不到型別「${esc(t)}」。請從左邊清單選。</p>`; return; }
@@ -84,7 +102,7 @@ async function show(t) {
   <tr><th>下游（它送訊號給誰）最多的型別</th><td>${part(c.down, c.down_total || 0)}</td></tr>
   ${other}
   </table>
-  <p class="muted">資料：MaleCNS v1.0（雄果蠅腦與腹神經索的電子顯微鏡連結體）。腦區比例＝這個型別所有神經元的突觸落在該區的比例，只列 2% 以上；區名例如 ME(R)＝右側髓質。上下游的數字是突觸數，點型別名稱可以跳到那個型別。</p>`;
+  <p class="muted">資料：MaleCNS v1.0（雄果蠅腦與腹神經索的電子顯微鏡連結體）。腦區比例＝這個型別所有神經元的突觸落在該區的比例，只列 2% 以上；區名例如 ME(R)＝右側髓質。上下游的數字是突觸數，點型別名稱可以跳到那個型別。</p>` + GLOSS;
   document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("on", li.dataset.t === t));
   document.title = `${t}｜神經元型別簡介`;
 }
@@ -114,6 +132,6 @@ if (parent !== window) parent.postMessage({ demoH: innerWidth > 820 ? "screen" :
   if (p.get("q")) document.getElementById("q").value = p.get("q");
   render();
   const t = p.get("t");
-  if (t) show(t); else document.getElementById("card").innerHTML = `<p>MaleCNS v1.0 共有 <b>${IDX.length.toLocaleString()}</b> 個神經元型別。請從左邊清單選一個型別，或用搜尋找。標 ★ 的型別有查證過文獻的簡介（${Object.keys(INTRO).length} 個），其他型別只有從連結體資料自動整理的資料卡。</p>`;
+  if (t) show(t); else document.getElementById("card").innerHTML = `<p>MaleCNS v1.0 共有 <b>${IDX.length.toLocaleString()}</b> 個神經元型別。請從左邊清單選一個型別，或用搜尋找。標 ★ 的型別有查證過文獻的簡介（${Object.keys(INTRO).length} 個），其他型別只有從連結體資料自動整理的資料卡。</p>` + GLOSS;
 })();
 </script></body></html>

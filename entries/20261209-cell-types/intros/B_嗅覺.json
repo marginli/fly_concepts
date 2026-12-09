@@ -1,0 +1,388 @@
+{
+ "ALIN3": {
+  "intro": "ALIN3 的名稱來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）。ALIN 是 antennal lobe input neuron 的縮寫，意思是「嗅葉輸入神經元」；嗅葉（antennal lobe）是果蠅處理氣味的第一站。這一大類的定義是：樹突（接收訊號的分支）在嗅葉外面，軸突（送出訊號的分支）在嗅葉裡面，而且不是感覺神經元。3 是型別編號；FlyWire 連結體（Schlegel 2024）用同名。目前沒有找到專門研究這型神經元功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "hemibrain 命名表：ALIN1-3 = Antennal Lobe INput neuron [type ID]"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 型別註解沿用 hemibrain 名稱"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Europe PMC 以 ALIN3 搜尋無相關論文。12-09 冷讀修改"
+ },
+ "ALIN5": {
+  "intro": "ALIN5 屬於 ALIN 這一類。ALIN 是 antennal lobe input neuron 的縮寫，意思是「嗅葉輸入神經元」，這個類名最早用在 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）。這一大類的定義是：樹突（接收訊號的分支）在嗅葉外面，軸突（送出訊號的分支）在嗅葉裡面，而且不是感覺神經元。hemibrain 只命名到 ALIN3；ALIN5 只出現在 FlyWire 的名稱中，推測是 FlyWire 全腦型別註解（Schlegel 2024）新增的編號。hemibrain 沒有對應型別；FlyWire 論文說，它新增的型別有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。目前沒有找到專門研究這型神經元的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "ALIN = Antennal Lobe INput neuron，hemibrain 命名 ALIN1-3；資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別註解（新增型別的來源）；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Schlegel 2024 正文未直接提到 ALIN5，新增來源是推測（hemibrain 沒有 ALIN5、csv 的 hemibrain 欄為空）。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "CB0629": {
+  "intro": "CB0629 是 FlyWire 連結體（記錄每個神經元形狀和突觸的資料）給的暫用名稱。CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱；數字只是流水號，不代表腦區或功能。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。目前沒有找到專門研究這型神經元的論文。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給簡單的數字跨腦編號（例如 CB0001）；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Europe PMC 以 CB0629 搜尋無結果。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "DNp32": {
+  "intro": "DNp32 是一種下行神經元（descending neuron，從腦把訊號送到腹神經索的神經元；腹神經索相當於果蠅的脊髓）。Namiki 2018 的命名規則中，DNp 表示細胞體在腦的後表面；Namiki 2018 也看到它在腦內有許多輸出末梢。Wu 2024 發現 DNp32 是一顆含肌抑肽（myosuppressin，一種神經胜肽）的神經元，命名為 MS-WED。它在楔形區（wedge，中央腦裡和初級聽覺中樞連結密切的腦區之一，Matsuo 2016）直接連到調控蛋白質攝取的多巴胺神經元。和雄蠅及未交配的雌蠅相比，交配過的雌蠅這顆神經元放電較多；它提高果蠅蛋白質攝取的設定值（果蠅想維持的蛋白質攝取目標量；吃得比目標少，就會想吃）。",
+  "refs": [
+   {
+    "cite": "Namiki et al. 2018, eLife",
+    "doi": "10.7554/eLife.34272",
+    "what": "DN 命名規則：DNp = 細胞本體在腦後表面；DNp32 在腦內有明顯的突觸前（varicose）末梢，形態類似 Tanaka 2012 的 DN1"
+   },
+   {
+    "cite": "Wu et al. 2024, Cell",
+    "doi": "10.1016/j.cell.2024.07.047",
+    "what": "MS-WED 對應 DNp32；含 myosuppressin；在 wedge 與 DA-WED 有直接突觸；交配雌蠅放電較高；透過 MSR2 提高蛋白質攝取設定點；全文 Fig 6E–G：交配雌蠅的 MS-WED 放電率高於雄蠅與未交配雌蠅"
+   },
+   {
+    "cite": "Avishai & Parnas 2025, Communications Biology",
+    "doi": "10.1038/s42003-025-08922-y",
+    "what": "DNp32 細胞本體有 anti-TH 訊號；DNp32 在嗅葉有軸突末梢；FlyWire 遞質預測為多巴胺"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "楔形區（WED）是與初級聽覺中樞連結最密切的五個腦區之一"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Wu 2024 全文沒有提到 MS-WED 投射到腹神經索；「下行」來自 DNp 名稱與 Namiki 2018 的類別定義。操控實驗部分用整條 MS 驅動品系，另一條較專一的品系重現了蛋白質攝取效果。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改"
+ },
+ "GNG003": {
+  "intro": "GNG003 是 MaleCNS 連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）用的名稱；GNG 是顎神經節（gnathal ganglia，GNG，腦下方控制口器的部位）的縮寫。FlyWire 給它的是暫用名稱 CB3916：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，GNG003 的 GNG 表示它主要的輸入在顎神經節；hemibrain 不含顎神經節，也沒有這一型的對應型別。Cachero 2010 把它歸在 pSG-e：這是表現 fruitless 基因（與雄蠅求偶行為有關的基因）的一群同源細胞（由同一個神經母細胞產生），該論文沒有記錄這群細胞的投射有雌雄差異。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 新型別用 CB 加流水號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區"
+   },
+   {
+    "cite": "Namiki et al. 2018, eLife",
+    "doi": "10.7554/eLife.34272",
+    "what": "GNG = gnathal ganglion 的縮寫"
+   },
+   {
+    "cite": "Cachero et al. 2010, Current Biology",
+    "doi": "10.1016/j.cub.2010.07.045",
+    "what": "fru+ clone pSG-e；clone 定義為同一神經母細胞產生；表中 pSG-e 的雌雄投射差異欄為「−」"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "GNG 縮寫意思引自 Namiki 2018；MaleCNS 依主要輸入腦區重新命名 CBXXXX 型別的規則見 Berg 2025 Methods。pSG-e 對應來自 csv 別名欄。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ },
+ "LAL156_a": {
+  "intro": "LAL156 的名稱來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）。LAL 是 lateral accessory lobe（外側副葉）的縮寫；hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）。FlyWire 把 hemibrain 的 LAL156 拆開後，叫這一型 LAL156a；MaleCNS 寫成 LAL156_a。_a 用的是 hemibrain 標示子型的寫法：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）。目前沒有找到專門研究這型神經元的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LAL001-204 = Lateral Accessory Lobe [type ID]；以分支體積最大的腦區命名；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 有時把既有型別細分成亞型"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 名稱 LAL156a，hemibrain 名稱 LAL156。12-09 冷讀修改"
+ },
+ "LHAV3e6": {
+  "intro": "LHAV3e6 是側角（lateral horn，與先天氣味反應有關的腦區）的神經元。名稱照 Frechter 2019 與 hemibrain（Scheffer 2020）的三層規則：LH 是側角；AV3 是細胞體纖維（從細胞體連到第一個分支點的那段纖維）所走的第 3 條「前腹側」（anterior ventral）纖維束；e 是解剖群（走同一條軸突路徑、分支大致相似的一群）；6 是群內的型別編號。目前沒有找到專門研究這一型的論文。",
+  "refs": [
+   {
+    "cite": "Frechter et al. 2019, eLife",
+    "doi": "10.7554/eLife.44590",
+    "what": "LH 神經元三層命名：主神經突纖維束（AV = anterior ventral）、解剖群、型別；側角被認為負責先天嗅覺行為；三層命名：primary neurite tract＝連接細胞體與神經元其餘部分的纖維束（依進入點命名）；anatomy group＝共用軸突路徑、在側角與目標區分支大致相似的神經元；cell type 最細"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LHAV = Lateral Horn Anterior Ventral cell cluster [cluster ID][anatomy group ID][type ID]；細胞體纖維（cell body fiber）＝細胞體到第一個分支點之間的神經突"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Europe PMC 以 LHAV3e6 搜尋無結果。12-09 冷讀修改"
+ },
+ "LHPV6q1": {
+  "intro": "LHPV6q1 的名稱照側角（lateral horn，與先天氣味反應有關的腦區）神經元的三層規則：LH 是側角，PV6 是細胞體纖維（從細胞體連到第一個分支點的那段纖維）所走的第 6 條「後腹側」（posterior ventral）纖維束，q 是解剖群（走同一條軸突路徑、分支大致相似的一群），1 是型別編號。LH 開頭的名字原本給側角神經元用（Frechter 2019：推測樹突在側角裡的神經元）；不過在 MaleCNS 連結體中，這一型在側角裡幾乎沒有接收訊號的突觸，輸入主要在後外側原腦和楔形區，它為什麼仍沿用 LH 名稱，論文沒有說明。Wu 2024 發現這型神經元含 FMRF 醯胺（FMRFamide，一種神經胜肽），主要分支在楔形區（wedge，中央腦裡和初級聽覺中樞連結密切的腦區之一，Matsuo 2016），因此稱為 FMRFa-WED；它在楔形區直接連到調控蛋白質攝取的多巴胺神經元。和未交配及交配過的雌蠅相比，雄蠅的這型神經元放電較多；它降低果蠅蛋白質攝取的設定值（果蠅想維持的蛋白質攝取目標量；吃得比目標少，就會想吃）。Cachero 2010 把它歸在表現 fruitless 基因（與雄蠅求偶行為有關的基因）的 pSP-e 群；Berg 2025 引用 Wu 2024 的電生理記錄，指出它的放電有雌雄差異，但連結體（記錄每個神經元形狀和突觸的資料）中看不到接線差異。",
+  "refs": [
+   {
+    "cite": "Frechter et al. 2019, eLife",
+    "doi": "10.7554/eLife.44590",
+    "what": "LH 命名：PV = posterior ventral 纖維束、解剖群、型別；三層命名：primary neurite tract＝連接細胞體與神經元其餘部分的纖維束（依進入點命名）；anatomy group＝共用軸突路徑、在側角與目標區分支大致相似的神經元；cell type 最細；側角神經元（LHN）定義為推測樹突在側角裡的神經元；名稱依主神經突纖維束、解剖群、型別三層"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LHPV = Lateral Horn Posterior Ventral cell cluster 命名；細胞體纖維（cell body fiber）＝細胞體到第一個分支點之間的神經突"
+   },
+   {
+    "cite": "Wu et al. 2024, Cell",
+    "doi": "10.1016/j.cell.2024.07.047",
+    "what": "FMRFa-WED = LHPV6q1；含 FMRFa；在 wedge 輸入 DA-WED；雄蠅放電較高；經 FMRFaR-PKC53E 降低蛋白質攝取設定點；全文 Fig 4E–G：雄蠅 FMRFa-WED 放電率高於未交配與交配雌蠅"
+   },
+   {
+    "cite": "Cachero et al. 2010, Current Biology",
+    "doi": "10.1016/j.cub.2010.07.045",
+    "what": "fru+ clone pSP-e"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "LHPV6q1（pSP-e, FMRFa-WED）有電生理雌雄差異但連結體無接線差異；MaleCNS 突觸點資料（syn-points v1.0，12-09 查）：LHPV6q1 兩顆的輸入突觸在側角不到 1%，主要在 PLP 與 WED；正文引 Wu 2024（ref 52）說明其電生理有雌雄差異"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "楔形區（WED）是與初級聽覺中樞連結最密切的五個腦區之一"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Wu 2024 的沉默／活化實驗用整條 FMRFa 驅動品系；只有 FMRFa 減量實驗明確限定在 FMRFa-WED。別名 fru-M-000116 在 Wu 2024 中沒有出現（推測是 FlyCircuit 編號，未查證）。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改"
+ },
+ "MBON16": {
+  "intro": "MBON 是 mushroom body output neuron（蕈狀體輸出神經元）的縮寫；蕈狀體是果蠅學習與記憶的中心。Aso 2014 給它編號 16，也稱 MBON-α′3ap：α′3 是蕈狀體 α′ 葉裡的第 3 個分區，ap 表示這個分區裡的前（anterior）、後（posterior）兩層。它的樹突（接收訊號的分支）在 α′3 的這兩層，軸突（送出訊號的分支）投射到兩側的側角等腦區，推測用乙醯膽鹼（在果蠅中樞通常讓下一個細胞興奮）傳訊。Li 2020 在 hemibrain 連結體（記錄每個神經元形狀和突觸的資料）中發現，它的輸入有相當比例來自帶溫度與濕度訊息的 Kenyon 細胞（蕈狀體的主要神經元）。Hattori 2017 研究 α′3 區的輸出神經元（MBON16 是其中之一）：它們對新氣味反應強，同一氣味重複後反應變弱；活化它們會引發警覺反應。",
+  "refs": [
+   {
+    "cite": "Aso et al. 2014, eLife",
+    "doi": "10.7554/eLife.04577",
+    "what": "MBON-16 = MBON-α′3ap；推測遞質乙醯膽鹼；軸突雙側投射到 LH、SIP、SLP；小分區縮寫：a＝anterior、m＝middle、p＝posterior；α′/β′ap Kenyon 細胞的軸突在 α′/β′ 葉的前層與後層"
+   },
+   {
+    "cite": "Li et al. 2020, eLife",
+    "doi": "10.7554/eLife.62576",
+    "what": "α′/β′ MBON 中 MBON16 (α′3ap) 有相當比例輸入來自溫濕度 KC"
+   },
+   {
+    "cite": "Hattori et al. 2017, Cell",
+    "doi": "10.1016/j.cell.2017.04.028",
+    "what": "α′3 MBON 對新奇氣味反應強、重複後被抑制；活化引發警覺反應"
+   },
+   {
+    "cite": "Rohrbough & Broadie 2002, J Neurophysiol",
+    "doi": "10.1152/jn.2002.88.2.847",
+    "what": "果蠅（幼蟲）中樞神經元：乙醯膽鹼引起興奮反應；GABA 與麩胺酸引起抑制反應"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Hattori 2017 用的品系 MB027B 同時標記 MBON-16 與 MBON-17（Aso 2014 表），所以結論屬於 α′3 區整體，不專屬 MBON16。12-09 冷讀修改"
+ },
+ "ORN_D": {
+  "intro": "ORN 是 olfactory receptor neuron（嗅覺受器神經元，在觸角上偵測氣味的神經元）。連結體（記錄每個神經元形狀和突觸的資料）依它投射到嗅葉的哪個小球（嗅葉裡一團一團的球狀結構）命名；ORN_D 就是投射到 D 小球的受器神經元（Schlegel 2021）。這群神經元表現氣味受體 Or69a（Kacsoh 2019）。Borrero-Echeverry 2022 指出，Or69a 的兩種形式在同一群神經元中表現：Or69aB 偵測雌蠅的性費洛蒙 (Z)-4-十一烯醛，Or69aA 主要偵測食物氣味 (R)-芳樟醇。Kacsoh 2019 發現，果蠅向別種果蠅學習寄生蜂警訊時，需要 Or69a。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "受器神經元型別依所投射的小球命名"
+   },
+   {
+    "cite": "Kacsoh et al. 2019, Communications Biology",
+    "doi": "10.1038/s42003-019-0557-5",
+    "what": "Or69a 投射到 D 小球；Or69a 突變或 RNAi 無法學習跨物種「方言」"
+   },
+   {
+    "cite": "Borrero-Echeverry et al. 2022, Journal of Insect Physiology",
+    "doi": "10.1016/j.jinsphys.2022.104355",
+    "what": "Or69aA/Or69aB 共表現；Z4-11Al 經 Or69aB 偵測；(R)-linalool 為 Or69aA 主要配體"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Or69a→D 對應也見於 Couto 2005（Curr Biol, 10.1016/j.cub.2005.07.034），但只讀到摘要，未列入 refs。12-09 冷讀修改"
+ },
+ "ORN_DP1m": {
+  "intro": "ORN_DP1m 是投射到嗅葉 DP1m 小球（嗅葉裡一團一團的球狀結構）的嗅覺受器神經元（在觸角上偵測氣味的神經元）；連結體（記錄每個神經元形狀和突觸的資料）依投射的小球命名（Schlegel 2021）。Ai 2013 指出，表現離子型受體（ionotropic receptor，IR；和多數嗅覺受器用的 Or 家族不同的另一個受體家族）IR64a 的受器神經元，投射到 DC4 或 DP1m 小球。DC4 的神經元專門對酸反應，DP1m 的神經元則對很多種氣味都有反應。IR64a 和 IR8a 一起組成可運作的氣味受體。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "受器神經元型別依所投射的小球命名"
+   },
+   {
+    "cite": "Ai et al. 2013, Journal of Neuroscience",
+    "doi": "10.1523/JNEUROSCI.5419-12.2013",
+    "what": "IR64a 神經元投射到 DC4 或 DP1m；DP1m 對廣泛氣味反應；IR64a 與 IR8a 組成功能性受體；IR64a 屬於離子型受體（IR）家族"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "ORN_VA1v": {
+  "intro": "ORN_VA1v 是投射到嗅葉 VA1v 小球（嗅葉裡一團一團的球狀結構）的嗅覺受器神經元（在觸角上偵測氣味的神經元）；連結體（記錄每個神經元形狀和突觸的資料）依投射的小球命名（Schlegel 2021）。這群神經元表現氣味受體 Or47b（Sakurai 2013）。Dweck 2015 發現，它們偵測果蠅自身產生的月桂酸甲酯，而且雄蠅要有它們才能順利交配。Lin 2016 發現，它們對費洛蒙棕櫚油酸的敏感度隨雄蠅年齡上升，這需要保幼激素，因此年長雄蠅交配較有優勢。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "受器神經元型別依所投射的小球命名；VA1v 為費洛蒙敏感 ORN"
+   },
+   {
+    "cite": "Sakurai et al. 2013, Nature Communications",
+    "doi": "10.1038/ncomms2837",
+    "what": "Or47b (VA1v) 的對應"
+   },
+   {
+    "cite": "Dweck et al. 2015, PNAS",
+    "doi": "10.1073/pnas.1504527112",
+    "what": "Or47b OSN 偵測 methyl laurate；為雄蠅最佳交配所需"
+   },
+   {
+    "cite": "Lin et al. 2016, Neuron",
+    "doi": "10.1016/j.neuron.2016.05.004",
+    "what": "Or47b 神經元對 palmitoleic acid 的敏感度隨年齡上升，需保幼激素；年長雄蠅交配優勢"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Berg 2025 比較雌雄連結體，VA1v 受器神經元是少數雄蠅偏多的型別之一（未寫入簡介，因屬連結體數量）。12-09 冷讀修改"
+ },
+ "PLP178": {
+  "intro": "PLP178 的名稱來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）。PLP 是 posterior lateral protocerebrum（後外側原腦）的縮寫；原腦（protocerebrum）是中央腦的一大區。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；FlyWire 用同名。目前沒有找到專門研究這型神經元的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "PLP001-255 = Posterior Lateral Protocerebrum [type ID]；以分支體積最大的腦區命名；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Europe PMC 以 PLP178 搜尋只得到無關的 PLP（蛋白脂質蛋白）論文。12-09 冷讀修改"
+ },
+ "TRN_VP2": {
+  "intro": "TRN 是 thermoreceptor neuron（溫度受器神經元）的縮寫；TRN_VP2 是投射到嗅葉 VP2 小球（嗅葉裡一團一團的球狀結構）的溫度受器神經元，連結體（記錄每個神經元形狀和突觸的資料）依小球命名（Schlegel 2021）。嗅葉不只處理氣味：觸角上感受溫度和濕度的神經元，也把軸突送到嗅葉的幾個小球（Marin 2020）。文獻把 VP2 稱為「加熱」小球，也就是接收溫度上升訊號的小球（Schlegel 2021 引用 Ni 2013）。Gallio 2011 發現，觸角上感受熱與冷的受器分別投射到相鄰但不同的小球，形成溫度地圖；讓感熱神經元失去作用，果蠅對熱的行為反應就出問題。Ni 2013 發現，GR28B(D) 在周邊（腦以外的感覺器官）的溫度受器中，驅動果蠅快速避開溫暖；GR28B(D) 屬於味覺受體基因家族，這個家族以前沒有被認為和溫度感覺有關。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "TRN = thermo-receptor neurons；VP2 為 'heating' 小球（引 Ni 2013）；受器型別依小球命名"
+   },
+   {
+    "cite": "Gallio et al. 2011, Cell",
+    "doi": "10.1016/j.cell.2011.01.028",
+    "what": "熱、冷觸角受器投射到相鄰不同小球；沉默感熱神經元造成行為缺陷"
+   },
+   {
+    "cite": "Ni et al. 2013, Nature",
+    "doi": "10.1038/nature12390",
+    "what": "GR28B(D) 經周邊溫度受器驅動快速避暖行為；味覺受體是大型基因家族，過去多在味覺與嗅覺中研究，未曾被認為參與溫度感覺；GR28B(D) 經周邊溫度受器驅動快速避暖"
+   },
+   {
+    "cite": "Marin et al. 2020, Curr Biol",
+    "doi": "10.1016/j.cub.2020.06.028",
+    "what": "觸角的溫度與濕度感覺神經元投射到嗅葉的數個小球（原知 5 個，新增 2 個），再由 VP 投射神經元送往高階腦區"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Gallio 2011 與 Ni 2013 摘要未直接寫 VP2；VP2 = 熱的對應取自 Schlegel 2021。WebSearch 摘要指出 Marin 2020（10.1016/j.cub.2020.06.028）寫 Gr28b.d 感熱神經元分支在 VP2，但未親自讀到全文，故未列入 refs。12-09 冷讀修改"
+ },
+ "lLN2F_b": {
+  "intro": "lLN2 這個名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）：LN 是局部神經元（local neuron，分支只留在嗅葉內的神經元），前面的 l 表示細胞體在嗅葉外側，2 表示它屬於過去稱為 LN2L 的一群。F 表示 full，即分支幾乎布滿整個嗅葉。_b 用的是 hemibrain 標示子型的寫法：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）。Schlegel 2021 報告，一種連接嗅葉與高階腦區的神經元 AL-MBDL1，把輸出送到 lLN2F_b 和 lLN2P 這兩類局部神經元。目前沒有找到專門研究這一型功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LN2L 分成 lLN2F/2P/2R/2S/2T（full、patchy、regional、star-like、tortuous）；l 表細胞本體在嗅葉外側；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "AL-MBDL1 輸出到 broad lLN2F_b 與 patchy lLN2P；小寫字母表連接差異"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ },
+ "lLN2P_b": {
+  "intro": "lLN2 這個名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）：LN 是局部神經元（local neuron，分支只留在嗅葉內的神經元），前面的 l 表示細胞體在嗅葉外側，2 表示它屬於過去稱為 LN2L 的一群。P 表示 patchy，即分支在嗅葉中呈不連續的斑塊狀。_b 用的是 hemibrain 標示子型的寫法：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）；FlyWire 也找到 lLN2P_a、lLN2P_b 的對應（Schlegel 2024）。Schlegel 2021 報告，一種連接嗅葉與高階腦區的神經元 AL-MBDL1，把輸出送到 lLN2P 這一類。目前沒有找到專門研究這一型功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "lLN2P = patchy 型 LN2L 亞群；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "patchy ALLN 定義為不連續分支；AL-MBDL1 輸出到 lLN2P；小寫字母表連接差異"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Schlegel 2021 寫的是 lLN2P（不分 _a/_b），是否包含現在的 lLN2P_b 未確認，所以 intro 寫「lLN2P 這一類」。12-09 冷讀修改"
+ },
+ "lLN2T_b": {
+  "intro": "lLN2 這個名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）：LN 是局部神經元（local neuron，分支只留在嗅葉內的神經元），前面的 l 表示細胞體在嗅葉外側，2 表示它屬於過去稱為 LN2L 的一群。T 表示 tortuous，即分支形態彎曲迂迴。_b 用的是 hemibrain 標示子型的寫法：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）。目前沒有找到專門研究這一型的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "lLN2T = tortuous 型 LN2L 亞群；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "ALLN 型別名中的小寫字母表連接上的明顯差異"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ },
+ "lLN2T_e": {
+  "intro": "lLN2 這個名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020）：LN 是局部神經元（local neuron，分支只留在嗅葉內的神經元），前面的 l 表示細胞體在嗅葉外側，2 表示它屬於過去稱為 LN2L 的一群。T 表示 tortuous，即分支形態彎曲迂迴。_e 用的是 hemibrain 標示子型的寫法：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）。目前沒有找到專門研究這一型的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "lLN2T = tortuous 型 LN2L 亞群；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "ALLN 型別名中的小寫字母表連接上的明顯差異"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ }
+}

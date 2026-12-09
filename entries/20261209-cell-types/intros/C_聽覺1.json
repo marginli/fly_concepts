@@ -1,0 +1,530 @@
+{
+ "ALIN2": {
+  "intro": "ALIN2 這個名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020），FlyWire 用同名。ALIN 是 antennal lobe input neuron（嗅葉輸入神經元）的縮寫；嗅葉（antennal lobe）是果蠅處理氣味的第一站。這一大類的定義是：樹突（接收訊號的分支）在嗅葉外面，軸突（送出訊號的分支）在嗅葉裡面，而且不是感覺神經元。ALIN2 是這一大類中的第 2 型。目前沒有找到針對 ALIN2 功能的專門研究。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "hemibrain 型別 ALIN2 的命名來源"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 型別註記沿用 ALIN2；FlyBase／Virtual Fly Brain 的 ALIN 定義引用此文"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "ALIN 的定義句取自 Virtual Fly Brain／FlyBase 本體 FBbt_00053281（引用 Dorkenwald 2024 與 Schlegel 2024）；我在 Schlegel 2024 與 Scheffer 2020 正文中沒有直接找到這句定義，可能在補充資料。12-09 冷讀修改"
+ },
+ "AMMC019": {
+  "intro": "AMMC019 這個名字來自 MaleCNS 雄果蠅連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）；AMMC 是觸角機械感覺與運動中心（antennal mechanosensory and motor center）的縮寫，Johnston 器官（觸角裡感覺觸角擺動的器官）的感覺神經元把訊號送進這裡。FlyWire 給它的是暫用名稱 CB0979b：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號；結尾的 b 沒有底線，和 hemibrain 的「_小寫字母」寫法（連結型：形態幾乎相同、連結對象不同的子型）不同，這個字母的意思 FlyWire 論文沒有說明。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，AMMC019 的 AMMC 表示它主要的輸入在 AMMC；MaleCNS 的腦區表把 AMMC 標成鞍區（SAD，覆蓋顎神經節背面與後面的一塊腦區；顎神經節是腦下方控制口器的部位）裡面的一小塊，AMMC 仍屬於鞍區。論文沒有說明命名時用大區（鞍區）還是小塊（AMMC）。實際上，同樣是主要輸入在 AMMC 這一小塊，有的型別叫 AMMC，有的叫 SAD；所以看到 SAD 開頭，不能推論它的輸入不在 AMMC。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。目前沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源，並記錄對應的 FlyWire 名稱；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄；MaleCNS 突觸點資料 subprimary 腦區把 SAD 分成 AMMC(L)、AMMC(R)、SAD(-AMMC)；12-09 查各型輸入最多的子區：SAD110 輸入多在 AMMC，AMMC019 多在未指定區與 SAD(-AMMC)，不與字首嚴格對應"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "以分支最多的腦區＋編號命名的規則；資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "AMMC 是 Johnston 器官神經元投射的腦區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "沒有找到用任何名稱（AMMC019、CB0979b）做的專門研究。MaleCNS 依主要輸入腦區重新命名 CBXXXX 型別的規則見 Berg 2025 Methods。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ },
+ "AMMC026": {
+  "intro": "AMMC026 這個名字來自 MaleCNS 雄果蠅連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）；AMMC 是觸角機械感覺與運動中心（antennal mechanosensory and motor center）的縮寫，Johnston 器官（觸角裡感覺觸角擺動的器官）的感覺神經元把訊號送進這裡。FlyWire 給它的是暫用名稱 CB0980：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，AMMC026 的 AMMC 表示它主要的輸入在 AMMC；MaleCNS 的腦區表把 AMMC 標成鞍區（SAD，覆蓋顎神經節背面與後面的一塊腦區；顎神經節是腦下方控制口器的部位）裡面的一小塊，AMMC 仍屬於鞍區。論文沒有說明命名時用大區（鞍區）還是小塊（AMMC）。實際上，同樣是主要輸入在 AMMC 這一小塊，有的型別叫 AMMC，有的叫 SAD；所以看到 SAD 開頭，不能推論它的輸入不在 AMMC。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。目前沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源，並記錄對應的 FlyWire 名稱；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄；MaleCNS 突觸點資料 subprimary 腦區把 SAD 分成 AMMC(L)、AMMC(R)、SAD(-AMMC)；12-09 查各型輸入最多的子區：SAD110 輸入多在 AMMC，AMMC019 多在未指定區與 SAD(-AMMC)，不與字首嚴格對應"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "以分支最多的腦區＋編號命名的規則；資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "AMMC 是 Johnston 器官神經元投射的腦區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "沒有找到用任何名稱（AMMC026、CB0980）做的專門研究。MaleCNS 依主要輸入腦區重新命名 CBXXXX 型別的規則見 Berg 2025 Methods。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ },
+ "CB1918": {
+  "intro": "CB1918 是 FlyWire 連結體（記錄每個神經元形狀和突觸的資料）給的暫用名稱。CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱；數字只是流水號，不代表腦區或功能。MaleCNS 雄果蠅連結體（Berg 2025）沿用這個名字。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。目前只有這些命名論文，沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別註記沿用此名"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "沒有找到 CB1918 的專門研究。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "CB4118": {
+  "intro": "CB4118 是 FlyWire 連結體（記錄每個神經元形狀和突觸的資料）給的暫用名稱。CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱；數字只是流水號，不代表腦區或功能。MaleCNS 雄果蠅連結體（Berg 2025）沿用這個名字。MaleCNS 註記表中，FlyWire 叫 CB4118 的細胞有少數對上 hemibrain 的 SAD021，在 MaleCNS 改叫 SAD021；留下來叫 CB4118 的這一型，hemibrain 沒有對應型別（Berg 2025）。目前只有這些命名論文，沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別註記沿用此名；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：FlyWire CB4118 中有 2 顆在 MaleCNS 型別為 SAD021（hemibrainType SAD021），其餘為 CB4118、無 hemibrain 對應"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "沒有找到 CB4118 的專門研究。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "JO-B2": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-B2 屬於投射到 B 區的 JO-B 群。文獻指出 JO-B 神經元只對觸角振動反應，偏好低頻，負責偵測雄蠅求偶歌（雄蠅求偶時發出的聲音）中的低頻成分。電子顯微鏡追蹤顯示，JO-B 大量連到求偶歌傳遞路徑與逃跑路徑的主要第二級神經元（感覺神經元的下一站）。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "JO-A、JO-B 只對振動反應，投射到外側的 A、B 區"
+   },
+   {
+    "cite": "Kim et al. 2020, J Comp Neurol",
+    "doi": "10.1002/cne.24877",
+    "what": "JO-B 偏好低頻，大量連到求偶歌與逃跑路徑的第二級神經元；重建從初級（JO 感覺神經元）到次級聽覺神經元的路徑；JO-B 大量連到求偶歌與逃跑路徑的第二級神經元"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "低頻求偶歌由 JO-B 感覺神經元偵測；JO-B 細分型別的命名來源"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "文獻的研究單位是整個 JO-B 群；JO-B2 這種加編號的細分型別沒有找到專門研究或公開的命名定義，推測來自 FlyWire／MaleCNS 的型別註記。12-09 冷讀修改"
+ },
+ "JO-B3": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-B3 屬於投射到 B 區的 JO-B 群。文獻指出 JO-B 神經元只對觸角振動反應，偏好低頻，負責偵測雄蠅求偶歌（雄蠅求偶時發出的聲音）中的低頻成分。電子顯微鏡追蹤顯示，JO-B 大量連到求偶歌傳遞路徑與逃跑路徑的主要第二級神經元（感覺神經元的下一站）。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "JO-A、JO-B 只對振動反應，投射到外側的 A、B 區"
+   },
+   {
+    "cite": "Kim et al. 2020, J Comp Neurol",
+    "doi": "10.1002/cne.24877",
+    "what": "JO-B 偏好低頻，大量連到求偶歌與逃跑路徑的第二級神經元；重建從初級（JO 感覺神經元）到次級聽覺神經元的路徑；JO-B 大量連到求偶歌與逃跑路徑的第二級神經元"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "低頻求偶歌由 JO-B 感覺神經元偵測；JO-B 細分型別的命名來源"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "文獻的研究單位是整個 JO-B 群；JO-B3 這種加編號的細分型別沒有找到專門研究或公開的命名定義，推測來自 FlyWire／MaleCNS 的型別註記。12-09 冷讀修改"
+ },
+ "JO-B4_a": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-B4_a 屬於投射到 B 區的 JO-B 群。文獻指出 JO-B 神經元只對觸角振動反應，偏好低頻，負責偵測雄蠅求偶歌（雄蠅求偶時發出的聲音）中的低頻成分。電子顯微鏡追蹤顯示，JO-B 大量連到求偶歌傳遞路徑與逃跑路徑的主要第二級神經元（感覺神經元的下一站）。名字結尾的 _a 用的是 hemibrain 標示子型的寫法（底線＋小寫字母）。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "JO-A、JO-B 只對振動反應，投射到外側的 A、B 區"
+   },
+   {
+    "cite": "Kim et al. 2020, J Comp Neurol",
+    "doi": "10.1002/cne.24877",
+    "what": "JO-B 偏好低頻，大量連到求偶歌與逃跑路徑的第二級神經元；重建從初級（JO 感覺神經元）到次級聽覺神經元的路徑；JO-B 大量連到求偶歌與逃跑路徑的第二級神經元"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "低頻求偶歌由 JO-B 感覺神經元偵測；JO-B 細分型別的命名來源"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "文獻的研究單位是整個 JO-B 群；JO-B4_a 這種加編號的細分型別沒有找到專門研究或公開的命名定義，推測來自 FlyWire／MaleCNS 的型別註記。另外 csv 的 subclass 只標 wind_gravity（風與重力），和文獻對 JO-B 群『只對振動反應』的描述不一致，請審稿者留意。12-09 冷讀修改"
+ },
+ "JO-CA1": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-CA1 屬於投射到 C 區的 JO-C 群；名字中的 CA 指它最大分支所在的 C 區子區（C anterior，C 區前側，Hampel 2020 新描述的子區）。文獻指出 JO-C 神經元對觸角被持續推向頭部的位移反應，屬於感覺風與重力的一群。用光遺傳學（以光控制神經元活性）同時活化 JO-C 和 JO-E 時，果蠅會清理觸角並拍動翅膀；該研究無法分辨是哪一群負責。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "在電子顯微鏡資料中把 JO-C 分成 JO-CM、-CL、-CA，依最大分支所在子區命名；JO-C 對推、JO-E 對拉反應；活化 JO-C/E 引起清理觸角與拍翅"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "對持續位移反應的 C、E 區神經元與重力感覺有關"
+   },
+   {
+    "cite": "Yorozu et al. 2009, Nature",
+    "doi": "10.1038/nature07843",
+    "what": "感覺風的 Johnston 器官神經元對持續的單向偏轉反應，與感覺聲音的神經元分開"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Hampel 2020 定義的是 JO-CA；後面的 1、2 細分沒有找到公開的命名定義，推測來自 FlyWire／MaleCNS 型別註記。csv 的 subclass 同時標 auditory 與 wind_gravity。12-09 冷讀修改"
+ },
+ "JO-CA2": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-CA2 屬於投射到 C 區的 JO-C 群；名字中的 CA 指它最大分支所在的 C 區子區（C anterior，C 區前側，Hampel 2020 新描述的子區）。文獻指出 JO-C 神經元對觸角被持續推向頭部的位移反應，屬於感覺風與重力的一群。用光遺傳學（以光控制神經元活性）同時活化 JO-C 和 JO-E 時，果蠅會清理觸角並拍動翅膀；該研究無法分辨是哪一群負責。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "在電子顯微鏡資料中把 JO-C 分成 JO-CM、-CL、-CA，依最大分支所在子區命名；JO-C 對推、JO-E 對拉反應；活化 JO-C/E 引起清理觸角與拍翅"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "對持續位移反應的 C、E 區神經元與重力感覺有關"
+   },
+   {
+    "cite": "Yorozu et al. 2009, Nature",
+    "doi": "10.1038/nature07843",
+    "what": "感覺風的 Johnston 器官神經元對持續的單向偏轉反應，與感覺聲音的神經元分開"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Hampel 2020 定義的是 JO-CA；後面的 1、2 細分沒有找到公開的命名定義，推測來自 FlyWire／MaleCNS 型別註記。csv 的 subclass 同時標 auditory 與 wind_gravity。12-09 冷讀修改"
+ },
+ "JO-CM": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-CM 屬於投射到 C 區的 JO-C 群；名字中的 CM 指它最大分支所在的 C 區子區（C medial，C 區內側）。文獻指出 JO-C 神經元對觸角被持續推向頭部的位移反應，屬於感覺風與重力的一群。用光遺傳學（以光控制神經元活性）同時活化 JO-C 和 JO-E 時，果蠅會清理觸角並拍動翅膀；該研究無法分辨是哪一群負責。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "在電子顯微鏡資料中把 JO-C 分成 JO-CM、-CL、-CA，依最大分支所在子區命名；JO-C 對推、JO-E 對拉反應；活化 JO-C/E 引起清理觸角與拍翅"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "對持續位移反應的 C、E 區神經元與重力感覺有關"
+   },
+   {
+    "cite": "Yorozu et al. 2009, Nature",
+    "doi": "10.1038/nature07843",
+    "what": "感覺風的 Johnston 器官神經元對持續的單向偏轉反應，與感覺聲音的神經元分開"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "12-09 冷讀修改"
+ },
+ "JO-EV1": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-EV1 屬於 JO-EV 群：軸突鋪滿 E 區最腹側的部分（E ventral，EV），名字因此而來；腹側指朝身體腹面的方向，在果蠅頭裡是朝下。文獻指出 E 區的神經元對觸角被持續拉離頭部的位移反應，屬於感覺風與重力的一群。用光遺傳學（以光控制神經元活性）同時活化 JO-C 和 JO-E 時，果蠅會清理觸角並拍動翅膀；該研究無法分辨是哪一群負責。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "命名 JO-EV（投射到 E 區最腹側）；JO-E 對拉的位移反應；活化 JO-C/E 引起清理觸角與拍翅"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "對持續位移反應的 C、E 區神經元與重力感覺有關"
+   },
+   {
+    "cite": "Yorozu et al. 2009, Nature",
+    "doi": "10.1038/nature07843",
+    "what": "感覺風的 Johnston 器官神經元對持續的單向偏轉反應"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Hampel 2020 定義的是 JO-EV；後面的 1、2、3 細分沒有找到公開的命名定義，推測來自 FlyWire／MaleCNS 型別註記。12-09 冷讀修改"
+ },
+ "JO-EV2": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-EV2 屬於 JO-EV 群：軸突鋪滿 E 區最腹側的部分（E ventral，EV），名字因此而來；腹側指朝身體腹面的方向，在果蠅頭裡是朝下。文獻指出 E 區的神經元對觸角被持續拉離頭部的位移反應，屬於感覺風與重力的一群。用光遺傳學（以光控制神經元活性）同時活化 JO-C 和 JO-E 時，果蠅會清理觸角並拍動翅膀；該研究無法分辨是哪一群負責。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "命名 JO-EV（投射到 E 區最腹側）；JO-E 對拉的位移反應；活化 JO-C/E 引起清理觸角與拍翅"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "對持續位移反應的 C、E 區神經元與重力感覺有關"
+   },
+   {
+    "cite": "Yorozu et al. 2009, Nature",
+    "doi": "10.1038/nature07843",
+    "what": "感覺風的 Johnston 器官神經元對持續的單向偏轉反應"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Hampel 2020 定義的是 JO-EV；後面的 1、2、3 細分沒有找到公開的命名定義，推測來自 FlyWire／MaleCNS 型別註記。12-09 冷讀修改"
+ },
+ "JO-EV3": {
+  "intro": "JO 是 Johnston 器官（Johnston's organ，觸角裡感覺觸角擺動的器官）的縮寫。這個器官的感覺神經元把軸突（送出訊號的分支）送進腦中的觸角機械感覺與運動中心（AMMC），並依終點分成 A 到 E 幾個區（zone）。JO-EV3 屬於 JO-EV 群：軸突鋪滿 E 區最腹側的部分（E ventral，EV），名字因此而來；腹側指朝身體腹面的方向，在果蠅頭裡是朝下。文獻指出 E 區的神經元對觸角被持續拉離頭部的位移反應，屬於感覺風與重力的一群。用光遺傳學（以光控制神經元活性）同時活化 JO-C 和 JO-E 時，果蠅會清理觸角並拍動翅膀；該研究無法分辨是哪一群負責。",
+  "refs": [
+   {
+    "cite": "Kamikouchi et al. 2006, J Comp Neurol",
+    "doi": "10.1002/cne.21075",
+    "what": "Johnston 器官神經元依腦中終點分成 A–E 五個區"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "同一個器官同時負責聽覺與重力感覺，不同群神經元分工"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "命名 JO-EV（投射到 E 區最腹側）；JO-E 對拉的位移反應；活化 JO-C/E 引起清理觸角與拍翅"
+   },
+   {
+    "cite": "Kamikouchi et al. 2009, Nature",
+    "doi": "10.1038/nature07810",
+    "what": "對持續位移反應的 C、E 區神經元與重力感覺有關"
+   },
+   {
+    "cite": "Yorozu et al. 2009, Nature",
+    "doi": "10.1038/nature07843",
+    "what": "感覺風的 Johnston 器官神經元對持續的單向偏轉反應"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Hampel 2020 定義的是 JO-EV；後面的 1、2、3 細分沒有找到公開的命名定義，推測來自 FlyWire／MaleCNS 型別註記。12-09 冷讀修改"
+ },
+ "SAD010": {
+  "intro": "SAD010 這個名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 2020），FlyWire 與 MaleCNS 用同名。SAD 是 saddle（鞍區）的縮寫，是覆蓋顎神經節（gnathal ganglia，GNG，腦部最下方的一團神經組織）背面與後面的一塊腦區；觸角機械感覺與運動中心（AMMC）包含在其中（Ito 2014 的腦區命名）。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）。目前只有命名論文，沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "hemibrain 型別 SAD010 的命名來源與命名規則；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Ito et al. 2014, Neuron",
+    "doi": "10.1016/j.neuron.2013.12.017",
+    "what": "SAD（saddle）腦區的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 型別註記沿用此名"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "沒有找到 SAD010 的專門研究。SAD 的位置描述取自 Virtual Fly Brain 對 FBbt_00045048 的定義（引用 Ito 2014）。12-09 冷讀修改"
+ },
+ "SAD110": {
+  "intro": "SAD110 這個名字來自 MaleCNS 雄果蠅連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）；SAD 是 saddle（鞍區）的縮寫，是覆蓋顎神經節（gnathal ganglia，GNG，腦下方控制口器的部位）背面與後面的一塊腦區；觸角機械感覺與運動中心（AMMC）包含在其中（Ito 2014 的腦區命名）。FlyWire 給它的是暫用名稱 CB1231a：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號；結尾的 a 沒有底線，和 hemibrain 的「_小寫字母」寫法（連結型：形態幾乎相同、連結對象不同的子型）不同，這個字母的意思 FlyWire 論文沒有說明。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，SAD110 的 SAD 表示它主要的輸入在鞍區；MaleCNS 的腦區表把 AMMC 標成鞍區（SAD，覆蓋顎神經節背面與後面的一塊腦區；顎神經節是腦下方控制口器的部位）裡面的一小塊，AMMC 仍屬於鞍區。論文沒有說明命名時用大區（鞍區）還是小塊（AMMC）。實際上，同樣是主要輸入在 AMMC 這一小塊，有的型別叫 AMMC，有的叫 SAD；所以看到 SAD 開頭，不能推論它的輸入不在 AMMC。FlyWire 的 CB1231a、CB1231b 兩型，在 MaleCNS 分成四型；新舊名的對應是：CB1231a → SAD110；CB1231b → SAD112_a、SAD112_b、SAD112_c（MaleCNS 註記表），所以舊名結尾的 a、b 和新名的 _a、_b 沒有對應關係。目前沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源，並記錄對應的 FlyWire 名稱；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：FlyWire CB1231a→SAD110；CB1231b→SAD112_a、SAD112_b、SAD112_c；MaleCNS 突觸點資料 subprimary 腦區把 SAD 分成 AMMC(L)、AMMC(R)、SAD(-AMMC)；12-09 查各型輸入最多的子區：SAD110 輸入多在 AMMC，AMMC019 多在未指定區與 SAD(-AMMC)，不與字首嚴格對應；MaleCNS 註記表 flywireType：CB1231a→SAD110；CB1231b→SAD112_a、SAD112_b、SAD112_c"
+   },
+   {
+    "cite": "Ito et al. 2014, Neuron",
+    "doi": "10.1016/j.neuron.2013.12.017",
+    "what": "SAD（saddle）腦區的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 名稱 CB1231a 是 Schlegel 2024 給新型別的暫用編號；沒有找到用任何名稱（SAD110、CB1231a）做的專門研究。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ },
+ "SAD112_a": {
+  "intro": "SAD112_a 這個名字來自 MaleCNS 雄果蠅連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）；SAD 是 saddle（鞍區）的縮寫，是覆蓋顎神經節（gnathal ganglia，GNG，腦下方控制口器的部位）背面與後面的一塊腦區；觸角機械感覺與運動中心（AMMC）包含在其中（Ito 2014 的腦區命名）。FlyWire 給它的是暫用名稱 CB1231b：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號；結尾的 b 沒有底線，和 hemibrain 的「_小寫字母」寫法（連結型：形態幾乎相同、連結對象不同的子型）不同，這個字母的意思 FlyWire 論文沒有說明。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，SAD112 的 SAD 表示它主要的輸入在鞍區；MaleCNS 的腦區表把 AMMC 標成鞍區（SAD，覆蓋顎神經節背面與後面的一塊腦區；顎神經節是腦下方控制口器的部位）裡面的一小塊，AMMC 仍屬於鞍區。論文沒有說明命名時用大區（鞍區）還是小塊（AMMC）。實際上，同樣是主要輸入在 AMMC 這一小塊，有的型別叫 AMMC，有的叫 SAD；所以看到 SAD 開頭，不能推論它的輸入不在 AMMC。FlyWire 的 CB1231a、CB1231b 兩型，在 MaleCNS 分成四型；新舊名的對應是：CB1231a → SAD110；CB1231b → SAD112_a、SAD112_b、SAD112_c（MaleCNS 註記表），所以舊名結尾的 a、b 和新名的 _a、_b 沒有對應關係；SAD112 的 _a、_b、_c 借用 hemibrain 標示連結型（形態幾乎相同、連結對象不同的子型）的寫法；這三型是否真的只差在連結對象，Berg 2025 沒有說明。目前沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源，並記錄對應的 FlyWire 名稱；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：FlyWire CB1231a→SAD110；CB1231b→SAD112_a、SAD112_b、SAD112_c；MaleCNS 突觸點資料 subprimary 腦區把 SAD 分成 AMMC(L)、AMMC(R)、SAD(-AMMC)；12-09 查各型輸入最多的子區：SAD110 輸入多在 AMMC，AMMC019 多在未指定區與 SAD(-AMMC)，不與字首嚴格對應；MaleCNS 註記表 flywireType：CB1231a→SAD110；CB1231b→SAD112_a、SAD112_b、SAD112_c"
+   },
+   {
+    "cite": "Ito et al. 2014, Neuron",
+    "doi": "10.1016/j.neuron.2013.12.017",
+    "what": "SAD（saddle）腦區的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 名稱 CB1231b 是 Schlegel 2024 給新型別的暫用編號；沒有找到用任何名稱（SAD112_a、CB1231b）做的專門研究。SAD112_a 與 _b 在 FlyWire 同屬 CB1231b，表示 MaleCNS 把它再分開。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ },
+ "SAD112_b": {
+  "intro": "SAD112_b 這個名字來自 MaleCNS 雄果蠅連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）；SAD 是 saddle（鞍區）的縮寫，是覆蓋顎神經節（gnathal ganglia，GNG，腦下方控制口器的部位）背面與後面的一塊腦區；觸角機械感覺與運動中心（AMMC）包含在其中（Ito 2014 的腦區命名）。FlyWire 給它的是暫用名稱 CB1231b：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號；結尾的 b 沒有底線，和 hemibrain 的「_小寫字母」寫法（連結型：形態幾乎相同、連結對象不同的子型）不同，這個字母的意思 FlyWire 論文沒有說明。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，SAD112 的 SAD 表示它主要的輸入在鞍區；MaleCNS 的腦區表把 AMMC 標成鞍區（SAD，覆蓋顎神經節背面與後面的一塊腦區；顎神經節是腦下方控制口器的部位）裡面的一小塊，AMMC 仍屬於鞍區。論文沒有說明命名時用大區（鞍區）還是小塊（AMMC）。實際上，同樣是主要輸入在 AMMC 這一小塊，有的型別叫 AMMC，有的叫 SAD；所以看到 SAD 開頭，不能推論它的輸入不在 AMMC。FlyWire 的 CB1231a、CB1231b 兩型，在 MaleCNS 分成四型；新舊名的對應是：CB1231a → SAD110；CB1231b → SAD112_a、SAD112_b、SAD112_c（MaleCNS 註記表），所以舊名結尾的 a、b 和新名的 _a、_b 沒有對應關係；SAD112 的 _a、_b、_c 借用 hemibrain 標示連結型（形態幾乎相同、連結對象不同的子型）的寫法；這三型是否真的只差在連結對象，Berg 2025 沒有說明。目前沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源，並記錄對應的 FlyWire 名稱；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：FlyWire CB1231a→SAD110；CB1231b→SAD112_a、SAD112_b、SAD112_c；MaleCNS 突觸點資料 subprimary 腦區把 SAD 分成 AMMC(L)、AMMC(R)、SAD(-AMMC)；12-09 查各型輸入最多的子區：SAD110 輸入多在 AMMC，AMMC019 多在未指定區與 SAD(-AMMC)，不與字首嚴格對應；MaleCNS 註記表 flywireType：CB1231a→SAD110；CB1231b→SAD112_a、SAD112_b、SAD112_c"
+   },
+   {
+    "cite": "Ito et al. 2014, Neuron",
+    "doi": "10.1016/j.neuron.2013.12.017",
+    "what": "SAD（saddle）腦區的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 名稱 CB1231b 是 Schlegel 2024 給新型別的暫用編號；沒有找到用任何名稱（SAD112_b、CB1231b）做的專門研究。SAD112_a 與 _b 在 FlyWire 同屬 CB1231b，表示 MaleCNS 把它再分開。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ },
+ "SAD117": {
+  "intro": "SAD117 這個名字來自 MaleCNS 雄果蠅連結體（記錄每個神經元形狀和突觸的資料；Berg 2025）。SAD 是 saddle（鞍區）的縮寫，是覆蓋顎神經節（gnathal ganglia，GNG，腦下方控制口器的部位）背面與後面的一塊腦區；觸角機械感覺與運動中心（AMMC）包含在其中（Ito 2014 的腦區命名）。FlyWire 給它的是暫用名稱 CB1169：CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，SAD117 的 SAD 表示它主要的輸入在鞍區；MaleCNS 的腦區表把 AMMC 標成鞍區（SAD，覆蓋顎神經節背面與後面的一塊腦區；顎神經節是腦下方控制口器的部位）裡面的一小塊，AMMC 仍屬於鞍區。論文沒有說明命名時用大區（鞍區）還是小塊（AMMC）。實際上，同樣是主要輸入在 AMMC 這一小塊，有的型別叫 AMMC，有的叫 SAD；所以看到 SAD 開頭，不能推論它的輸入不在 AMMC。目前沒有關於功能的研究。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱來源，並記錄對應的 FlyWire 名稱；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄；MaleCNS 突觸點資料 subprimary 腦區把 SAD 分成 AMMC(L)、AMMC(R)、SAD(-AMMC)；12-09 查各型輸入最多的子區：SAD110 輸入多在 AMMC，AMMC019 多在未指定區與 SAD(-AMMC)，不與字首嚴格對應"
+   },
+   {
+    "cite": "Ito et al. 2014, Neuron",
+    "doi": "10.1016/j.neuron.2013.12.017",
+    "what": "SAD（saddle）腦區的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給 CB 加數字的暫用編號；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 名稱 CB1169 是 Schlegel 2024 給新型別的暫用編號；沒有找到用任何名稱（SAD117、CB1169）做的專門研究。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改；12-09 第 8 輪冷讀修改"
+ }
+}

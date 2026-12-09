@@ -1,0 +1,421 @@
+{
+ "C3": {
+  "intro": "C3 是視葉裡的柱狀神經元（順著視葉的「柱」排列，一柱對應一個小眼；小眼是組成複眼的小單位）。它從髓質（medulla，視葉第二層）把訊號送回薄層（lamina，視葉第一層）。文獻推測它用 GABA（在果蠅中樞通常讓下一個細胞受到抑制）傳訊。關掉 C3 後，果蠅偵測移動方向的行為變差。運動偵測細胞 T4、T5 每一顆只偏好一個移動方向；C3 和同類的 C2 一起壓低 T4、T5 對非偏好方向的反應。",
+  "refs": [
+   {
+    "cite": "Henning et al. 2026, eLife",
+    "doi": "10.7554/eLife.108529",
+    "what": "C3 屬於柱狀神經元，從髓質投射回薄層；C2 與 C3 是 GABA 神經元，阻斷後影響 T4/T5 的方向選擇性，並一起壓低對非偏好刺激的反應"
+   },
+   {
+    "cite": "Kolodziejczyk et al. 2008, PLoS One",
+    "doi": "10.1371/journal.pone.0002110",
+    "what": "GABA 可能是 C2、C3 的神經傳導物質"
+   },
+   {
+    "cite": "Tuthill et al. 2013, Neuron",
+    "doi": "10.1016/j.neuron.2013.05.024",
+    "what": "C2、C3 是正常偵測方向性運動所必需"
+   },
+   {
+    "cite": "Takemura et al. 2008, J Comp Neurol",
+    "doi": "10.1002/cne.21757",
+    "what": "C3 在髓質的末梢形態；L1、L2 接收 C2 與 C3 的輸入"
+   },
+   {
+    "cite": "Rohrbough & Broadie 2002, J Neurophysiol",
+    "doi": "10.1152/jn.2002.88.2.847",
+    "what": "果蠅（幼蟲）中樞神經元：乙醯膽鹼引起興奮反應；GABA 與麩胺酸引起抑制反應"
+   },
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "柱狀神經元＝軸突順著視覺柱的主軸排列；切向、amacrine 等類別的定義"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "C3 名稱的 C 原意與本頁規定避開的主題有關，intro 未解釋字母意思，只用「送回薄層的回饋神經元」描述。12-09 冷讀修改"
+ },
+ "LPC2": {
+  "intro": "LPC2 的名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料）的命名：LPC＝lobula plate columnar，意思是小葉板（lobula plate，視葉裡處理運動的一層）的柱狀神經元（順著視葉的「柱」排列，一柱對應一個小眼；小眼是組成複眼的小單位），2 是編號。小葉板分成四層，每層處理一個移動方向；第 3 層處理向上的移動。一篇發育研究指出，LPC2 的樹突（接收訊號的分支）只分布在小葉板第 3 層，是運動偵測細胞 T4/T5 第 3 層亞型的下游細胞。目前沒有找到測量它反應或功能的專門研究。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LPC＝Lobula Plate Columnar；LPC1、LPC2 的命名"
+   },
+   {
+    "cite": "Carrier et al. 2023, bioRxiv（正式版 2025, Dev Cell, doi 10.1016/j.devcel.2024.10.019）",
+    "doi": "10.1101/2023.12.11.571076",
+    "what": "LPC2 只分布在小葉板第 3 層，是 T4/T5c 的下游；小葉板四層分別對應四個移動方向，第 3 層為向上"
+   },
+   {
+    "cite": "Nern et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08746-0",
+    "what": "LPC 屬於小葉與小葉板的小視野投射神經元群"
+   },
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "柱狀神經元＝軸突順著視覺柱的主軸排列；切向、amacrine 等類別的定義"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Carrier 的層別描述讀的是 bioRxiv 全文（PMC10760042）；正式版 Dev Cell 摘要沒有提到 LPC2。同組的 LPC1 有專門研究（Isaacson 2023 預印本），LPC2 沒有。12-09 冷讀修改"
+ },
+ "LT35": {
+  "intro": "LT35 的名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料）的命名：LT＝lobula tangential，意思是小葉（lobula，視葉的一層）的切向神經元（分支橫向鋪開，跨過很多柱），35 是編號。FlyWire 連結體把它叫 cL08：c＝centrifugal，指從中央腦送往視葉；L 表示它的軸突（送出訊號的分支）到小葉；08 是編號。連結體把它歸在「把訊號從中央腦（腦中間、兩側視葉以外的部分）送到視葉」的大類。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LT＝Lobula Tangential 的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 新型別 c 字首的命名規則，中間字母代表軸突所到的腦區（例如 cL08）；大類定義：從中央腦到視葉；Methods：視覺 centrifugal 神經元（VCN）新型別命名格式 [c][neuropil][XX]，c 表示 centrifugal，neuropil 是軸突所到腦區（例 cM12）；superclass：visual centrifugal＝中央腦到視葉"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ },
+ "LT36": {
+  "intro": "LT36 的名字來自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料）的命名：LT＝lobula tangential，意思是小葉（lobula，視葉的一層）的切向神經元（分支橫向鋪開，跨過很多柱），36 是編號。FlyWire 連結體用同名。連結體把它歸在「把訊號從中央腦（腦中間、兩側視葉以外的部分）送到視葉」的大類。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "LT＝Lobula Tangential 的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "大類定義：從中央腦到視葉；superclass 定義：visual projection＝視葉到中央腦；visual centrifugal＝中央腦到視葉；另有視葉內在、中央腦內在"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "csv 的別名 fru-M-000177 等看起來是 FlyCircuit 單一神經元編號，可能表示它表現 fruitless 基因，但沒有讀到原始論文確認，所以 intro 沒寫。12-09 冷讀修改"
+ },
+ "Lai": {
+  "intro": "Lai 是薄層（lamina，視葉第一層）的內在神經元（分支只留在同一個腦區裡）：Lai＝lamina intrinsic，它的突觸只在薄層裡面。FlyWire 視葉連結體（記錄每個神經元形狀和突觸的資料）指出，它的主要輸出對象包括感光細胞 R1–R6，以及薄層裡接收感光細胞訊號的 L2、L3 和 T1。文獻推測 Lai 在薄層負責側向抑制（相鄰小眼之間互相壓低訊號；小眼是組成複眼的小單位），路徑例如 R1–R6→Lai→R1–R6。連結體也顯示，Lawf2（從髓質把訊號送回薄層的寬視野神經元，一顆細胞涵蓋很多小眼）最強的輸出對象是 Lai。",
+  "refs": [
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "Lai＝lamina intrinsic；Lai 的輸出對象（L3、T1、R1–6、L2）；推測負責側向抑制（引 Strausfeld & Campos-Ortega 1977）；Lawf2 最強輸出是 Lai"
+   },
+   {
+    "cite": "Nern et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08746-0",
+    "what": "Lai 位於薄層；薄層不完全在 MaleCNS 視葉影像範圍內"
+   },
+   {
+    "cite": "Rister et al. 2007, Neuron",
+    "doi": "10.1016/j.neuron.2007.09.014",
+    "what": "薄層把運動通道分成 L1–L3、amc/T1 四條平行路徑"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "較早的文獻稱「lamina amacrine（amc）」，例如 Rister 2007 的 amc/T1 路徑，很可能是同一種細胞，但沒有讀到明確對應的出處，所以未寫入。側向抑制的說法出自 1977 年舊文獻，經 Matsliah 2024 轉述。另：MaleCNS 只拍到部分薄層，顆數偏低（Nern 2025）。12-09 冷讀修改"
+ },
+ "Lawf1": {
+  "intro": "Lawf1 的名字意思是 lamina wide-field 1，即薄層（lamina，視葉第一層）的寬視野神經元（一顆細胞涵蓋很多小眼）；小眼是組成複眼的小單位。它從髓質（medulla，視葉第二層）把訊號送回薄層。一篇研究發現 Lawf1 用麩胺酸（glutamate，在果蠅中樞常有抑制作用）傳訊。活化 Lawf1 會壓低薄層 L1、L2 神經元（接收感光細胞訊號的神經元）的活性。一項行為實驗讓自由走動的果蠅看閃爍的條紋，果蠅會轉身朝向條紋，對每秒閃 2–4 次的條紋最敏感。在這個實驗中，阻斷 Lawf1 會改變果蠅對某些閃爍頻率的轉向反應。",
+  "refs": [
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "Lawf＝lamina wide-field 的命名"
+   },
+   {
+    "cite": "Henning et al. 2026, eLife",
+    "doi": "10.7554/eLife.108529",
+    "what": "Lawf1、Lawf2 屬於寬視野神經元，從髓質投射回薄層"
+   },
+   {
+    "cite": "Yuan et al. 2021, J Neurochem",
+    "doi": "10.1111/jnc.15036",
+    "what": "Lawf1 為麩胺酸性；熱活化 Lawf1 壓低 L1、L2 活性；阻斷 Lawf1 等回饋神經元改變對特定頻率閃爍的轉向反應；行為實驗：自由走動的果蠅轉身朝向閃爍條紋，對 2–4 Hz 最敏感；阻斷 Lawf1、Lawf2、C2、C3、T1 改變對特定頻率的轉向反應"
+   },
+   {
+    "cite": "Liu & Wilson 2013, PNAS",
+    "doi": "10.1073/pnas.1220560110",
+    "what": "麩胺酸在成蟲嗅葉是抑制性傳遞物質，作用與 GABA 相似"
+   },
+   {
+    "cite": "Rohrbough & Broadie 2002, J Neurophysiol",
+    "doi": "10.1152/jn.2002.88.2.847",
+    "what": "果蠅（幼蟲）中樞神經元：乙醯膽鹼引起興奮反應；GABA 與麩胺酸引起抑制反應"
+   },
+   {
+    "cite": "Rister et al. 2007, Neuron",
+    "doi": "10.1016/j.neuron.2007.09.014",
+    "what": "薄層把運動通道分成 L1–L3、amc/T1 四條平行路徑"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "Lawf2": {
+  "intro": "Lawf2 的名字意思是 lamina wide-field 2，即薄層（lamina，視葉第一層）的寬視野神經元（一顆細胞涵蓋很多小眼）。它從髓質（medulla，視葉第二層）把訊號送回薄層，用乙醯膽鹼（在果蠅中樞通常讓下一個細胞興奮）傳訊。電生理記錄顯示，它對緩慢的亮度變化有反應。果蠅飛行時，它的反應強度（增益）和最敏感的閃爍快慢（頻率調諧）都會改變；神經調節物質章魚胺（octopamine）可以模擬這個改變。關掉 Lawf2 後，果蠅對慢速移動的行為反應變大；研究者推測，Lawf2 的作用是讓下游運動偵測迴路的輸入少掉緩慢變化的成分。這是指整個迴路的效果，和乙醯膽鹼讓下一個細胞興奮並不矛盾；原文沒有說明經過哪些細胞做到。",
+  "refs": [
+   {
+    "cite": "Tuthill et al. 2014, Neuron",
+    "doi": "10.1016/j.neuron.2014.04.023",
+    "what": "寬視野回饋神經元對低頻亮度變化有反應；飛行時增益與頻率調諧改變，章魚胺可模擬；關掉後對慢速運動行為反應增加；推測減去低頻訊號"
+   },
+   {
+    "cite": "Henning et al. 2026, eLife",
+    "doi": "10.7554/eLife.108529",
+    "what": "Tuthill 2014 研究的寬視野神經元即乙醯膽鹼性的 Lawf2；Lawf2 從髓質投射回薄層"
+   },
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "Lawf＝lamina wide-field；Lawf2 最強的輸入是 OA-AL2b2"
+   },
+   {
+    "cite": "Rohrbough & Broadie 2002, J Neurophysiol",
+    "doi": "10.1152/jn.2002.88.2.847",
+    "what": "果蠅（幼蟲）中樞神經元：乙醯膽鹼引起興奮反應；GABA 與麩胺酸引起抑制反應"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Tuthill 2014 摘要只寫 lamina wide-field neurons，對應到 Lawf2 是根據 Henning 2026 的轉述。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "MeLo14": {
+  "intro": "MeLo14 的名字來自 MaleCNS 視葉連結體（記錄每個神經元形狀和突觸的資料；Nern 2025）的命名：MeLo 取髓質（medulla）和小葉（lobula）的前兩個字母，指連接這兩層、但不穿過內視交叉的神經元；14 是編號。內視交叉（inner chiasm）是連接髓質和小葉的纖維交叉區，Tm 細胞（transmedullary，從髓質穿過內視交叉、把訊號送到小葉的柱狀神經元）會穿過這裡。FlyWire 連結體把它叫 LMt3：LMt＝lobula–medulla tangential，即小葉–髓質切向神經元（分支橫向鋪開，跨過很多柱），是 FlyWire 新設的家族。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Nern et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08746-0",
+    "what": "MeLo 基本名稱的來由與定義；MeLo＝連接髓質與小葉、但不穿過內視交叉（與 Tm 細胞相反）；chiasmata 是連接各視葉腦區的纖維交叉區；Tm 細胞穿過內視交叉（MeLo 則不穿過）"
+   },
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "LMt＝lobula–medulla tangential，新家族 LMt1–4；Tm＝transmedullary，柱狀神經元家族"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "MeVC11": {
+  "intro": "MeVC11 的名字來自 MaleCNS 視葉連結體（記錄每個神經元形狀和突觸的資料；Nern 2025）的系統命名：Me 表示它主要的輸出突觸在髓質（medulla），VC（visual centrifugal 的縮寫；MaleCNS 也把這一大類標為 visual_centrifugal）表示它屬於「把中央腦（腦中間、兩側視葉以外的部分）的訊號送到視葉」的一群，11 是編號。hemibrain 叫它 PS125（PS＝posterior slope，後斜坡區）。FlyWire 叫它 cM15：c＝centrifugal，指從中央腦送往視葉；M 表示軸突（送出訊號的分支）到髓質。Nern 2025 找到一條能標記它的遺傳工具品系（split-GAL4，用來鎖定特定神經元型別的基因工具）；這條品系也會標到另一型 MeVC2。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Nern et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08746-0",
+    "what": "Me/Lo/Lp＋VP/VC＋編號的命名規則；VCN 的定義；SS90112 品系對應 MeVC11；Extended Data Fig. 14：SS90112 的 EM/LM 對應為 MeVC11，此品系也標記 MeVC2"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "PS＝Posterior Slope 的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire c 字首新型別中間字母代表軸突所到腦區；Methods：視覺 centrifugal 神經元（VCN）新型別命名格式 [c][neuropil][XX]，c 表示 centrifugal，neuropil 是軸突所到腦區（例 cM12）；superclass：visual centrifugal＝中央腦到視葉"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改；12-09 第 7 輪冷讀修改（VC 全名）"
+ },
+ "MeVCMe1": {
+  "intro": "MeVCMe1 的名字來自 MaleCNS 視葉連結體（記錄每個神經元形狀和突觸的資料；Nern 2025）的命名：第一個 Me 表示它在右側視葉的主要輸出在髓質（medulla；Nern 2025 以右側視葉為準來命名），VC（visual centrifugal 的縮寫；MaleCNS 也把這一大類標為 visual_centrifugal）表示它把中央腦（腦中間、兩側視葉以外的部分）的訊號送到視葉，VC 後面的第二個 Me 表示它在另一側（左側）視葉也送到髓質；Nern 2025 的規則是，兩側都有分支的細胞，在 VC 後面再加上第二個視葉的腦區代號；最後的 1 是編號。FlyWire 叫它 OA-AL2b2，這是 Busch 2009 章魚胺（octopamine，昆蟲的一種神經調節物質）神經元圖譜裡的名字，OA 就是 octopamine 的縮寫。AL2 是 Busch 2009 給的細胞群代號：AL 指嗅葉（antennal lobe），但只表示細胞體聚在嗅葉腹內側的邊緣，分支不一定在嗅葉裡；依 FlyBase（果蠅基因與文獻資料庫）對 Busch 2009 的整理，i 型的分支在細胞體同一側的腦（ipsilateral，同側），b 型的分支分布在左右兩側的腦（bilateral，兩側），最後的數字是型內編號。Busch 2009 的圖譜收的是「候選」章魚胺神經元，有些型別再用章魚胺抗體確認；OA-AL2b2 沒有得到確認。連結體則從影像預測它用乙醯膽鹼（在果蠅中樞通常讓下一個細胞興奮），所以名字裡的 OA 不一定代表它真的用章魚胺。FlyWire 視葉連結體顯示，它是 Lawf2（從髓質把訊號送回薄層的寬視野神經元，一顆細胞涵蓋很多小眼）最強的輸入。",
+  "refs": [
+   {
+    "cite": "Nern et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08746-0",
+    "what": "命名規則；雙側細胞在 VC 後加另一側視葉腦區代號；Methods：雙側細胞在 VP 或 VC 後加上第二個（左側）視葉的腦區代號（例 MeVPMe1）"
+   },
+   {
+    "cite": "Busch et al. 2009, J Comp Neurol",
+    "doi": "10.1002/cne.21966",
+    "what": "OA-AL2 系列章魚胺神經元的命名來源；OA-AL2 細胞群與其 i、b 亞型的命名（群的位置與 i/b 字義見 FlyBase／VFB 對本文的整理：FBbt_00110139、FBbt_00110140、FBbt_00110145）；摘要：圖譜為候選章魚胺神經元；FlyBase/VFB（FBbt_00110141）記載 OA-AL2i1 以抗章魚胺抗體檢查，i 型分支在同側髓質與小葉複合體"
+   },
+   {
+    "cite": "Olivera 2026, Neuroinformatics",
+    "doi": "10.1007/s12021-026-09783-4",
+    "what": "OA-AL2b2 的別名為 MeVCMe1；Busch 2009 未確認它有章魚胺免疫反應；目前連結體工具標為乙醯膽鹼；Busch 2009 原文註明 OA-AL2b2 未確認有章魚胺免疫反應"
+   },
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "Lawf2 最強的輸入是 OA-AL2b2，可能是章魚胺性或膽鹼性"
+   },
+   {
+    "cite": "Rohrbough & Broadie 2002, J Neurophysiol",
+    "doi": "10.1152/jn.2002.88.2.847",
+    "what": "果蠅（幼蟲）中樞神經元：乙醯膽鹼引起興奮反應；GABA 與麩胺酸引起抑制反應"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "hemibrain 名稱 aMe14b（aMe＝accessory medulla，副髓質，見 Scheffer 2020 縮寫表）。Matsliah 推測若它是章魚胺性，可能就是 Tuthill 2014 報告的 Lawf2 章魚胺調節來源，但這只是推測，intro 未寫。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改；12-09 第 6 輪冷讀修改；12-09 第 7 輪冷讀修改（VC 全名）"
+ },
+ "OA-AL2i1": {
+  "intro": "OA-AL2i1 的名字來自 Busch 2009 的果蠅章魚胺神經元圖譜：OA 表示章魚胺（octopamine，昆蟲的一種神經調節物質）神經元。AL2 是 Busch 2009 給的細胞群代號：AL 指嗅葉（antennal lobe），但只表示細胞體聚在嗅葉腹內側的邊緣，分支不一定在嗅葉裡；依 FlyBase（果蠅基因與文獻資料庫）對 Busch 2009 的整理，i 型的分支在細胞體同一側的腦（ipsilateral，同側），b 型的分支分布在左右兩側的腦（bilateral，兩側），最後的數字是型內編號。Busch 2009 的圖譜收的是「候選」章魚胺神經元，有些型別再用章魚胺抗體確認；FlyBase 和 VFB（Virtual Fly Brain，果蠅腦解剖資料庫）依 Busch 2009 的抗體檢查，把 OA-AL2i1 記為章魚胺神經元；本頁作者拿不到 Busch 原文，所以無法再核對原始染色結果。Wolff 與 Rubin 2018 引用 Busch 2009，指出它的分支到達原腦橋（protocerebral bridge）；原腦橋屬於中央複合體；中央複合體是昆蟲腦中央的一組腦區，與空間方向的感覺整合和運動控制有關。hemibrain 連結體（記錄每個神經元形狀和突觸的資料）把它歸為 P1-9 型別。目前沒有找到測量它功能的專門研究。",
+  "refs": [
+   {
+    "cite": "Busch et al. 2009, J Comp Neurol",
+    "doi": "10.1002/cne.21966",
+    "what": "OA-AL2i1 等章魚胺神經元的命名與圖譜；OA-AL2 細胞群與其 i、b 亞型的命名（群的位置與 i/b 字義見 FlyBase／VFB 對本文的整理：FBbt_00110139、FBbt_00110140、FBbt_00110145）；摘要：圖譜為候選章魚胺神經元；FlyBase/VFB（FBbt_00110141）記載 OA-AL2i1 以抗章魚胺抗體檢查，i 型分支在同側髓質與小葉複合體"
+   },
+   {
+    "cite": "Wolff & Rubin 2018, J Comp Neurol",
+    "doi": "10.1002/cne.24512",
+    "what": "OA-AL2i1 是已發表的、分布到前大腦橋的章魚胺神經元（引 Busch 2009）；中央複合體是昆蟲腦中央的一組腦區，在感覺整合的空間面向與運動控制上很重要"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "P1-9 的命名（P＝protocerebral bridge 小球編號）"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "csv 把它列為 visual_centrifugal，但所讀文獻沒有描述它在視葉的分布，intro 未寫。Garner 2024（10.1038/s41586-024-07967-z）提到它在中央複合體分析中有視覺輸入，未細讀，未引用。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改；12-09 第 4 輪冷讀修改；12-09 第 5 輪冷讀修改"
+ },
+ "OLVC5": {
+  "intro": "OLVC5 的名字來自 MaleCNS 視葉連結體（記錄每個神經元形狀和突觸的資料；Nern 2025）的系統命名：OL＝optic lobe（視葉），用在主要輸出分布到兩個以上視葉腦區的型別；VC（visual centrifugal 的縮寫；MaleCNS 也把這一大類標為 visual_centrifugal）表示它把中央腦（腦中間、兩側視葉以外的部分）的訊號送到視葉；5 是編號。hemibrain 叫它 PS064（PS＝posterior slope，後斜坡區）。FlyWire 叫它 cMLLP01：c＝centrifugal，指從中央腦送往視葉；M、L、LP 表示軸突（送出訊號的分支）到髓質、小葉和小葉板。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Nern et al. 2025, Nature",
+    "doi": "10.1038/s41586-025-08746-0",
+    "what": "OL 字首用於輸出在兩個以上視葉腦區的 VCN；命名規則"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "PS＝Posterior Slope 的命名"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire c 字首新型別中間字母代表軸突所到腦區；Methods：視覺 centrifugal 神經元（VCN）新型別命名格式 [c][neuropil][XX]，c 表示 centrifugal，neuropil 是軸突所到腦區（例 cM12）；superclass：visual centrifugal＝中央腦到視葉"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "cMLLP 的 M/L/LP 拆解是依 Schlegel 2024 的命名格式推得，原文沒有逐字解釋這一個名字。12-09 冷讀修改；12-09 第 7 輪冷讀修改（VC 全名）"
+ },
+ "R1-R6": {
+  "intro": "R1–R6 是複眼裡的感光細胞，這六種屬於同一光譜類型（對同一範圍的光色敏感）。複眼由許多小眼組成，R1–R6 的軸突投射到薄層（lamina，視葉第一層）。傳統看法認為，果蠅的運動視覺只靠 R1–R6 輸入；後來研究發現，另一類感光細胞 R7、R8 也有貢獻。R1–R6 的訊號在薄層分成幾條平行路徑；其中經過 L1、L2（薄層裡接收感光細胞訊號的神經元）的兩條路徑，對運動行為是必需且大致足夠。",
+  "refs": [
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "R1–6 軸突依視網膜位置投射到薄層"
+   },
+   {
+    "cite": "Wardill et al. 2012, Science",
+    "doi": "10.1126/science.1215317",
+    "what": "R1–R6 屬同一光譜類型；過去認為運動資訊只由 R1–R6 供應；R7/R8 也參與運動路徑"
+   },
+   {
+    "cite": "Rister et al. 2007, Neuron",
+    "doi": "10.1016/j.neuron.2007.09.014",
+    "what": "薄層把消色差運動通道分成 L1–L3、amc/T1 四條路徑；L1、L2 對運動行為必需且大致足夠"
+   },
+   {
+    "cite": "Bausenwein et al. 1992, Cell Tissue Res",
+    "doi": "10.1007/BF00318687",
+    "what": "路徑 1、2 經 L1、L2、T1 接收 R1–6 輸入"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Nern 2025 指出 MaleCNS 只拍到部分薄層，R1–R6 顆數偏低。12-09 冷讀修改"
+ },
+ "T1": {
+  "intro": "T1 是視葉的柱狀神經元（順著視葉的「柱」排列，一柱對應一個小眼；小眼是組成複眼的小單位），在薄層（lamina，視葉第一層）和髓質（medulla，視葉第二層）都有分支。有研究把它和 C2、C3 歸在同一群：從髓質伸回薄層的柱狀神經元，也稱為回饋神經元。電子顯微鏡研究發現，T1 在薄層和髓質都沒有送出訊號用的化學突觸；它怎麼把訊號傳給別的細胞，目前仍不清楚。行為研究把薄層的運動訊號分成四條平行路徑，其中一條叫「amc/T1」（由 T1 和薄層裡稱為 amc 的細胞組成）。在明暗差別（對比）中等時，這條路徑會加強 L1 路徑的運動反應；L1 是薄層裡接收感光細胞訊號的神經元，L1 路徑指經過它的訊號路線。一項行為實驗讓自由走動的果蠅看閃爍的條紋，果蠅會轉身朝向條紋，對每秒閃 2–4 次的條紋最敏感；在這個實驗中，阻斷 T1 等回饋神經元，會改變果蠅對某些閃爍頻率的轉向反應。",
+  "refs": [
+   {
+    "cite": "Fischbach & Dittrich 1989, Cell Tissue Res",
+    "doi": "10.1007/BF00218858",
+    "what": "T1 等視葉細胞型別的原始高基氏染色描述與命名"
+   },
+   {
+    "cite": "Takemura et al. 2008, J Comp Neurol",
+    "doi": "10.1002/cne.21757",
+    "what": "T1 在髓質與薄層都沒有輸出化學突觸"
+   },
+   {
+    "cite": "Rister et al. 2007, Neuron",
+    "doi": "10.1016/j.neuron.2007.09.014",
+    "what": "amc/T1 是薄層四條平行路徑之一，在中等對比下加強 L1 路徑"
+   },
+   {
+    "cite": "Yuan et al. 2021, J Neurochem",
+    "doi": "10.1111/jnc.15036",
+    "what": "阻斷 T1 等回饋神經元改變對特定頻率閃爍的轉向反應；行為實驗：自由走動的果蠅轉身朝向閃爍條紋，對 2–4 Hz 最敏感；阻斷 Lawf1、Lawf2、C2、C3、T1 改變對特定頻率的轉向反應"
+   },
+   {
+    "cite": "Henning et al. 2026, eLife",
+    "doi": "10.7554/eLife.108529",
+    "what": "T1 屬於從髓質投射回薄層的柱狀神經元"
+   },
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "Methods：已知 T1 沒有輸出突觸，資料中少數 T1 輸出突觸視為偽陽性"
+   }
+  ],
+  "lit_level": "有專門研究",
+  "note": "Fischbach & Dittrich 1989 沒有讀到摘要（PubMed 無收錄），DOI 經 Crossref 確認；它被 Takemura 2008、Henning 2026 等引為 T1 原始描述。12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改"
+ },
+ "TmY14": {
+  "intro": "TmY14 屬於 TmY 家族：TmY＝transmedullary Y，從髓質（medulla）外層穿過髓質，再分叉到小葉和小葉板，Y 指這個分叉。2013 年的髓質連結體（記錄每個神經元形狀和突觸的資料）最早命名它，當時歸為視葉內在細胞（分支全留在視葉裡）。後來因為它通常有軸突伸到中央腦（腦中間、兩側視葉以外的部分），被改歸為視覺投射神經元（把訊號從視葉送到中央腦）。FlyWire 連結體發現，有些 TmY14 沒有伸到中央腦的分支。一篇發育研究指出，它是運動偵測細胞 T4/T5 在小葉板第 3、4 層的下游細胞。",
+  "refs": [
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "TmY 的定義與 Y 的意思；TmY14 最早由 Takemura 2013 命名、後改為 VPN、FlyWire 中有缺少中央腦分支的細胞"
+   },
+   {
+    "cite": "Carrier et al. 2023, bioRxiv（正式版 2025, Dev Cell, doi 10.1016/j.devcel.2024.10.019）",
+    "doi": "10.1101/2023.12.11.571076",
+    "what": "TmY14 屬於 T4/T5c/d 的下游細胞"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "superclass 定義：visual projection＝視葉到中央腦；visual centrifugal＝中央腦到視葉；另有視葉內在、中央腦內在"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "原始命名論文 Takemura et al. 2013 Nature（10.1038/nature12450）未直接讀其內容，經 Matsliah 2024 轉述。12-09 冷讀修改"
+ },
+ "TmY17": {
+  "intro": "TmY17 是 MaleCNS 連結體（記錄每個神經元形狀和突觸的資料）的名稱；FlyWire 視葉連結體叫它 TmY31。TmY＝transmedullary Y，指從髓質（medulla）外層穿過髓質，再分叉到小葉和小葉板的神經元，Y 指這個分叉。TmY31 是 FlyWire 視葉連結體（Matsliah 2024）新增的型別；MaleCNS 視葉連結體另外給它編號 17。兩套資料各自為新型別編號，同一型在兩邊號碼不同，對應關係記在 MaleCNS 的註記表（Berg 2025）。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "TmY 的定義；TmY31 是新增型別"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：TmY17 的 flywireType＝TmY31"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "沒有找到 TmY17 這個名字在已發表論文中的定義，對應關係取自 csv。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "Y12": {
+  "intro": "Y12 屬於 Y 神經元家族：Y 細胞從髓質（medulla）內層投射到小葉（lobula）和小葉板（lobula plate），和 TmY 細胞相似。Y12 由 2022 年的小葉板電子顯微鏡研究命名。FlyWire 視葉連結體（記錄每個神經元形狀和突觸的資料）發現，Y12 的突觸大多在小葉板，並把它歸入處理運動的子系統。目前沒有找到測量它反應的專門研究。",
+  "refs": [
+   {
+    "cite": "Matsliah et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07981-1",
+    "what": "Y 細胞定義；Y11、Y12 由 Shinomiya 2022 定義；Y12 突觸大多在小葉板，歸入運動子系統"
+   },
+   {
+    "cite": "Shinomiya et al. 2022, Curr Biol",
+    "doi": "10.1016/j.cub.2022.06.061",
+    "what": "命名來源：全面重建 T4/T5 在小葉板的突觸夥伴，發現多種新型別（摘要未列出 Y12 之名）"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Shinomiya 2022 摘要未列出 Y12 之名，命名歸屬依 Matsliah 2024 轉述。12-09 冷讀修改"
+ }
+}

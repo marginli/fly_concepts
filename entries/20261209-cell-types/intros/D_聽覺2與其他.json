@@ -1,0 +1,483 @@
+{
+ "CB3739": {
+  "intro": "CB3739 是 FlyWire 全腦型別分類（Schlegel 等人 2024）給的暫用名稱。CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱；數字只是流水號，不代表腦區或功能。雄果蠅連結體 MaleCNS（記錄每個神經元形狀和突觸的資料；Berg 等人 2025）沿用這個名稱。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "新型別給予簡單的數字跨腦編號（例如 CB0001）作為暫定型別名稱（Methods）；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱；保留部分 FlyWire 的 CBXXXX 暫定型別"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "hemibrain 欄空白是依 csv。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "CL053": {
+  "intro": "CL053 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別，FlyWire 用同名。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；CL 代表鉗形區（clamp），所以 CL053 是分支範圍最大的腦區為鉗形區的第 053 型。Schretter 等人 2025 研究雌蠅進入攻擊狀態後視覺處理怎樣改變。他們從連結體找出，CL053 同時接收 aIPg（和雌蠅攻擊狀態有關的神經元）和 LC11（對小型移動物體有反應的視覺投射神經元，把訊號從視葉送到中央腦）的輸入，並連到下行神經元（把訊號從腦送到腹神經索的神經元）。文獻推測，這種「視覺輸入和內在狀態輸入匯聚」是攻擊狀態調整視覺訊息的機制之一；CL053 本身還沒有直接的實驗。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：CL001-364 (CLamp [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schretter et al. 2025, Nature",
+    "doi": "10.1038/s41586-024-08255-6",
+    "what": "aIPg 與 LC11 共同的主要下游目標是 CL053（Fig. 2b,c）；CL053 位於下行神經元上游（Extended Data Fig. 10）；摘要：輸入匯聚是攻擊狀態下的電路模式之一"
+   },
+   {
+    "cite": "Schretter et al. 2025, Nature",
+    "doi": "10.1038/s41586-024-08255-6",
+    "what": "LC11 對約 4.5° 的小型移動物體有選擇性反應（引用先前鈣影像研究）"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Schretter 2025 對 CL053 只有連結體分析，論文的行為與生理實驗是針對 aIPg、LC9、LC10 等型別，沒有直接操弄 CL053。若網頁要嚴格區分，可視為「只有命名或分類論文」加一篇連結體分析提及。12-09 冷讀修改"
+ },
+ "M_l2PN10t19": {
+  "intro": "M_l2PN10t19 是嗅葉的多小球投射神經元（multiglomerular projection neuron）：它在嗅葉的多個小球（嗅葉裡一團一團的球狀結構）收集訊號，再送到嗅葉以外的腦區。名字照 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）的規則組成：M 代表多小球；l2 是細胞體群代號，表示細胞體聚集的位置；PN 代表投射神經元；10t 是它走的嗅葉神經束代號；19 是型別編號。FlyWire 把它分成 M_l2PN10t19a、M_l2PN10t19b 兩型。目前沒有找到專門研究這個型別功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "Appendix 1—table 6：Multiglomerular_[cell cluster ID] Projection Neuron [antennal lobe tract ID][type ID]；多小球投射神經元以嗅葉神經束取代小球清單命名"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "嗅葉投射神經元分為單小球（uPN）與多小球（mPN）兩類，屬完整嗅覺連結體分析"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱；FlyWire 分為 M_l2PN10t19a、b"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "10t 中數字與 t 的確切對應（哪一條 ALT）原表未展開，intro 只寫「神經束代號」。12-09 冷讀修改"
+ },
+ "PLP103": {
+  "intro": "PLP103 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；PLP 代表後外側原腦（posterior lateral protocerebrum；原腦是中央腦的一大區），所以 PLP103 是分支範圍最大的腦區為後外側原腦的一型。FlyWire（Schlegel 等人 2024）把它分成 PLP103、PLP103b 兩型；雄果蠅連結體 MaleCNS（Berg 等人 2025）叫 PLP103。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：PLP001-255 (Posterior Lateral Protocerebrum [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別；Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 分成 PLP103 與 PLP103b。12-09 冷讀修改"
+ },
+ "PS150": {
+  "intro": "PS150 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；PS 代表後斜坡區（posterior slope），所以 PS150 是分支範圍最大的腦區為後斜坡區的一型。FlyWire（Schlegel 等人 2024）把它分成 PS150a、PS150b 兩型；雄果蠅連結體 MaleCNS（Berg 等人 2025）叫 PS150。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：PS001-303 (Posterior Slope [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別；Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 分成 PS150a、PS150b。12-09 冷讀修改"
+ },
+ "PS194": {
+  "intro": "PS194 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；PS 代表後斜坡區（posterior slope），所以 PS194 是分支範圍最大的腦區為後斜坡區的一型。FlyWire（Schlegel 等人 2024）和雄果蠅連結體 MaleCNS（Berg 等人 2025）都用同名。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：PS001-303 (Posterior Slope [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ },
+ "PS274": {
+  "intro": "PS274 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；PS 代表後斜坡區（posterior slope），所以 PS274 是分支範圍最大的腦區為後斜坡區的一型。FlyWire（Schlegel 等人 2024）和雄果蠅連結體 MaleCNS（Berg 等人 2025）都用同名。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：PS001-303 (Posterior Slope [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ },
+ "PVLP010": {
+  "intro": "PVLP010 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；PVLP 代表後腹外側原腦（posterior ventrolateral protocerebrum；原腦是中央腦的一大區），所以 PVLP010 是分支範圍最大的腦區為後腹外側原腦的一型。FlyWire（Schlegel 等人 2024）和雄果蠅連結體 MaleCNS（Berg 等人 2025）都用同名。後腹外側原腦是和初級聽覺中樞（聽覺感覺神經元最先送達的腦區，位在 AMMC 裡）連結密切的腦區之一（Matsuo 等人 2016），但這不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：PVLP001-151 (Posterior VentroLateral Protocerebrum [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Virtual Fly Brain 將其列為 uncharacterized putative cell type。12-09 冷讀修改"
+ },
+ "PVLP123": {
+  "intro": "PVLP123 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；PVLP 代表後腹外側原腦（posterior ventrolateral protocerebrum；原腦是中央腦的一大區），所以 PVLP123 是分支範圍最大的腦區為後腹外側原腦的一型。MaleCNS（Berg 等人 2025）的 PVLP123 對應 hemibrain 的 PVLP123 與 PVLP124 兩型；FlyWire（Schlegel 等人 2024）把它分成 PVLP123a、b、c 三型。後腹外側原腦是和初級聽覺中樞（聽覺感覺神經元最先送達的腦區，位在 AMMC 裡）連結密切的腦區之一（Matsuo 等人 2016），但這不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：PVLP001-151 (Posterior VentroLateral Protocerebrum [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別；Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 分成 PVLP123a/b/c。12-09 冷讀修改"
+ },
+ "WED080": {
+  "intro": "WED080 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；WED 代表楔形區（wedge），所以 WED080 是分支範圍最大的腦區為楔形區的一型。FlyWire（Schlegel 等人 2024）和雄果蠅連結體 MaleCNS（Berg 等人 2025）都用同名。楔形區是和初級聽覺中樞（聽覺感覺神經元最先送達的腦區，位在 AMMC 裡）連結密切的腦區之一（Matsuo 等人 2016），但這不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WED001-183 (WEDge [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改"
+ },
+ "WED092": {
+  "intro": "WED092 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；WED 代表楔形區（wedge），所以 WED092 是分支範圍最大的腦區為楔形區的一型。FlyWire（Schlegel 等人 2024）把它分成 WED092b、c、d、e 四型；雄果蠅連結體 MaleCNS（Berg 等人 2025）叫 WED092。楔形區是和初級聽覺中樞（聽覺感覺神經元最先送達的腦區，位在 AMMC 裡）連結密切的腦區之一（Matsuo 等人 2016），但這不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WED001-183 (WEDge [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別；Methods：FlyWire 拆開 hemibrain 型別時加小寫字母（例 PS090a）；_{letter} 表示 hemibrain 連結型，lLN2P_a、lLN2P_b 等連結型在 FlyWire 有對應"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "FlyWire 分成 WED092b–e。12-09 冷讀修改"
+ },
+ "WED106": {
+  "intro": "WED106 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。hemibrain 的命名規則是：用這型神經元分支範圍最大的腦區當名稱開頭，再加編號（Scheffer 2020）；WED 代表楔形區（wedge），所以 WED106 是分支範圍最大的腦區為楔形區的一型。雄果蠅連結體 MaleCNS（Berg 等人 2025）也叫 WED106；FlyWire（Schlegel 等人 2024）當時沒有把它對上 hemibrain 型別，所以給了暫用名稱 CB3655；後來 MaleCNS 的註記表把 CB3655 和 hemibrain 的 WED106 對成同一型（Berg 等人 2025）。楔形區是和初級聽覺中樞（聽覺感覺神經元最先送達的腦區，位在 AMMC 裡）連結密切的腦區之一（Matsuo 等人 2016），但這不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WED001-183 (WEDge [type ID])；命名規則：terra incognita 神經元以分支體積（voxel 數）最大的腦區命名，再加編號"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 全腦型別分類，收錄此型別；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：WED106 的 flywireType＝CB3655、hemibrainType＝WED106"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "WED204": {
+  "intro": "WED204 是雄果蠅連結體 MaleCNS（記錄每個神經元形狀和突觸的資料；Berg 等人 2025）給的名稱；FlyWire（Schlegel 等人 2024）原本只給它暫用名稱 CB2139，CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，WED204 的 WED 表示它主要的輸入在楔形區（wedge，中央腦裡和初級聽覺中樞連結密切的腦區之一，Matsuo 2016）。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。初級聽覺中樞指聽覺感覺神經元最先送達的腦區，位在 AMMC 裡；楔形區和它連結密切，不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "部分 FlyWire 的 CBXXXX 暫定型別依 hemibrain 慣例 {main input region}{number} 重新命名（Methods）；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 暫定型別編號（CB2139）的來源；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "hemibrain 命名慣例；WED001-183 (WEDge [type ID])；資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改"
+ },
+ "WED205": {
+  "intro": "WED205 是雄果蠅連結體 MaleCNS（記錄每個神經元形狀和突觸的資料；Berg 等人 2025）給的名稱；FlyWire（Schlegel 等人 2024）原本只給它暫用名稱 CB3480，CB 開頭加四位數字，是 FlyWire 型別論文（Schlegel 2024）給還沒有正式名稱的新型別的暫用名稱，數字只是流水號。MaleCNS 改名時用「主要輸入腦區＋編號」，論文說這是照 hemibrain 慣例（Berg 2025）；hemibrain 原文其實是用分支範圍最大的腦區，兩者相近但不完全相同。依 MaleCNS 的規則，WED205 的 WED 表示它主要的輸入在楔形區（wedge，中央腦裡和初級聽覺中樞連結密切的腦區之一，Matsuo 2016）。hemibrain 沒有對應型別；FlyWire 論文說，拿到暫用名稱的型別，有的大部分在 hemibrain 範圍外（hemibrain 只涵蓋約半個中央腦），有的是和 hemibrain 型別對不清楚（Schlegel 2024），這一型屬於哪一種，論文沒有說明。初級聽覺中樞指聽覺感覺神經元最先送達的腦區，位在 AMMC 裡；楔形區和它連結密切，不代表這個型別本身已證實處理聲音。目前沒有找到專門研究它功能的論文。",
+  "refs": [
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "部分 FlyWire 的 CBXXXX 暫定型別依 hemibrain 慣例 {main input region}{number} 重新命名（Methods）；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；有時把既有型別細分成更細的子型；Methods：部分 FlyWire 暫用 CBXXXX 型別依 hemibrain 慣例 {main input region}{number} 重新命名；MaleCNS 註記表另記 flywireType、hemibrainType 對應欄"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 暫定型別編號（CB3480）的來源；Methods：新型別給簡單的數字識別碼（例 CB0001）作為暫用型別名稱（provisional cell type label）；新型別大多來自 hemibrain 範圍以外的腦區；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "hemibrain 命名慣例；WED001-183 (WEDge [type ID])；資料集涵蓋右半腦大部分加一部分左半腦，不含視葉、食道周圍腦區與 GNG；約占中央腦腦區 54%"
+   },
+   {
+    "cite": "Matsuo et al. 2016, J Comp Neurol",
+    "doi": "10.1002/cne.23955",
+    "what": "WED、AVLP、PVLP、SAD、GNG 五個腦區與初級聽覺中樞連結最密切（摘要）"
+   },
+   {
+    "cite": "Hampel et al. 2020, eLife",
+    "doi": "10.7554/eLife.59976",
+    "what": "只對振動反應（聽覺）的 JO-A、JO-B 投射到 AMMC 的 A、B 區"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "12-09 冷讀修改；12-09 第 2 輪冷讀修改；12-09 第 3 輪冷讀修改"
+ },
+ "WEDPN11": {
+  "intro": "WEDPN11 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。WEDPN 代表楔形區投射神經元（wedge projection neuron）：名字取自楔形區（wedge），投射神經元指把訊號送往其他腦區的神經元。FlyWire 用同名。Schlegel 等人 2021 分析 hemibrain 嗅覺連結體時，把整個 WEDPN 大類列進「第三級嗅覺神經元」（從嗅葉投射神經元接收輸入的神經元）的分析名單；論文沒有逐型列出這一型。目前沒有找到專門研究這個型別功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WEDPN1-19 (WEDge Projection Neuron [type ID])"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "WEDPN（wedge projection neuron）這一類被列入第三級嗅覺神經元名單（Supplementary file 6、Fig. 3）"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Schlegel 2021 的 TOON 名單是以 WEDPN 類別敘述，沒有逐型確認此型別在名單內。12-09 冷讀修改"
+ },
+ "WEDPN17_c": {
+  "intro": "WEDPN17_c 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。WEDPN 代表楔形區投射神經元（wedge projection neuron）：名字取自楔形區（wedge），投射神經元指把訊號送往其他腦區的神經元。名字最後的 _c 是 hemibrain 原有的字尾：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）。FlyWire 當時沒有把它對上 hemibrain 型別，所以給了暫用名稱 CB2267_c；後來 MaleCNS 的註記表把 CB2267_c 和 hemibrain 的 WEDPN17_c 對成同一型（Berg 等人 2025）；FlyWire 的 CB2267 也分 _a、_b、_c，這些字母是什麼意思，FlyWire 論文沒有說明。Schlegel 等人 2021 分析 hemibrain 嗅覺連結體時，把整個 WEDPN 大類列進「第三級嗅覺神經元」（從嗅葉投射神經元接收輸入的神經元）的分析名單；論文沒有逐型列出這一型。目前沒有找到專門研究這個型別功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WEDPN1-19 (WEDge Projection Neuron [type ID])；_a、_b、_c 字尾代表連結型；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Schlegel et al. 2024, Nature",
+    "doi": "10.1038/s41586-024-07686-5",
+    "what": "FlyWire 對應型別名稱 CB2267_c；Methods：比對 hemibrain 後未分型的神經元，包括大部分或全部在 hemibrain 範圍外者（例如 GNG）與 hemibrain 對應太模糊者，給暫用型別；約三分之一 hemibrain 型別無法在 FlyWire 可靠重新辨識"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "WEDPN（wedge projection neuron）這一類被列入第三級嗅覺神經元名單（Supplementary file 6、Fig. 3）"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：WEDPN17_c 的 flywireType＝CB2267_c、hemibrainType＝WEDPN17_c；FlyWire 另有 CB2267_a、CB2267_b"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "Schlegel 2021 的 TOON 名單是以 WEDPN 類別敘述，沒有逐型確認此型別在名單內。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "WEDPN2B_a": {
+  "intro": "WEDPN2B_a 源自 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的 WEDPN2B。WEDPN 代表楔形區投射神經元（wedge projection neuron）：名字取自楔形區（wedge），投射神經元指把訊號送往其他腦區的神經元。hemibrain 的 WEDPN2B，在 FlyWire 和 MaleCNS 都分成 WEDPN2B_a、WEDPN2B_b 兩型，這一型是 _a；用的是 hemibrain 標示子型的寫法：hemibrain 用「底線＋小寫字母」標示形態幾乎相同、但連結對象不同的子型，稱為連結型（Scheffer 2020）。Schlegel 等人 2021 分析 hemibrain 嗅覺連結體時，把整個 WEDPN 大類列進「第三級嗅覺神經元」（從嗅葉投射神經元接收輸入的神經元）的分析名單；論文沒有逐型列出這一型。目前沒有找到專門研究這個型別功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WEDPN1-19 (WEDge Projection Neuron [type ID])；命名規則：形態幾乎相同、連結不同者為連結型，名稱加「_＋小寫字母」（例 FB2F_a）"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "WEDPN（wedge projection neuron）這一類被列入第三級嗅覺神經元名單（Supplementary file 6、Fig. 3）"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別；MaleCNS 會把既有型別細分成更細的子型（Methods）；MaleCNS 註記表（body-annotations v1.0）的 type／flywireType／hemibrainType 欄：hemibrainType WEDPN2B 在 MaleCNS 與 FlyWire 都分成 WEDPN2B_a、WEDPN2B_b"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "WEDPN2B 也出現在 Li et al. 2020 eLife（蕈狀體連結體）MBON28 下游名單，只是列名，未採用。 Schlegel 2021 的 TOON 名單是以 WEDPN 類別敘述，沒有逐型確認此型別在名單內。12-09 冷讀修改；12-09 第 2 輪冷讀修改"
+ },
+ "WEDPN9": {
+  "intro": "WEDPN9 是 hemibrain 連結體（記錄每個神經元形狀和突觸的資料；Scheffer 等人 2020）命名的型別。WEDPN 代表楔形區投射神經元（wedge projection neuron）：名字取自楔形區（wedge），投射神經元指把訊號送往其他腦區的神經元。FlyWire 用同名。Schlegel 等人 2021 分析 hemibrain 嗅覺連結體時，把整個 WEDPN 大類列進「第三級嗅覺神經元」（從嗅葉投射神經元接收輸入的神經元）的分析名單；論文沒有逐型列出這一型。目前沒有找到專門研究這個型別功能的論文。",
+  "refs": [
+   {
+    "cite": "Scheffer et al. 2020, eLife",
+    "doi": "10.7554/eLife.57443",
+    "what": "命名來源；Appendix 1—table 6：WEDPN1-19 (WEDge Projection Neuron [type ID])"
+   },
+   {
+    "cite": "Schlegel et al. 2021, eLife",
+    "doi": "10.7554/eLife.66018",
+    "what": "WEDPN（wedge projection neuron）這一類被列入第三級嗅覺神經元名單（Supplementary file 6、Fig. 3）"
+   },
+   {
+    "cite": "Berg et al. 2025, bioRxiv",
+    "doi": "10.1101/2025.10.09.680999",
+    "what": "MaleCNS 型別名稱與對應 FlyWire/hemibrain 型別"
+   }
+  ],
+  "lit_level": "只有命名或分類論文",
+  "note": "VFB 註記：Schlegel 2021 未將 WEDPN9 列入 WEDa2 譜系。 Schlegel 2021 的 TOON 名單是以 WEDPN 類別敘述，沒有逐型確認此型別在名單內。12-09 冷讀修改"
+ }
+}

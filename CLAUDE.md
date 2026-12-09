@@ -72,3 +72,10 @@
 - 12-09 加 MaleCNS 腦區底圖：`regions.py` 產生 shared/regions.json（腦 80 區、1500 面、opacity 0.12；預設只開該畫面離心突觸點所在的腦區（regions.group(groups) 用 mcns_region_at 判定），其他 visible:false，demo.html 讀 src 項目時保留 visible:false、左右同名同色，2.5 MB），draw_paths.py／draw_trees.py 每個畫面最後一組都是 regions.group()；`python3 regions.py` 可補到既有畫面（已有就略過）。改透明度要先刪 shared/regions.json 再重跑。0.12 太濃會蓋住神經元。
 - 12-09 viewer.js：mesh／任何條目若有 `tip` 欄，滑鼠移上去（未按鍵時）顯示該文字；用射線取最前面、目前可見的那個。沒有 tip 的條目不受影響。離心路徑畫板的 regions.json 每區都有 tip（代號＋英文全名＋常用中文＋左右，regions.py 的 FULL）。
 - 12-09 離心路徑畫板加「離心突觸落在接收方的部位」：draw_paths.edge_comp() 用 (x,y,z,接收方) 對 syn-points 的 compartment（快取 ~/.cache/fly_concepts/cfn_comp_cache.json，新邊才掃，約 30 秒）；views.json 的 segs[i].comp、tree edges[i].comp＝{ax,de,ot}（路徑：這一對所有離心突觸；樹：只算該段指定站）。demo 摘要列整條路徑比例＋「感覺神經元整顆當軸突」版本，說明 COMP_NOTE 冷讀 3 輪。
+
+## 神經元型別簡介（entries/20261209-cell-types，2026-12-09）
+- MaleCNS v1.0 全部 11,751 型資料卡：`python3 make_cards.py`（約 1 分鐘；掃 syn-points primary、connectome-weights traced-only、body-neurotransmitters）→ data/index.json＋data/cards_000–239.json（約 9 MB）。
+- 文獻簡介：intros/*.json（{型別: intro, refs[cite,doi,what], lit_level, note}），合併成 data/intros.json；寫作規則 intros/BRIEF.md，冷讀意見 COLDREAD1/2.md。12-09 先做離心路徑畫板用到的 72 型（21 有專門研究、51 只有命名），冷讀 8 輪；48 個 DOI 都用 Crossref 查過。
+- 新增型別簡介：照 BRIEF.md 派代理查文獻 → 合併 → Crossref 核 DOI → 冷讀 → build。
+- 連結方式：`../20261209-cell-types/?t=<型別>`（build.py 12-09 起把條目頁網址參數轉給 DEMO iframe）。離心路徑畫板表格的型別名已連過來（nmLink）。
+- demo.html 有「名詞小辭典」（GLOSS），改說法時簡介與辭典要一致。
