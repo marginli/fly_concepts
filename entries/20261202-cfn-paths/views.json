@@ -4640,6 +4640,178 @@
   ]
  },
  {
+  "id": "P30",
+  "name": "一站一站又偏樹突的離心路徑",
+  "note": "一站一站又偏樹突（與 P29 對照）：每段 ≥8 個離心突觸；每段的站號正好比上一段小 1（第 3 站 → WED 第 2 站 → SAD 第 1 站 → 感覺神經元，最後一段不同站）；中間各段離心突觸至少一半落在接收方的樹突（MaleCNS 突觸部位標籤）。符合的 406 條中 374 條經過 OLVC5 → WED080；依中間段最低樹突比例、最後一段樹突比例、最弱段挑選。挑選時各段落在接收方樹突：68/68、8/8、31/31；挑選用的是串連分析的突觸對，網頁表格算這一對的全部離心突觸，數字可能略有不同。前三顆與 P26 相同，P26 在 WED080 後多經過 SAD112_b（兩段都在第 1 站）",
+  "title": "P30　一站一站又偏樹突的離心路徑",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-09",
+  "nodes": [
+   {
+    "id": 12292,
+    "type": "PS274",
+    "side": "R",
+    "instance": "PS274_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 3922,
+    "top": [
+     [
+      "SPS_R",
+      0.399
+     ],
+     [
+      "IPS_R",
+      0.343
+     ],
+     [
+      "GNG",
+      0.097
+     ]
+    ]
+   },
+   {
+    "id": 11155,
+    "type": "OLVC5",
+    "side": "R",
+    "instance": "OLVC5(PS064)_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 14274,
+    "top": [
+     [
+      "GNG",
+      0.23
+     ],
+     [
+      "LO_R",
+      0.163
+     ],
+     [
+      "ME_R",
+      0.124
+     ]
+    ]
+   },
+   {
+    "id": 13072,
+    "type": "WED080",
+    "side": "R",
+    "instance": "WED080_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 2149,
+    "top": [
+     [
+      "WED_R",
+      0.461
+     ],
+     [
+      "LAL_R",
+      0.241
+     ],
+     [
+      "SAD",
+      0.204
+     ]
+    ]
+   },
+   {
+    "id": 35332,
+    "type": "JO-EV2",
+    "side": "",
+    "instance": "JO-EV2_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 75,
+    "back": 72,
+    "frac": 0.018357980622131564,
+    "back_top": [
+     [
+      "CAN(R)",
+      0.361
+     ],
+     [
+      "GNG",
+      0.222
+     ],
+     [
+      "SPS(R)",
+      0.194
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 72,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 14,
+    "back": 14,
+    "frac": 0.000980804259492784,
+    "back_top": [
+     [
+      "WED(R)",
+      0.571
+     ],
+     [
+      "LAL(R)",
+      0.429
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 14,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 34,
+    "back": 31,
+    "frac": 0.0144253140995812,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 31,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
   "id": "T1",
   "kind": "tree",
   "name": "視覺 3 段：加總 % 最高的起點",
