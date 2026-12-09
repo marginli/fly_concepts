@@ -189,7 +189,8 @@ def main():
         groups = [{"name": "路徑上的神經元（纖維，依訊號方向編號）", "items": fib},
                   {"name": "離心突觸（大點，顏色跟送出的那顆神經元）", "items": synb},
                   {"name": "同一段的其他突觸（小淡點）", "items": syno},
-                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}, regions.group()]
+                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}]
+        groups.append(regions.group(groups))   # 12-09 預設只開離心突觸所在腦區
         title = f"{p['pid']}　{p['name']}"
         os.makedirs(os.path.join(HERE, "views"), exist_ok=True)
         write_scene(os.path.join(HERE, "views", f"{p['pid']}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])

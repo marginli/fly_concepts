@@ -19,23 +19,33 @@ def build():
     items = []
     for n in NAMES:
         v, f = D.region_mesh("mcns", n, faces=1500)
-        items.append(mesh_item(n, v, f, color=col[n[:-2] if n[-2:] in ("_L", "_R") else n], opacity=0.05, ref=True))
+        items.append(mesh_item(n, v, f, color=col[n[:-2] if n[-2:] in ("_L", "_R") else n], opacity=0.12, ref=True))
     os.makedirs(os.path.dirname(F), exist_ok=True)
     json.dump(items, open(F, "w"), ensure_ascii=False, separators=(",", ":"))
 
 
-def group():
+def used(groups):
+    """畫面裡離心突觸點（組名含「離心突觸」、不含「其他」）所在的腦區名集合。"""
+    import numpy as np
+    from flylib import mcns_region_at
+    pts = [np.asarray(it["p"], float).reshape(-1, 3) for g in groups if "離心突觸" in g["name"] and "其他" not in g["name"]
+           for it in g["items"] if it.get("p")]
+    return {r for r in mcns_region_at(np.vstack(pts)) if r} if pts else set()
+
+
+def group(groups=None):
+    """12-09：預設只顯示本畫面離心突觸所在的腦區，其他腦區列在面板、預設關。"""
     build()
-    return {"name": f"MaleCNS 腦區（{len(NAMES)} 區，左右同名同色）", "items": [{"src": "shared/regions.json", "idx": i} for i in range(len(NAMES))]}
+    vis = used(groups) if groups is not None else set(NAMES)
+    items = [{"src": "shared/regions.json", "idx": i} | ({} if n in vis else {"visible": False}) for i, n in enumerate(NAMES)]
+    return {"name": f"MaleCNS 腦區（{len(NAMES)} 區，左右同名同色；預設只開離心突觸所在的 {len(vis)} 區）", "items": items}
 
 
-if __name__ == "__main__":   # 把腦區組加到現有畫面（已有就略過）
+if __name__ == "__main__":   # 把腦區組加到（或更新）現有畫面
     import glob
-    g = group()
     for p in glob.glob(os.path.join(HERE, "views", "*.json")):
         s = json.load(open(p, encoding="utf-8"))
-        if any(x["name"].startswith("MaleCNS 腦區") for x in s["groups"]):
-            continue
-        s["groups"].append(g)
+        s["groups"] = [x for x in s["groups"] if not x["name"].startswith("MaleCNS 腦區")]
+        s["groups"].append(group(s["groups"]))
         json.dump(s, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("腦區檔", round(os.path.getsize(F) / 1e6, 2), "MB")

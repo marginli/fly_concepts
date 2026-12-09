@@ -102,7 +102,7 @@ async function show3d() {
   const get = (u) => (cache[u] ??= fetch(u + "?v=" + cur.date).then((r) => r.json()));
   for (const g of sc.groups) g.items = await Promise.all(g.items.map(async (it) => {
     if (it.seg_src) return { ...it, seg: await get(it.seg_src) };
-    if (it.src) return (await get(it.src))[it.idx];
+    if (it.src) { const o = (await get(it.src))[it.idx]; return it.visible === false ? { ...o, visible: false } : o; }
     return it;
   }));
   await mount(URL.createObjectURL(new Blob([JSON.stringify(sc)], { type: "application/json" })));

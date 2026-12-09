@@ -74,7 +74,8 @@ def main():
             continue
         groups = [{"name": "樹上的神經元（纖維，依層編號）", "items": fib},
                   {"name": "各段離心突觸（顏色跟送出的那顆神經元）", "items": synb},
-                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}, regions.group()]
+                  {"name": "參考", "items": [{"src": "shared/outline.json", "idx": 0}, {"src": "shared/outline.json", "idx": 1}]}]
+        groups.append(regions.group(groups))   # 12-09 預設只開離心突觸所在腦區
         title = f"{t['tid']}　{t['name']}"
         write_scene(os.path.join(HERE, "views", f"{t['tid']}.json"), title, groups, up=D.DS["mcns"]["up"], front=D.DS["mcns"]["front"])
         ix = [v for v in ix if v["id"] != t["tid"]]
