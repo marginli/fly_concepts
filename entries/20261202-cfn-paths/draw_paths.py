@@ -139,7 +139,9 @@ def edge_comp(edges):
 
 def comp_count(comps, mask):
     c = [x for x, m in zip(comps, mask) if m]
-    return dict(ax=sum(x == "axon" for x in c), de=sum(x == "dendrite" for x in c), ot=sum(x not in ("axon", "dendrite") for x in c))
+    return dict(ax=sum(x == "axon" for x in c), de=sum(x == "dendrite" for x in c), ot=sum(x not in ("axon", "dendrite") for x in c),
+                lk=sum(x == "linker" for x in c), cb=sum(x == "cell-body-fiber" for x in c),
+                un=sum(x not in ("axon", "dendrite", "linker", "cell-body-fiber") for x in c))   # 12-09 其他再拆：連接段／細胞體纖維／沒有標
 
 
 def fibre_top(a):
