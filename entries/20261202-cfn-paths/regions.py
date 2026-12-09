@@ -11,6 +11,26 @@ F = os.path.join(HERE, "shared", "regions.json")
 NAMES = D.names("mcns")
 
 
+# 12-09 滑鼠移上去顯示的名稱：代號＋英文全名（＋常用中文）＋左右
+FULL = {"AL": "antennal lobe 嗅葉", "AME": "accessory medulla 副髓質", "AOTU": "anterior optic tubercle 前視結節",
+        "ATL": "antler", "AVLP": "anterior ventrolateral protocerebrum", "BU": "bulb", "MB_CA": "calyx 蕈狀體萼",
+        "CAN": "cantle", "CRE": "crepine", "EB": "ellipsoid body 橢圓體", "EPA": "epaulette", "FB": "fan-shaped body 扇形體",
+        "FLA": "flange", "GNG": "gnathal ganglia", "GOR": "gorget", "IB": "inferior bridge", "ICL": "inferior clamp",
+        "IPS": "inferior posterior slope", "LA": "lamina 視神經節板", "LAL": "lateral accessory lobe", "LH": "lateral horn 側角",
+        "LO": "lobula 小葉", "LOP": "lobula plate 小葉板", "ME": "medulla 髓質", "NO": "noduli", "PB": "protocerebral bridge 原腦橋",
+        "MB_PED": "pedunculus 蕈狀體柄", "PLP": "posterior lateral protocerebrum", "PRW": "prow",
+        "PVLP": "posterior ventrolateral protocerebrum", "SAD": "saddle", "SCL": "superior clamp",
+        "SIP": "superior intermediate protocerebrum", "SLP": "superior lateral protocerebrum",
+        "SMP": "superior medial protocerebrum", "SPS": "superior posterior slope", "VES": "vest", "WED": "wedge",
+        "MB_apL": "蕈狀體 α′ 葉", "MB_aL": "蕈狀體 α 葉", "MB_bpL": "蕈狀體 β′ 葉", "MB_bL": "蕈狀體 β 葉",
+        "MB_gL": "蕈狀體 γ 葉", "AB": "asymmetrical body"}
+
+
+def tip(n):
+    b, sd = (n[:-2], n[-1]) if n[-2:] in ("_L", "_R") else (n, "")
+    return f"{n}：{FULL.get(b, b)}" + ({"L": "（左）", "R": "（右）"}[sd] if sd else "")
+
+
 def build():
     if os.path.exists(F):
         return
@@ -19,7 +39,8 @@ def build():
     items = []
     for n in NAMES:
         v, f = D.region_mesh("mcns", n, faces=1500)
-        items.append(mesh_item(n, v, f, color=col[n[:-2] if n[-2:] in ("_L", "_R") else n], opacity=0.12, ref=True))
+        it = mesh_item(n, v, f, color=col[n[:-2] if n[-2:] in ("_L", "_R") else n], opacity=0.12, ref=True)
+        it["tip"] = tip(n); items.append(it)
     os.makedirs(os.path.dirname(F), exist_ok=True)
     json.dump(items, open(F, "w"), ensure_ascii=False, separators=(",", ":"))
 
