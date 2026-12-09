@@ -4105,6 +4105,373 @@
   ]
  },
  {
+  "id": "P27",
+  "name": "聽覺與機械感覺最長的鏈（簡報第 5 張主路線）",
+  "note": "簡報第 5 張「最長的鏈」的主路線；規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段 ≥8 個離心突觸（只算該段指定站）；符合這條型別路線的鏈中，依最弱段挑，並列取各段合計最多；最弱段 11 個",
+  "title": "P27　聽覺與機械感覺最長的鏈（簡報第 5 張主路線）",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-09",
+  "nodes": [
+   {
+    "id": 514324,
+    "type": "WEDPN11",
+    "side": "L",
+    "instance": "WEDPN11_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 3315,
+    "top": [
+     [
+      "PLP_L",
+      0.581
+     ],
+     [
+      "WED_L",
+      0.307
+     ],
+     [
+      "LH_L",
+      0.058
+     ]
+    ]
+   },
+   {
+    "id": 134996,
+    "type": "",
+    "side": "R",
+    "instance": "",
+    "superclass": "cb_endocrine",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 1062,
+    "top": [
+     [
+      "PLP_L",
+      0.304
+     ],
+     [
+      "WED_L",
+      0.29
+     ],
+     [
+      "SMP_R",
+      0.268
+     ]
+    ]
+   },
+   {
+    "id": 12371,
+    "type": "ALIN2",
+    "side": "L",
+    "instance": "ALIN2_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 5065,
+    "top": [
+     [
+      "AL_L",
+      0.384
+     ],
+     [
+      "SAD",
+      0.317
+     ],
+     [
+      "WED_L",
+      0.192
+     ]
+    ]
+   },
+   {
+    "id": 21235,
+    "type": "AMMC026",
+    "side": "R",
+    "instance": "AMMC026_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 914,
+    "top": [
+     [
+      "SAD",
+      0.846
+     ],
+     [
+      "WED_R",
+      0.084
+     ],
+     [
+      "GNG",
+      0.029
+     ]
+    ]
+   },
+   {
+    "id": 126689,
+    "type": "JO-EV1",
+    "side": "",
+    "instance": "JO-EV1_R",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#9467bd",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.0033182503770739064,
+    "back_top": [
+     [
+      "PLP(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 11,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 19,
+    "back": 11,
+    "frac": 0.010357815442561206,
+    "back_top": [
+     [
+      "WED(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 11,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 74,
+    "back": 74,
+    "frac": 0.014610069101678183,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 74,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 19,
+    "back": 19,
+    "frac": 0.020787746170678335,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 6,
+     "de": 13,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P28",
+  "name": "嗅覺最長的鏈（簡報第 5 張主路線）",
+  "note": "簡報第 5 張「最長的鏈」的主路線；規則 B（最後一段可以送給感覺神經元，站號可與上一段相同）；同一條感覺路徑上每段的站號比上一段小；每段 ≥8 個離心突觸（只算該段指定站）；符合這條型別路線的鏈中，依最弱段挑，並列取各段合計最多；最弱段 26 個；最後一顆 TRN_VP1m 和 TRN_VP2（555319）合計同為 134 個並列，取前者",
+  "title": "P28　嗅覺最長的鏈（簡報第 5 張主路線）",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-09",
+  "nodes": [
+   {
+    "id": 562782,
+    "type": "MBON16",
+    "side": "R",
+    "instance": "MBON16(a'3ap)_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1604,
+    "top": [
+     [
+      "MB_apL_R",
+      0.389
+     ],
+     [
+      "SIP_R",
+      0.111
+     ],
+     [
+      "PLP_R",
+      0.106
+     ]
+    ]
+   },
+   {
+    "id": 22457,
+    "type": "ALIN3",
+    "side": "R",
+    "instance": "ALIN3_R",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 1428,
+    "top": [
+     [
+      "PLP_R",
+      0.309
+     ],
+     [
+      "AL_R",
+      0.134
+     ],
+     [
+      "WED_R",
+      0.133
+     ]
+    ]
+   },
+   {
+    "id": 10376,
+    "type": "lLN2F_b",
+    "side": "L",
+    "instance": "lLN2F_b(Full)_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 29935,
+    "top": [
+     [
+      "AL_L",
+      0.999
+     ],
+     [
+      "LAL_L",
+      0.001
+     ]
+    ]
+   },
+   {
+    "id": 251420,
+    "type": "TRN_VP1m",
+    "side": "",
+    "instance": "TRN_VP1m_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "AL_L",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 32,
+    "back": 32,
+    "frac": 0.0199501246882793,
+    "back_top": [
+     [
+      "PLP(R)",
+      0.5
+     ],
+     [
+      "SIP(R)",
+      0.281
+     ],
+     [
+      "SLP(R)",
+      0.156
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 32,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 26,
+    "back": 26,
+    "frac": 0.018207282913165267,
+    "back_top": [
+     [
+      "AL(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 16,
+     "de": 10,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 78,
+    "back": 78,
+    "frac": 0.002605645565391682,
+    "back_top": [
+     [
+      "AL(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 7,
+     "de": 70,
+     "ot": 1,
+     "lk": 1,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "嗅覺"
+  ]
+ },
+ {
   "id": "T1",
   "kind": "tree",
   "name": "視覺 3 段：加總 % 最高的起點",

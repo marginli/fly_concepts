@@ -1,0 +1,73 @@
+type,n,superclass,cls,subclass,flywire,hemibrain,synonyms,receptor,nerve
+ALIN2,2,cb_intrinsic,ALIN,,ALIN2,ALIN2,,,
+ALIN3,4,cb_intrinsic,ALIN,,ALIN3,ALIN3,,,
+ALIN5,2,cb_intrinsic,ALIN,,ALIN5,,,,
+AMMC019,10,cb_intrinsic,,,CB0979b,,,,
+AMMC026,10,cb_intrinsic,,,CB0980,,,,
+C3,1779,ol_intrinsic,,,C3,,,,
+CB0629,2,cb_intrinsic,,,CB0629,,,,
+CB1918,11,cb_intrinsic,,,CB1918,,,,
+CB3739,7,cb_intrinsic,,,CB3739,,,,
+CB4118,14,cb_intrinsic,,,CB4118,,,,
+CL053,2,cb_intrinsic,,,CL053,CL053,,,
+DNp32,2,descending_neuron,,xl,DNp32,DNp32,,,
+GNG003,1,cb_intrinsic,,,CB3916,,Cachero 2010: pSG-e,,
+JO-B2,9,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-B2,,,,AN
+JO-B3,12,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-B3,,,,AN
+JO-B4_a,3,cb_sensory,mechanosensory,wind_gravity,JO-B4_a,,,,AN
+JO-CA1,10,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-CA1,,,,AN
+JO-CA2,9,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-CA2,,,,AN
+JO-CM,30,cb_sensory,mechanosensory,wind_gravity,JO-CM,,,,AN
+JO-EV1,50,cb_sensory,mechanosensory,wind_gravity,JO-EV1,,,,AN
+JO-EV2,36,cb_sensory,mechanosensory,wind_gravity,JO-EV2,,,,AN
+JO-EV3,45,cb_sensory,mechanosensory,wind_gravity,JO-EV3,,,,AN
+LAL156_a,2,cb_intrinsic,,,LAL156a,LAL156,,,
+LHAV3e6,3,cb_intrinsic,,,LHAV3e6,LHAV3e6,,,
+LHPV6q1,2,cb_intrinsic,,,LHPV6q1,LHPV6q1,Cachero 2010: pSP-e; Wu 2024: FMRFa-WED; fru-M-000116,,
+LPC2,154,visual_projection,,,LPC2,LPC2,,,
+LT35,2,visual_centrifugal,,,cL08,LT35,,,
+LT36,2,visual_centrifugal,,,LT36,LT36,"fru-M-000177,fru-M-200077,fru-M-200332,fru-M-800062",,
+Lai,86,ol_intrinsic,,,Lai,,,,
+Lawf1,361,ol_intrinsic,,,Lawf1,,,,
+Lawf2,383,ol_intrinsic,,,Lawf2,,,,
+MBON16,2,cb_intrinsic,MBON,,MBON16,MBON16,,,
+M_l2PN10t19,4,cb_intrinsic,ALPN,BI,"M_l2PN10t19a, M_l2PN10t19b",M_l2PN10t19,,,
+MeLo14,39,ol_intrinsic,,,LMt3,,,,
+MeVC11,2,visual_centrifugal,,,cM15,PS125,,,
+MeVCMe1,4,visual_centrifugal,,,OA-AL2b2,aMe14b,,,
+OA-AL2i1,2,visual_centrifugal,,,OA-AL2i1,P1-9,,,
+OLVC5,2,visual_centrifugal,,,cMLLP01,PS064,,,
+ORN_D,28,cb_sensory,olfactory,,ORN_D,ORN_D,,,AN
+ORN_DP1m,31,cb_sensory,olfactory,,ORN_DP1m,ORN_DP1m,,,AN
+ORN_VA1v,130,cb_sensory,olfactory,,ORN_VA1v,ORN_VA1v,,,AN
+PLP103,9,cb_intrinsic,,,"PLP103, PLP103b",PLP103,,,
+PLP178,2,cb_intrinsic,,,PLP178,PLP178,,,
+PS150,9,cb_intrinsic,,,"PS150a, PS150b",PS150,,,
+PS194,6,cb_intrinsic,,,PS194,PS194,,,
+PS274,2,cb_intrinsic,,,PS274,PS274,,,
+PVLP010,2,cb_intrinsic,,,PVLP010,PVLP010,,,
+PVLP123,10,cb_intrinsic,,,"PVLP123a, PVLP123b, PVLP123c","PVLP123, PVLP124",,,
+R1-R6,3377,ol_sensory,visual,,R1-6,,,,
+SAD010,2,cb_intrinsic,,,SAD010,SAD010,,,
+SAD110,4,cb_intrinsic,,,CB1231a,,,,
+SAD112_a,2,cb_intrinsic,,,CB1231b,,,,
+SAD112_b,2,cb_intrinsic,,,CB1231b,,,,
+SAD117,10,cb_intrinsic,,,CB1169,,,,
+T1,1777,ol_intrinsic,,,T1,,,,
+TRN_VP2,7,cb_sensory,thermosensory,,TRN_VP2,TRN_VP2,,,AN
+TmY14,477,visual_projection,,,TmY14,,,,
+TmY17,395,ol_intrinsic,,,TmY31,,,,
+WED080,2,cb_intrinsic,,,WED080,WED080,,,
+WED092,10,cb_intrinsic,,,"WED092b, WED092c, WED092d, WED092e",WED092,,,
+WED106,4,cb_intrinsic,,,CB3655,WED106,,,
+WED204,5,cb_intrinsic,,,CB2139,,,,
+WED205,2,cb_intrinsic,,,CB3480,,,,
+WEDPN11,2,cb_intrinsic,,,WEDPN11,WEDPN11,,,
+WEDPN17_c,9,cb_intrinsic,,,CB2267_c,WEDPN17_c,,,
+WEDPN2B_a,2,cb_intrinsic,,,WEDPN2B_a,WEDPN2B,,,
+WEDPN9,2,cb_intrinsic,,,WEDPN9,WEDPN9,,,
+Y12,186,ol_intrinsic,,,Y12,,,,
+lLN2F_b,4,cb_intrinsic,ALLN,,lLN2F_b,lLN2F_b,,,
+lLN2P_b,12,cb_intrinsic,ALLN,,lLN2P_b,lLN2P_b,,,
+lLN2T_b,4,cb_intrinsic,ALLN,,lLN2T_b,lLN2T_b,,,
+lLN2T_e,4,cb_intrinsic,ALLN,,lLN2T_e,lLN2T_e,,,

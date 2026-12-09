@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神經元型別簡介</title>
+<link rel="stylesheet" href="../../lib/style.css">
+<style>
+body{font-size:15px;margin:0}
+.wrap.ct{max-width:none;padding:8px 12px;box-sizing:border-box}
+.lay{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px}
+.side{border-right:1px solid var(--line);padding-right:10px}
+.side input,.side select{font:inherit;font-size:.9rem;width:100%;box-sizing:border-box;padding:4px 6px;margin-bottom:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+#list{list-style:none;margin:0;padding:0;max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain;font-size:.88rem}
+#list li{padding:2px 4px;cursor:pointer;border-radius:4px;display:flex;justify-content:space-between;gap:6px}
+#list li:hover,#list li.on{background:var(--line)}
+#list li small{color:var(--muted)}
+#cnt{font-size:.8rem;color:var(--muted);margin:0 0 4px}
+h2{margin:.2em 0 .4em}
+.card p{margin:.3em 0 .6em}
+.card table{border-collapse:collapse;font-size:.9rem;margin:.2em 0 .8em}
+.card td,.card th{border-bottom:1px solid var(--line);padding:3px 12px 3px 0;text-align:left;vertical-align:top}
+.card th{color:var(--muted);font-weight:500;white-space:nowrap}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:.4em 0 1em}
+.intro ol{margin:.3em 0 0;padding-left:1.4em;font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:10px;padding:0 7px;margin-left:6px;color:var(--muted);vertical-align:.15em}
+.muted{color:var(--muted);font-size:.85rem}
+a.ty{cursor:pointer}
+@media (min-width:821px){.card{max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain}#list{max-height:calc(100vh - 150px)}}
+@media (max-width:820px){.lay{grid-template-columns:1fr}.side{border-right:0}#list{max-height:240px}}
+</style></head>
+<body><div class="wrap ct"><div class="lay">
+<div class="side">
+  <input id="q" placeholder="搜尋型別名稱（也搜 FlyWire／hemibrain 名稱）">
+  <select id="sc"><option value="">全部大類</option></select>
+  <label class="muted"><input type="checkbox" id="onlyIntro" style="width:auto"> 只列有文獻簡介的型別</label>
+  <p id="cnt"></p>
+  <ul id="list"></ul>
+</div>
+<div class="card" id="card"><p class="muted">載入中……</p></div>
+</div></div>
+<script>
+const SC = {cb_intrinsic:"中央腦中間神經元", vnc_intrinsic:"腹神經索中間神經元", ascending_neuron:"上行神經元（腹神經索→腦）",
+  descending_neuron:"下行神經元（腦→腹神經索）", visual_projection:"視覺投射神經元（視葉→中央腦）", ol_intrinsic:"視葉中間神經元",
+  vnc_sensory:"感覺神經元（進腹神經索）", cb_sensory:"感覺神經元（進中央腦）", ol_sensory:"感覺神經元（感光細胞）",
+  vnc_motor:"運動神經元（腹神經索）", cb_motor:"運動神經元（腦）", visual_centrifugal:"視葉離心神經元（中央腦→視葉）",
+  sensory_ascending:"感覺上行神經元", sensory_descending:"感覺下行神經元", vnc_efferent:"傳出神經元（腹神經索）",
+  cb_efferent:"傳出神經元（腦）", cb_endocrine:"內分泌神經元（腦）", vnc_endocrine:"內分泌神經元（腹神經索）",
+  efferent_ascending:"傳出上行神經元", efferent_descending:"傳出下行神經元", visual_projection_tbc:"視覺投射神經元（待確認）",
+  sensory_ascending_tbc:"感覺上行神經元（待確認）"};
+const NT = {acetylcholine:"乙醯膽鹼（通常是興奮）", gaba:"GABA（通常是抑制）", glutamate:"麩胺酸（果蠅中樞常是抑制）",
+  dopamine:"多巴胺", serotonin:"血清素", octopamine:"章魚胺", tyramine:"酪胺", histamine:"組織胺"};
+const SIDE = {L:"左", R:"右", M:"中線", "?":"沒有標"};
+const LIT = {"有專門研究":"有專門研究", "只有命名或分類論文":"只有命名或分類論文", "沒有找到文獻":"沒有找到文獻"};
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pc = (x) => (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%";
+let IDX = [], BY = {}, INTRO = {}, cur = null;
+const shards = {};
+const shard = (k) => (shards[k] ??= fetch(`data/cards_${String(k).padStart(3, "0")}.json`).then((r) => r.json()));
+const link = (t) => BY[t] ? `<a class="ty" href="?t=${encodeURIComponent(t)}" data-t="${esc(t)}">${esc(t)}</a>` : esc(t);
+
+async function show(t) {
+  const e = BY[t]; const card = document.getElementById("card");
+  if (!e) { card.innerHTML = `<p class="muted">找不到型別「${esc(t)}」。請從左邊清單選。</p>`; return; }
+  cur = t; const c = (await shard(e[3]))[t]; const it = INTRO[t];
+  const sc = (c.superclass || [""])[0];
+  const other = [["FlyWire", c.flywire], ["hemibrain", c.hemibrain], ["MANC（腹神經索連結體）", c.manc], ["別名", c.synonyms]]
+    .filter(([, v]) => v && v.length).map(([k, v]) => `<tr><th>${k}</th><td>${v.map(esc).join("、")}</td></tr>`).join("");
+  const roi = (r) => r && r.length ? r.map(([n, f]) => `${esc(n)} ${pc(f)}`).join("、") : "—";
+  const part = (a, tot) => a && a.length ? a.map(([n, w]) => `${link(n)} ${w.toLocaleString()}`).join("、") + `<br><span class="muted">（合計 ${tot.toLocaleString()} 個突觸；只算有型別的對象）</span>` : "—";
+  const sides = Object.entries(c.side || {}).map(([k, v]) => `${SIDE[k] || k} ${v}`).join("、");
+  const intro = it ? `<div class="intro"><b>簡介</b><span class="tag">${esc(LIT[it.lit_level] || it.lit_level || "")}</span><p>${esc(it.intro)}</p>`
+      + (it.refs && it.refs.length ? `<ol>${it.refs.map((r) => `<li>${esc(r.cite)}${r.doi ? `　<a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">doi:${esc(r.doi)}</a>` : ""}</li>`).join("")}</ol>` : "") + `</div>`
+    : `<p class="muted">這個型別還沒有文獻簡介；下面是從 MaleCNS 連結體資料自動整理的資料卡。</p>`;
+  card.innerHTML = `<h2>${esc(t)}<span class="tag">${esc(SC[sc] || sc)}</span></h2>${intro}
+  <table>
+  <tr><th>大類</th><td>${esc(SC[sc] || sc)}${c.class ? `<br><span class="muted">class：${c.class.map(esc).join("、")}${c.subclass ? `；subclass：${c.subclass.map(esc).join("、")}` : ""}</span>` : ""}</td></tr>
+  <tr><th>神經元顆數</th><td>${c.n.toLocaleString()} 顆（細胞體在：${sides}）</td></tr>
+  ${c.nt ? `<tr><th>預測的神經傳遞物質</th><td>${esc(NT[c.nt[0]] || c.nt[0])}<span class="muted">（從電子顯微影像預測，信心 ${c.nt[1]}）</span></td></tr>` : ""}
+  ${c.receptor ? `<tr><th>受器</th><td>${c.receptor.map(esc).join("、")}</td></tr>` : ""}
+  ${c.entryNerve ? `<tr><th>進入中樞的神經</th><td>${c.entryNerve.map(esc).join("、")}</td></tr>` : ""}
+  ${c.exitNerve ? `<tr><th>離開中樞的神經</th><td>${c.exitNerve.map(esc).join("、")}</td></tr>` : ""}
+  <tr><th>輸入突觸最多的腦區</th><td>${roi(c.in_roi)}<span class="muted">（共 ${(c.in_syn || 0).toLocaleString()} 個輸入突觸）</span></td></tr>
+  <tr><th>輸出突觸最多的腦區</th><td>${roi(c.out_roi)}<span class="muted">（共 ${(c.out_syn || 0).toLocaleString()} 個輸出突觸）</span></td></tr>
+  <tr><th>上游（送訊號給它）最多的型別</th><td>${part(c.up, c.up_total || 0)}</td></tr>
+  <tr><th>下游（它送訊號給誰）最多的型別</th><td>${part(c.down, c.down_total || 0)}</td></tr>
+  ${other}
+  </table>
+  <p class="muted">資料：MaleCNS v1.0（雄果蠅腦與腹神經索的電子顯微鏡連結體）。腦區比例＝這個型別所有神經元的突觸落在該區的比例，只列 2% 以上；區名例如 ME(R)＝右側髓質。上下游的數字是突觸數，點型別名稱可以跳到那個型別。</p>`;
+  document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("on", li.dataset.t === t));
+  document.title = `${t}｜神經元型別簡介`;
+}
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase(), sc = document.getElementById("sc").value, oi = document.getElementById("onlyIntro").checked;
+  const hit = IDX.filter((e) => (!sc || e[1] === sc) && (!oi || INTRO[e[0]]) &&
+    (!q || e[0].toLowerCase().includes(q) || e[4].some((x) => x.toLowerCase().includes(q)) || e[5].some((x) => x.toLowerCase().includes(q))));
+  document.getElementById("cnt").textContent = `${hit.length.toLocaleString()} 個型別` + (hit.length > 400 ? "（只列前 400 個，請用搜尋縮小）" : "");
+  document.getElementById("list").innerHTML = hit.slice(0, 400).map((e) =>
+    `<li data-t="${esc(e[0])}" class="${e[0] === cur ? "on" : ""}"><span>${esc(e[0])}${INTRO[e[0]] ? " ★" : ""}</span><small>${e[2]} 顆</small></li>`).join("");
+}
+function go(t, push = true) {
+  if (push) history.pushState(null, "", "?t=" + encodeURIComponent(t));
+  show(t); document.getElementById("card").scrollIntoView({block: "start"});
+}
+document.getElementById("list").addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) go(li.dataset.t); });
+document.getElementById("card").addEventListener("click", (e) => { const a = e.target.closest("a.ty"); if (a) { e.preventDefault(); go(a.dataset.t); } });
+window.addEventListener("popstate", () => { const t = new URLSearchParams(location.search).get("t"); if (t) show(t); });
+for (const id of ["q", "sc", "onlyIntro"]) document.getElementById(id).addEventListener("input", render);
+if (parent !== window) parent.postMessage({ demoH: innerWidth > 820 ? "screen" : 1400 }, "*");
+(async () => {
+  [IDX, INTRO] = await Promise.all([fetch("data/index.json").then((r) => r.json()), fetch("data/intros.json").then((r) => r.ok ? r.json() : {}).catch(() => ({}))]);
+  BY = Object.fromEntries(IDX.map((e) => [e[0], e]));
+  const cnt = {}; for (const e of IDX) cnt[e[1]] = (cnt[e[1]] || 0) + 1;
+  document.getElementById("sc").innerHTML += Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<option value="${esc(k)}">${esc(SC[k] || k || "沒有大類")}（${v}）</option>`).join("");
+  const p = new URLSearchParams(location.search);
+  if (p.get("q")) document.getElementById("q").value = p.get("q");
+  render();
+  const t = p.get("t");
+  if (t) show(t); else document.getElementById("card").innerHTML = `<p>MaleCNS v1.0 共有 <b>${IDX.length.toLocaleString()}</b> 個神經元型別。請從左邊清單選一個型別，或用搜尋找。標 ★ 的型別有查證過文獻的簡介（${Object.keys(INTRO).length} 個），其他型別只有從連結體資料自動整理的資料卡。</p>`;
+})();
+</script></body></html>

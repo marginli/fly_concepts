@@ -1,0 +1,19 @@
+type,n,superclass,cls,subclass,flywire,hemibrain,synonyms,receptor,nerve
+ALIN3,4,cb_intrinsic,ALIN,,ALIN3,ALIN3,,,
+ALIN5,2,cb_intrinsic,ALIN,,ALIN5,,,,
+CB0629,2,cb_intrinsic,,,CB0629,,,,
+DNp32,2,descending_neuron,,xl,DNp32,DNp32,,,
+GNG003,1,cb_intrinsic,,,CB3916,,Cachero 2010: pSG-e,,
+LAL156_a,2,cb_intrinsic,,,LAL156a,LAL156,,,
+LHAV3e6,3,cb_intrinsic,,,LHAV3e6,LHAV3e6,,,
+LHPV6q1,2,cb_intrinsic,,,LHPV6q1,LHPV6q1,Cachero 2010: pSP-e; Wu 2024: FMRFa-WED; fru-M-000116,,
+MBON16,2,cb_intrinsic,MBON,,MBON16,MBON16,,,
+ORN_D,28,cb_sensory,olfactory,,ORN_D,ORN_D,,,AN
+ORN_DP1m,31,cb_sensory,olfactory,,ORN_DP1m,ORN_DP1m,,,AN
+ORN_VA1v,130,cb_sensory,olfactory,,ORN_VA1v,ORN_VA1v,,,AN
+PLP178,2,cb_intrinsic,,,PLP178,PLP178,,,
+TRN_VP2,7,cb_sensory,thermosensory,,TRN_VP2,TRN_VP2,,,AN
+lLN2F_b,4,cb_intrinsic,ALLN,,lLN2F_b,lLN2F_b,,,
+lLN2P_b,12,cb_intrinsic,ALLN,,lLN2P_b,lLN2P_b,,,
+lLN2T_b,4,cb_intrinsic,ALLN,,lLN2T_b,lLN2T_b,,,
+lLN2T_e,4,cb_intrinsic,ALLN,,lLN2T_e,lLN2T_e,,,

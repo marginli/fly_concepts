@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap full">
 <p><a href="../../">← 回條目清單</a></p>
 <header><h1>神經元迴路畫板</h1><p class="sub">2026-11-30　資料：MaleCNS v1.0</p></header>
-<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=c1f1784b" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=c1f1784b" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
 <div class="desc"><h2>這一頁是什麼</h2>
 <p>神經元之間用突觸傳遞訊號。突觸是兩顆神經元的接點，訊號有方向：從上游的神經元送到下游的神經元。如果從某一顆神經元出發，順著訊號方向一路往下游走，經過幾顆不同的神經元後又回到出發的那一顆，例如 A→B→C→A，這一圈就叫做「迴路」。迴路經過幾顆神經元，就叫幾「節點」迴路。訊號在迴路裡可以繞回起點，所以迴路可能讓神經活動持續下去，也可能讓下游的神經元把訊號送回去，改變上游神經元的活動。</p>
 <p>本頁的資料是 MaleCNS v1.0，一份雄蠅的「連結體」。連結體是用電子顯微鏡把整個神經系統切片掃描後，把每一顆神經元的形狀和每一個突觸都標出來的資料。MaleCNS 涵蓋雄蠅的腦和腹神經索。腹神經索位在胸部，作用相當於脊髓；它由幾團神經節組成，神經節是神經元聚集成的一團組織。腹神經索裡有前、中、後三對腳的神經節（簡稱 LegNp，後面加 T1、T2、T3 分別代表前、中、後腳），最後端還有負責腹部的腹部神經節（簡稱 ANm）。腦最下方則有咽下神經節（簡稱 GNG）。</p>

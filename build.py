@@ -62,6 +62,7 @@ def entry_page(eid, m):
         em = m["embed"]
         out.append(f'<p class="hint"><a href="{html.escape(em["src"])}" target="_blank">在新分頁全螢幕開啟 DEMO</a></p>'
                    f'<iframe src="{html.escape(em["src"])}?v={_ver(os.path.join(d, em["src"]))}" style="width:100%;height:{int(em.get("height", 1600))}px;border:0" loading="lazy"></iframe>'
+                   + '<script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script>'   # 12-09 網址參數轉給 DEMO（例如 ?t=型別）
                    + '<script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>')
     for fg in m.get("figs", []):
         out.append(f'<figure><img src="{html.escape(fg["src"])}" alt=""><figcaption>{html.escape(fg.get("caption", ""))}</figcaption></figure>')

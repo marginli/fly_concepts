@@ -1,0 +1,20 @@
+type,n,superclass,cls,subclass,flywire,hemibrain,synonyms,receptor,nerve
+ALIN2,2,cb_intrinsic,ALIN,,ALIN2,ALIN2,,,
+AMMC019,10,cb_intrinsic,,,CB0979b,,,,
+AMMC026,10,cb_intrinsic,,,CB0980,,,,
+CB1918,11,cb_intrinsic,,,CB1918,,,,
+CB4118,14,cb_intrinsic,,,CB4118,,,,
+JO-B2,9,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-B2,,,,AN
+JO-B3,12,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-B3,,,,AN
+JO-B4_a,3,cb_sensory,mechanosensory,wind_gravity,JO-B4_a,,,,AN
+JO-CA1,10,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-CA1,,,,AN
+JO-CA2,9,cb_sensory,mechanosensory,"auditory, wind_gravity",JO-CA2,,,,AN
+JO-CM,30,cb_sensory,mechanosensory,wind_gravity,JO-CM,,,,AN
+JO-EV1,50,cb_sensory,mechanosensory,wind_gravity,JO-EV1,,,,AN
+JO-EV2,36,cb_sensory,mechanosensory,wind_gravity,JO-EV2,,,,AN
+JO-EV3,45,cb_sensory,mechanosensory,wind_gravity,JO-EV3,,,,AN
+SAD010,2,cb_intrinsic,,,SAD010,SAD010,,,
+SAD110,4,cb_intrinsic,,,CB1231a,,,,
+SAD112_a,2,cb_intrinsic,,,CB1231b,,,,
+SAD112_b,2,cb_intrinsic,,,CB1231b,,,,
+SAD117,10,cb_intrinsic,,,CB1169,,,,
