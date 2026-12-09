@@ -97,7 +97,49 @@ def edge_synapses(edges):
             print(f"  讀突觸 第 {i}/{N} 批", flush=True)
     sh = np.array(fr["shift_um"])
     conv = lambda v: ((np.array(v, float) * fr["swc_voxel_nm"] / 1000.0)[:, fr["perm"]] + sh).astype(np.float32) if v else np.zeros((0, 3), np.float32)
+    for e, v in out.items():
+        EDGE_RAW[e] = np.array(v[0], np.int64).reshape(-1, 3)
     return {e: (conv(v[0]), v[1]) for e, v in out.items()}
+
+
+EDGE_RAW = {}   # (pre, post) → 突觸接收端原始座標（syn-partners x/y/z_post），給 edge_comp 對部位用
+PTS = "/mnt/sda1/work1/male_cns/raw/flat-connectome/syn-points-male-cns-v1.0-minconf-0.5.feather"
+COMP_CACHE = os.path.expanduser("~/.cache/fly_concepts/cfn_comp_cache.json")
+
+
+def edge_comp(edges):
+    """12-09 每條 (pre, post) 的每個突觸落在接收方 MaleCNS 哪個部位（syn-points 的 compartment：axon／dendrite／linker…）。
+    用 (x, y, z, 接收方) 對上 syn-points 的 PostSyn 點；對不到記 no_point。結果快取，沒算過的邊才掃 syn-points（約數分鐘）。"""
+    import pyarrow as pa, pyarrow.compute as pc, pyarrow.ipc as ipc
+    cache = json.load(open(COMP_CACHE)) if os.path.exists(COMP_CACHE) else {}
+    need = [e for e in edges if f"{e[0]}-{e[1]}" not in cache]
+    if need:
+        key = lambda x, y, z, b: (x.astype(np.int64) | (y.astype(np.int64) << 21) | (z.astype(np.int64) << 42), b)
+        bodies = sorted({a for _, a in need})
+        lut = {}
+        r = ipc.open_file(pa.memory_map(PTS)); N = r.num_record_batches
+        bs = pa.array(bodies, pa.int64())
+        for i in range(N):
+            b = r.get_batch(i).select(["x", "y", "z", "kind", "body", "compartment"])
+            b = b.filter(pc.and_(pc.is_in(b.column("body"), value_set=bs), pc.equal(b.column("kind").cast(pa.string()), "PostSyn")))
+            if b.num_rows:
+                k, bd = key(b.column("x").to_numpy(), b.column("y").to_numpy(), b.column("z").to_numpy(), b.column("body").to_numpy())
+                for kk, bb, cc in zip(k, bd, b.column("compartment").cast(pa.string()).to_pylist()):
+                    lut[(int(bb), int(kk))] = cc
+            if i % 200 == 0:
+                print(f"  讀突觸部位 第 {i}/{N} 批", flush=True)
+        for e in need:
+            raw = EDGE_RAW.get(e, np.zeros((0, 3), np.int64))
+            k = raw[:, 0] | (raw[:, 1] << 21) | (raw[:, 2] << 42)
+            cache[f"{e[0]}-{e[1]}"] = [lut.get((e[1], int(x)), "no_point") for x in k]
+        os.makedirs(os.path.dirname(COMP_CACHE), exist_ok=True)
+        json.dump(cache, open(COMP_CACHE, "w"))
+    return {e: cache[f"{e[0]}-{e[1]}"] for e in edges}
+
+
+def comp_count(comps, mask):
+    c = [x for x, m in zip(comps, mask) if m]
+    return dict(ax=sum(x == "axon" for x in c), de=sum(x == "dendrite" for x in c), ot=sum(x not in ("axon", "dendrite") for x in c))
 
 
 def fibre_top(a):
@@ -134,6 +176,7 @@ def main():
     edges = sorted({(p["ids"][i], p["ids"][i + 1]) for p in paths for i in range(len(p["ids"]) - 1)})
     print(f"{len(paths)} 條路徑、{len(edges)} 段；讀突觸……", flush=True)
     esyn = edge_synapses(edges)
+    ecomp = edge_comp(edges)
     bp = pd.read_parquet(f"{CFN}/data_chain/back_pairs70_minA5.parquet")
     bp = bp[bp.b.isin({e[0] for e in edges}) & bp.a.isin({e[1] for e in edges})]
     back = {(int(b), int(x), r) for b, x, r in zip(bp.b, bp.a, bp.roi)}
@@ -172,7 +215,8 @@ def main():
             isb = np.array([(e[0], e[1], r) in back for r in rois], bool) if len(rois) else np.zeros(0, bool)
             nb = int(isb.sum()); oa = nodes[i]["out_all"]
             seg_st.append({mk for r, f in zip(rois, isb) if f and r for mk in stations(r)})
-            segs.append(dict(n=len(rois), back=nb, frac=(nb / oa if oa else None), back_top=roi_top([r for r, f in zip(rois, isb) if f])))
+            segs.append(dict(n=len(rois), back=nb, frac=(nb / oa if oa else None), back_top=roi_top([r for r, f in zip(rois, isb) if f]),
+                             comp=comp_count(ecomp[e], isb)))
             if len(rois):
                 if nb:
                     synb.append(points_item(f"{i+1}→{i+2}：離心突觸 {nb} 個", xyz[isb], color=nodes[i]["color"], size=6.0, opacity=0.95))

@@ -39,6 +39,7 @@ def main():
         trees[t["tid"]] = T.build_tree(t["root"], t["pw"], t["L"], t["cap"])
     edges = sorted({(e["b"], e["a"]) for tr in trees.values() for e in tr["edges"]})
     esyn = P.edge_synapses(edges) if edges else {}
+    ecomp = P.edge_comp(edges) if edges else {}   # 12-09 突觸落在接收方的部位
     for t in rows:
         tr = trees[t["tid"]]; m = T.PW[t["pw"]]; mname = {"視覺": "視覺", "嗅覺": "嗅覺", "機械": "聽覺與機械感覺"}[m]
         nodes, fib, synb = [], [], []
@@ -65,6 +66,7 @@ def main():
             sel = np.array([bool(r) and any(mm == mname and k == e["k"] for mm, k in P.stations(r)) for r in rois], bool) if len(rois) else np.zeros(0, bool)
             # 只畫落在這一段指定站的離心突觸
             e["shown"] = int(sel.sum())
+            e["comp"] = P.comp_count(ecomp[(e["b"], e["a"])], sel)
             if sel.any():
                 synb.append(points_item(f"{name[e['b']]}→{name[e['a']]}：{e['n']} 個", xyz[sel], color=col[e["b"]], size=5.0, opacity=0.9))
         auto[t["row"]] = [nodes[0]["type"] or "無型別", f"{tr['X']*100:.2f}%",

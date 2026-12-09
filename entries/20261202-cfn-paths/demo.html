@@ -121,6 +121,19 @@ function treeDiagram(v) {   // 由上往下一層一層；連線＝這一段的�
     s += `<text x="${x}" y="${y + r + 9 + (P[n.id].i % 2) * 10}" text-anchor="middle" fill="currentColor">${esc(n.type || "無型別")}</text>`; }
   return s + `</svg>`;
 }
+// 12-09 離心突觸落在接收方的部位（MaleCNS 標籤）：軸突＝可能突觸前增益，樹突＝一般回送
+function compTxt(c) {
+  if (!c) return "—";
+  const t = c.ax + c.de + c.ot; if (!t) return "—";
+  const p = (x) => Math.round(x / t * 100) + "%";
+  return `軸突 ${c.ax} 個（${p(c.ax)}）<br>樹突 ${c.de} 個（${p(c.de)}）` + (c.ot ? `<br>其他 ${c.ot} 個（${p(c.ot)}）` : "");
+}
+const sumComp = (cs) => cs.filter(Boolean).reduce((s, c) => ({ ax: s.ax + c.ax, de: s.de + c.de, ot: s.ot + c.ot }), { ax: 0, de: 0, ot: 0 });
+const COMP_NOTE = `<p><b>落在接收方的部位</b>：一顆神經元有兩種主要的分支：<b>樹突</b>是接收訊號的一端，<b>軸突</b>是把訊號傳出去的一端。MaleCNS 資料替每個突觸標了它落在接收方（收到這個突觸的那一顆）的哪個部位。離心突觸都是往感覺端回送的訊號，依落點分成兩種作用方式：</p><ul>
+<li>落在<b>樹突</b>：離心訊號和接收方收到的其他訊號一起，由接收方加總後，再決定接收方傳出多少訊號。這是神經元最常見的接收方式，這裡稱為<b>一般回送</b>。</li>
+<li>落在<b>軸突</b>：離心訊號不經過接收方的加總，直接在接收方傳出訊號的出口，調高或調低接收方傳給接收方下游神經元的訊號量。接收方的軸突末端，是「接收方 → 它的下游」這個突觸的送出側；神經科學把突觸的送出側叫「突觸前」，所以這種作用稱為<b>突觸前增益</b>（這裡的「增益」是放大倍數的意思，可以調高，也可以調低）。</li>
+<li><b>其他</b>：落在連接段（軸突和樹突之間的主幹）、細胞體纖維（從細胞體伸出的那一段），或資料沒有標部位。這些不歸入上面兩種。</li></ul>
+<p>注意兩點：(1) 部位標籤是資料庫推算的：一段分支上「往外傳訊號的接點」多就算軸突，「接收訊號的接點」多就算樹突；不是在顯微影像裡直接看到的，可能標錯，所以上方摘要寫「可能為」，請當作參考。(2) 感覺神經元的細胞體和接收端在感覺器官（眼睛、觸角等）裡，伸進腦內的部分主要是傳出訊號的軸突。資料庫仍然照同一套規則替它分出「軸突」和「樹突」；如果改用「感覺神經元在腦內整顆都是軸突」的看法，送給感覺神經元的那一段就全部算突觸前增益。上方摘要兩種算法的比例都有列。</p>`;
 if (cur && cur.kind === "tree") {
   const st = STN[cur.pathways[0]] || {};
   document.getElementById("ttl").textContent = `${cur.id}【${pwl(cur)}】${cur.name}：起點 ${cur.nodes[0].type || cur.nodes[0].id}`;
@@ -129,14 +142,14 @@ if (cur && cur.kind === "tree") {
   const rows = cur.nodes.map((n) => {
     const inc = cur.edges.filter((e) => e.a === n.id).map((e) => `${esc(byId[e.b].type || e.b)}：${e.n}`).join("、");
     return `<tr><td><span class="sw${n.sensory ? " sq" : ""}" style="background:${n.color}"></span>${n.layer}</td><td>${esc(nm(n))}</td><td>${esc(n.id)}</td>`
-      + `<td>${n.layer ? esc(st[n.k_in] || n.k_in) : "—"}</td><td>${n.layer ? inc : "起點"}</td><td>${n.out_all.toLocaleString()}</td>`
+      + `<td>${n.layer ? esc(st[n.k_in] || n.k_in) : "—"}</td><td>${n.layer ? inc : "起點"}</td><td>${n.layer ? compTxt(sumComp(cur.edges.filter((e) => e.a === n.id).map((e) => e.comp))) : "—"}</td><td>${n.out_all.toLocaleString()}</td>`
       + `<td>${n.handoff_f == null ? "最後一層" : pct(n.handoff_f) + `（${n.handoff_n.toLocaleString()} 個）`}</td><td>${top(n.top)}</td></tr>`;
   }).join("");
   const rest = cur.rest.map((r, i) => `第 ${i + 1} 層另有 ${r.n_more} 顆、合計 ${r.syn_more.toLocaleString()} 個突觸`).join("；");
   document.getElementById("info").innerHTML =
     `<p>資料：${esc(cur.dataset)}。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}感覺路徑：<b>${esc(pwl(cur))}</b>。從起點（第 0 層）往感覺端展開 ${cur.L} 層，每層合計只畫從上一層收到最多離心突觸的 ${cur.cap} 顆。樹上每一顆（最後一層除外）的「交棒加總 %」都至少有 <b>${(cur.X * 100).toFixed(2)}%</b>。沒畫到的（第 1 層＝起點下面那一層；突觸數＝它們從上一層收到的離心突觸）：${esc(rest) || "無"}。最後一層不必再往下送，所以不算交棒比例。</p>`
-    + `<div style="overflow-x:auto"><table><tr><th>層</th><th>型別</th><th>編號</th><th>從上一層收到的站</th><th>從誰收到幾個離心突觸</th><th>全身輸出突觸</th><th>交棒加總 %（個數）</th><th>纖維最多的區</th></tr>${rows}</table></div>`
-    + `<p><b>交棒加總 %</b>＝這顆神經元送給「所有還能再往前（往感覺端）送下去的接收方」的離心突觸加總，除以它全身的輸出突觸；接收方不限於圖上畫出的那幾顆。示意圖的連線越粗，那一段的離心突觸越多。</p>`;
+    + `<div style="overflow-x:auto"><table><tr><th>層</th><th>型別</th><th>編號</th><th>從上一層收到的站</th><th>從誰收到幾個離心突觸</th><th>收到的離心突觸落在自己的部位</th><th>全身輸出突觸</th><th>交棒加總 %（個數）</th><th>纖維最多的區</th></tr>${rows}</table></div>`
+    + `<p><b>交棒加總 %</b>＝這顆神經元送給「所有還能再往前（往感覺端）送下去的接收方」的離心突觸加總，除以它全身的輸出突觸；接收方不限於圖上畫出的那幾顆。示意圖的連線越粗，那一段的離心突觸越多。</p>` + COMP_NOTE;
   document.querySelector('.hint2').textContent = '最上面是樹狀示意圖：最上方的起點（第 0 層）一層一層往感覺端展開，每個圓點是一顆神經元、下面寫型別；方塊＝感覺神經元。連線＝上一層送給下一層的離心突觸，越粗突觸越多。3D 圖：滑鼠左鍵拖曳＝旋轉，滾輪＝縮放，右鍵拖曳＝平移；手機用手指。示意圖下面的勾選框可以分別開關每顆神經元、離心突觸和輪廓。';
   await show3d();
 } else if (cur) {
@@ -147,11 +160,13 @@ if (cur && cur.kind === "tree") {
     const sg = cur.segs[i];
     return `<tr><td><span class="sw${n.sensory ? " sq" : ""}" style="background:${n.color}"></span>${i + 1}</td><td>${esc(nm(n))}</td><td>${esc(n.id)}</td>`
       + `<td>${n.sensory ? "感覺神經元" : "非感覺"}<br><small>${esc(n.superclass)}</small></td><td>${n.out_all.toLocaleString()}</td><td>${top(n.top)}</td>`
-      + (sg ? `<td>${i + 1} 給 ${i + 2} 離心 ${sg.back.toLocaleString()}／${i + 1} 給 ${i + 2} 全部 ${sg.n.toLocaleString()} 個</td><td>${pct(sg.frac)}</td><td>${top(sg.back_top)}</td>` : `<td>終點</td><td></td><td></td>`) + `</tr>`;
+      + (sg ? `<td>${i + 1} 給 ${i + 2} 離心 ${sg.back.toLocaleString()}／${i + 1} 給 ${i + 2} 全部 ${sg.n.toLocaleString()} 個</td><td>${pct(sg.frac)}</td><td>${top(sg.back_top)}</td><td>${compTxt(sg.comp)}</td>` : `<td>終點</td><td></td><td></td><td></td>`) + `</tr>`;
   }).join("");
   document.getElementById("info").innerHTML =
-    `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}感覺路徑：<b>${esc(pwl(cur))}</b>。這條路徑有 ${K} 顆神經元、${K - 1} 段，訊號${K > 2 ? "從 1 送到 2、2 送到 3，依序到 " + K : "從 1 送到 2"}。</p>`
-    + `<div style="overflow-x:auto"><table><tr><th>順序</th><th>型別</th><th>編號</th><th>類別</th><th>全身輸出突觸</th><th>纖維最多的區</th><th>送給下一顆的突觸</th><th>送給下一顆的離心突觸占全身輸出</th><th>這些離心突觸最多在的區</th></tr>${rows}</table></div>`
+    `<p>資料：${esc(cur.dataset)}（只用形狀已經從顯微影像中完整描出來的神經元）。${cur.note ? "說明：" + esc(cur.note) + "。" : ""}感覺路徑：<b>${esc(pwl(cur))}</b>。這條路徑有 ${K} 顆神經元、${K - 1} 段，訊號${K > 2 ? "從 1 送到 2、2 送到 3，依序到 " + K : "從 1 送到 2"}。${(() => { const a = sumComp(cur.segs.map((g) => g.comp)), t = a.ax + a.de + a.ot; const L = cur.segs[cur.segs.length - 1], lc = cur.nodes[cur.nodes.length - 1].sensory && L.comp ? L.comp : null;
+      const b = lc ? { ax: a.ax + lc.de + lc.ot, de: a.de - lc.de, ot: a.ot - lc.ot } : null;
+      return t ? `整條路徑各段加起來共 ${t} 個離心突觸，依資料庫的部位標籤：落在接收方軸突（可能為突觸前增益，見表格下方說明）<b>${Math.round(a.ax / t * 100)}%</b>、樹突（一般回送）<b>${Math.round(a.de / t * 100)}%</b>、其他部位 ${Math.round(a.ot / t * 100)}%。` + (b ? `最後一段（送給感覺神經元）有 ${lc.ax + lc.de + lc.ot} 個，其中標成樹突 ${lc.de} 個、其他 ${lc.ot} 個；如果把感覺神經元整顆當成軸突，這些都改算軸突，其他段不變，整條路徑變成：軸突 <b>${Math.round(b.ax / t * 100)}%</b>、樹突 <b>${Math.round(b.de / t * 100)}%</b>、其他 ${Math.round(b.ot / t * 100)}%。` : "") + `各段分別列在表格最後一欄：每一列＝這一顆送給下一顆的離心突觸，落在下一顆身上的部位；最後一列沒有下一顆，所以空白。` : ""; })()}</p>`
+    + `<div style="overflow-x:auto"><table><tr><th>順序</th><th>型別</th><th>編號</th><th>類別</th><th>全身輸出突觸</th><th>纖維最多的區</th><th>送給下一顆的突觸</th><th>送給下一顆的離心突觸占全身輸出</th><th>這些離心突觸最多在的區</th><th>這些離心突觸落在下一顆的部位</th></tr>${rows}</table></div>` + COMP_NOTE
     + `<p><b>離心突觸</b>是「由內而外」的突觸：訊號從離感覺器官較遠的地方，送回較近的地方。這裡用的判定方式是：(1) 接收方是感覺神經元；或 (2) 送出方的輸入突觸有七成以上，位在比這個突觸更後面（離感覺器官更遠）的站；或 (3) 接收方的輸出突觸有七成以上，位在比這個突觸更前面的站。站是依感覺路徑替腦區排的順序，例如視覺由前到後是 LA → ME → LO、LOP → 其他腦區；詳細規則見下方說明。「送給下一顆的離心突觸占全身輸出」＝這顆神經元送給路徑上下一顆的離心突觸數 ÷ 它全身的輸出突觸總數；分子只算送給下一顆的，不含它送給其他神經元的離心突觸，分母則是全身所有輸出。「這些離心突觸最多在的區」只看同一批（送給下一顆的）離心突觸落在哪些腦區。這兩欄的離心突觸包含這一對在所有腦區的離心突觸，不限路徑在這一段指定的站，所以可能比挑選路徑時用的數字多（例如 P23 第 2 段：網頁 14 個，挑選時只算 SAD 的 10 個）。「纖維最多的區」的百分比＝這顆神經元在該區的纖維長度 ÷ 它落在所有區內的纖維總長度。區名例如 ME(R)＝右側視葉的髓質，括號裡 L＝左、R＝右。「類別」欄下方小字是資料裡的大類名稱，例如 visual_centrifugal＝視覺離心神經元。</p>`;
   await show3d();
 } else {
