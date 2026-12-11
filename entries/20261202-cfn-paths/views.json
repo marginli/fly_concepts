@@ -5300,6 +5300,205 @@
   ]
  },
  {
+  "id": "P34",
+  "name": "同感覺＋樹突中最像一站一站往外、站數最多的路徑",
+  "note": "新主名單（2,749 顆）四分類中「同感覺＋樹突」的 69,186 條路徑裡（每段 ≥8 個突觸、規則 B），找最像一站一站往外、站數最多的一條。只有 4 條是每段剛好往前一站、走滿整條視覺路徑：第 4 站（中央腦）→ LO/LOP 第 3 站 → ME 第 2 站 → LA 第 1 站 → 感覺神經元；這是其中最好的一條。挑法：先比段數與是否每段剛好往前一站，再比「主站純度」＝每顆送出方腦內有名稱的輸出落在它這一段所在站的比例，取路徑上最低者，再比最弱一段突觸數。四顆送出方的純度依序 100%、79%、69%、57%：最低的是 Lawf1，只有 57% 的輸出在 LA，未達 P11 用的 70%（4 條都未達）。最弱段 8 個；最後一段 8 個突觸全部標在感覺神經元的樹突。另有 3 條同樣站序，第 2 顆換成另一顆 LoVCLo1 或起點換成另一顆 GNG385，這條的各段合計最多。比這條更長的有 5 段 13 條，但都是 4 → 3 → 2 → 1 → 1（最後兩段都在 LA），且都經過 LT36 → TmY17 → Lawf2 → T1 → R1-R6，TmY17 只有 24% 的輸出在 ME，最佳的與 P17 相同，所以不選。挑選用新主名單的串連分析（data_comp_v1210，scripts/axon_station_path.py 樹突）；網頁表格的離心突觸仍用畫板原本的規則計算，數字可能略有不同",
+  "title": "P34　同感覺＋樹突中最像一站一站往外、站數最多的路徑",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-11",
+  "nodes": [
+   {
+    "id": 574984,
+    "type": "GNG385",
+    "side": "L",
+    "instance": "GNG385_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 4415,
+    "top": [
+     [
+      "GNG",
+      0.365
+     ],
+     [
+      "PLP_L",
+      0.159
+     ],
+     [
+      "SAD",
+      0.142
+     ]
+    ]
+   },
+   {
+    "id": 11843,
+    "type": "LoVCLo1",
+    "side": "R",
+    "instance": "LoVCLo1(PLP090)_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 6236,
+    "top": [
+     [
+      "LO_R",
+      0.229
+     ],
+     [
+      "PLP_R",
+      0.229
+     ],
+     [
+      "SLP_R",
+      0.117
+     ]
+    ]
+   },
+   {
+    "id": 11046,
+    "type": "MeVC23",
+    "side": "R",
+    "instance": "MeVC23_R",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 10244,
+    "top": [
+     [
+      "LO_R",
+      0.518
+     ],
+     [
+      "ME_R",
+      0.421
+     ],
+     [
+      "PLP_R",
+      0.042
+     ]
+    ]
+   },
+   {
+    "id": 35852,
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1_R",
+    "superclass": "ol_intrinsic",
+    "sensory": false,
+    "color": "#ff7f0e",
+    "out_all": 326,
+    "top": [
+     [
+      "ME_R",
+      0.889
+     ],
+     [
+      "LA_R",
+      0.111
+     ]
+    ]
+   },
+   {
+    "id": 46599,
+    "type": "R1-R6",
+    "side": "R",
+    "instance": "R1-R6_R",
+    "superclass": "ol_sensory",
+    "sensory": true,
+    "color": "#9467bd",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 15,
+    "back": 12,
+    "frac": 0.0027180067950169874,
+    "back_top": [
+     [
+      "PLP(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 12,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 22,
+    "back": 22,
+    "frac": 0.003527902501603592,
+    "back_top": [
+     [
+      "LO(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 16,
+     "de": 6,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 8,
+    "back": 8,
+    "frac": 0.0007809449433814916,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 8,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 8,
+    "back": 8,
+    "frac": 0.024539877300613498,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 8,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
   "id": "T1",
   "kind": "tree",
   "name": "視覺 3 段：加總 % 最高的起點",
