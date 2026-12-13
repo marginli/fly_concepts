@@ -6,7 +6,8 @@
 其中「離心突觸」依 centrifugal_station 報告的定義 1–3（X=70%、接收方至少 5 個輸出；資料 data_chain/back_pairs70_minA5.parquet）。
 用法（在本資料夾）：python3 draw_paths.py            # 全部重畫，並把 xlsx 的「自動」欄重算覆寫（原檔先備份成 .bak.xlsx）
                    python3 draw_paths.py --only P3   # 只畫某幾條（逗號分隔），自動欄仍全部重算
-輸出：views/<編號>.json（引用 neurons/、shared/ 的共用檔）、views.json。只支援 MaleCNS。
+輸出：views/<編號>.json（引用 neurons/、shared/ 的共用檔）、views.json。本程式只畫 MaleCNS 的列；
+12-13 起「資料集」欄是 FlyWire／BANC 的列由 draw_paths_ds.py 畫，這裡保留它們在 views.json 的項目。
 """
 import argparse, datetime, json, os, re, shutil, sys
 import numpy as np, pandas as pd
@@ -65,8 +66,9 @@ def read_paths():
         row = {h: ws.cell(r, j + 1).value for j, h in enumerate(hdr) if h}
         pid = str(row.get("編號") or "").strip()
         ids = [int(x) for x in re.findall(r"\d+", str(row.get("神經元編號（依訊號方向，用 → 分隔）") or ""))]
+        ds = {"FlyWire": "fw", "BANC": "banc"}.get(str(row.get("資料集") or "").strip(), "mcns")   # 12-13 空白＝MaleCNS
         if pid and len(ids) >= 2:
-            out.append(dict(pid=pid, name=str(row.get("名稱") or ""), note=str(row.get("備註") or ""), ids=ids, row=r))
+            out.append(dict(pid=pid, name=str(row.get("名稱") or ""), note=str(row.get("備註") or ""), ids=ids, row=r, ds=ds))
         elif pid or ids:
             print(f"第 {r} 列略過：編號或神經元編號不完整（至少兩顆）")
     return out, hdr
@@ -171,7 +173,8 @@ def roi_top(rois):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default="")
     a = ap.parse_args()
-    paths, hdr = read_paths()
+    paths_all, hdr = read_paths()
+    paths = [p for p in paths_all if p["ds"] == "mcns"]
     if not paths:
         print("xlsx 裡沒有可畫的路徑"); return
     only = {x.strip() for x in a.only.split(",") if x.strip()}
@@ -192,7 +195,7 @@ def main():
               open(os.path.join(HERE, "shared", "outline.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     ix = {v["id"]: v for v in (json.load(open(INDEX, encoding="utf-8")) if os.path.exists(INDEX) else [])}
     trees = [v for v in ix.values() if v.get("kind") == "tree"]               # 加總樹由 draw_trees.py 管，這裡原樣保留
-    ix = {k: v for k, v in ix.items() if k in {p["pid"] for p in paths}}      # xlsx 刪掉的路徑，網頁也拿掉
+    ix = {k: v for k, v in ix.items() if k in {p["pid"] for p in paths_all}}  # xlsx 刪掉的路徑，網頁也拿掉（FlyWire／BANC 列原樣保留）
     auto = {}
     for p in paths:
         ns = p["ids"]; K = len(ns)
@@ -243,7 +246,7 @@ def main():
         ix[p["pid"]] = dict(id=p["pid"], name=p["name"], note=p["note"], title=title, dataset=D.DS["mcns"]["label"],
                             date=str(datetime.date.today()), nodes=nodes, segs=segs, pathways=pw)
         print(f"畫面 {p['pid']}（{auto[p['row']][0]}）：{auto[p['row']][1]}，離心突觸 {auto[p['row']][3]}", flush=True)
-    order = [p["pid"] for p in paths]
+    order = [p["pid"] for p in paths_all]
     json.dump([ix[k] for k in order if k in ix] + trees, open(INDEX, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # 自動欄寫回 xlsx（先備份）
     import openpyxl

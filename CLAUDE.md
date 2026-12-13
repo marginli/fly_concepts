@@ -65,7 +65,8 @@
 ## 離心路徑畫板（entries/20261202-cfn-paths，2026-12-02）
 使用者在 `~/claude_yilan/MB/centrifugal_neuron/paths/cfn_paths.xlsx`「路徑」工作表加列（編號、名稱、神經元 bodyId 用 → 分隔、備註）→ `cd entries/20261202-cfn-paths && python3 draw_paths.py`（掃 syn-partners 約 1 分鐘；會重算並覆寫 xlsx 的「自動」欄，原檔備份 .bak.xlsx；xlsx 刪掉的列網頁也拿掉）→ `python3 build.py` → `./publish.sh "cfn-paths: …"`。
 - 離心突觸依 MB/centrifugal_neuron 報告定義 1–3（data_chain/back_pairs70_minA5.parquet，看 (送出, 接收, 腦區)）；% 分母＝送出方全身輸出（data_def3/def3_counts_minA5.parquet out_all）。
-- 程式架構照迴路畫板（neurons/ 共用纖維、shared/outline.json）；大點＝離心突觸、小淡點＝同段其他突觸。只支援 MaleCNS。
+- 程式架構照迴路畫板（neurons/ 共用纖維、shared/outline.json）；大點＝離心突觸、小淡點＝同段其他突觸。draw_paths.py 只畫 MaleCNS 的列。
+- 12-13 加 FlyWire／BANC：xlsx「路徑」工作表多一欄「資料集」（空白＝MaleCNS；FlyWire、BANC）。這兩種列由 `python3 draw_paths_ds.py [--only …]` 畫（BANC 每顆送出方掃一次突觸表約 1 分鐘）；兩支程式都保留對方在 views.json 的項目，依 xlsx 順序排。數字取自 MB/centrifugal_neuron_flywire/data、MB/centrifugal_neuron_banc/data（pairs、back_pairs70、def3_counts、post_pairs）；點位置用 flyds.synapse_pairs，大點／小點依點所在腦區判定（只比基本名）；部位只有最後一段（骨架切法），views.json 有 ds、comp_src="skeleton"，demo.html 的 skelTxt() 改寫說明；纖維 neurons/<ds>_<id>.json、腦區 shared/regions_<ds>.json、輪廓 shared/outline_<ds>.json。P37–P39（三份都有的路徑，挑法 MB/centrifugal_neuron_banc/scripts/common_paths.py）各有 MaleCNS、-FW、-BANC 三個畫面。
 - 12-02 加：xlsx 自動欄「感覺路徑（自動）」由 draw_paths.py 的 pathways() 判定（各段離心突觸所在站，在同一路徑能逐段往前；聽覺與機械合一類），網頁標題與選單標【路徑】。
 - 「N 段離心路徑裡突觸數／% 最多」的挑法（P1–P10）：只用定義 3 主名單、每段指定一站（MB/centrifugal_neuron/scripts/chain_station.py 的 E 表，per (b,a,路徑,站)），站逐段往前；依最弱段排名、並列取合計最大；% 分母＝送出方全身輸出；「每段至少 5 個」版另列（P7、P8）。
 - 12-02 加「加總 % 樹」：xlsx 工作表「加總樹」（編號、名稱、起點、感覺路徑、段數、每層最多）→ `python3 draw_trees.py`（約 5–10 分鐘；樹計算在 MB/centrifugal_neuron/scripts/sum_tree.py：build_tree 依起點自己的最大 X 二分、每層挑收最多的 cap 顆；pick_root 找全體最大 X、並列取起點交棒最高）。views.json 裡 kind="tree"；demo 選單分兩組（optgroup），樹用 treeDiagram()。draw_paths.py 重寫 views.json 時原樣保留 tree 項目（排在路徑後面）；draw_trees.py 只動 tree 項目。
