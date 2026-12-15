@@ -3,7 +3,7 @@
 """離心路徑畫板：依 MB/centrifugal_neuron/paths/cfn_paths.xlsx 的「路徑」工作表，把每一條路徑畫成 3D 畫面。
 
 每列一條路徑：神經元編號（MaleCNS bodyId，依訊號方向，用 → 分隔）。每一段＝前一顆送給後一顆的全部突觸；
-其中「離心突觸」依 centrifugal_station 報告的定義 1–3（X=70%、接收方至少 5 個輸出；資料 data_chain/back_pairs70_minA5.parquet）。
+其中「離心突觸」依 centrifugal_station 報告的定義 1–3（X=70%、接收方至少 5 個輸出）。12-15 起用新主名單的規則（SAD 寬鬆版，2,749 顆；資料 data_def3_v1210_novis5_sadx/back_pairs70_minA5.parquet）。
 用法（在本資料夾）：python3 draw_paths.py            # 全部重畫，並把 xlsx 的「自動」欄重算覆寫（原檔先備份成 .bak.xlsx）
                    python3 draw_paths.py --only P3   # 只畫某幾條（逗號分隔），自動欄仍全部重算
 輸出：views/<編號>.json（引用 neurons/、shared/ 的共用檔）、views.json。本程式只畫 MaleCNS 的列；
@@ -20,6 +20,7 @@ from flylib import mesh_item, lines_item, points_item, write_scene   # noqa: E40
 
 CFN = "/home/wanjuli/claude_yilan/MB/centrifugal_neuron"
 XLSX = f"{CFN}/paths/cfn_paths.xlsx"
+VER = "data_def3_v1210_novis5_sadx"   # 12-15 新主名單（2,749 顆）；舊版是 data_def3（數字）＋ data_chain（離心突觸）
 SYN = "/mnt/sda1/work1/male_cns/raw/flat-connectome/syn-partners-male-cns-v1.0-minconf-0.5-traced-only.feather"
 COLORS = ["#d62728", "#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd", "#8c564b", "#e377c2", "#17becf",
           "#bcbd22", "#393b79", "#ad494a", "#637939", "#7b4173", "#3182bd", "#e6550d"]
@@ -29,9 +30,13 @@ is_sensory = lambda sc: "sensory" in str(sc or "")
 # 站別（同 centrifugal_station 報告 2.1、2.3；與 MB/centrifugal_neuron/scripts/chain_station.py 相同）
 ST = {"視覺": ({"LA": 1, "ME": 2, "AME": 2, "LO": 3, "LOP": 3}, 4), "嗅覺": ({"AL": 1, "CA": 2, "LH": 2}, 3), "聽覺與機械感覺": ({"SAD": 1, "WED": 2}, 3)}
 _base = lambda r: r[:-3] if r[-3:] in ("(L)", "(R)") else r
-def stations(r):
-    """一個腦區在各感覺路徑的站（明列＝只那條；GNG/PRW＝只算視覺第 4 站；其他＝各路徑最後一站）。"""
+QUAL = set()   # 12-15 SAD 寬鬆版：SAD 的突觸只有接收方是感覺神經元或 AMMC*/SAD*/WED* 型別時才算聽覺與機械第 1 站（main() 填入）
+def stations(r, a=None):
+    """一個腦區在各感覺路徑的站（明列＝只那條；GNG/PRW＝只算視覺第 4 站；其他＝各路徑最後一站）。
+    SAD 且接收方 a 不合格：不屬聽覺與機械任何一站，算視覺、嗅覺最後一站（同 chain_station.py）。"""
     b = _base(r)
+    if b == "SAD" and a is not None and QUAL and a not in QUAL:
+        return [("視覺", ST["視覺"][1]), ("嗅覺", ST["嗅覺"][1])]
     for m, (d, last) in ST.items():
         if b in d:
             return [(m, d[b])]
@@ -182,11 +187,12 @@ def main():
     print(f"{len(paths)} 條路徑、{len(edges)} 段；讀突觸……", flush=True)
     esyn = edge_synapses(edges)
     ecomp = edge_comp(edges)
-    bp = pd.read_parquet(f"{CFN}/data_chain/back_pairs70_minA5.parquet")
+    bp = pd.read_parquet(f"{CFN}/{VER}/back_pairs70_minA5.parquet")
     bp = bp[bp.b.isin({e[0] for e in edges}) & bp.a.isin({e[1] for e in edges})]
     back = {(int(b), int(x), r) for b, x, r in zip(bp.b, bp.a, bp.roi)}
-    outall = pd.read_parquet(f"{CFN}/data_def3/def3_counts_minA5.parquet").out_all
+    outall = pd.read_parquet(f"{CFN}/{VER}/def3_counts_minA5.parquet").out_all
     ann = D.annotations("mcns")
+    QUAL.update(int(i) for i, sc, t in zip(ann["id"], ann["superclass"], ann["type"]) if is_sensory(sc) or str(t or "").startswith(("AMMC", "SAD", "WED")))
     scl = dict(zip(ann["id"].astype(str), ann["superclass"])); inst = dict(zip(ann["id"].astype(str), ann["instance"]))
     bv, bf = D.outline_mesh("mcns"); vv, vf = D.mcns_vnc_mesh()
     os.makedirs(os.path.join(HERE, "shared"), exist_ok=True)
@@ -219,7 +225,7 @@ def main():
             e = (ns[i], ns[i + 1]); xyz, rois = esyn[e]
             isb = np.array([(e[0], e[1], r) in back for r in rois], bool) if len(rois) else np.zeros(0, bool)
             nb = int(isb.sum()); oa = nodes[i]["out_all"]
-            seg_st.append({mk for r, f in zip(rois, isb) if f and r for mk in stations(r)})
+            seg_st.append({mk for r, f in zip(rois, isb) if f and r for mk in stations(r, e[1])})
             segs.append(dict(n=len(rois), back=nb, frac=(nb / oa if oa else None), back_top=roi_top([r for r, f in zip(rois, isb) if f]),
                              comp=comp_count(ecomp[e], isb)))
             if len(rois):
