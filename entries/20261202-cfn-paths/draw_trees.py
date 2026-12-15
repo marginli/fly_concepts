@@ -9,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, "/home/wanjuli/claude_yilan/MB/centrifugal_neuron/scripts")
 import draw_paths as P                                   # noqa: E402
 from draw_paths import D, lines_item, points_item, write_scene   # noqa: E402
+os.environ.setdefault("CFN_VER", P.VER)   # 12-15 樹也用新主名單（2,749 顆）
 import regions; import sum_tree as T                                     # noqa: E402
 
 COLORS = P.COLORS + ["#31a354"]
@@ -28,6 +29,7 @@ def main():
                              root=int(str(v["起點（bodyId）"]).strip()), pw=str(v["感覺路徑（視覺／嗅覺／聽覺與機械感覺）"]).strip(),
                              L=int(v["段數"]), cap=int(v.get("每層最多幾顆") or 5)))
     ann = D.annotations("mcns")
+    P.QUAL.update(int(i) for i, sc, t in zip(ann["id"], ann["superclass"], ann["type"]) if P.is_sensory(sc) or str(t or "").startswith(("AMMC", "SAD", "WED")))
     scl = dict(zip(ann["id"].astype(str), ann["superclass"]))
     ix = json.load(open(P.INDEX, encoding="utf-8")) if os.path.exists(P.INDEX) else []
     keep_ids = {t["tid"] for t in rows}
@@ -63,7 +65,7 @@ def main():
         name = {n["id"]: (n["type"] or str(n["id"])) for n in nodes}
         for e in tr["edges"]:
             xyz, rois = esyn[(e["b"], e["a"])]
-            sel = np.array([bool(r) and any(mm == mname and k == e["k"] for mm, k in P.stations(r)) for r in rois], bool) if len(rois) else np.zeros(0, bool)
+            sel = np.array([bool(r) and any(mm == mname and k == e["k"] for mm, k in P.stations(r, e["a"])) for r in rois], bool) if len(rois) else np.zeros(0, bool)
             # 只畫落在這一段指定站的離心突觸
             e["shown"] = int(sel.sum())
             e["comp"] = P.comp_count(ecomp[(e["b"], e["a"])], sel)
