@@ -7060,6 +7060,1542 @@
   ]
  },
  {
+  "id": "P40",
+  "name": "第二組：同感覺＋樹突，一站一站往外（MaleCNS）",
+  "note": "第二組（簡報）：MaleCNS「一站一站往外」挑法同 P12——路徑上每顆非感覺神經元的有名稱輸出 70% 以上集中在一站（主站），主站一顆比一顆小（可跳站），每段只算送出方主站的離心突觸，每段至少 3 個；最後一段送給感覺神經元（規則 B）。四類＝同感覺／跨感覺（任一送出方三成以上輸入落在另一種感覺的腦區）× 最後一段在感覺神經元的軸突或樹突標籤較多。每類取段數最多、再比最弱一段占送出方全身輸出的比例；P12 是同感覺＋軸突的代表；同感覺＋樹突第一名",
+  "title": "P40　第二組：同感覺＋樹突，一站一站往外（MaleCNS）",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": 514324,
+    "type": "WEDPN11",
+    "side": "L",
+    "instance": "WEDPN11_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 3315,
+    "top": [
+     [
+      "PLP_L",
+      0.581
+     ],
+     [
+      "WED_L",
+      0.307
+     ],
+     [
+      "LH_L",
+      0.058
+     ]
+    ]
+   },
+   {
+    "id": 134996,
+    "type": "",
+    "side": "R",
+    "instance": "",
+    "superclass": "cb_endocrine",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 1062,
+    "top": [
+     [
+      "PLP_L",
+      0.304
+     ],
+     [
+      "WED_L",
+      0.29
+     ],
+     [
+      "SMP_R",
+      0.268
+     ]
+    ]
+   },
+   {
+    "id": 29584,
+    "type": "AMMC019",
+    "side": "L",
+    "instance": "AMMC019_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 228,
+    "top": [
+     [
+      "SAD",
+      0.732
+     ],
+     [
+      "WED_L",
+      0.187
+     ],
+     [
+      "GNG",
+      0.045
+     ]
+    ]
+   },
+   {
+    "id": 51029,
+    "type": "JO-ED2_c",
+    "side": "",
+    "instance": "JO-ED2_c_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 11,
+    "back": 11,
+    "frac": 0.0033182503770739064,
+    "back_top": [
+     [
+      "PLP(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 11,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 7,
+    "back": 7,
+    "frac": 0.006591337099811676,
+    "back_top": [
+     [
+      "WED(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 7,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 14,
+    "back": 14,
+    "frac": 0.06140350877192982,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 12,
+     "ot": 2,
+     "lk": 2,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P41",
+  "name": "第二組：跨感覺＋軸突，一站一站往外（MaleCNS）",
+  "note": "第二組（簡報）：MaleCNS「一站一站往外」挑法同 P12——路徑上每顆非感覺神經元的有名稱輸出 70% 以上集中在一站（主站），主站一顆比一顆小（可跳站），每段只算送出方主站的離心突觸，每段至少 3 個；最後一段送給感覺神經元（規則 B）。四類＝同感覺／跨感覺（任一送出方三成以上輸入落在另一種感覺的腦區）× 最後一段在感覺神經元的軸突或樹突標籤較多。每類取段數最多、再比最弱一段占送出方全身輸出的比例；P12 是同感覺＋軸突的代表；跨感覺＋軸突與跨感覺＋樹突的第一名是同一串型別（LPC2 → PLP103 → WED080 → JO-EV2），使用者 12-15 選：軸突類改用第二名這串、樹突類用 LPC2 那串",
+  "title": "P41　第二組：跨感覺＋軸突，一站一站往外（MaleCNS）",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": 518903,
+    "type": "WEDPN2B_a",
+    "side": "L",
+    "instance": "WEDPN2B_a_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1489,
+    "top": [
+     [
+      "PLP_L",
+      0.553
+     ],
+     [
+      "WED_L",
+      0.269
+     ],
+     [
+      "LH_L",
+      0.131
+     ]
+    ]
+   },
+   {
+    "id": 12965,
+    "type": "M_l2PN10t19",
+    "side": "L",
+    "instance": "M_l2PN10t19_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 2059,
+    "top": [
+     [
+      "AL_L",
+      0.499
+     ],
+     [
+      "AL_R",
+      0.297
+     ],
+     [
+      "WED_L",
+      0.144
+     ]
+    ]
+   },
+   {
+    "id": 17830,
+    "type": "SAD117",
+    "side": "L",
+    "instance": "SAD117_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 604,
+    "top": [
+     [
+      "SAD",
+      0.676
+     ],
+     [
+      "WED_L",
+      0.29
+     ],
+     [
+      "GNG",
+      0.034
+     ]
+    ]
+   },
+   {
+    "id": 520189,
+    "type": "JO-A3",
+    "side": "",
+    "instance": "JO-A3_L",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      0.976
+     ],
+     [
+      "AVLP_L",
+      0.024
+     ],
+     [
+      "WED_L",
+      0.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 45,
+    "back": 45,
+    "frac": 0.03022162525184688,
+    "back_top": [
+     [
+      "PLP(L)",
+      0.644
+     ],
+     [
+      "WED(L)",
+      0.356
+     ]
+    ],
+    "comp": {
+     "ax": 45,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 7,
+    "back": 7,
+    "frac": 0.003399708596406022,
+    "back_top": [
+     [
+      "WED(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 7,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 11,
+    "back": 9,
+    "frac": 0.014900662251655629,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 6,
+     "de": 3,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P42",
+  "name": "第二組：跨感覺＋樹突，一站一站往外（MaleCNS）",
+  "note": "第二組（簡報）：MaleCNS「一站一站往外」挑法同 P12——路徑上每顆非感覺神經元的有名稱輸出 70% 以上集中在一站（主站），主站一顆比一顆小（可跳站），每段只算送出方主站的離心突觸，每段至少 3 個；最後一段送給感覺神經元（規則 B）。四類＝同感覺／跨感覺（任一送出方三成以上輸入落在另一種感覺的腦區）× 最後一段在感覺神經元的軸突或樹突標籤較多。每類取段數最多、再比最弱一段占送出方全身輸出的比例；P12 是同感覺＋軸突的代表；跨感覺＋樹突第一名",
+  "title": "P42　第二組：跨感覺＋樹突，一站一站往外（MaleCNS）",
+  "dataset": "MaleCNS v1.0",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": 519077,
+    "type": "LPC2",
+    "side": "L",
+    "instance": "LPC2_L",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 503,
+    "top": [
+     [
+      "LOP_L",
+      0.952
+     ],
+     [
+      "PLP_L",
+      0.048
+     ]
+    ]
+   },
+   {
+    "id": 514421,
+    "type": "PLP103",
+    "side": "L",
+    "instance": "PLP103_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 498,
+    "top": [
+     [
+      "PLP_L",
+      0.661
+     ],
+     [
+      "WED_L",
+      0.292
+     ],
+     [
+      "SPS_L",
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": 12566,
+    "type": "WED080",
+    "side": "L",
+    "instance": "WED080_L",
+    "superclass": "cb_intrinsic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 2145,
+    "top": [
+     [
+      "WED_L",
+      0.405
+     ],
+     [
+      "LAL_L",
+      0.325
+     ],
+     [
+      "SAD",
+      0.194
+     ]
+    ]
+   },
+   {
+    "id": 536217,
+    "type": "JO-EV2",
+    "side": "",
+    "instance": "JO-EV2_R",
+    "superclass": "cb_sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.007952286282306162,
+    "back_top": [
+     [
+      "PLP(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 4,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.008032128514056224,
+    "back_top": [
+     [
+      "WED(L)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 4,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   },
+   {
+    "n": 34,
+    "back": 30,
+    "frac": 0.013986013986013986,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 4,
+     "de": 26,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P43-FW",
+  "name": "第三組：同感覺＋軸突，一站一站往外（FlyWire）",
+  "note": "第三組（簡報）：只看 FlyWire，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；同感覺＋軸突第一名",
+  "title": "P43-FW　第三組：同感覺＋軸突，一站一站往外（FlyWire）",
+  "dataset": "FlyWire v783",
+  "ds": "fw",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575940626887055",
+    "type": "CB3054",
+    "side": "R",
+    "instance": "CB3054",
+    "superclass": "central",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 216,
+    "top": [
+     [
+      "PLP_R",
+      0.378
+     ],
+     [
+      "SMP_R",
+      0.284
+     ],
+     [
+      "SCL_R",
+      0.174
+     ]
+    ]
+   },
+   {
+    "id": "720575940624987143",
+    "type": "aMe4",
+    "side": "R",
+    "instance": "aMe4",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 1598,
+    "top": [
+     [
+      "ME_R",
+      0.763
+     ],
+     [
+      "PLP_R",
+      0.124
+     ],
+     [
+      "AME_R",
+      0.102
+     ]
+    ]
+   },
+   {
+    "id": "720575940613753366",
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1",
+    "superclass": "optic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 201,
+    "top": [
+     [
+      "ME_R",
+      0.756
+     ],
+     [
+      "LA_R",
+      0.244
+     ]
+    ]
+   },
+   {
+    "id": "720575940629309545",
+    "type": "R1-6",
+    "side": "R",
+    "instance": "R1-6",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.013888888888888888,
+    "back_top": [
+     [
+      "PLP(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 12,
+    "back": 12,
+    "frac": 0.007509386733416771,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 5,
+    "back": 5,
+    "frac": 0.024875621890547265,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 5,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P44-FW",
+  "name": "第三組：同感覺＋樹突，一站一站往外（FlyWire）",
+  "note": "第三組（簡報）：只看 FlyWire，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；同感覺＋樹突第一名和 P43-FW 同一串型別，改用不同型別串的第一名",
+  "title": "P44-FW　第三組：同感覺＋樹突，一站一站往外（FlyWire）",
+  "dataset": "FlyWire v783",
+  "ds": "fw",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575940619654814",
+    "type": "MTe03",
+    "side": "R",
+    "instance": "MTe03",
+    "superclass": "visual_projection",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 218,
+    "top": [
+     [
+      "ME_R",
+      0.614
+     ],
+     [
+      "PLP_R",
+      0.228
+     ],
+     [
+      "LH_R",
+      0.084
+     ]
+    ]
+   },
+   {
+    "id": "720575940632888633",
+    "type": "aMe4",
+    "side": "R",
+    "instance": "aMe4",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 4694,
+    "top": [
+     [
+      "ME_R",
+      0.749
+     ],
+     [
+      "PLP_R",
+      0.132
+     ],
+     [
+      "AME_R",
+      0.088
+     ]
+    ]
+   },
+   {
+    "id": "720575940616108650",
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1",
+    "superclass": "optic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 291,
+    "top": [
+     [
+      "ME_R",
+      0.819
+     ],
+     [
+      "LA_R",
+      0.181
+     ]
+    ]
+   },
+   {
+    "id": "720575940632339404",
+    "type": "R1-6",
+    "side": "R",
+    "instance": "R1-6",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.013761467889908258,
+    "back_top": [
+     [
+      "PLP(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 25,
+    "back": 25,
+    "frac": 0.005325948018747337,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.010309278350515464,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 3,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P45-FW",
+  "name": "第三組：跨感覺＋軸突，一站一站往外（FlyWire）",
+  "note": "第三組（簡報）：只看 FlyWire，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；跨感覺＋軸突第一名",
+  "title": "P45-FW　第三組：跨感覺＋軸突，一站一站往外（FlyWire）",
+  "dataset": "FlyWire v783",
+  "ds": "fw",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575940609713710",
+    "type": "AN_multi_10",
+    "side": "R",
+    "instance": "AN_multi_10",
+    "superclass": "ascending",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 3432,
+    "top": [
+     [
+      "IPS_R",
+      0.368
+     ],
+     [
+      "GNG",
+      0.242
+     ],
+     [
+      "WED_R",
+      0.186
+     ]
+    ]
+   },
+   {
+    "id": "720575940612976497",
+    "type": "cM05",
+    "side": "L",
+    "instance": "cM05",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 27811,
+    "top": [
+     [
+      "ME_R",
+      0.425
+     ],
+     [
+      "GNG",
+      0.365
+     ],
+     [
+      "IPS_R",
+      0.097
+     ]
+    ]
+   },
+   {
+    "id": "720575940611012194",
+    "type": "Lawf1",
+    "side": "R",
+    "instance": "Lawf1",
+    "superclass": "optic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 328,
+    "top": [
+     [
+      "ME_R",
+      0.77
+     ],
+     [
+      "LA_R",
+      0.23
+     ]
+    ]
+   },
+   {
+    "id": "720575940617398614",
+    "type": "R1-6",
+    "side": "R",
+    "instance": "R1-6",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 6,
+    "back": 6,
+    "frac": 0.0017482517482517483,
+    "back_top": [
+     [
+      "GNG",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 8,
+    "back": 8,
+    "frac": 0.0002876559634676926,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.009146341463414634,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 3,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P46-FW",
+  "name": "第三組：跨感覺＋樹突，一站一站往外（FlyWire）",
+  "note": "第三組（簡報）：只看 FlyWire，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；跨感覺＋樹突第一名",
+  "title": "P46-FW　第三組：跨感覺＋樹突，一站一站往外（FlyWire）",
+  "dataset": "FlyWire v783",
+  "ds": "fw",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575940622129441",
+    "type": "CB2000",
+    "side": "R",
+    "instance": "CB2000",
+    "superclass": "central",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 463,
+    "top": [
+     [
+      "IPS_R",
+      0.291
+     ],
+     [
+      "SAD",
+      0.255
+     ],
+     [
+      "GNG",
+      0.24
+     ]
+    ]
+   },
+   {
+    "id": "720575940626044942",
+    "type": "OA-AL2b2",
+    "side": "R",
+    "instance": "OA-AL2b2",
+    "superclass": "visual_centrifugal",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 22070,
+    "top": [
+     [
+      "ME_R",
+      0.252
+     ],
+     [
+      "IPS_R",
+      0.181
+     ],
+     [
+      "ME_L",
+      0.156
+     ]
+    ]
+   },
+   {
+    "id": "720575940626952847",
+    "type": "Lawf2",
+    "side": "R",
+    "instance": "Lawf2",
+    "superclass": "optic",
+    "sensory": false,
+    "color": "#2ca02c",
+    "out_all": 366,
+    "top": [
+     [
+      "ME_R",
+      0.858
+     ],
+     [
+      "LA_R",
+      0.142
+     ]
+    ]
+   },
+   {
+    "id": "720575940613146866",
+    "type": "R1-6",
+    "side": "R",
+    "instance": "R1-6",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#ff7f0e",
+    "out_all": 0,
+    "top": [
+     [
+      "LA_R",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.008639308855291577,
+    "back_top": [
+     [
+      "IPS(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 30,
+    "back": 30,
+    "frac": 0.001359311282283643,
+    "back_top": [
+     [
+      "ME(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.01092896174863388,
+    "back_top": [
+     [
+      "LA(R)",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 4,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "視覺"
+  ]
+ },
+ {
+  "id": "P47-BANC",
+  "name": "第四組：同感覺＋軸突，一站一站往外（BANC）",
+  "note": "第四組（簡報）：只看 BANC，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；同感覺＋軸突第一名",
+  "title": "P47-BANC　第四組：同感覺＋軸突，一站一站往外（BANC）",
+  "dataset": "BANC v888",
+  "ds": "banc",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575941535698610",
+    "type": "CB1818",
+    "side": "R",
+    "instance": "CB1818",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 503,
+    "top": [
+     [
+      "IPS_R",
+      0.209
+     ],
+     [
+      "WED_R",
+      0.182
+     ],
+     [
+      "PLP_R",
+      0.182
+     ]
+    ]
+   },
+   {
+    "id": "720575941412531345",
+    "type": "CB0980",
+    "side": "R",
+    "instance": "CB0980",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 489,
+    "top": [
+     [
+      "SAD",
+      0.763
+     ],
+     [
+      "AMMC_R",
+      0.101
+     ],
+     [
+      "IPS_R",
+      0.059
+     ]
+    ]
+   },
+   {
+    "id": "720575941612881641",
+    "type": "JO-E",
+    "side": "R",
+    "instance": "JO-E",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 4,
+    "back": 4,
+    "frac": 0.007952286282306162,
+    "back_top": [
+     [
+      "IPS(R)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 14,
+    "back": 14,
+    "frac": 0.028629856850715747,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 11,
+     "de": 3,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P48-BANC",
+  "name": "第四組：同感覺＋樹突，一站一站往外（BANC）",
+  "note": "第四組（簡報）：只看 BANC，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；同感覺＋樹突第一名",
+  "title": "P48-BANC　第四組：同感覺＋樹突，一站一站往外（BANC）",
+  "dataset": "BANC v888",
+  "ds": "banc",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575941638266399",
+    "type": "AN06B011",
+    "side": "L",
+    "instance": "AN06B011",
+    "superclass": "ascending",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 2791,
+    "top": [
+     [
+      "VNC_LNp_T1_L",
+      0.283
+     ],
+     [
+      "IPS_R",
+      0.186
+     ],
+     [
+      "VNC_LNp_T2_L",
+      0.174
+     ]
+    ]
+   },
+   {
+    "id": "720575941554966555",
+    "type": "CB1830",
+    "side": "R",
+    "instance": "CB1830",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 198,
+    "top": [
+     [
+      "SAD",
+      0.405
+     ],
+     [
+      "IPS_R",
+      0.307
+     ],
+     [
+      "GNG",
+      0.146
+     ]
+    ]
+   },
+   {
+    "id": "720575941448787381",
+    "type": "JO-F",
+    "side": "R",
+    "instance": "JO-F",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "SAD",
+      0.906
+     ],
+     [
+      "AMMC_R",
+      0.094
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 32,
+    "back": 28,
+    "frac": 0.01003224650662845,
+    "back_top": [
+     [
+      "IPS(R)",
+      0.893
+     ],
+     [
+      "WED(R)",
+      0.107
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.015151515151515152,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 1,
+     "de": 2,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P49-BANC",
+  "name": "第四組：跨感覺＋軸突，一站一站往外（BANC）",
+  "note": "第四組（簡報）：只看 BANC，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；跨感覺＋軸突第一名",
+  "title": "P49-BANC　第四組：跨感覺＋軸突，一站一站往外（BANC）",
+  "dataset": "BANC v888",
+  "ds": "banc",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575941438520364",
+    "type": "M_lv2PN9t49a",
+    "side": "L",
+    "instance": "M_lv2PN9t49a",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1140,
+    "top": [
+     [
+      "AL_L",
+      0.424
+     ],
+     [
+      "WED_L",
+      0.115
+     ],
+     [
+      "PLP_L",
+      0.101
+     ]
+    ]
+   },
+   {
+    "id": "720575941433256407",
+    "type": "CB0986",
+    "side": "L",
+    "instance": "CB0986",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 144,
+    "top": [
+     [
+      "AMMC_L",
+      0.389
+     ],
+     [
+      "SAD",
+      0.319
+     ],
+     [
+      "IPS_L",
+      0.155
+     ]
+    ]
+   },
+   {
+    "id": "720575941587661278",
+    "type": "JO-E",
+    "side": "L",
+    "instance": "JO-E",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "AMMC_L",
+      0.514
+     ],
+     [
+      "SAD",
+      0.418
+     ],
+     [
+      "WED_L",
+      0.068
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 5,
+    "back": 5,
+    "frac": 0.0043859649122807015,
+    "back_top": [
+     [
+      "IPS(L)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 3,
+    "back": 3,
+    "frac": 0.020833333333333332,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 3,
+     "de": 0,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
+  "id": "P50-BANC",
+  "name": "第四組：跨感覺＋樹突，一站一站往外（BANC）",
+  "note": "第四組（簡報）：只看 BANC，挑法同第二組（每顆主站 70%、主站逐顆變小、每段至少 3 個、規則 B）；最後一段的軸突／樹突用骨架切法（navis，2026-12-15 補切到全部末段感覺神經元）。每類取段數最多 → 每段剛好往前一站 → 最弱一段占送出方全身輸出的比例最高；跨感覺＋樹突的第一名末段樹突 4、軸突 3 幾乎打平，改用同一串型別中末段 5 個全在樹突的那條",
+  "title": "P50-BANC　第四組：跨感覺＋樹突，一站一站往外（BANC）",
+  "dataset": "BANC v888",
+  "ds": "banc",
+  "comp_src": "skeleton",
+  "date": "2026-12-15",
+  "nodes": [
+   {
+    "id": "720575941438520364",
+    "type": "M_lv2PN9t49a",
+    "side": "L",
+    "instance": "M_lv2PN9t49a",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#d62728",
+    "out_all": 1140,
+    "top": [
+     [
+      "AL_L",
+      0.424
+     ],
+     [
+      "WED_L",
+      0.115
+     ],
+     [
+      "PLP_L",
+      0.101
+     ]
+    ]
+   },
+   {
+    "id": "720575941433256407",
+    "type": "CB0986",
+    "side": "L",
+    "instance": "CB0986",
+    "superclass": "central_brain_intrinsic",
+    "sensory": false,
+    "color": "#1f77b4",
+    "out_all": 144,
+    "top": [
+     [
+      "AMMC_L",
+      0.389
+     ],
+     [
+      "SAD",
+      0.319
+     ],
+     [
+      "IPS_L",
+      0.155
+     ]
+    ]
+   },
+   {
+    "id": "720575941442338751",
+    "type": "JO-E",
+    "side": "L",
+    "instance": "JO-E",
+    "superclass": "sensory",
+    "sensory": true,
+    "color": "#2ca02c",
+    "out_all": 0,
+    "top": [
+     [
+      "AMMC_L",
+      0.609
+     ],
+     [
+      "WED_L",
+      0.2
+     ],
+     [
+      "SAD",
+      0.191
+     ]
+    ]
+   }
+  ],
+  "segs": [
+   {
+    "n": 5,
+    "back": 5,
+    "frac": 0.0043859649122807015,
+    "back_top": [
+     [
+      "IPS(L)",
+      1.0
+     ]
+    ],
+    "comp": null
+   },
+   {
+    "n": 5,
+    "back": 5,
+    "frac": 0.034722222222222224,
+    "back_top": [
+     [
+      "SAD",
+      1.0
+     ]
+    ],
+    "comp": {
+     "ax": 0,
+     "de": 5,
+     "ot": 0,
+     "lk": 0,
+     "cb": 0,
+     "un": 0
+    }
+   }
+  ],
+  "pathways": [
+   "聽覺與機械感覺"
+  ]
+ },
+ {
   "id": "T1",
   "kind": "tree",
   "name": "視覺 3 段：加總 % 最高的起點",

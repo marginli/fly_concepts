@@ -103,7 +103,11 @@ def main():
         pre_ids = {e[0] for e in edges}; post_ids = {e[1] for e in edges}
         pr = pd.read_parquet(dd + "pairs.parquet", filters=[("pre", "in", list(pre_ids))]); pr = pr[pr.post.isin(post_ids)]
         bk = pd.read_parquet(dd + "back_pairs70.parquet", filters=[("b", "in", list(pre_ids))]); bk = bk[bk.a.isin(post_ids)]
-        pp = pd.read_parquet(dd + "post_pairs.parquet"); pp = pp[pp.pre.isin(pre_ids) & pp.body.isin(post_ids)]
+        pp = pd.read_parquet(dd + "post_pairs.parquet")
+        if os.path.exists(dd + "post_pairs_extra.parquet"):   # 12-15 補切（第三、四組路徑的末段感覺神經元）；原表沒有的感覺神經元才用補切的
+            ex = pd.read_parquet(dd + "post_pairs_extra.parquet"); ex = ex[~ex.body.isin(set(pp.body))]
+            pp = pd.concat([pp, ex], ignore_index=True)
+        pp = pp[pp.pre.isin(pre_ids) & pp.body.isin(post_ids)]
         outall = pd.read_parquet(dd + "def3_counts.parquet").out_all
         ann = D.annotations(ds); scl = dict(zip(ann["id"], ann["superclass"]))
         for p in P:
