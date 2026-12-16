@@ -87,3 +87,4 @@
 2. `make.py`（用 bf_port 的 .venv：`.../bf_port/MB_simulation/.venv/bin/python make.py`）把細胞放電合成「型別×側」節點（側＝somaSide，沒有才用 rootSide；MaleCNS 的 rootSide 只有感覺神經元有）、模型實際的連結（歸零後，≥5 突觸，依上游傳遞物質分興奮／抑制）、層＝從味覺沿興奮連結（≥5）BFS 步數（同型左右取小）。gus-w050：5,625 節點、29 萬條連結、6.7 MB。
 3. demo.html：canvas 畫，同色線合成一條路徑一次畫（逐條畫 29 萬條太慢）；篩選改變時 refilter() 重算可見連結。新模擬若輸入不是左右兩條滑桿，要改 demo 的控制列。
 4. 本機截圖：scratchpad 的 uv venv 裝 playwright，用系統 chrome headless。
+5. 12-16 使用者要「同一類型畫一個節點」→ 加大類層級畫面 gus-w050-super（預設，排第一）：味覺每側合成一個、其他依 superclass×側，37 節點；make.py 的 VIEWS 列出各畫面與分組（type／super）。節點存 r（全部平均）、ra（放電者平均）、f（放電比例），demo「顏色」選單切換；N<300 視為小圖：節點大小依顆數、線有箭頭和粗細、標籤常駐、連結預設 ≥1000。型別層級畫面（gus-w050）保留在選單第二項。

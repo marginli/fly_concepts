@@ -34,11 +34,12 @@ a{color:#0645ad}
   <span class="sl">右側味覺 <input id="sR" type="range" min="0" max="7" step="1" value="5"><b id="vR"></b></span>
   <span class="muted">（次/秒）</span>
   <label>只畫放電 ≥ <select id="fRate"><option value="0">0（全部）</option><option value="0.01" selected>大於 0</option><option value="1">1</option><option value="5">5</option><option value="20">20</option><option value="50">50</option></select> 次/秒的節點</label>
-  <label>連結至少 <select id="fSyn"><option>5</option><option>10</option><option selected>20</option><option>50</option><option>100</option><option>300</option></select> 個突觸</label>
+  <label>連結至少 <select id="fSyn"><option>5</option><option>10</option><option selected>20</option><option>50</option><option>100</option><option>300</option><option>1000</option><option>3000</option><option>10000</option></select> 個突觸</label>
   <label><input id="cE" type="checkbox" checked>興奮連結</label>
   <label><input id="cI" type="checkbox" checked>抑制連結</label>
   <label>找型別 <input id="q" size="10" placeholder="例如 MN9"></label>
-  <span class="legend">放電率 <canvas id="lg" width="160" height="12"></canvas><span id="lgt" class="muted"></span></span>
+  <label>顏色＝<select id="cm"><option value="r">全部神經元的平均放電率</option><option value="ra">只算有放電者的平均放電率</option><option value="f">放電中的神經元比例</option></select></label>
+  <span class="legend"><canvas id="lg" width="160" height="12"></canvas><span id="lgt" class="muted"></span></span>
 </div>
 <div class="main">
   <canvas id="cv"></canvas>
@@ -69,11 +70,17 @@ function col(r){
   }
   return "rgb(250,220,60)";
 }
-(function legend(){
+// 放電比例（0–1）用同一色盤、線性刻度
+function colF(f){ return f > 0 ? col(Math.pow(10, Math.min(1, f) * (Math.log10(300) + 1) - 1)) : "#d9d9d9"; }
+function legend(){
   const g = $("lg").getContext("2d");
   for (let x = 0; x < 160; x++){ g.fillStyle = col(Math.pow(10, x / 159 * (Math.log10(300) + 1) - 1)); g.fillRect(x, 0, 1, 12); }
-  $("lgt").textContent = "0.1　1　10　100＋（灰＝0）";
-})();
+  $("lgt").textContent = $("cm").value === "f" ? "0%　　50%　　100%（灰＝0）" : "0.1　1　10　100＋ 次/秒（灰＝0）";
+}
+legend();
+const val = n => $("cm").value === "f" ? (n.f ? n.f[cur] : (n.r[cur] > 0 ? 1 : 0)) : $("cm").value === "ra" ? (n.ra ? n.ra[cur] : n.r[cur]) : n.r[cur];
+const colN = n => $("cm").value === "f" ? colF(val(n)) : col(val(n));
+const SMALL = () => N.length < 300;
 
 async function loadViews(){
   const vs = await (await fetch("views.json")).json();
@@ -83,16 +90,18 @@ async function loadViews(){
 }
 async function loadView(src){
   V = await (await fetch(src)).json();
-  N = V.nodes; E = V.edges;
+  N = V.nodes; E = V.edges; sel = -1; $("q").value = "";
   N.forEach((n, i) => { n.i = i; n.in = []; n.out = []; });
   E.forEach((e, j) => { N[e[0]].out.push(j); N[e[1]].in.push(j); });
   for (const s of ["sL", "sR"]) $(s).max = V.LV.length - 1;
+  $("fSyn").value = SMALL() ? "1000" : "20";
+  $("q").placeholder = SMALL() ? "例如 下行" : "例如 MN9";
   layout(); fit(); update();
 }
 
 // 版面：依層（離味覺幾步）由上往下；同一層內，左側節點在左半、右側在右半，同型別左右鏡像對齊；中線／未標在中間
 function layout(){
-  const PER = 40, DX = 14, DY = 16, GAPY = 26, MID = 60;
+  const [PER, DX, DY, GAPY, MID] = SMALL() ? [4, 185, 105, 60, 230] : [40, 14, 16, 26, 60];
   const layers = [...new Set(N.map(n => n.h))].sort((a, b) => (a < 0) - (b < 0) || a - b);
   POS = new Array(N.length); LAYOUT = [];
   let y = 0;
@@ -102,10 +111,10 @@ function layout(){
       .sort((a, b) => { const ga = ns.find(n => n.t === a).g, gb = ns.find(n => n.t === b).g; return ga < gb ? -1 : ga > gb ? 1 : (a < b ? -1 : 1); });
     const idx = new Map(types.map((t, i) => [t, i]));
     const cs = ns.filter(n => n.s === "C");
-    const rows = Math.max(Math.ceil(types.length / PER), Math.ceil(cs.length / 4), 1);
+    const rows = Math.max(Math.ceil(types.length / PER), Math.ceil(cs.length / (SMALL() ? 1 : 4)), 1);
     LAYOUT.push({h, y0: y, y1: y + (rows - 1) * DY, n: ns.length});
     for (const n of ns){
-      if (n.s === "C"){ const j = cs.indexOf(n); POS[n.i] = [(j % 4 - 1.5) * DX, y + Math.floor(j / 4) * DY]; continue; }
+      if (n.s === "C"){ const j = cs.indexOf(n), w = SMALL() ? 1 : 4; POS[n.i] = [(j % w - (w - 1) / 2) * DX, y + Math.floor(j / w) * DY + (SMALL() ? DY / 2 : 0)]; continue; }
       const j = idx.get(n.t), col_ = j % PER, row = Math.floor(j / PER);
       const x = MID / 2 + col_ * DX + DX / 2;
       POS[n.i] = [n.s === "L" ? -x : x, y + row * DY];
@@ -118,7 +127,8 @@ function fit(){
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (const p of POS){ x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
   const W = cv.clientWidth, H = cv.clientHeight;
-  view.k = Math.min((W - 80) / (x1 - x0 + 1), (H - 40) / (y1 - y0 + 1));
+  const m = SMALL() ? [260, 90] : [80, 40];
+  view.k = Math.min((W - m[0]) / (x1 - x0 + 1), (H - m[1]) / (y1 - y0 + 1));
   view.x = W / 2 - (x0 + x1) / 2 * view.k; view.y = 30 - y0 * view.k;
 }
 function resize(){
@@ -151,8 +161,9 @@ function draw(){
   const [cx] = tx([0, 0]);
   ctx.strokeStyle = "#eee"; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
   ctx.fillStyle = "#999"; ctx.fillText("← 左側", cx - 70, 14); ctx.fillText("右側 →", cx + 20, 14);
-  // 連結：同色的線合成一條路徑一次畫（線很多，逐條畫太慢）
   const hl = sel >= 0;
+  if (SMALL()){ drawSmallEdges(hl); drawNodes(W, H, tx); return; }
+  // 連結：同色的線合成一條路徑一次畫（線很多，逐條畫太慢）
   ctx.lineWidth = 1;
   const groups = hl
     ? [["rgba(0,150,60,.8)", j => E[j][1] === sel && E[j][3] > 0], ["rgba(200,0,120,.8)", j => E[j][1] === sel && E[j][3] < 0],
@@ -168,18 +179,39 @@ function draw(){
     }
     ctx.stroke();
   }
-  // 節點
-  const R = Math.max(2, Math.min(9, 5 * view.k));
+  drawNodes(W, H, tx);
+}
+function radius(n){ return SMALL() ? (6 + 4 * Math.log10(n.c + 1)) * view.k : Math.max(2, Math.min(9, 5 * view.k)); }
+function drawSmallEdges(hl){
+  const list = hl ? N[sel].in.concat(N[sel].out).filter(j => edgeOn(E[j])) : EV;
+  for (const j of list){
+    const e = E[j], a = POS[e[0]], b = POS[e[1]];
+    const ax = view.x + a[0] * view.k, ay = view.y + a[1] * view.k, bx = view.x + b[0] * view.k, by = view.y + b[1] * view.k;
+    const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, bend = 0.15 * L;
+    const mx = (ax + bx) / 2 + nx * bend, my = (ay + by) / 2 + ny * bend;   // 往右彎：A→B 和 B→A 分開兩條
+    const mine = hl && (e[0] === sel || e[1] === sel);
+    const c = hl ? (e[1] === sel ? (e[3] < 0 ? "200,0,120" : "0,150,60") : (e[3] < 0 ? "200,0,0" : "230,120,0")) : (e[3] < 0 ? "220,40,40" : "60,90,160");
+    ctx.strokeStyle = `rgba(${c},${mine ? .8 : .35})`; ctx.lineWidth = Math.max(0.5, Math.log10(e[2]) - 1.5) * Math.min(1.5, view.k);
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(mx, my, bx, by); ctx.stroke();
+    // 箭頭：畫在曲線上離終點一個節點半徑的位置
+    const rb = radius(N[e[1]]) + 2, t = 1 - rb / L, ux = 2 * (1 - t) * (mx - ax) + 2 * t * (bx - mx), uy = 2 * (1 - t) * (my - ay) + 2 * t * (by - my);
+    const px = (1 - t) ** 2 * ax + 2 * (1 - t) * t * mx + t * t * bx, py = (1 - t) ** 2 * ay + 2 * (1 - t) * t * my + t * t * by, ul = Math.hypot(ux, uy) || 1, s = 7;
+    ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.moveTo(px, py);
+    ctx.lineTo(px - s * ux / ul + s * 0.5 * uy / ul, py - s * uy / ul - s * 0.5 * ux / ul); ctx.lineTo(px - s * ux / ul - s * 0.5 * uy / ul, py - s * uy / ul + s * 0.5 * ux / ul); ctx.fill();
+  }
+}
+function drawNodes(W, H, tx){
   const q = $("q").value.trim().toLowerCase();
   for (const n of N){
     if (!visible(n)) continue;
-    const [x, y] = tx(POS[n.i]);
-    if (x < -10 || y < -10 || x > W + 10 || y > H + 10) continue;
-    ctx.fillStyle = col(rate(n));
+    const [x, y] = tx(POS[n.i]), R = radius(n);
+    if (x < -R - 10 || y < -R - 10 || x > W + R + 10 || y > H + R + 10) continue;
+    ctx.fillStyle = colN(n);
     ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
-    if (n.g.includes("sensory")){ ctx.strokeStyle = "#333"; ctx.lineWidth = 1; ctx.stroke(); }
+    if (isSens(n)){ ctx.strokeStyle = "#333"; ctx.lineWidth = 1; ctx.stroke(); }
     if (n.i === sel || (q && n.t.toLowerCase().includes(q))){ ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, R + 3, 0, 7); ctx.stroke(); }
-    if (view.k > 1.6){ ctx.fillStyle = "#444"; ctx.font = "10px sans-serif"; ctx.fillText(n.t, x + R + 2, y + 3); }
+    if (SMALL()){ ctx.fillStyle = "#222"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(nodeName(n), x, y + R + 15); ctx.textAlign = "left"; }
+    else if (view.k > 1.6){ ctx.fillStyle = "#444"; ctx.font = "10px sans-serif"; ctx.fillText(n.t, x + R + 2, y + 3); }
   }
 }
 function lv(i){ return V.LV[i]; }
@@ -189,22 +221,27 @@ function update(){
   $("vL").textContent = lv(iL); $("vR").textContent = lv(iR);
   refilter(); draw(); panel();
 }
+const isSens = n => n.g.includes("sensory") || n.g === "gustatory";
 function nodeName(n){ return `${n.t}（${SIDEN[n.s]}）`; }
+function statTxt(n){
+  const f = n.f ? n.f[cur] : null, ra = n.ra ? n.ra[cur] : null;
+  return `全部平均 ${n.r[cur].toFixed(1)} 次/秒` + (f !== null ? `；放電中 ${(f * 100).toFixed(f < 0.1 ? 1 : 0)}%（${Math.round(f * n.c)} 顆），這些平均 ${ra.toFixed(1)} 次/秒` : "");
+}
 function panel(){
-  const nv = N.filter(n => rate(n) > 0 && !n.g.includes("sensory")).length;
+  const nv = N.filter(n => rate(n) > 0 && !isSens(n)).length;
   let h = `<h3>${V.title}</h3><p>${V.note}</p><p>目前：左 ${lv(+$("sL").value)}、右 ${lv(+$("sR").value)} 次/秒。有放電的非感覺節點 <b>${nv}</b> 個（全部節點 ${N.length} 個）。</p>`;
   if (sel < 0){
-    const top = N.filter(n => !n.g.includes("sensory")).sort((a, b) => rate(b) - rate(a)).slice(0, 25);
-    h += `<p class="muted">點一個節點看它的上下游。拖曳＝平移，滾輪＝縮放，雙擊空白處＝回到全圖。</p><h3>放電最高的 25 個非感覺節點</h3><table><tr><th>型別（側）</th><th>顆數</th><th>次/秒</th></tr>`
-      + top.map(n => `<tr><td><a href="#" data-i="${n.i}">${nodeName(n)}</a></td><td class="n">${n.c}</td><td class="n">${rate(n).toFixed(1)}</td></tr>`).join("") + "</table>";
+    const top = N.filter(n => !isSens(n)).sort((a, b) => val(b) - val(a)).slice(0, 25);
+    h += `<p class="muted">點一個節點看它的上下游。拖曳＝平移，滾輪＝縮放，雙擊空白處＝回到全圖。</p><h3>${$("cm").selectedOptions[0].text}最高的 ${Math.min(25, top.length)} 個非感覺節點</h3><table><tr><th>節點</th><th>顆數</th><th>${$("cm").value === "f" ? "%" : "次/秒"}</th></tr>`
+      + top.map(n => `<tr><td><a href="#" data-i="${n.i}">${nodeName(n)}</a></td><td class="n">${n.c.toLocaleString()}</td><td class="n">${$("cm").value === "f" ? (val(n) * 100).toFixed(1) : val(n).toFixed(1)}</td></tr>`).join("") + "</table>";
   } else {
     const n = N[sel];
     const part = (list, end) => list.map(j => E[j]).filter(e => e[2] >= 1).sort((a, b) => b[2] - a[2]).slice(0, 20)
-      .map(e => { const m = N[e[end]]; return `<tr><td><a href="#" data-i="${m.i}">${nodeName(m)}</a></td><td class="n">${e[2]}</td><td>${e[3] < 0 ? "抑制" : "興奮"}</td><td class="n">${rate(m).toFixed(1)}</td></tr>`; }).join("");
-    h += `<h3>${nodeName(n)}</h3><p>${SUPN[n.g] || n.g}；${n.c} 顆；${n.h < 0 ? "沒有從味覺出發的興奮路徑" : n.h === 0 ? "味覺神經元" : `離味覺最少 ${n.h} 步`}。<br>目前平均放電 <b>${rate(n).toFixed(1)}</b> 次/秒。`
-      + (n.t.startsWith("(無型別)") ? "" : `<a href="${CT}${encodeURIComponent(n.t)}" target="_top">型別資料卡</a>`) + `　<a href="#" id="unsel">取消選取</a></p>`
-      + `<h3>上游（送訊號給它，前 20）</h3><table><tr><th>節點</th><th>突觸</th><th></th><th>次/秒</th></tr>${part(n.in, 0)}</table>`
-      + `<h3>下游（它送訊號給誰，前 20）</h3><table><tr><th>節點</th><th>突觸</th><th></th><th>次/秒</th></tr>${part(n.out, 1)}</table>`
+      .map(e => { const m = N[e[end]]; return `<tr><td><a href="#" data-i="${m.i}">${nodeName(m)}</a></td><td class="n">${e[2].toLocaleString()}</td><td>${e[3] < 0 ? "抑制" : "興奮"}</td><td class="n">${rate(m).toFixed(1)}</td></tr>`; }).join("");
+    h += `<h3>${nodeName(n)}</h3><p>${SUPN[n.g] || n.g}；${n.c} 顆；${n.h < 0 ? "沒有從味覺出發的興奮路徑" : n.h === 0 ? "味覺神經元" : `離味覺最少 ${n.h} 步`}。<br>目前：${statTxt(n)}。`
+      + (V.grp !== "type" || n.t.startsWith("(無型別)") ? "" : `<a href="${CT}${encodeURIComponent(n.t)}" target="_top">型別資料卡</a>`) + `　<a href="#" id="unsel">取消選取</a></p>`
+      + `<h3>上游（送訊號給它，前 20）</h3><table><tr><th>節點</th><th>突觸</th><th></th><th>平均次/秒</th></tr>${part(n.in, 0)}</table>`
+      + `<h3>下游（它送訊號給誰，前 20）</h3><table><tr><th>節點</th><th>突觸</th><th></th><th>平均次/秒</th></tr>${part(n.out, 1)}</table>`
       + `<p class="muted">只列 ≥ ${V.min_syn} 個突觸的連結。線的顏色：上游興奮綠、上游抑制紫紅、下游興奮橙、下游抑制紅。</p>`;
   }
   $("side").innerHTML = h;
@@ -217,12 +254,12 @@ function select(i, center){
   draw(); panel();
 }
 function pick(mx, my){
-  const R = Math.max(2, Math.min(9, 5 * view.k)) + 3;
-  let best = -1, bd = R * R;
+  let best = -1, bd = 1e18;
   for (const n of N){
     if (!visible(n)) continue;
+    const R = radius(n) + 3;
     const x = view.x + POS[n.i][0] * view.k, y = view.y + POS[n.i][1] * view.k, d = (x - mx) ** 2 + (y - my) ** 2;
-    if (d < bd){ bd = d; best = n.i; }
+    if (d < R * R && d < bd){ bd = d; best = n.i; }
   }
   return best;
 }
@@ -234,7 +271,7 @@ cv.addEventListener("mousemove", e => {
   const i = pick(e.offsetX, e.offsetY), t = $("tip");
   if (i < 0){ t.style.display = "none"; return; }
   const n = N[i];
-  t.innerHTML = `<b>${nodeName(n)}</b>　${n.c} 顆<br>${rate(n).toFixed(1)} 次/秒`;
+  t.innerHTML = `<b>${nodeName(n)}</b>　${n.c} 顆<br>${statTxt(n)}`;
   t.style.display = "block"; t.style.left = (e.clientX + 12) + "px"; t.style.top = (e.clientY + 12) + "px";
 });
 cv.addEventListener("mouseleave", () => $("tip").style.display = "none");
@@ -246,6 +283,7 @@ cv.addEventListener("wheel", e => {
 }, {passive: false});
 cv.addEventListener("dblclick", e => { if (pick(e.offsetX, e.offsetY) < 0){ fit(); draw(); } });
 for (const id of ["sL", "sR"]) $(id).oninput = update;
+$("cm").onchange = () => { legend(); draw(); panel(); };
 for (const id of ["fRate", "fSyn", "cE", "cI"]) $(id).onchange = () => { refilter(); draw(); panel(); };
 $("q").oninput = () => {
   draw(); const q = $("q").value.trim().toLowerCase(); if (!q) return;
