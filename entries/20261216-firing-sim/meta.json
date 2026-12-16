@@ -1,0 +1,1 @@
+{"title": "果蠅放電模擬", "date": "2026-12-16", "dataset": "MaleCNS v1.0", "tags": ["放電模擬", "LIF", "味覺", "全腦模型", "平台"], "summary": "用連結體搭的全腦神經元模型，給某一類感覺輸入後，看下游每一型神經元的放電高低。第一個畫面：味覺輸入、MaleCNS 0.50 倍模型，左右味覺強度各自可調。之後會再加其他模擬。", "embed": {"src": "demo.html", "height": 900}, "full_width": true, "desc_wide": true}

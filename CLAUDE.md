@@ -80,3 +80,10 @@
 - 新增型別簡介：照 BRIEF.md 派代理查文獻 → 合併 → Crossref 核 DOI → 冷讀 → build。
 - 連結方式：`../20261209-cell-types/?t=<型別>`（build.py 12-09 起把條目頁網址參數轉給 DEMO iframe）。離心路徑畫板表格的型別名已連過來（nmLink）。
 - demo.html 有「名詞小辭典」（GLOSS），改說法時簡介與辭典要一致。
+
+## 放電模擬（entries/20261216-firing-sim，2026-12-16）
+使用者說「在放電模擬加一頁／加一個模擬」→ 不另開條目，在這個條目加畫面（views.json 一項＋views/<id>.json）：
+1. 模擬在 bf_port（/home/wanju/work/from_desktopTC/back_firing_port_20261118/extracted/bf_port）跑：範例 `doublestable/code/gus_grid.py`（0.50 倍 MaleCNS、左右味覺 8×8 強度、每組 10 隻、輸入 1.5 秒取最後 1 秒；約 3 分鐘）→ `out/gus_grid_rates.npz`（細胞×64）。
+2. `make.py`（用 bf_port 的 .venv：`.../bf_port/MB_simulation/.venv/bin/python make.py`）把細胞放電合成「型別×側」節點（側＝somaSide，沒有才用 rootSide；MaleCNS 的 rootSide 只有感覺神經元有）、模型實際的連結（歸零後，≥5 突觸，依上游傳遞物質分興奮／抑制）、層＝從味覺沿興奮連結（≥5）BFS 步數（同型左右取小）。gus-w050：5,625 節點、29 萬條連結、6.7 MB。
+3. demo.html：canvas 畫，同色線合成一條路徑一次畫（逐條畫 29 萬條太慢）；篩選改變時 refilter() 重算可見連結。新模擬若輸入不是左右兩條滑桿，要改 demo 的控制列。
+4. 本機截圖：scratchpad 的 uv venv 裝 playwright，用系統 chrome headless。
