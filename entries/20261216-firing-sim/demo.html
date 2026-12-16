@@ -37,6 +37,7 @@ a{color:#0645ad}
   <label>連結至少 <select id="fSyn"><option>5</option><option>10</option><option selected>20</option><option>50</option><option>100</option><option>300</option><option>1000</option><option>3000</option><option>10000</option></select> 個突觸</label>
   <label><input id="cE" type="checkbox" checked>興奮連結</label>
   <label><input id="cI" type="checkbox" checked>抑制連結</label>
+  <label><input id="cN" type="checkbox" checked>顯示名稱</label>
   <label>找型別 <input id="q" size="10" placeholder="例如 MN9"></label>
   <label>顏色＝<select id="cm"><option value="r">全部神經元的平均放電率</option><option value="ra">只算有放電者的平均放電率</option><option value="f">放電中的神經元比例</option></select></label>
   <span class="legend"><canvas id="lg" width="160" height="12"></canvas><span id="lgt" class="muted"></span></span>
@@ -162,7 +163,7 @@ function draw(){
   ctx.strokeStyle = "#eee"; ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
   ctx.fillStyle = "#999"; ctx.fillText("← 左側", cx - 70, 14); ctx.fillText("右側 →", cx + 20, 14);
   const hl = sel >= 0;
-  if (SMALL()){ drawSmallEdges(hl); drawNodes(W, H, tx); return; }
+  if (SMALL()){ drawLabels(tx); drawSmallEdges(hl); drawNodes(W, H, tx); return; }
   // 連結：同色的線合成一條路徑一次畫（線很多，逐條畫太慢）
   ctx.lineWidth = 1;
   const groups = hl
@@ -200,6 +201,17 @@ function drawSmallEdges(hl){
     ctx.lineTo(px - s * ux / ul + s * 0.5 * uy / ul, py - s * uy / ul - s * 0.5 * ux / ul); ctx.lineTo(px - s * ux / ul - s * 0.5 * uy / ul, py - s * uy / ul + s * 0.5 * ux / ul); ctx.fill();
   }
 }
+// 名稱先畫、連結線後畫，線會蓋在字上面，名稱不會遮住線
+function drawLabels(tx){
+  if (!$("cN").checked) return;
+  ctx.fillStyle = "#555"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
+  for (const n of N){
+    if (!visible(n)) continue;
+    const [x, y] = tx(POS[n.i]);
+    ctx.fillText(nodeName(n), x, y + radius(n) + 15);
+  }
+  ctx.textAlign = "left";
+}
 function drawNodes(W, H, tx){
   const q = $("q").value.trim().toLowerCase();
   for (const n of N){
@@ -210,8 +222,7 @@ function drawNodes(W, H, tx){
     ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
     if (isSens(n)){ ctx.strokeStyle = "#333"; ctx.lineWidth = 1; ctx.stroke(); }
     if (n.i === sel || (q && n.t.toLowerCase().includes(q))){ ctx.strokeStyle = "#000"; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, R + 3, 0, 7); ctx.stroke(); }
-    if (SMALL()){ ctx.fillStyle = "#222"; ctx.font = "13px sans-serif"; ctx.textAlign = "center"; ctx.fillText(nodeName(n), x, y + R + 15); ctx.textAlign = "left"; }
-    else if (view.k > 1.6){ ctx.fillStyle = "#444"; ctx.font = "10px sans-serif"; ctx.fillText(n.t, x + R + 2, y + 3); }
+    if (!SMALL() && $("cN").checked && view.k > 1.6){ ctx.fillStyle = "#444"; ctx.font = "10px sans-serif"; ctx.fillText(n.t, x + R + 2, y + 3); }
   }
 }
 function lv(i){ return V.LV[i]; }
@@ -284,6 +295,7 @@ cv.addEventListener("wheel", e => {
 cv.addEventListener("dblclick", e => { if (pick(e.offsetX, e.offsetY) < 0){ fit(); draw(); } });
 for (const id of ["sL", "sR"]) $(id).oninput = update;
 $("cm").onchange = () => { legend(); draw(); panel(); };
+$("cN").onchange = () => draw();
 for (const id of ["fRate", "fSyn", "cE", "cI"]) $(id).onchange = () => { refilter(); draw(); panel(); };
 $("q").oninput = () => {
   draw(); const q = $("q").value.trim().toLowerCase(); if (!q) return;

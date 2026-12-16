@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap full">
 <p><a href="../../">← 回條目清單</a></p>
 <header><h1>果蠅放電模擬</h1><p class="sub">2026-12-16　資料：MaleCNS v1.0</p></header>
-<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=b18a89e5" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=818bd353" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
 <div class="desc wide"><h2>這一頁在看什麼</h2>
 <p>這一頁用電腦模擬果蠅的神經元怎麼放電。神經元「放電」一次，就是送出一個電訊號給它下游的神經元。模型照果蠅連結體搭成。連結體是一隻果蠅全部神經元和它們之間每個接點的接線圖；這裡用的 MaleCNS 是一隻雄果蠅的腦加上腹神經索（位在胸部、相當於脊髓的部分）。神經元之間的接點叫突觸，兩顆神經元之間的突觸越多，連結越強。</p>
 <p>每顆神經元用最簡單的「漏電積分放電」規則：收到的輸入會累積，但累積的量也會慢慢流失（漏電）；累積到門檻就放電一次，然後歸零重來。給某一類感覺神經元輸入後，就能看到訊號傳到哪些神經元、讓它們放電多快。上方「模擬」選單可以切換不同的模擬和畫法。目前只有一個模擬（味覺輸入），有兩種畫法。</p>
@@ -20,7 +20,7 @@
 <li><b>興奮和抑制：</b>一顆神經元放電時，如果讓下游更容易放電，它的連結就是興奮連結；如果讓下游更不容易放電，就是抑制連結。哪一種由上游神經元使用的化學物質（神經傳遞物質）決定，這是連結體資料裡已經標好的，不是模擬算出來的。</li>
 <li><b>排法：</b>最上面一層是味覺神經元。往下每一層是「從味覺神經元出發，最少經過幾個興奮連結才到得了」。只算興奮連結，因為只有興奮連結能把放電往下傳。左側神經元在左半邊，右側在右半邊，同一型（大類畫法則是同一大類）的左右兩個圓圈左右對稱擺放。細胞本體在正中線上、或資料沒有標側別的神經元，放在正中間。</li>
 <li><b>左右怎麼分：</b>一般神經元看細胞本體（細胞核所在的部分）在哪一側。感覺神經元的細胞本體在腦外，所以改看它的神經纖維從哪一側進入腦或腹神經索。</li>
-<li><b>線：</b>兩個圓圈之間的突觸數加起來，達到上方「連結至少幾個突觸」的設定就畫一條線。預設是大類層級 1,000 個、細胞型別層級 20 個；大類圓圈裡的神經元多，兩個圓圈之間的突觸動輒上千，所以門檻設得比較高。最低可以調到 5（少於 5 個突觸的連結沒有存進資料）。藍色線是興奮連結，紅色線是抑制連結（線的顏色和圓圈的顏色刻度無關）。大類層級的線有箭頭，線越粗突觸越多。細胞型別層級的線太多，不畫箭頭；要看方向，就點一個圓圈，右欄會分開列出上游（送訊號給它）和下游（它送訊號給誰）。同一個大類內部的連結不畫成線。點一個圓圈，圖上只留下它的上下游，右欄列出上下游的突觸數和放電率。</li>
+<li><b>線：</b>兩個圓圈之間的突觸數加起來，達到上方「連結至少幾個突觸」的設定就畫一條線。預設是大類層級 1,000 個、細胞型別層級 20 個；大類圓圈裡的神經元多，兩個圓圈之間的突觸動輒上千，所以門檻設得比較高。最低可以調到 5（少於 5 個突觸的連結沒有存進資料）。藍色線是興奮連結，紅色線是抑制連結（線的顏色和圓圈的顏色刻度無關）。大類層級的線有箭頭，線越粗突觸越多。細胞型別層級的線太多，不畫箭頭；要看方向，就點一個圓圈，右欄會分開列出上游（送訊號給它）和下游（它送訊號給誰）。同一個大類內部的連結不畫成線。點一個圓圈，圖上只留下它的上下游，右欄列出上下游的突觸數和放電率。連結線畫在名稱上面；名稱太多擋到時，可以用上方「顯示名稱」關掉。</li>
 </ul>
 
 <h2>模型和做法</h2>
