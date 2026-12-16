@@ -1,12 +1,12 @@
 [
  {
-  "id": "gus-w050-super",
-  "title": "味覺輸入 → 0.50 倍 MaleCNS（大類層級）",
-  "src": "views/gus-w050-super.json"
+  "id": "gus-w030-super",
+  "title": "味覺輸入 → MaleCNS ×0.30（大類層級）",
+  "src": "views/gus-w030-super.json"
  },
  {
-  "id": "gus-w050",
-  "title": "味覺輸入 → 0.50 倍 MaleCNS（細胞型別層級）",
-  "src": "views/gus-w050.json"
+  "id": "gus-w030",
+  "title": "味覺輸入 → MaleCNS ×0.30（細胞型別層級）",
+  "src": "views/gus-w030.json"
  }
 ]

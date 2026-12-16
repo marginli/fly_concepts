@@ -3,13 +3,13 @@
 """放電模擬畫面：把全腦模擬的結果整理成「類型×左右」節點圖的資料（views/<id>.json），demo.html 讀它來畫。
 
 目前的畫面：
-  gus-w050：MaleCNS 0.50 倍模型（Shiu 2024 LIF；嗅葉內部＋7 群群內連結歸零、其他連結 ×0.50），只給味覺神經元輸入，
+  gus-w030(-super)：原始 MaleCNS（Shiu 2024 LIF），不歸零，全部連結 ×0.30（64 組撤掉後 5 秒都 0/10 持續放電），只給味覺神經元輸入，
             左右各 8 種強度（0–400 次/秒），每種組合 10 隻，取輸入 1.5 秒中最後 1 秒的平均放電率。
-            模擬程式：bf_port/doublestable/code/gus_grid.py（輸出 out/gus_grid_rates.npz）。
+            模擬程式：bf_port/doublestable/code/gus_grid.py（WSCALE=0.30 ZERO=0 POST=5，輸出 out/gus_grid_w030_rates.npz；×0.35 版 w035）。舊的 0.50 倍歸零版用 out/gus_grid_rates.npz。
 
 兩種畫面：type＝同一型別、同一側（somaSide，沒有就用 rootSide）的神經元，沒有型別的歸成「(無型別)＋大類」；super＝同一大類（superclass）、同一側，味覺神經元每側合成一個「味覺」節點。
 節點存三種放電量：r＝全部神經元平均、ra＝只算有放電者的平均、f＝放電中（>0）的比例。只收任一組合下平均放電率 > 0 的節點，加上全部味覺節點。
-連結＝模型實際用的連結（歸零後；突觸數加總、依上游傳遞物質分興奮／抑制），只存 ≥ MIN_SYN 個突觸的。
+連結＝模型實際用的連結（有歸零的畫面扣掉歸零的；突觸數加總、依上游傳遞物質分興奮／抑制），只存 ≥ MIN_SYN 個突觸的。
 層＝從味覺節點出發，沿興奮連結（≥ LAYER_SYN 個突觸）最少幾步到達；同一型別左右取較小值，讓左右對齊。
 用 bf_port 的 .venv 執行：/home/wanju/work/from_desktopTC/back_firing_port_20261118/extracted/bf_port/MB_simulation/.venv/bin/python make.py
 """
@@ -30,19 +30,21 @@ SUPN = {"cb_intrinsic": "腦內", "vnc_intrinsic": "腹神經索內", "ol_intrin
         "vnc_efferent": "腹神經索傳出", "cb_efferent": "腦傳出", "cb_sensory": "其他感覺（腦）", "vnc_sensory": "其他感覺（腹神經索）",
         "sensory_ascending": "其他感覺（上行）", "ol_sensory": "視覺感覺", "vnc_sensory_tbc": "其他感覺（待確認）", "cb_endocrine": "腦內分泌", "vnc_endocrine": "腹神經索內分泌",
         "efferent_ascending": "傳出（上行）", "efferent_descending": "傳出（下行）", "": "(無大類)"}
-VIEWS = [("gus-w050-super", "super", "味覺輸入 → 0.50 倍 MaleCNS（大類層級）"),
-         ("gus-w050", "type", "味覺輸入 → 0.50 倍 MaleCNS（細胞型別層級）")]
+# (畫面編號, 分組, 標題, 模擬結果檔, 是否歸零)。12-16 晚使用者改用原始 MaleCNS、不歸零、全部連結 ×0.35（0.50 倍歸零版從選單拿掉）
+# 12-16 再改 ×0.30：×0.35 在「右 400、左 20／100」撤掉後有 1/10、4/10 停不下來；×0.30 全部 64 組 0/10
+VIEWS = [("gus-w030-super", "super", "味覺輸入 → MaleCNS ×0.30（大類層級）", "gus_grid_w030_rates.npz", False),
+         ("gus-w030", "type", "味覺輸入 → MaleCNS ×0.30（細胞型別層級）", "gus_grid_w030_rates.npz", False)]
 
 
 def main():
     out = []
-    for vid, grp, title in VIEWS:
-        out.append(build(vid, grp, title))
+    for vid, grp, title, npz, zero in VIEWS:
+        out.append(build(vid, grp, title, npz, zero))
     json.dump(out, open(os.path.join(HERE, "views.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
-def build(vid, grp, title):
-    z = np.load(os.path.join(BF, "doublestable/out/gus_grid_rates.npz"))
+def build(vid, grp, title, npz, zero):
+    z = np.load(os.path.join(BF, "doublestable/out", npz))
     rates, LV, ids = z["rates"], z["LV"].tolist(), z["ids"]
     C.SIGN.clear(); C.SIGN.update(SIGN)
     cn = C.load_malecns()
@@ -59,7 +61,7 @@ def build(vid, grp, title):
     pos = {str(x): i for i, x in enumerate(ids)}
     for gp in json.load(open(os.path.join(BF, "doublestable/out/iter_malecns_groups_skip.json"))):
         inn = np.zeros(len(ids), bool); inn[[pos[str(x)] for x in gp]] = True; m |= inn[cn.pre] & inn[cn.post]
-    cnt[m] = 0
+    if zero: cnt[m] = 0
     gus = (cls == "gustatory") & np.array(["sensory" in x for x in sup])
     if grp == "type":
         name = np.where(typ != "", typ, "(無型別)" + sup)
