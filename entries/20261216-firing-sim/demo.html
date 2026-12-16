@@ -85,13 +85,13 @@ const colN = n => $("cm").value === "f" ? colF(val(n)) : col(val(n));
 const SMALL = () => N.length < 300;
 
 async function loadViews(){
-  const vs = await (await fetch("views.json")).json();
+  const vs = await (await fetch("views.json", {cache: "no-cache"})).json();
   $("vsel").innerHTML = vs.map(v => `<option value="${v.src}">${v.title}</option>`).join("");
   $("vsel").onchange = () => loadView($("vsel").value);
   await loadView(vs[0].src);
 }
 async function loadView(src){
-  V = await (await fetch(src)).json();
+  V = await (await fetch(src, {cache: "no-cache"})).json();
   N = V.nodes; E = V.edges; sel = -1; $("q").value = "";
   N.forEach((n, i) => { n.i = i; n.in = []; n.out = []; });
   E.forEach((e, j) => { N[e[0]].out.push(j); N[e[1]].in.push(j); });
