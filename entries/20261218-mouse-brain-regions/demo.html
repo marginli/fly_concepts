@@ -49,7 +49,7 @@ th{background:#f0f2f5}
 <div class="tw"><table id="examples"></table></div>
 
 <h2 id="q">查詢所有腦區</h2>
-<p class="note">輸入縮寫、中文或英文名稱搜尋；點一列看詳細資料。「LPU 判定」是「鼠腦 LPU 分析」條目第 1 版的結果。LPU（區域處理單元）是有自己的局部神經元族群、也有自己對外神經束的腦區；判定結果分三種：LPU、hub（局部神經元不到 10 顆，但有神經束）、兩者皆非。那份分析在全腦判定，左腦和右腦的同名區各判一次；幾個相鄰、局部神經元都不夠的小區會先「併區」成一區再判定。表中列出左腦和右腦各自的最終判定；如果一區被併進別的區，詳細資料會寫出併區後屬於哪一區。體積是 0 的節點，表示 2017 版標註影像沒有用到這個名稱（例如運動皮質 MO 底下分成初級運動皮質 MOp 和次級運動皮質 MOs；影像只標到 MOp、MOs 的各層，所以 MO 自己的各層體積是 0）。</p>
+<p class="note">輸入縮寫、中文或英文名稱搜尋；點一列看詳細資料。「LPU 判定」是「鼠腦 LPU 分析」條目第 1 版的結果。LPU（區域處理單元）是有自己的局部神經元族群、也有自己對外神經束的腦區；判定結果分三種：LPU、hub（局部神經元不到 10 顆，但有神經束）、兩者皆非。那份分析在全腦判定，左腦和右腦的同名區各判一次；幾個相鄰、局部神經元都不夠的小區會先「併區」成一區再判定，左腦和右腦的區也可以併在一起。表中列出左腦和右腦各自的最終判定；如果一區被併進別的區，詳細資料會寫出併區後屬於哪一區。體積是 0 的節點，表示 2017 版標註影像沒有用到這個名稱（例如運動皮質 MO 底下分成初級運動皮質 MOp 和次級運動皮質 MOs；影像只標到 MOp、MOs 的各層，所以 MO 自己的各層體積是 0）。</p>
 <div class="bar"><input id="qs" placeholder="例如 CA1、海馬、thalamus">
 <label>只看：<select id="qf">
 <option value="">全部灰質節點</option><option value="s12">12 大區</option>
@@ -77,7 +77,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const vtag=v=>v==='LPU'?`<span class="tag lpu">LPU</span>`:v==='hub'?`<span class="tag hub">hub</span>`:v?`<span class="tag nei">${v}</span>`:'';
 function rlink(a){return BY[a]?`<a href="#q" data-r="${esc(a)}">${esc(a)}</a>`:esc(a);}
 function lpuTxt(r){if(!r.lpu) return '';
-  const one=(g,v,x)=>`${g!==x.r?'併區後屬於 '+esc(g)+'，':''}${vtag(v)}`;
+  const one=(g,v,x)=>`${g!==x.r?'併區後屬於 '+esc(g)+'，':''}${vtag(v)}`;  // g：併區後的區名（跨兩側的寫成「RSPv（左）+…」）
   return r.lpu.map(x=>`${esc(x.r)}：左腦 ${one(x.gL,x.vL,x)}；右腦 ${one(x.gR,x.vR,x)}`).join('<br>');}
 function rep(r,key){for(let i=r.path.length-1;i>=0;i--){const n=BY[r.path[i]]; if(n&&n[key]) return n.acr;} return '';}
 function card(a){const r=BY[a]; const c=document.getElementById('card'); if(!r){c.style.display='none';return;}

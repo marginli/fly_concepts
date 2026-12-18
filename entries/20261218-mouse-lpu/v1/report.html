@@ -1,12 +1,13 @@
 <h2 id="s1">一、摘要</h2>
 <p>本報告把果蠅的 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 判定方法搬到小鼠腦，用公開的全腦單神經元形態資料判定。LPU 是 local processing unit（區域處理單元）的縮寫。文中名詞的定義都集中在<a href="#s3">「名詞」</a>一節。</p>
-<p>判定在全腦上做。起始腦區是每側 328 區：本分析從 <a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 的摘要分區 [2] 整理出來（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節；Allen 的各種分法見<a href="https://marginli.github.io/fly_concepts/entries/20261218-mouse-brain-regions/" target="_top">小鼠腦區的各種分法</a>）。左右腦各 328 區，共 656 區。左腦和右腦的同名區當成兩個區，各自判定。照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後，左右腦各剩 323 區，共 646 區。下表是最終結果。</p>
+<p>判定在全腦上做。起始腦區是每側 328 區：本分析從 <a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 的摘要分區 [2] 整理出來（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節；Allen 的各種分法見<a href="https://marginli.github.io/fly_concepts/entries/20261218-mouse-brain-regions/" target="_top">小鼠腦區的各種分法</a>）。左右腦各 328 區，共 656 區。左腦和右腦的同名區當成兩個區，各自判定。照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後，共 644 區：左腦 321 區、右腦 322 區，另有 1 區由左右兩側的區併成。下表是最終結果。</p>
 <table>
 <thead>
 <tr>
 <th>判定</th>
 <th>左腦</th>
 <th>右腦</th>
+<th>跨兩側</th>
 <th>全腦</th>
 <th>條件</th>
 </tr>
@@ -16,44 +17,48 @@
 <td><a class="gl" href="#t-單一_LPU" title="看名詞表的定義">單一 LPU</a></td>
 <td>11</td>
 <td>15</td>
-<td>26</td>
+<td>1</td>
+<td>27</td>
 <td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> ≥ 10 顆、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a><a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切不開</a>、有自己的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a></td>
 </tr>
 <tr>
 <td><a class="gl" href="#t-hub" title="看名詞表的定義">hub</a></td>
-<td>132</td>
-<td>135</td>
-<td>267</td>
+<td>130</td>
+<td>134</td>
+<td>0</td>
+<td>264</td>
 <td>LN &lt; 10 顆，有自己的神經束</td>
 </tr>
 <tr>
 <td><a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a></td>
 <td>180</td>
 <td>173</td>
+<td>0</td>
 <td>353</td>
 <td>LN &lt; 10 顆，沒有自己的神經束</td>
 </tr>
 <tr>
 <td>合計</td>
-<td>323</td>
-<td>323</td>
-<td>646</td>
+<td>321</td>
+<td>322</td>
+<td>1</td>
+<td>644</td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>圖 1 是整個鼠腦的判定結果。上排三張是從背側、左側、右側看腦的表面；下排兩張是左腦和右腦內部的矢狀切面。每個 LPU 一種顏色，左右腦同名的 LPU 用同一種顏色；hub 是深灰，兩者皆非是淺灰，<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>是白色。</p>
+<p>圖 1 是整個鼠腦的判定結果。上排三張是從背側、左側、右側看腦的表面；下排兩張是左腦和右腦內部的矢狀切面。每個 LPU 一種顏色，左右腦同名的 LPU 用同一種顏色，跨兩側的那一區在圖上標「<a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a>組」；hub 是深灰，兩者皆非是淺灰，<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>是白色。</p>
 <p><img alt="圖 1" src="v1/fig1_wholebrain.png" /></p>
 <p>圖 2 是同一個結果的 10 張冠狀切面，從腦的前端排到後端。每張切面的左半是左腦、右半是右腦。</p>
 <p><img alt="圖 2" src="v1/fig2_coronal.png" /></p>
-<p>兩側都是 LPU 的有 9 區：<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>，以及下視丘一組（<a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、下視丘<a class="gl" href="#t-未細分區" title="看名詞表的定義">未細分區</a>併成的一區）。<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 在兩側也都是 LPU，但左腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 和 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a> 併成一區，右腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 沒有併區。只在一側是 LPU 的：左腦有 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>；右腦有 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>。</p>
+<p>兩側都是 LPU 的有 9 區：<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>，以及下視丘一組（<a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、下視丘<a class="gl" href="#t-未細分區" title="看名詞表的定義">未細分區</a>併成的一區）。<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 在兩側也都是 LPU，但左腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 和 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a> 併成一區，右腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 沒有併區。只在一側是 LPU 的：左腦有 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>；右腦有 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>。跨兩側的 LPU 是 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組：左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a> 併成的一區（<a href="#s7">「併區：併出 5 組，其中 1 組跨兩側」</a>一節）。</p>
 <p>本報告的主要發現是資料的限制，不是腦的結構：</p>
 <ul>
 <li>現有資料沒有突觸。本版用整顆神經元的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度判定，不分軸突和樹突。</li>
 <li>現有資料以<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>為主。每側 328 區中，左腦只有 9 區、右腦只有 13 區的 LN 達到 10 顆（併區前）。</li>
 <li>右腦的神經元比左腦多（右腦 25,147 顆，左腦 15,836 顆）。只在一側是 LPU 的區，多半是另一側的 LN 不到 10 顆，不一定表示左右腦真的不同。</li>
-<li>沒有一區被切成兩個以上的 LPU。26 個 LPU 都是單一 LPU。</li>
-<li>兩者皆非的區，<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>落在這一區的神經元本來就少（<a href="#s10">「26 個 LPU 都有自己的神經束」</a>一節），所以這個判定很可能反映取樣不足，不一定是腦區本身的性質。</li>
+<li>沒有一區被切成兩個以上的 LPU。27 個 LPU 都是單一 LPU。</li>
+<li>兩者皆非的區，<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>落在這一區的神經元本來就少（<a href="#s10">「27 個 LPU 都有自己的神經束」</a>一節），所以這個判定很可能反映取樣不足，不一定是腦區本身的性質。</li>
 </ul>
 <h2 id="s2">二、為什麼要做這件事</h2>
 <p>果蠅的 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 判定已經在三份果蠅資料上做過。這次要回答的問題是：同一套判準搬到哺乳類的腦，會得到什麼樣的分區。</p>
@@ -87,7 +92,7 @@
 </tr>
 <tr id="t-LN">
 <td>LN（局部神經元）</td>
-<td>符合三個條件的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>：<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%；主腦區和胞體在同一側；<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>。</td>
+<td>符合兩個條件的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>：<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%；<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>。主腦區可以在胞體的另一側。</td>
 </tr>
 <tr id="t-投射神經元">
 <td>投射神經元</td>
@@ -95,7 +100,7 @@
 </tr>
 <tr id="t-神經束">
 <td>神經束</td>
-<td>一群連接同一對腦區、路線相近的神經元，至少 3 顆。一條束的兩端腦區都算「有自己的神經束」。<a href="#s10">「26 個 LPU 都有自己的神經束」</a>一節有判定方法。</td>
+<td>一群連接同一對腦區、路線相近的神經元，至少 3 顆。一條束的兩端腦區都算「有自己的神經束」。<a href="#s10">「27 個 LPU 都有自己的神經束」</a>一節有判定方法。</td>
 </tr>
 <tr id="t-神經束距離門檻">
 <td>神經束距離門檻</td>
@@ -207,11 +212,15 @@
 </tr>
 <tr id="t-併區">
 <td>併區</td>
-<td>把同一側幾個相鄰、<a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 都不到 10 顆的區合成一區，再重新判定。<a href="#s7">「併區：每側併出 2 組」</a>一節有規則。</td>
+<td>把幾個相鄰、<a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 都不到 10 顆的區合成一區，再重新判定。左腦和右腦的區可以併在一起。<a href="#s7">「併區：併出 5 組，其中 1 組跨兩側」</a>一節有規則。</td>
+</tr>
+<tr id="t-跨兩側的區">
+<td>跨兩側的區</td>
+<td><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>時由左腦和右腦的區併成的一區。本報告只有 1 個：<a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組（左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>）。</td>
 </tr>
 <tr id="t-候選組">
 <td>候選組</td>
-<td>一顆<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>把各區照<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>由大到小加進組裡，累計份額 ≥ 80% 而且組裡的區連成一塊時的那組區。組裡只能有胞體同一側的區。</td>
+<td>一顆<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>把各區照<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>由大到小加進組裡，累計份額 ≥ 80% 而且組裡的區連成一塊時的那組區。</td>
 </tr>
 <tr id="t-住戶">
 <td>住戶</td>
@@ -227,7 +236,7 @@
 </tr>
 <tr id="t-密度場">
 <td>密度場</td>
-<td>把一個腦區切成<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>，每一格記錄有幾顆不同的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 經過。<a href="#s8">「密度場：左腦 3 區、右腦 7 區可能切得開」</a>一節有做法。</td>
+<td>把一個腦區切成<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>，每一格記錄有幾顆不同的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 經過。<a href="#s8">「密度場：左腦 3 區、右腦 8 區可能切得開」</a>一節有做法。</td>
 </tr>
 <tr id="t-熱點">
 <td>熱點</td>
@@ -331,16 +340,16 @@
 <td>海馬 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 區、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 區、齒狀迴</td>
 </tr>
 <tr>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a></td>
-<td>前下托、下托</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PRE" target="_top" title="看 PRE 在各種分法裡的位置">PRE</a></td>
+<td>原下托、下托、前下托</td>
 </tr>
 <tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a></td>
 <td>內嗅皮質內側區</td>
 </tr>
 <tr>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a></td>
-<td>腹側壓後皮質</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPagl" target="_top" title="看 RSPagl 在各種分法裡的位置">RSPagl</a></td>
+<td>腹側、背側、外側無顆粒壓後皮質</td>
 </tr>
 <tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a></td>
@@ -369,13 +378,13 @@
 <p>判定照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>的<a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">纖維版</a>，在全腦 656 區上依序做下面 6 步。左腦和右腦的同名區當成兩個區。每一步的細節在後面各節。</p>
 <ol>
 <li>準備資料：把各來源的神經元對到 <a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a>（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節）。</li>
-<li>判定 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>：算每顆神經元在每一區的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>，找出<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>，檢查 LN 的三個條件（<a href="#s6">「LN 太少：每側只有 9–13 區達到 10 顆」</a>一節）。</li>
-<li><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>：同一側相鄰、LN 都不到 10 顆的區，如果有至少 10 顆<a class="gl" href="#t-住戶" title="看名詞表的定義">住戶</a>，就併成一區，再重判 LN（<a href="#s7">「併區：每側併出 2 組」</a>一節）。</li>
-<li><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>：LN ≥ 10 顆的區，把<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>分群。在<a class="gl" href="#t-平台" title="看名詞表的定義">平台</a>上只有一群就是<a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切不開</a>；出現兩群以上就是<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>（<a href="#s8">「密度場：左腦 3 區、右腦 7 區可能切得開」</a>一節）。</li>
+<li>判定 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>：算每顆神經元在每一區的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>，找出<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>，檢查 LN 的兩個條件（<a href="#s6">「LN 太少：每側只有 9–13 區達到 10 顆」</a>一節）。</li>
+<li><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>：相鄰、LN 都不到 10 顆的區，如果有至少 10 顆<a class="gl" href="#t-住戶" title="看名詞表的定義">住戶</a>，就併成一區，再重判 LN（<a href="#s7">「併區：併出 5 組，其中 1 組跨兩側」</a>一節）。左腦和右腦的區可以併在一起。</li>
+<li><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>：LN ≥ 10 顆的區，把<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>分群。在<a class="gl" href="#t-平台" title="看名詞表的定義">平台</a>上只有一群就是<a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切不開</a>；出現兩群以上就是<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>（<a href="#s8">「密度場：左腦 3 區、右腦 8 區可能切得開」</a>一節）。</li>
 <li><a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>：候選多個的區做<a class="gl" href="#t-密度谷檢查" title="看名詞表的定義">密度谷檢查</a>、<a class="gl" href="#t-對半一致檢查" title="看名詞表的定義">對半一致檢查</a>，再照<a class="gl" href="#t-讀法_A／讀法_B" title="看名詞表的定義">讀法 A</a> 判定。都成立才切成多個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>（<a href="#s9">「切分都不成立」</a>一節）。</li>
-<li><a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>：全部神經元一起找神經束。LN ≥ 10 顆、而且有神經束的區是 LPU；LN 不到 10 顆的區，有神經束是 <a class="gl" href="#t-hub" title="看名詞表的定義">hub</a>，沒有就是<a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a>（<a href="#s10">「26 個 LPU 都有自己的神經束」</a>一節）。</li>
+<li><a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>：全部神經元一起找神經束。LN ≥ 10 顆、而且有神經束的區是 LPU；LN 不到 10 顆的區，有神經束是 <a class="gl" href="#t-hub" title="看名詞表的定義">hub</a>，沒有就是<a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a>（<a href="#s10">「27 個 LPU 都有自己的神經束」</a>一節）。</li>
 </ol>
-<p>一區的 LN 一定是胞體在同一側的神經元，所以第 2–5 步可以分左腦、右腦兩批算，結果和全腦一起算相同。Allen CCFv3 的標註影像左右完全對稱，所以右腦這一批用同一套程式算。第 6 步的神經束可能連接左腦和右腦，也可能同時包含胞體在左腦和在右腦的神經元，所以全腦一起算。</p>
+<p>6 步都在全腦上一起算。一顆神經元的主腦區可以在胞體的另一側，併區也可以把左腦和右腦相鄰的區併成一區。神經束可能連接左腦和右腦，也可能同時包含胞體在左腦和在右腦的神經元。</p>
 <h2 id="s5">五、資料：沒有突觸，以投射神經元為主</h2>
 <h3>資料來源</h3>
 <p>本分析用三份已經對齊到 <a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a>、<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>整顆神經元的資料：</p>
@@ -425,12 +434,12 @@
 <li>標註影像中，只標在上層區、不屬於 315 區中任何一區的方格，依它的上層區另外歸成一區，命名為「上層區縮寫-unassigned」，例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY-unassigned</a>。這樣得到 13 個<a class="gl" href="#t-未細分區" title="看名詞表的定義">未細分區</a>：中腦、延腦、橋腦、小腦、丘腦、下視丘、紋狀體、蒼白球、嗅區、海馬結構、皮質板下各 1 區，以及 <a class="rg" href="../20261218-mouse-brain-regions/?r=RPF" target="_top" title="看 RPF 在各種分法裡的位置">RPF</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=Eth" target="_top" title="看 Eth 在各種分法裡的位置">Eth</a> 兩個小核各 1 區。Allen 沒有這 13 個區名，也沒有「328 區」這個數字。</li>
 <li>315 ＋ 13 ＝ 328。這樣每個灰質方格都屬於 328 區中的一區。</li>
 <li>左腦和右腦的同名區當成兩個區，全腦共 656 區。</li>
-<li><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後每側剩 323 區（<a href="#s7">「併區：每側併出 2 組」</a>一節）。</li>
+<li><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後共 644 區：左腦 321 區、右腦 322 區、跨兩側 1 區（<a href="#s7">「併區：併出 5 組，其中 1 組跨兩側」</a>一節）。</li>
 </ol>
 <h3>沒有突觸資料</h3>
 <p>三份資料都沒有突觸，所以本版用<a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">纖維版</a>：<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>用整顆神經元的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度算，不分軸突和樹突。資料裡大部分神經元有標出哪些纖維是樹突、哪些是軸突，所以也可以用軸突近似輸出、用樹突近似輸入，做法接近突觸版；這會在下一版做。</p>
 <h3>神經元集中在 Allen 12 大區中的三區</h3>
-<p>圖 3 分左腦（左圖）和右腦（右圖），列出神經元（藍）和其中的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>（橘）。LN 是在每側 328 區上判定的（併區前），不是在 12 大區上判定的。判定完以後，再依胞體在 <a class="gl" href="#t-Allen_12_大區" title="看名詞表的定義">Allen 12 大區</a>中的哪一區，把神經元和 LN 分到 12 根柱子。縱軸是對數刻度。</p>
+<p>圖 3 分左腦（左圖）和右腦（右圖），列出神經元（藍）和其中的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>（橘）。LN 是在全腦 656 區上判定的（併區前），不是在 12 大區上判定的。判定完以後，再依胞體在左腦或右腦、在 <a class="gl" href="#t-Allen_12_大區" title="看名詞表的定義">Allen 12 大區</a>中的哪一區，把神經元和 LN 分到各根柱子。縱軸是對數刻度。</p>
 <p><img alt="圖 3" src="v1/fig3_soma_coarse.png" /></p>
 <ul>
 <li>藍柱：兩側合計，皮質（<a class="rg" href="../20261218-mouse-brain-regions/?r=Isocortex" target="_top" title="看 Isocortex 在各種分法裡的位置">Isocortex</a>）19,870 顆、海馬結構（<a class="rg" href="../20261218-mouse-brain-regions/?r=HPF" target="_top" title="看 HPF 在各種分法裡的位置">HPF</a>）10,157 顆、下視丘（<a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY</a>）7,556 顆，三區合計占 92%。</li>
@@ -441,7 +450,7 @@
 <p>資料的分布由各實驗室的研究題目決定，不是隨機取樣。這是後面 LN 太少的主要原因。</p>
 <h2 id="s6">六、LN 太少：每側只有 9–13 區達到 10 顆</h2>
 <h3>LN 的判定結果</h3>
-<p><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 照下面的順序逐步篩選。下表是<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>前、每側 328 區上的結果。</p>
+<p><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 照下面的順序逐步篩選。下表是<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>前、全腦 656 區上的結果。前兩列依胞體在哪一側算，後兩列依<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>在哪一側算。</p>
 <table>
 <thead>
 <tr>
@@ -452,39 +461,45 @@
 </thead>
 <tbody>
 <tr>
-<td>神經元</td>
+<td>神經元（胞體在這一側）</td>
 <td>15,836</td>
 <td>25,147</td>
 </tr>
 <tr>
-<td>1. <a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a></td>
+<td>1. <a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>（胞體在這一側）</td>
 <td>15,004</td>
 <td>23,022</td>
 </tr>
 <tr>
-<td>2. <a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%</td>
-<td>586</td>
-<td>980</td>
+<td>2. 主腦區的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%（主腦區在這一側）</td>
+<td>578</td>
+<td>989</td>
 </tr>
 <tr>
-<td>其中主腦區在胞體另一側、不計</td>
-<td>9</td>
+<td>其中胞體在另一側</td>
 <td>1</td>
+<td>9</td>
 </tr>
 <tr>
-<td>3. <a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>（<a class="gl" href="#t-reach_係數" title="看名詞表的定義">reach 係數</a> 0.55），就是 LN</td>
+<td>3. <a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>（<a class="gl" href="#t-reach_係數" title="看名詞表的定義">reach 係數</a> 0.55），就是 LN（主腦區在這一側）</td>
 <td>407</td>
-<td>768</td>
+<td>770</td>
+</tr>
+<tr>
+<td>其中胞體在另一側</td>
+<td>0</td>
+<td>1</td>
 </tr>
 </tbody>
 </table>
+<p>胞體在另一側的 10 顆候選中，只有 1 顆通過 reach 門檻：胞體在左腦、主腦區是右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>。其他 9 顆的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>伸出主腦區太遠，不是 LN。</p>
 <p>圖 4 列出左右腦各 328 區各有幾顆 LN。</p>
 <p><img alt="圖 4" src="v1/fig4_ln_bins.png" /></p>
 <ul>
 <li>0 顆：左腦 284 區，右腦 275 區。</li>
 <li>1–2 顆：左腦 22 區，右腦 31 區。</li>
 <li>3–9 顆：左腦 13 區，右腦 9 區。</li>
-<li>10 顆以上：左腦 9 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>），右腦 13 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>）。</li>
+<li>10 顆以上：左腦 9 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>），右腦 13 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>）。</li>
 </ul>
 <h3>reach 係數的影響</h3>
 <p>下面用三個 reach 係數 0.275、0.55、0.83 各判一次 LN。reach 係數越大，reach 門檻越寬，LN 越多。</p>
@@ -510,14 +525,14 @@
 <td>0.55</td>
 <td>407</td>
 <td>9</td>
-<td>768</td>
+<td>770</td>
 <td>13</td>
 </tr>
 <tr>
 <td>0.83</td>
 <td>446</td>
 <td>11</td>
-<td>823</td>
+<td>825</td>
 <td>13</td>
 </tr>
 </tbody>
@@ -527,15 +542,15 @@
 <li>右腦：係數 0.275 時少了 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>；係數 0.83 時和 0.55 是同樣的 13 區。</li>
 </ul>
 <p>LN 接近 10 顆的區，結論對 reach 係數比較敏感。</p>
-<h2 id="s7">七、併區：每側併出 2 組</h2>
+<h2 id="s7">七、併區：併出 5 組，其中 1 組跨兩側</h2>
 <h3>方法</h3>
-<p><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>，左腦和右腦各自做：</p>
+<p><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>，在全腦 656 區上做：</p>
 <ol>
-<li><a class="gl" href="#t-候選組" title="看名詞表的定義">候選組</a>：連成一塊是指每一區都能經由相鄰的區走到組裡其他區。至少 2 區才算一個候選組。每顆神經元只產生一組。如果加到符合條件時組裡有胞體另一側的區，或加完所有區仍不符合，這顆神經元就不產生候選組。</li>
+<li><a class="gl" href="#t-候選組" title="看名詞表的定義">候選組</a>：連成一塊是指每一區都能經由相鄰的區走到組裡其他區。左腦和右腦的區在中線相鄰時，也算相鄰。至少 2 區才算一個候選組。每顆神經元只產生一組。加完所有區仍不符合，這顆神經元就不產生候選組。</li>
 <li><a class="gl" href="#t-住戶" title="看名詞表的定義">住戶</a>：<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> 量到整組的表面。住戶的第二個條件確保住戶的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>真的需要整組才容納得下，不是只住在其中一兩區。這是果蠅第 2 代規則的設計：決定「要不要併」時用這個比較嚴的住戶數，避免只靠其中一區的神經元就把整組併起來；併完後，新區和其他區一樣照一般規則算 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>。</li>
 <li>能不能併：住戶 ≥ 10 顆，而且組裡每一區的 LN 都不到 10 顆。這一步只看 LN，不看<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>。已經有 10 顆以上 LN 的區永遠不會被併。</li>
 <li>候選組重疊時，住戶最多的組先併。用掉的區從其他候選組拿掉，再重算住戶，直到沒有組能併。</li>
-<li>併出的新區照<a href="#s6">「LN 太少：每側只有 9–13 區達到 10 顆」</a>、<a href="#s8">「密度場：左腦 3 區、右腦 7 區可能切得開」</a>、<a href="#s9">「切分都不成立」</a>、<a href="#s10">「26 個 LPU 都有自己的神經束」</a>兩節重做 LN、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>、<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>與神經束檢查。</li>
+<li>併出的新區照<a href="#s6">「LN 太少：每側只有 9–13 區達到 10 顆」</a>、<a href="#s8">「密度場：左腦 3 區、右腦 8 區可能切得開」</a>、<a href="#s9">「切分都不成立」</a>、<a href="#s10">「27 個 LPU 都有自己的神經束」</a>兩節重做 LN、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>、<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>與神經束檢查。</li>
 </ol>
 <p>一組最多幾區不設上限，和果蠅相同。</p>
 <h3>結果</h3>
@@ -551,25 +566,18 @@
 </thead>
 <tbody>
 <tr>
-<td>左</td>
-<td>下視丘一組</td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY-unassigned</a></td>
-<td>23</td>
-<td>63</td>
-</tr>
-<tr>
-<td>左</td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a></td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a></td>
-<td>14</td>
-<td>21</td>
-</tr>
-<tr>
 <td>右</td>
 <td>下視丘一組</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY-unassigned</a></td>
 <td>31</td>
 <td>80</td>
+</tr>
+<tr>
+<td>左</td>
+<td>下視丘一組</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY-unassigned</a></td>
+<td>23</td>
+<td>63</td>
 </tr>
 <tr>
 <td>右</td>
@@ -578,12 +586,27 @@
 <td>16</td>
 <td>23</td>
 </tr>
+<tr>
+<td>跨兩側</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a></td>
+<td>16</td>
+<td>70</td>
+</tr>
+<tr>
+<td>左</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a></td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a></td>
+<td>14</td>
+<td>21</td>
+</tr>
 </tbody>
 </table>
-<p>併區後的 LN 比住戶多，因為 LN 不要求「拿掉任何一區就不到 80%」這一條。每側從 328 區變成 323 區。併區後，左腦 LN 共 484 顆（新增 77 顆），LN ≥ 10 顆的區從 9 區變成 11 區；右腦 LN 共 861 顆（新增 93 顆），從 13 區變成 15 區。</p>
-<p>只併出 2 組的原因：候選組很大，中位數 9 區，最大 50 區（左腦）和 67 區（右腦），因為<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>分散在很多區。區越多，越難同時符合「每一區的 LN 都不到 10 顆」和「住戶 ≥ 10」。左腦有 3,679 種候選組，右腦有 4,824 種。</p>
+<p>表中依併區的順序排列。併區後的 LN 比住戶多，因為 LN 不要求「拿掉任何一區就不到 80%」這一條。全腦從 656 區變成 644 區。併區後 LN 共 1,398 顆，比併區前多 221 顆。LN ≥ 10 顆的區從 22 區變成 27 區：左腦 11 區（LN 共 471 顆）、右腦 15 區（857 顆）、跨兩側 1 區（70 顆）。</p>
+<p><a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組併區前的 LN：左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a> 8 顆、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a> 5 顆、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a> 6 顆，都不到 10 顆。右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a> 有 22 顆 LN，已經是 LN ≥ 10 顆的區，所以不參加併區。</p>
+<p>只併出 5 組的原因：候選組很大，中位數 16 區，最大 137 區，因為<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>分散在很多區。區越多，越難同時符合「每一區的 LN 都不到 10 顆」和「住戶 ≥ 10」。全腦有 20,067 種候選組。</p>
 <h3>新增 LN 的纖維分布範圍</h3>
-<p>下表用<a class="gl" href="#t-纖維分布半徑" title="看名詞表的定義">纖維分布半徑</a>比較併區前就是 LN 的神經元（原本的 LN）和併區後才算成 LN 的神經元（新增的 LN）。</p>
+<p>下表用<a class="gl" href="#t-纖維分布半徑" title="看名詞表的定義">纖維分布半徑</a>比較併區前就是 LN 的神經元（原本的 LN）和併區後才算成 LN 的神經元（新增的 LN）。「側」是併區後<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>在哪一側。</p>
 <table>
 <thead>
 <tr>
@@ -591,15 +614,15 @@
 <th>LN</th>
 <th>顆數</th>
 <th>纖維分布半徑中位數</th>
-<th>纖維分布半徑 ÷ <a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a><a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>（中位數）</th>
+<th>纖維分布半徑 ÷ 主腦區<a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>（中位數）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>左</td>
 <td>原本的 LN</td>
-<td>407</td>
-<td>678 µm</td>
+<td>394</td>
+<td>686 µm</td>
 <td>0.60</td>
 </tr>
 <tr>
@@ -612,8 +635,8 @@
 <tr>
 <td>右</td>
 <td>原本的 LN</td>
-<td>768</td>
-<td>720 µm</td>
+<td>764</td>
+<td>721 µm</td>
 <td>0.59</td>
 </tr>
 <tr>
@@ -623,10 +646,24 @@
 <td>1,756 µm</td>
 <td>1.72</td>
 </tr>
+<tr>
+<td>跨兩側</td>
+<td>原本的 LN</td>
+<td>19</td>
+<td>573 µm</td>
+<td>0.40</td>
+</tr>
+<tr>
+<td>跨兩側</td>
+<td>新增的 LN</td>
+<td>51</td>
+<td>1,580 µm</td>
+<td>1.11</td>
+</tr>
 </tbody>
 </table>
-<p>新增的 LN 纖維分布半徑是原本 LN 的 2.4–2.7 倍（1,756 ÷ 720、1,809 ÷ 678）；用區的大小當基準後，仍約是 2.9 倍（1.72 ÷ 0.59、1.77 ÷ 0.60）。新增的 LN 都在併出的新區裡；這些 LN 的纖維原本跨好幾個小區。</p>
-<h2 id="s8">八、密度場：左腦 3 區、右腦 7 區可能切得開</h2>
+<p>左腦和右腦新增的 LN，纖維分布半徑是原本 LN 的 2.4–2.6 倍（1,756 ÷ 721、1,809 ÷ 686）；用區的大小當基準後，仍約是 2.9 倍（1.72 ÷ 0.59、1.77 ÷ 0.60）。新增的 LN 都在併出的新區裡；這些 LN 的纖維原本跨好幾個小區。</p>
+<h2 id="s8">八、密度場：左腦 3 區、右腦 8 區可能切得開</h2>
 <h3>方法：用 LN 的密度找熱點群</h3>
 <p>這一步照果蠅 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 程式的<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>步驟，判斷一區能不能切開：</p>
 <ol>
@@ -645,12 +682,13 @@
 </ul>
 <p>55 µm 的由來：果蠅的分析格邊長是 4 個<a class="gl" href="#t-標籤格" title="看名詞表的定義">標籤格</a>，名義上 4 µm。小鼠腦約是果蠅腦的 14 倍大，4 µm × 14 ≈ 55 µm。55 µm 比主要分析格（60–162 µm）都小，所以對照分析格的每區格數比主要分析格多。</p>
 <h3>結果</h3>
-<p>圖 5 是<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後 LN ≥ 10 顆的區的群數曲線，上排是左腦 11 區，下排是右腦 15 區。橫軸是切割高度，縱軸是 9 次打亂的群數中位數，灰底是平台。只要 9 次中有任何一次在平台上出現 2 群以上，那一區就畫成紅線，所以有的紅線中位數一直是 1 群。</p>
+<p>圖 5 列出<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後 LN ≥ 10 顆的 27 區。每一列是一區，左半是主要分析格，右半是對照分析格。每一格是平台上的一個切割高度（14–20），格子裡的數字是 9 次打亂中最多分成幾群：淺灰是 1 群，橘色是 2 群，紅色是 3 群以上。只要一列有任何一格 ≥ 2 群，那一區在那種分析格就判「候選多個」。最右邊寫出兩種分析格合起來的結論。</p>
 <p><img alt="圖 5" src="v1/fig5_m6_curves.png" /></p>
 <ul>
-<li>左腦：主要分析格有 3 區是紅線，對照分析格有 9 區。</li>
-<li>右腦：主要分析格有 7 區是紅線，對照分析格有 14 區。</li>
-<li>主要分析格的曲線在平台上都不超過 3 群；對照分析格有幾區在平台上超過 3 群。</li>
+<li>左腦：主要分析格有 3 區是候選多個，對照分析格有 9 區。</li>
+<li>右腦：主要分析格有 8 區是候選多個，對照分析格有 14 區。</li>
+<li>跨兩側的 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組：主要分析格是單一，對照分析格是候選多個。</li>
+<li>主要分析格在平台上都不超過 3 群；對照分析格有很多區超過 3 群，最多 13 群。</li>
 </ul>
 <p>下表列出兩種分析格的判定。</p>
 <table>
@@ -683,7 +721,7 @@
 </tr>
 <tr>
 <td>右</td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>（259）、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>（97）、下視丘一組（80）、<a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>（23）、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>（23）、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>（21）、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>（11）</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>（259）、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>（97）、下視丘一組（80）、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>（40）、<a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>（23）、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>（23）、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>（22）、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>（11）</td>
 <td>候選多個</td>
 <td>候選多個</td>
 </tr>
@@ -695,13 +733,19 @@
 </tr>
 <tr>
 <td>右</td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>（66）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>（60）、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>（49）、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>（39）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>（15）、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>（14）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>（10）</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>（66）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>（60）、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>（49）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>（15）、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>（14）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>（10）</td>
+<td>單一</td>
+<td>候選多個</td>
+</tr>
+<tr>
+<td>跨兩側</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組（70）</td>
 <td>單一</td>
 <td>候選多個</td>
 </tr>
 </tbody>
 </table>
-<p>判得不一樣的區，都是主要分析格判單一、對照分析格判候選多個。平台高度的單位是分析格，所以分析格越小，平台對應的實際距離越短，越容易分出 2 群以上。本報告的規則是：兩種分析格都判候選多個的區，才進入<a href="#s9">「切分都不成立」</a>一節的<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>。所以進入切分的是左腦 3 區、右腦 7 區。</p>
+<p>判得不一樣的區，都是主要分析格判單一、對照分析格判候選多個。平台高度的單位是分析格，所以分析格越小，平台對應的實際距離越短，越容易分出 2 群以上。本報告的規則是：兩種分析格都判候選多個的區，才進入<a href="#s9">「切分都不成立」</a>一節的<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>。所以進入切分的是左腦 3 區、右腦 8 區。</p>
 <h2 id="s9">九、切分都不成立</h2>
 <h3>方法</h3>
 <p>對兩種<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>都判<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>的區，照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>做<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>：</p>
@@ -758,7 +802,7 @@
 <td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
 <td>259</td>
-<td>2 群，密度谷檢查後合併成 1 群</td>
+<td>高度 17 只有 1 群</td>
 <td>不需要</td>
 <td>—</td>
 <td>1 個</td>
@@ -768,7 +812,7 @@
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a></td>
 <td>97</td>
 <td>2 群</td>
-<td>未過（2/20 次）</td>
+<td>未過（3/20 次）</td>
 <td>—</td>
 <td>1 個</td>
 </tr>
@@ -783,10 +827,19 @@
 </tr>
 <tr>
 <td>右</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a></td>
+<td>40</td>
+<td>高度 17 只有 1 群</td>
+<td>不需要</td>
+<td>—</td>
+<td>1 個</td>
+</tr>
+<tr>
+<td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a></td>
 <td>23</td>
 <td>2 群</td>
-<td>未過（20/20 次，但 ARI 0.50）</td>
+<td>未過（20/20 次，但 ARI 0.52）</td>
 <td>—</td>
 <td>1 個</td>
 </tr>
@@ -802,7 +855,7 @@
 <tr>
 <td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a></td>
-<td>21</td>
+<td>22</td>
 <td>高度 17 只有 1 群</td>
 <td>不需要</td>
 <td>—</td>
@@ -819,23 +872,23 @@
 </tr>
 </tbody>
 </table>
-<p>10 區最後都是 1 個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的切法穩定，但切開後兩個子區的 LN 都不到 10 顆，讀法 A 不成立。子區的 LN 比母區少，因為 <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>跟著子區的大小變小。右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a> 每次都切得開，但兩半切法的 ARI 中位數 0.50 低於門檻 0.54。</p>
+<p>11 區最後都是 1 個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的切法穩定，但切開後兩個子區的 LN 都不到 10 顆，讀法 A 不成立。子區的 LN 比母區少，因為 <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>跟著子區的大小變小。右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a> 每次都切得開，但兩半切法的 ARI 中位數 0.52 低於門檻 0.54。</p>
 <p>切分只用一種熱點順序：依座標排序的原始順序。<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>的 9 次打亂顯示，熱點順序會改變群數。所以「高度 17 只有 1 群」的結論可能取決於這一種順序，這是本分析的一個弱點。</p>
 <h3>取樣檢查：分群是不是來自不同隻小鼠</h3>
 <p>ION 的做法是在一隻小鼠的一個位置注射病毒，讓注射點附近少數幾顆神經元發光，再<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>這些神經元。所以一隻小鼠的神經元都集中在一個注射點附近。</p>
 <p>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的兩群 LN 來自 10 隻小鼠，每一隻小鼠的 LN 都只落在其中一群：一群來自 6 隻，另一群來自 4 隻。所以這兩群的位置，就是注射點的位置。研究者把注射點打在 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的哪裡，LN 就聚在哪裡，即使腦區本身是一個單位。現有資料無法分辨分群是來自腦的結構，還是來自注射點的分布。</p>
-<h2 id="s10">十、26 個 LPU 都有自己的神經束</h2>
+<h2 id="s10">十、27 個 LPU 都有自己的神經束</h2>
 <h3>方法</h3>
 <p>本節照果蠅 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 程式的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>步驟找神經束。全部 40,983 顆神經元左右腦一起找：</p>
 <ol>
-<li>每顆神經元找<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>最多的兩區，兩區各要有 5 個以上末梢。左腦和右腦的同名區算成兩區。</li>
+<li>每顆神經元找<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>最多的兩區，兩區各要有 5 個以上末梢。左腦和右腦的同名區算成兩區。腦區用<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後的 644 區。</li>
 <li>在兩區各取末梢的平均位置，再取離平均位置最近的<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>當兩端，沿樹狀結構找出連接兩端的路徑。</li>
 <li>比較連接同一對腦區的兩條路徑：兩條路徑在 A 區的端點相距多遠、在 B 區的端點相距多遠，取較大的一個當距離。距離在<a class="gl" href="#t-神經束距離門檻" title="看名詞表的定義">神經束距離門檻</a>內、而且路徑長度相近（短的除以長的大於 0.6），兩條路徑就相容。一束裡的每兩條路徑都要相容。</li>
 <li>一束至少 3 顆神經元。一區是某一束的端點，這區就有自己的神經束。果蠅也用同一條判準。現有資料以<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>為主，所以這條門檻在小鼠很容易過。</li>
 </ol>
 <p>小鼠用主要距離門檻和對照距離門檻各做一次。</p>
 <h3>結果</h3>
-<p>40,983 顆神經元中，37,794 顆找得到連接兩區的路徑。主要距離門檻找出 4,548 條神經束，對照距離門檻找出 3,948 條。下表列出 26 個 LPU 各是幾條束的端點。最後一欄列出神經元數最多的幾條束連到哪一區。</p>
+<p>40,983 顆神經元中，37,778 顆找得到連接兩區的路徑。主要距離門檻找出 4,561 條神經束，對照距離門檻找出 3,945 條。下表列出 27 個 LPU 各是幾條束的端點。最後一欄列出連到這一區的束中，神經元數最多的 3 個對象區。</p>
 <table>
 <thead>
 <tr>
@@ -844,7 +897,7 @@
 <th><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a></th>
 <th>束數（主要）</th>
 <th>束數（對照）</th>
-<th>最大的束連到</th>
+<th>神經元最多的束連到</th>
 </tr>
 </thead>
 <tbody>
@@ -852,17 +905,17 @@
 <td>左</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
 <td>101</td>
-<td>141</td>
+<td>140</td>
 <td>152</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a></td>
 </tr>
 <tr>
 <td>左</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a></td>
 <td>65</td>
-<td>108</td>
+<td>107</td>
 <td>90</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-un" target="_top" title="看 SSp-un 在各種分法裡的位置">SSp-un</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
 </tr>
 <tr>
 <td>左</td>
@@ -870,15 +923,15 @@
 <td>63</td>
 <td>271</td>
 <td>231</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=PAG" target="_top" title="看 PAG 在各種分法裡的位置">PAG</a>（中腦導水管周圍<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LHA" target="_top" title="看 LHA 在各種分法裡的位置">LHA</a>（下視丘外側區）</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=PAG" target="_top" title="看 PAG 在各種分法裡的位置">PAG</a>（中腦導水管周圍<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LHA" target="_top" title="看 LHA 在各種分法裡的位置">LHA</a>（下視丘外側區）、右腦下視丘一組</td>
 </tr>
 <tr>
 <td>左</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
 <td>47</td>
-<td>317</td>
-<td>229</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
+<td>320</td>
+<td>227</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=AId" target="_top" title="看 AId 在各種分法裡的位置">AId</a>（背側無顆粒島皮質）</td>
 </tr>
 <tr>
 <td>左</td>
@@ -886,15 +939,15 @@
 <td>30</td>
 <td>30</td>
 <td>24</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MB" target="_top" title="看 MB 在各種分法裡的位置">MB-unassigned</a>（中腦<a class="gl" href="#t-未細分區" title="看名詞表的定義">未細分區</a>）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SI" target="_top" title="看 SI 在各種分法裡的位置">SI</a>（無名質）</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SI" target="_top" title="看 SI 在各種分法裡的位置">SI</a>（無名質）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=PB" target="_top" title="看 PB 在各種分法裡的位置">PB</a>（臂旁核）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=BMA" target="_top" title="看 BMA 在各種分法裡的位置">BMA</a>（杏仁核基底內側核）</td>
 </tr>
 <tr>
 <td>左</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a></td>
 <td>21</td>
-<td>152</td>
+<td>153</td>
 <td>105</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a></td>
 </tr>
 <tr>
 <td>左</td>
@@ -902,15 +955,15 @@
 <td>19</td>
 <td>72</td>
 <td>63</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VPM" target="_top" title="看 VPM 在各種分法裡的位置">VPM</a>（丘腦腹後內側核）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VPM" target="_top" title="看 VPM 在各種分法裡的位置">VPM</a>（丘腦腹後內側核）</td>
 </tr>
 <tr>
 <td>左</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a></td>
 <td>17</td>
-<td>61</td>
-<td>42</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SCs" target="_top" title="看 SCs 在各種分法裡的位置">SCs</a>（上丘感覺層）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SCm" target="_top" title="看 SCm 在各種分法裡的位置">SCm</a>（上丘運動層）</td>
+<td>64</td>
+<td>41</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SCs" target="_top" title="看 SCs 在各種分法裡的位置">SCs</a>（上丘感覺層）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SCm" target="_top" title="看 SCm 在各種分法裡的位置">SCm</a>（上丘運動層）、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LD" target="_top" title="看 LD 在各種分法裡的位置">LD</a>（丘腦背外側核）</td>
 </tr>
 <tr>
 <td>左</td>
@@ -918,7 +971,7 @@
 <td>16</td>
 <td>52</td>
 <td>41</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
 </tr>
 <tr>
 <td>左</td>
@@ -926,7 +979,7 @@
 <td>11</td>
 <td>109</td>
 <td>79</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a></td>
 </tr>
 <tr>
 <td>左</td>
@@ -934,7 +987,7 @@
 <td>10</td>
 <td>33</td>
 <td>29</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISa" target="_top" title="看 VISa 在各種分法裡的位置">VISa</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISa" target="_top" title="看 VISa 在各種分法裡的位置">VISa</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -942,7 +995,7 @@
 <td>259</td>
 <td>361</td>
 <td>452</td>
-<td>右腦下視丘一組、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LSr" target="_top" title="看 LSr 在各種分法裡的位置">LSr</a>（外側中隔吻側部）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -950,7 +1003,7 @@
 <td>97</td>
 <td>158</td>
 <td>217</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -958,15 +1011,15 @@
 <td>80</td>
 <td>400</td>
 <td>382</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACB" target="_top" title="看 ACB 在各種分法裡的位置">ACB</a>（依核）</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=PAG" target="_top" title="看 PAG 在各種分法裡的位置">PAG</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LHA" target="_top" title="看 LHA 在各種分法裡的位置">LHA</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACB" target="_top" title="看 ACB 在各種分法裡的位置">ACB</a>（依核）</td>
 </tr>
 <tr>
 <td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
 <td>66</td>
-<td>327</td>
-<td>256</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACAd" target="_top" title="看 ACAd 在各種分法裡的位置">ACAd</a>（背側前扣帶皮質）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a></td>
+<td>328</td>
+<td>255</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACAd" target="_top" title="看 ACAd 在各種分法裡的位置">ACAd</a>（背側前扣帶皮質）</td>
 </tr>
 <tr>
 <td>右</td>
@@ -974,7 +1027,7 @@
 <td>60</td>
 <td>96</td>
 <td>82</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VPM" target="_top" title="看 VPM 在各種分法裡的位置">VPM</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VPM" target="_top" title="看 VPM 在各種分法裡的位置">VPM</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -982,15 +1035,15 @@
 <td>49</td>
 <td>78</td>
 <td>58</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISl" target="_top" title="看 VISl 在各種分法裡的位置">VISl</a>（外側視覺皮質）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISrl" target="_top" title="看 VISrl 在各種分法裡的位置">VISrl</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISl" target="_top" title="看 VISl 在各種分法裡的位置">VISl</a>（外側視覺皮質）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LGd" target="_top" title="看 LGd 在各種分法裡的位置">LGd</a>（外側膝狀核背側部）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISrl" target="_top" title="看 VISrl 在各種分法裡的位置">VISrl</a></td>
 </tr>
 <tr>
 <td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a></td>
-<td>39</td>
+<td>40</td>
 <td>152</td>
 <td>200</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -998,15 +1051,23 @@
 <td>23</td>
 <td>239</td>
 <td>288</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACB" target="_top" title="看 ACB 在各種分法裡的位置">ACB</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=LSr" target="_top" title="看 LSr 在各種分法裡的位置">LSr</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACB" target="_top" title="看 ACB 在各種分法裡的位置">ACB</a></td>
 </tr>
 <tr>
 <td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a></td>
 <td>23</td>
-<td>320</td>
-<td>285</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
+<td>318</td>
+<td>284</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a></td>
+</tr>
+<tr>
+<td>右</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a></td>
+<td>22</td>
+<td>123</td>
+<td>118</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACAv" target="_top" title="看 ACAv 在各種分法裡的位置">ACAv</a>（腹側前扣帶皮質）</td>
 </tr>
 <tr>
 <td>右</td>
@@ -1014,15 +1075,7 @@
 <td>21</td>
 <td>35</td>
 <td>33</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MB" target="_top" title="看 MB 在各種分法裡的位置">MB-unassigned</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=BST" target="_top" title="看 BST 在各種分法裡的位置">BST</a>（終紋床核）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SI" target="_top" title="看 SI 在各種分法裡的位置">SI</a></td>
-</tr>
-<tr>
-<td>右</td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a></td>
-<td>21</td>
-<td>121</td>
-<td>106</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SI" target="_top" title="看 SI 在各種分法裡的位置">SI</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=STR" target="_top" title="看 STR 在各種分法裡的位置">STR-unassigned</a>（紋狀體<a class="gl" href="#t-未細分區" title="看名詞表的定義">未細分區</a>）、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MB" target="_top" title="看 MB 在各種分法裡的位置">MB-unassigned</a>（中腦未細分區）</td>
 </tr>
 <tr>
 <td>右</td>
@@ -1030,15 +1083,15 @@
 <td>15</td>
 <td>111</td>
 <td>85</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISC" target="_top" title="看 VISC 在各種分法裡的位置">VISC</a>（內臟感覺皮質）</td>
 </tr>
 <tr>
 <td>右</td>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a></td>
 <td>14</td>
-<td>187</td>
-<td>149</td>
-<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
+<td>186</td>
+<td>148</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -1046,7 +1099,7 @@
 <td>11</td>
 <td>84</td>
 <td>94</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a></td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=PRE" target="_top" title="看 PRE 在各種分法裡的位置">PRE</a></td>
 </tr>
 <tr>
 <td>右</td>
@@ -1054,16 +1107,24 @@
 <td>10</td>
 <td>69</td>
 <td>55</td>
-<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VPM" target="_top" title="看 VPM 在各種分法裡的位置">VPM</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a></td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=VPM" target="_top" title="看 VPM 在各種分法裡的位置">VPM</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a></td>
+</tr>
+<tr>
+<td>跨兩側</td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組</td>
+<td>70</td>
+<td>194</td>
+<td>129</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ACAv" target="_top" title="看 ACAv 在各種分法裡的位置">ACAv</a>、左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPagl" target="_top" title="看 RSPagl 在各種分法裡的位置">RSPagl</a></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>束數最少的是左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>：主要距離門檻 30 條，對照距離門檻 24 條。所以 26 區都通過「要有自己的神經束」這一條。</li>
-<li>最大的束連到解剖上已知的目標，例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a> 連到 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、皮質連到尾殼核與另一側的同名區。找出的神經束和已知解剖一致。</li>
-<li>很多最大的束連到另一側的同名區，例如兩側的 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>。這些束需要左右腦一起找才找得到。</li>
+<li>束數最少的是左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>：主要距離門檻 30 條，對照距離門檻 24 條。所以 27 區都通過「要有自己的神經束」這一條。</li>
+<li>神經元最多的束連到解剖上已知的目標，例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a> 連到 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、皮質連到尾殼核與另一側的同名區。找出的神經束和已知解剖一致。</li>
+<li>有些束連到另一側，例如兩側的 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a> 互連、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a> 連到左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a> 連到左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>。這些束需要左右腦一起找才找得到。</li>
 </ul>
-<h3>LN 不到 10 顆的 620 區</h3>
+<h3>LN 不到 10 顆的 617 區</h3>
 <p>LN 不到 10 顆的區，用有沒有神經束分成兩類：</p>
 <table>
 <thead>
@@ -1078,21 +1139,21 @@
 <tbody>
 <tr>
 <td>主要距離門檻</td>
-<td>132</td>
+<td>130</td>
 <td>180</td>
-<td>135</td>
+<td>134</td>
 <td>173</td>
 </tr>
 <tr>
 <td>對照距離門檻</td>
-<td>130</td>
+<td>128</td>
 <td>182</td>
-<td>131</td>
+<td>130</td>
 <td>177</td>
 </tr>
 </tbody>
 </table>
-<p>決定一區有沒有神經束的，是「末梢最多的兩區包含這一區」的神經元有幾顆（第 1 步）。這種神經元在兩者皆非的區，兩側的中位數都只有 2 顆；在 hub 是左腦 76 顆、右腦 104 顆。一束至少要 3 顆，所以兩者皆非的區大多連候選的神經元都不夠。相比之下，有<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>經過這一區的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>多很多：兩者皆非的區中位數左腦 331 顆、右腦 359 顆。但只是經過的纖維不算進神經束。所以沒有神經束很可能是取樣不足。</p>
+<p>決定一區有沒有神經束的，是「末梢最多的兩區包含這一區」的神經元有幾顆（第 1 步）。這種神經元在兩者皆非的區，兩側的中位數都只有 2 顆；在 hub 是左腦 76 顆、右腦 103 顆。一束至少要 3 顆，所以兩者皆非的區大多連候選的神經元都不夠。相比之下，有<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>經過這一區的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>多很多：兩者皆非的區中位數左腦 414 顆、右腦 505 顆（胞體在左右兩側的參與者都算）。但只是經過的纖維不算進神經束。所以沒有神經束很可能是取樣不足。</p>
 <h2 id="s11">十一、限制</h2>
 <ol>
 <li>資料偏向<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>。ION 和 <a class="gl" href="#t-MouseLight" title="看名詞表的定義">MouseLight</a> 的專案目的是描長程投射，局部中間神經元很少被描。<a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 少可能是資料的選擇，不是小鼠腦缺少局部神經元。</li>
@@ -1140,7 +1201,7 @@
 <tr>
 <td><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a></td>
 <td>有</td>
-<td>有，規則相同；一組只含同一側的區</td>
+<td>有，規則相同；左腦和右腦的區可以併在一起</td>
 </tr>
 </tbody>
 </table>

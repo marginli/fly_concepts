@@ -10,7 +10,7 @@
   m0/atlas_ccf2017/structure_set_687527945.json   Allen「Mouse Connectivity - Summary」
   m0/atlas_ccf2017/summary_structures_167587189.json  Allen「Brain – Summary Structures」316 區
   m8/b/map.csv、m8/b/regions_summary.csv          本專案的「摘要分區往上一層」101 區
-  whole/a/verdicts.csv、side_L|R/m8/a/map.csv       鼠腦 LPU 第 1 版的判定（全腦、左右腦分開）
+  whole_run/whole/a/verdicts.csv、whole_run/m8/a/map.csv  鼠腦 LPU 第 1 版的判定（全腦）
 """
 import json, os
 import numpy as np, pandas as pd, nrrd
@@ -63,13 +63,13 @@ def main():
     vol = {k: 0 for k in nodes}
     for k, v in vox.items():
         for acr in nodes[k]['path']: vol[a2id[acr]] += v
-    # 鼠腦 LPU 第 1 版判定（全腦、左右腦分開；whole/a/verdicts.csv）
-    vv = pd.read_csv(f'{P}/whole/a/verdicts.csv'); old = pd.read_csv(f'{P}/m2/regions_summary.csv')
-    VD, GR = {}, {}
-    for side, S in (('左', 'L'), ('右', 'R')):
-        VD[S] = dict(zip(vv[vv.side == side].acronym, vv[vv.side == side].verdict.replace({'neither': '兩者皆非'})))
-        amap = pd.read_csv(f'{P}/side_{S}/m8/a/map.csv')
-        GR[S] = dict(zip(old.acronym, amap.set_index('old').new_acronym.reindex(old['index']).values))
+    # 鼠腦 LPU 第 1 版判定（全腦版 whole_run；右腦區縮寫加 @R，標籤 = 左腦 + 1000）
+    W = f'{P}/whole_run'
+    vv = pd.read_csv(f'{W}/whole/a/verdicts.csv'); old = pd.read_csv(f'{P}/m2/regions_summary.csv')
+    VD = dict(zip(vv.acr_raw, vv.verdict.replace({'neither': '兩者皆非'}))); DN = dict(zip(vv.acr_raw, vv.acronym))
+    amap = pd.read_csv(f'{W}/m8/a/map.csv'); wreg = pd.read_csv(f'{W}/m2/regions_summary.csv')
+    g = dict(zip(amap.old, amap.new_acronym)); a2i = dict(zip(wreg.acronym, wreg['index']))
+    def grp(a): return g.get(a2i.get(a), a)
     v328 = set(old[old.kind.isin(['grey', 'unassigned'])].acronym)
     out = []
     for k, n in nodes.items():
@@ -83,8 +83,8 @@ def main():
         if un in v328: e['unassigned'] = round(vox.get(k, 0) * 25**3 / 1e9, 3)
         for acr in [n['acr'], un]:
             if acr in v328:
-                gl, gr = GR['L'].get(acr, acr), GR['R'].get(acr, acr)
-                e.setdefault('lpu', []).append(dict(r=acr, gL=gl, vL=VD['L'].get(gl, ''), gR=gr, vR=VD['R'].get(gr, '')))
+                gl, gr = grp(acr), grp(acr + '@R')
+                e.setdefault('lpu', []).append(dict(r=acr, gL=DN.get(gl, gl), vL=VD.get(gl, ''), gR=DN.get(gr, gr), vR=VD.get(gr, '')))
         out.append(e)
     S = dict(n_nodes=len(nodes), n_grey=sum(1 for n in nodes.values() if 'grey' in n['path']), n_annot=len(vox),
              n_annot_grey=sum(1 for k in vox if 'grey' in nodes[k]['path']), n12=len(major), n293=len(conn), n316=len(summ),
