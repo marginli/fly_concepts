@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;color:#222;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:8px 14px 24px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#f3f5f8;border:1px solid #dde2ea;border-radius:6px}
+.bar select{font-size:15px;padding:3px 6px}
+.bar a{font-size:14px}
+.note{color:#555;font-size:14px}
+#rep h2{border-bottom:1px solid #ddd;padding-bottom:3px;margin-top:1.8em}
+#rep table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto}
+#rep th,#rep td{border:1px solid #ccc;padding:4px 8px;vertical-align:top}
+#rep th{background:#f0f2f5}
+#rep img{max-width:100%;height:auto}
+#rep code{background:#f3f3f3;padding:0 3px;border-radius:3px}
+</style></head><body><div class="wrap">
+<div class="bar"><label>版本：<select id="ver"></select></label><span id="date" class="note"></span><a id="dl" href="#" style="display:none">下載 Word 檔</a></div>
+<p id="vnote" class="note"></p>
+<div id="rep">載入中…</div>
+</div>
+<script>
+const W=document.querySelector('.wrap'); let lastH=0;
+function tell(){const h=Math.ceil(W.getBoundingClientRect().bottom)+16; if(h!==lastH){lastH=h; parent.postMessage({demoH:h},"*");}}
+new ResizeObserver(tell).observe(W);
+let VS=[];
+async function show(id){
+  const v=VS.find(x=>x.id===id)||VS[0];
+  document.getElementById('date').textContent=v.date;
+  document.getElementById('vnote').textContent=v.note||'';
+  const dl=document.getElementById('dl'); if(v.docx){dl.href=v.docx; dl.style.display='';} else dl.style.display='none';
+  const r=await fetch(v.html,{cache:'no-cache'}); document.getElementById('rep').innerHTML=await r.text();
+  document.querySelectorAll('#rep img').forEach(i=>i.addEventListener('load',tell));
+  const u=new URL(location); u.searchParams.set('v',v.id); history.replaceState(null,'',u); tell();
+}
+fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(vs=>{
+  VS=vs; const s=document.getElementById('ver');
+  vs.forEach(v=>{const o=document.createElement('option'); o.value=v.id; o.textContent=v.label; s.appendChild(o);});
+  const q=new URL(location).searchParams.get('v'); if(q&&vs.some(v=>v.id===q)) s.value=q;
+  s.onchange=()=>show(s.value); show(s.value);
+});
+</script></body></html>
