@@ -39,7 +39,7 @@ th{background:#f0f2f5}
 <tr><td>研究者自訂的粗分區</td><td class="num">約 30–40</td><td>研究者從腦區樹上自己挑一層。例如另一份小鼠 LPU 分析用每側 33 區。</td><td>不是 Allen 官方的分區組，每份研究挑的不一樣，要看原文的清單才能比較。</td></tr>
 <tr><td><a href="#q" data-f="s101">摘要分區往上一層</a></td><td class="num">101</td><td>鼠腦 LPU 分析自己定的對照分法：把下面「摘要分區」的每一區換成它在樹上的上一層；如果上一層已經是很大的區（例如整個皮質），就保留原區。灰質 88 區，加上 13 個未細分區（見表下說明）。</td><td>每區各自往上一層，所以同一個大結構裡的區可能停在不同層。例如 CA1 的上一層是 CA（海馬角），DG 的上一層是 HIP（海馬區），兩者在這個分法裡並列。</td></tr>
 <tr><td><a href="#q" data-f="s293">連結圖譜摘要分區</a></td><td class="num">293</td><td>Allen 官方的分區組「Mouse Connectivity - Summary」，Allen 小鼠連結圖譜 [2] 網站用的分區。</td><td>和下面的 316 區大致相同，少了一些區。</td></tr>
-<tr><td><a href="#q" data-f="s316">摘要分區</a></td><td class="num">316</td><td>Allen 官方的分區組「Brain – Summary Structures」。Allen 的說明是「在樹的中間層挑出、彼此不重疊的一組區」。316 區中有 1 區是纖維束，灰質 315 區。</td><td>小鼠全腦投射研究最常用的層級。皮質分到功能區（例如初級體感覺皮質的桶狀區），但不分層。鼠腦 LPU 第 1 版用這一層的 315 個灰質區，另外加 13 個「未細分區」，共 328 區。</td></tr>
+<tr><td><a href="#q" data-f="s316">摘要分區</a></td><td class="num">316</td><td>Allen 官方的分區組「Brain – Summary Structures」。Allen 的說明是「在樹的中間層挑出、彼此不重疊的一組區」。316 區中有 1 區是纖維束，灰質 315 區。</td><td>小鼠全腦投射研究最常用的層級。皮質分到功能區（例如初級體感覺皮質的桶狀區），但不分層。鼠腦 LPU 第 1 版用這一層的 315 個灰質區，另外加 13 個「未細分區」，每側共 328 區，左右腦各判一次。</td></tr>
 <tr><td><a href="#q" data-f="fine">最細標註</a></td><td class="num" id="nFine"></td><td>CCFv3 2017 版標註影像裡實際用到的所有標籤。</td><td>最細。皮質再分成第 1、2/3、4、5、6a、6b 層，所以標籤比摘要分區多很多。有些大區裡還有一部分沒有再細分，直接標成大區本身（下面稱為「未細分區」）。</td></tr>
 </table></div>
 <p><b>未細分區</b>：CCFv3 有些地方只標到大區，沒有標到小區，例如下視丘裡有一部分只標成「HY」。用摘要分區時，這些地方不屬於任何一個摘要分區。鼠腦 LPU 分析把它們各自當成一區，例如「HY-unassigned」，共 13 區。</p>
@@ -50,7 +50,7 @@ th{background:#f0f2f5}
 <div class="tw"><table id="examples"></table></div>
 
 <h2 id="q">查詢所有腦區</h2>
-<p class="note">輸入縮寫、中文或英文名稱搜尋；點一列看詳細資料。「LPU 判定」是「鼠腦 LPU 分析」條目第 1 版的結果。LPU（區域處理單元）是有自己的局部神經元族群、也有自己對外神經束的腦區；判定結果分三種：LPU、hub（局部神經元不到 10 顆，但有神經束）、兩者皆非。那份分析先在 328 區上判定，再把幾個相鄰、局部神經元都不夠的小區「併區」成一區重判；表中列出併區前的判定與併區後的最終判定。體積是 0 的節點，表示 2017 版標註影像沒有用到這個名稱（例如運動皮質 MO 底下分成初級運動皮質 MOp 和次級運動皮質 MOs；影像只標到 MOp、MOs 的各層，所以 MO 自己的各層體積是 0）。</p>
+<p class="note">輸入縮寫、中文或英文名稱搜尋；點一列看詳細資料。「LPU 判定」是「鼠腦 LPU 分析」條目第 1 版的結果。LPU（區域處理單元）是有自己的局部神經元族群、也有自己對外神經束的腦區；判定結果分三種：LPU、hub（局部神經元不到 10 顆，但有神經束）、兩者皆非。那份分析在全腦判定，左腦和右腦的同名區各判一次；幾個相鄰、局部神經元都不夠的小區會先「併區」成一區再判定。表中列出左腦和右腦各自的最終判定；如果一區被併進別的區，詳細資料會寫出併區後屬於哪一區。體積是 0 的節點，表示 2017 版標註影像沒有用到這個名稱（例如運動皮質 MO 底下分成初級運動皮質 MOp 和次級運動皮質 MOs；影像只標到 MOp、MOs 的各層，所以 MO 自己的各層體積是 0）。</p>
 <div class="bar"><input id="qs" placeholder="例如 CA1、海馬、thalamus">
 <label>只看：<select id="qf">
 <option value="">全部灰質節點</option><option value="s12">12 大區</option><option value="s101">摘要分區往上一層（101）</option>
@@ -78,7 +78,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const vtag=v=>v==='LPU'?`<span class="tag lpu">LPU</span>`:v==='hub'?`<span class="tag hub">hub</span>`:v?`<span class="tag nei">${v}</span>`:'';
 function rlink(a){return BY[a]?`<a href="#q" data-r="${esc(a)}">${esc(a)}</a>`:esc(a);}
 function lpuTxt(r){if(!r.lpu) return '';
-  return r.lpu.map(x=>{const g=x.group!==x.r?`，併區後屬於 ${esc(x.group)}`:''; return `${esc(x.r)}：${vtag(x.v328)}${g}${x.group!==x.r||x.vfin!==x.v328?'→ 最終 '+vtag(x.vfin):''}`;}).join('<br>');}
+  const one=(g,v,x)=>`${g!==x.r?'併區後屬於 '+esc(g)+'，':''}${vtag(v)}`;
+  return r.lpu.map(x=>`${esc(x.r)}：左腦 ${one(x.gL,x.vL,x)}；右腦 ${one(x.gR,x.vR,x)}`).join('<br>');}
 function rep(r,key){for(let i=r.path.length-1;i>=0;i--){const n=BY[r.path[i]]; if(n&&n[key]) return n.acr;} return '';}
 function card(a){const r=BY[a]; const c=document.getElementById('card'); if(!r){c.style.display='none';return;}
   const ins=SCH.filter(([k])=>r[k]).map(([,t])=>`<span class="tag">${t}</span>`).join('')||'<span class="note">不在任何一種表列分法裡（是更細或更粗的節點）</span>';
@@ -98,7 +99,7 @@ function draw(){const q=document.getElementById('qs').value.trim().toLowerCase()
   const shown=rows.slice(0,400);
   document.getElementById('list').innerHTML='<tr><th>縮寫</th><th>中文</th><th>英文全名</th><th>上一層</th><th>屬於 12 大區中的</th><th class="num">體積 mm³</th>'+SCH.map(([,t])=>`<th>${t}</th>`).join('')+'<th>LPU 判定</th></tr>'+
    shown.map(r=>`<tr data-a="${esc(r.acr)}"><td><b>${esc(r.acr)}</b></td><td>${esc(r.zh||'')}</td><td>${esc(r.name)}</td><td>${esc(r.parent)}</td><td>${esc(r.major)}</td><td class="num">${r.vol}</td>`+
-   SCH.map(([k])=>`<td>${r[k]?'<span class="yes">✓</span>':'<span class="no">·</span>'}</td>`).join('')+`<td>${r.lpu?r.lpu.map(x=>vtag(x.vfin)).join(''):''}</td></tr>`).join('')+
+   SCH.map(([k])=>`<td>${r[k]?'<span class="yes">✓</span>':'<span class="no">·</span>'}</td>`).join('')+`<td>${r.lpu?r.lpu.map(x=>'左'+vtag(x.vL)+' 右'+vtag(x.vR)).join('<br>'):''}</td></tr>`).join('')+
    (rows.length>400?`<tr><td colspan="12" class="note">只列前 400 區，請用搜尋縮小範圍。</td></tr>`:'');
   tell();}
 function select(a,scroll){document.getElementById('qs').value=''; document.getElementById('qf').value=''; draw();
