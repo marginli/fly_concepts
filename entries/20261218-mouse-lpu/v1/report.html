@@ -1206,7 +1206,150 @@
 </tbody>
 </table>
 <p>小鼠的主幹常是長距離軸突的一部分，扣除的規則不明確，所以本分析不扣。</p>
-<h2 id="s13">十三、下一步</h2>
+<h2 id="s13">十三、和同事 RL 版本的比較</h2>
+<p>同事 RL 在 2026-12-17 用另一套做法分析小鼠全腦 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>（未發表的內部報告）。本節比較兩版的做法與結果。同事 RL 的數字都取自那份報告，本報告沒有重算。</p>
+<h3>做法的差別</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>同事 RL 版</th>
+<th>本報告</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>神經元</td>
+<td>16,036 顆；只用軸突和樹突都有<a class="gl" href="#t-描出" title="看名詞表的定義">重建</a>的神經元</td>
+<td>40,983 顆；不要求有樹突</td>
+</tr>
+<tr>
+<td>資料來源</td>
+<td>ION 下視丘 6,919 顆、ION 海馬與前額葉 6,103 顆、<a class="gl" href="#t-SEU-ALLEN" title="看名詞表的定義">SEU-ALLEN</a> 1,876 顆、<a class="gl" href="#t-MouseLight" title="看名詞表的定義">MouseLight</a> 1,138 顆</td>
+<td>ION 7 個專案、SEU-ALLEN、MouseLight（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節）</td>
+</tr>
+<tr>
+<td>重複的神經元</td>
+<td>胞體相距不到 20 µm 的 8 顆去掉</td>
+<td>不去重複</td>
+</tr>
+<tr>
+<td>起始腦區</td>
+<td>同事 RL 稱為「<a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 粗一級分區」，每側 33 區，共 66 區；比本報告的每側 328 區粗，比 <a class="gl" href="#t-Allen_12_大區" title="看名詞表的定義">Allen 12 大區</a>細</td>
+<td>每側 328 區，共 656 區</td>
+</tr>
+<tr>
+<td>輸出與輸入</td>
+<td>軸突末端代替輸出，樹突長度代替輸入</td>
+<td>整顆神經元的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度，不分軸突和樹突</td>
+</tr>
+<tr>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a></td>
+<td>軸突末端、樹突、整顆纖維都有 90% 以上在同一區</td>
+<td><a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a><a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%，而且 <a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a></td>
+</tr>
+<tr>
+<td><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a></td>
+<td>相鄰的 <a class="gl" href="#t-hub" title="看名詞表的定義">hub</a> 有至少 10 顆神經元在每一區都有輸入和輸出，而且合起來 LN ≥ 10 顆；左右兩側各自成立</td>
+<td>照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>算<a class="gl" href="#t-住戶" title="看名詞表的定義">住戶</a>；左腦和右腦的區可以併在一起</td>
+</tr>
+<tr>
+<td><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>與<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a></td>
+<td>沒有做</td>
+<td>有做（<a href="#s8">「密度場：左腦 3 區、右腦 8 區可能切得開」</a>、<a href="#s9">「切分都不成立」</a>兩節）</td>
+</tr>
+<tr>
+<td>腦區之間的連線</td>
+<td>track：至少 5 顆神經元的樹突（或胞體）主要在 A 區，而且軸突末端有 10% 以上或 10 個以上落在 B 區；分方向；不要求纖維聚成一束</td>
+<td><a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>：至少 3 顆神經元的路徑兩端相距在<a class="gl" href="#t-神經束距離門檻" title="看名詞表的定義">神經束距離門檻</a>內（<a href="#s10">「27 個 LPU 都有自己的神經束」</a>一節）；不分方向</td>
+</tr>
+<tr>
+<td>LPU 以外的區</td>
+<td>都是 hub；沒有 track 的區併給鄰區</td>
+<td>分成 hub 和<a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a></td>
+</tr>
+</tbody>
+</table>
+<p>同事 RL 的報告寫到，要求纖維在 5–20 µm 或 100 µm 內一起走時，找不到 LPU，所以改用 track。本報告的神經束距離門檻大得多：主要距離門檻依腦區大小而定，全部路徑的中位數約 676 µm；對照距離門檻是 420 µm。所以本報告用聚成一束的定義也找得到神經束。</p>
+<h3>結果的對照</h3>
+<p>同事 RL 判出 12 個 LPU，用到 7 個腦區名稱：<a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=STRd" target="_top" title="看 STRd 在各種分法裡的位置">STRd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VIS" target="_top" title="看 VIS 在各種分法裡的位置">VIS</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RHP" target="_top" title="看 RHP 在各種分法裡的位置">RHP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MO" target="_top" title="看 MO 在各種分法裡的位置">MO</a>（左右各算一個）。下表把本報告的 27 個 LPU 歸到這 7 個名稱下。歸類方法：在 Allen CCFv3 腦區樹上，從本報告的區一層一層往上找，找到這 7 個名稱之一，就歸到那一列。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a> 往上是 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a>，再往上是 <a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>，所以歸到 <a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>。往上找不到這 7 個名稱的 LPU，列在最後一列。同事 RL 的報告沒有列出 33 區的完整清單，所以最後一列的區在同事 RL 版是 hub，還是根本不是單獨一區，本報告無法判斷。</p>
+<table>
+<thead>
+<tr>
+<th>同事 RL 的 LPU（側）</th>
+<th>本報告落在這個上層區裡的 LPU</th>
+<th>一致嗎</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海馬 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a>（左、右）</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>；右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a></td>
+<td>一致</td>
+</tr>
+<tr>
+<td>下視丘 <a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY</a>（左、右）</td>
+<td>左腦、右腦的下視丘一組</td>
+<td>一致</td>
+</tr>
+<tr>
+<td>體感皮質 <a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>（左、右）</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>；右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a></td>
+<td>一致</td>
+</tr>
+<tr>
+<td>背側紋狀體 <a class="rg" href="../20261218-mouse-brain-regions/?r=STRd" target="_top" title="看 STRd 在各種分法裡的位置">STRd</a>（左、右）</td>
+<td>左腦、右腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
+<td>一致</td>
+</tr>
+<tr>
+<td>視覺皮質 <a class="rg" href="../20261218-mouse-brain-regions/?r=VIS" target="_top" title="看 VIS 在各種分法裡的位置">VIS</a>（左、右）</td>
+<td>左腦、右腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a></td>
+<td>一致</td>
+</tr>
+<tr>
+<td>海馬旁區 <a class="rg" href="../20261218-mouse-brain-regions/?r=RHP" target="_top" title="看 RHP 在各種分法裡的位置">RHP</a>（右）</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a></td>
+<td>一致；兩版的左腦都不是 LPU</td>
+</tr>
+<tr>
+<td>運動皮質 <a class="rg" href="../20261218-mouse-brain-regions/?r=MO" target="_top" title="看 MO 在各種分法裡的位置">MO</a>（右）</td>
+<td>右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a></td>
+<td>右腦一致</td>
+</tr>
+<tr>
+<td>運動皮質 <a class="rg" href="../20261218-mouse-brain-regions/?r=MO" target="_top" title="看 MO 在各種分法裡的位置">MO</a>（左）：同事 RL 判為 hub（LN 9 顆）</td>
+<td>左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a>（橫跨 <a class="rg" href="../20261218-mouse-brain-regions/?r=MO" target="_top" title="看 MO 在各種分法裡的位置">MO</a> 和 <a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a> 兩個上層區）</td>
+<td>不一致</td>
+</tr>
+<tr>
+<td>往上找不到這 7 個名稱</td>
+<td>左腦、右腦的 <a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>（往上是 <a class="rg" href="../20261218-mouse-brain-regions/?r=sAMY" target="_top" title="看 sAMY 在各種分法裡的位置">sAMY</a>，類紋狀體杏仁核群）；右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組（往上是 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a>，壓後皮質）</td>
+<td>本報告多出的</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>同事 RL 的 12 個 LPU，在本報告都至少對得到一個 LPU。</li>
+<li>本報告多出兩類：杏仁核中央核 <a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>（兩側），以及壓後皮質 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a>（右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a> 和跨兩側的 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a> 一組）。本報告 <a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a> 的 51 顆 LN 全部來自 ION 的兩個杏仁核中央核專案；同事 RL 的資料來源沒有列出這兩個專案。</li>
+<li>左腦運動皮質的判定不同。同事 RL 的左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MO" target="_top" title="看 MO 在各種分法裡的位置">MO</a> 有 9 顆 LN，差 1 顆就是 LPU。本報告把左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a> 和 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ul" target="_top" title="看 SSp-ul 在各種分法裡的位置">SSp-ul</a> 併成一區，併區後有 21 顆 LN。</li>
+<li>兩版都看到左右不對稱，也都認為原因是取樣。例如海馬 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a> 的 LN：同事 RL 是右 1,166 顆、左 92 顆；本報告把 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a> 底下各區併區前的 LN 加起來，是右腦 396 顆、左腦 123 顆。</li>
+</ul>
+<h3>數字不能直接比的地方</h3>
+<ul>
+<li>LN 數：同事 RL 的神經元比較少（16,036 顆對 40,983 顆），LN 卻比較多（1,867 顆對併區後 1,398 顆）。主要原因是腦區大小不同。兩版都分完整個腦，所以一區的平均體積和區數成反比：同事 RL 的一區平均大約是本報告的 10 倍大（656 ÷ 66）。區越大，纖維留在同一區裡的神經元越多，LN 就越多。兩版的 LN 條件也不同（見上面的做法表）。</li>
+<li>連線數：同事 RL 有 688 條 track，本報告有 4,561 條神經束（主要距離門檻）。track 是腦區之間的投射，一對腦區一個方向最多一條；神經束是把同一對腦區之間的路徑再依位置分組，一對腦區可以有好幾條。</li>
+<li>hub：同事 RL 的 52 個 hub 都有 track。本報告 617 個 LN 不到 10 顆的區中，353 區沒有神經束，判為兩者皆非。原因之一是本報告的腦區小很多，一區裡的神經元比較少（<a href="#s10">「27 個 LPU 都有自己的神經束」</a>一節）。</li>
+</ul>
+<h3>兩版一致的連線</h3>
+<p>兩版都找到下面這些連線。同事 RL 的數字是 track 的神經元數；本報告列的是神經元最多的束連到哪一區（<a href="#s10">「27 個 LPU 都有自己的神經束」</a>一節的表）。</p>
+<ul>
+<li>下視丘連到中腦：同事 RL 的最強 track 是下視丘到中腦（右 2,227 顆、左 1,775 顆）。本報告兩側下視丘一組的神經束，連到最多神經元的對象區都是 <a class="rg" href="../20261218-mouse-brain-regions/?r=PAG" target="_top" title="看 PAG 在各種分法裡的位置">PAG</a>（中腦導水管周圍<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>）。</li>
+<li>海馬內部與海馬旁區：同事 RL 有海馬到海馬旁區的 track。本報告右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 的神經束主要連到 <a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>+<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>。</li>
+<li>皮質與紋狀體：同事 RL 有運動皮質到背側紋狀體的 track（247 顆）。本報告右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a> 的神經束，連到最多神經元的對象區是 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>。</li>
+<li>跨左右：同事 RL 的海馬、運動皮質都連到對側的同名單位。本報告的右腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a> 連到左腦 <a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>，兩側的 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a> 也互相連接。</li>
+</ul>
+<h2 id="s14">十四、下一步</h2>
 <ol>
 <li>分軸突與樹突：用軸突近似輸出、樹突近似輸入，照果蠅<a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">突觸版</a>的做法重做一次。</li>
 <li>補<a class="gl" href="#t-LN" title="看名詞表的定義">局部神經元</a>資料：把 <a class="gl" href="#t-NeuroMorpho" title="看名詞表的定義">NeuroMorpho</a> 有軸突的小鼠神經元對齊到 <a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a>，或申請 <a class="gl" href="#t-MICrONS" title="看名詞表的定義">MICrONS</a> 的電子顯微鏡資料。</li>
