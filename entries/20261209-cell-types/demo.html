@@ -53,7 +53,7 @@ const SIDE = {L:"左", R:"右", M:"中線", "?":"沒有標"};
 const LIT = {"有專門研究":"有專門研究", "只有命名或分類論文":"只有命名或分類論文", "沒有找到文獻":"沒有找到文獻"};
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pc = (x) => (x * 100).toFixed(x < 0.1 ? 1 : 0) + "%";
-let IDX = [], BY = {}, INTRO = {}, cur = null;
+let IDX = [], BY = {}, INTRO = {}, FCT = {}, cur = null;
 const shards = {};
 const shard = (k) => (shards[k] ??= fetch(`data/cards_${String(k).padStart(3, "0")}.json`).then((r) => r.json()));
 const link = (t) => BY[t] ? `<a class="ty" href="?t=${encodeURIComponent(t)}" data-t="${esc(t)}">${esc(t)}</a>` : esc(t);
@@ -101,6 +101,7 @@ async function show(t) {
   <tr><th>上游（送訊號給它）最多的型別</th><td>${part(c.up, c.up_total || 0)}</td></tr>
   <tr><th>下游（它送訊號給誰）最多的型別</th><td>${part(c.down, c.down_total || 0)}</td></tr>
   ${other}
+  ${FCT[t] ? `<tr><th>FlyCircuit 對照</th><td><a target="_top" href="../20261218-fc-dictionary/?t=${encodeURIComponent(t)}">在 FlyCircuit → MaleCNS 對照字典查這個型別</a><span class="muted">（${FCT[t].toLocaleString()} 個 FlyCircuit 神經元的答案是 ${esc(t)}；可看疊圖）</span></td></tr>` : ""}
   </table>
   <p class="muted">資料：MaleCNS v1.0（雄果蠅腦與腹神經索的電子顯微鏡連結體）。腦區比例＝這個型別所有神經元的突觸落在該區的比例，只列 2% 以上；區名例如 ME(R)＝右側髓質。上下游的數字是突觸數，點型別名稱可以跳到那個型別。</p>` + GLOSS;
   document.querySelectorAll("#list li").forEach((li) => li.classList.toggle("on", li.dataset.t === t));
@@ -124,7 +125,8 @@ window.addEventListener("popstate", () => { const t = new URLSearchParams(locati
 for (const id of ["q", "sc", "onlyIntro"]) document.getElementById(id).addEventListener("input", render);
 if (parent !== window) parent.postMessage({ demoH: innerWidth > 820 ? "screen" : 1400 }, "*");
 (async () => {
-  [IDX, INTRO] = await Promise.all([fetch("data/index.json").then((r) => r.json()), fetch("data/intros.json").then((r) => r.ok ? r.json() : {}).catch(() => ({}))]);
+  [IDX, INTRO, FCT] = await Promise.all([fetch("data/index.json").then((r) => r.json()), fetch("data/intros.json").then((r) => r.ok ? r.json() : {}).catch(() => ({})),
+    fetch("../20261218-fc-dictionary/fc_types.json").then((r) => r.ok ? r.json() : {}).catch(() => ({}))]);
   BY = Object.fromEntries(IDX.map((e) => [e[0], e]));
   const cnt = {}; for (const e of IDX) cnt[e[1]] = (cnt[e[1]] || 0) + 1;
   document.getElementById("sc").innerHTML += Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<option value="${esc(k)}">${esc(SC[k] || k || "沒有大類")}（${v}）</option>`).join("");

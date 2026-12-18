@@ -121,7 +121,7 @@ def main():
     for fc, src in zip(D.fc, D.source):
         path = f"{AUTOD}/{fc}.swc" if str(src) != "SWC" else f"{FCD}/{fc}.swc"
         tasks.append(("fc", fc, path, False))
-    rep = json.load(open(os.path.join(os.path.dirname(OUT), "data.json")))["rep"]
+    rep = json.load(open(os.path.join(os.path.dirname(OUT), "core.json")))["rep"]
     bodies = {int(b) for b in rep if b is not None}
     for c in ["best_bodyId", "second_bodyId", "best_bodyId_orig"]:
         bodies |= set(D[c].dropna().astype(np.int64).tolist())

@@ -37,7 +37,24 @@
   .pager button, .bar button { font-size:14px; padding:4px 10px; }
   .hint { color:var(--mut); font-size:13px; }
   .tbl { overflow-x:auto; }
-  @media (max-width:700px) { .kv { grid-template-columns: 1fr; } .bar input[type=text]{ width:180px; } }
+  .msort { display:none; font-size:14px; color:var(--mut); margin-right:8px; }
+  @media (max-width:700px) {
+    .wrap { padding:8px 8px 14px; }
+    .kv { grid-template-columns: 1fr; } .kv div:nth-child(odd) { margin-top:6px; }
+    .bar { padding:10px; gap:8px 10px; } .bar input[type=text]{ width:100%; box-sizing:border-box; } .bar select { max-width:100%; }
+    .bar button, .pager button, .ovbtn button { font-size:15px; padding:7px 12px; }
+    .msort { display:inline-block; } .msort select { font-size:14px; max-width:200px; }
+    /* 表格改卡片：一個神經元一張 */
+    #tab, #tab tbody { display:block; } #tab tr:first-child { display:none; }
+    #tab tr.r { display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; padding:8px 4px; border-bottom:1px solid var(--line); }
+    #tab tr.r td { border:0; padding:1px 0; }
+    #tab tr.r td.cf { flex-basis:100%; font-weight:600; font-size:15px; }
+    #tab tr.r td.na { display:none; }
+    #tab td[data-l]::before { content: attr(data-l) "："; color:var(--mut); font-size:13px; }
+    #tab tr.det, #tab tr.det td { display:block; padding:8px 2px 12px; }
+    .ovc, .ovp { min-width:0; flex-basis:100%; } .ovside { flex-basis:100%; }
+    .ovc canvas { touch-action: pan-y; }
+  }
   .ov { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
   .ovc { flex:1 1 560px; min-width:300px; position:relative; border:1px solid var(--line); border-radius:6px; background:#fff; }
   .ovc canvas { display:block; cursor:grab; touch-action:none; }
@@ -62,7 +79,12 @@
     <span id="typepick" style="display:none"><select id="tsel"><option value="">或從清單選 type…</option></select></span>
     <datalist id="tlist"></datalist>
     <button id="go">查詢</button>
-    <span class="hint" id="status">載入資料中（約 4 MB）…</span>
+    <button id="bbtn" title="貼上一串 FlyCircuit 名稱，一次查">一次查多個</button>
+    <span class="hint" id="status">載入資料中（約 1 MB）…</span>
+  </div>
+  <div id="batch" style="display:none; margin-top:8px">
+    <textarea id="qm" rows="4" style="width:min(720px,95%); font-size:14px" placeholder="貼上多個 FlyCircuit 名稱（可直接從 Excel 一欄複製），用換行、空白、逗號或頓號分隔"></textarea><br>
+    <button id="bgo">查這些</button> <button id="bclr">清除</button>
   </div>
   <div class="row2">
     <span>品系 <select id="line"><option value="">全部</option></select></span>
@@ -82,12 +104,14 @@
   </div>
   <div class="summary" id="summary"></div>
   <div id="tov"></div>
+  <div id="tools" style="margin:4px 0 6px"></div>
   <div class="tbl"><table id="tab"></table></div>
   <div class="pager" id="pager"></div>
 </div>
 <script>
 const $ = (id) => document.getElementById(id);
-let QIDS = null, DB = null, TYPES = [], LINKED = [], NOTES = [], ROWS = [], RES = [], PAGE = 0, SORT = null, OPEN = null;
+const FCMAP = new Map();
+let BATCH = null, QIDS = null, DB = null, TYPES = [], LINKED = [], NOTES = [], ROWS = [], RES = [], PAGE = 0, SORT = null, OPEN = null;
 const PER = 100;
 const CONF = {1: "高", 2: "中", 3: "低"};
 const LEVEL = ["兩模型一致", "前5名候選", "Fa 前5名候選", "無影像"];
@@ -110,7 +134,7 @@ function inDict(r) { return r.cf != null; }
 function answer(r) {
   if (inDict(r)) return {t: r.bt, how: "dict"};
   if (r.pl === 0) return {t: r.pt, how: "agree"};
-  if (r.pl === 1 || r.pl === 2) return {t: r.c ? r.c[0] : null, how: "cand"};
+  if (r.pl === 1 || r.pl === 2) return {t: r.c1 ?? null, how: "cand"};
   return {t: null, how: "none"};
 }
 function basisHtml(r) {
@@ -127,7 +151,7 @@ function reliab(r) {
   if (r.pl === 0) return "判對約 70%（目視 14／20）";
   if (r.pl === 1) return r.ca != null ? `第 1 名和字典一致率約 ${Math.round(r.ca * 100)}%` : "—";
   if (r.pl === 2) {
-    if (r.c && tn(r.c[0]) !== OTHER && r.cp && r.cp[0] >= 0.9) return "判對約 50%（目視 10／20）";
+    if (r.c1 != null && tn(r.c1) !== OTHER && r.p1 >= 0.9) return "判對約 50%（目視 10／20）";
     return "沒有抽查";
   }
   return "—";
@@ -165,7 +189,12 @@ function run(push) {
   OPEN = null; PAGE = 0; QIDS = null;
   let res = [];
   let sum = "";
-  if (mode === "fc") {
+  if (mode === "fc" && BATCH) {
+    const seen = new Set(), miss = [];
+    for (const nm of BATCH) { const r = FCMAP.get(nm.toLowerCase()); if (!r) { miss.push(nm); continue; } if (seen.has(r.f)) continue; seen.add(r.f); if (matchesFilters(r)) res.push(r); }
+    sum = `貼上 ${BATCH.length.toLocaleString()} 個名稱：找到 <b>${seen.size.toLocaleString()}</b> 個` + (seen.size !== res.length ? `，篩選後列出 ${res.length.toLocaleString()} 個` : "") + `（依貼上的順序）` +
+          (miss.length ? `；<span style="color:#a3283a">找不到 ${miss.length} 個：${miss.slice(0, 30).map(esc).join("、")}${miss.length > 30 ? "…" : ""}</span>（名稱要完整，例如 VGlut-F-200431）` : "") + "。";
+  } else if (mode === "fc") {
     const ql = q.toLowerCase();
     for (const r of ROWS) if ((!ql || r.f.toLowerCase().includes(ql)) && matchesFilters(r)) res.push(r);
     // 完全相同的排最前面
@@ -188,12 +217,12 @@ function run(push) {
         if (ids.has(r.bt)) { c.bt[r.cf]++; c.bt[0]++; }
         if (ids.has(r.st)) c.st++;
         if (!inDict(r) && r.pl === 0 && ids.has(r.pt)) c.pt++;
-        if (!inDict(r) && r.c && ids.has(r.c[0]) && r.pl !== 0) c.c1++;
+        if (!inDict(r) && ids.has(r.c1) && r.pl !== 0) c.c1++;
       }
       if (ids.has(r.bt) && mb) hit = true;
       if (ids.has(r.st) && ms) hit = true;
       if (!inDict(r) && r.pl === 0 && ids.has(r.pt) && mp) hit = true;
-      if (!inDict(r) && r.c && ids.has(r.c[0]) && r.pl !== 0 && mc) hit = true;
+      if (!inDict(r) && ids.has(r.c1) && r.pl !== 0 && mc) hit = true;
       if (hit && f) res.push(r);
     }
     const i0 = [...ids][0], filt = $("line").value || $("sex").value || $("kind").value || $("lvl").value;
@@ -224,13 +253,13 @@ function run(push) {
 }
 
 const COLS = [
-  ["fc", "FlyCircuit 神經元", r => r.f],
-  ["ans", "答案 type", r => { const a = answer(r); return tn(a.t) || "~"; }],
-  ["basis", "答案依據", r => inDict(r) ? r.cf : 10 + (r.pl ?? 9)],
-  ["rel", "估計可信度", null],
-  ["sc", "score", r => r.sc ?? -9],
-  ["mg", "margin", r => r.mg ?? -9],
-  ["tag", "要多看一眼", null],
+  ["fc", "FlyCircuit 神經元", r => r.f, "FlyCircuit 的神經元名稱：品系－性別（F 雌、M 雄、Fa 局部放大影像）－編號。點一列可展開全部欄位與 3D 圖。"],
+  ["ans", "答案 type", r => { const a = answer(r); return tn(a.t) || "~"; }, "最可能對應的 MaleCNS 細胞種類。有骨架的用字典答案；沒有骨架的用影像模型的答案（只有候選時顯示第 1 名）。"],
+  ["basis", "答案依據", r => inDict(r) ? r.cf : 10 + (r.pl ?? 9), "答案怎麼來的：字典（比骨架形狀，分高、中、低三級）或影像預測（兩模型一致、前5名候選、Fa 前5名候選、無影像）。"],
+  ["rel", "估計可信度", null, "人工疊圖抽查的判對比率（括號是判對數／抽查數）；「和字典一致率」是影像模型第 1 名和字典答案相同的比率，不等於判對率。"],
+  ["sc", "score", r => r.sc ?? -9, "NBLAST 形狀相似分數（兩方向平均）：完全相同為 1，形狀無關接近 0 或負數；低於 0.495 屬「低」。只有有骨架的神經元才有。"],
+  ["mg", "margin", r => r.mg ?? -9, "第一名和第二名 type 的 score 差。小於 0.01 表示兩個 type 幾乎同分，分不清是哪一個。"],
+  ["tag", "要多看一眼", null, "需要自己疊圖確認的提醒，例如每側一顆 type、有 second_type、答案改過、易錯 type、品系和傳遞物質不符。滑鼠移到紅色標記上有說明。"],
 ];
 function doSort() {
   const [k, dir] = SORT; const f = COLS.find(c => c[0] === k)[2];
@@ -238,23 +267,52 @@ function doSort() {
 }
 function draw() {
   const tab = $("tab");
-  let h = "<tr>" + COLS.map(c => `<th class="${c[2] ? "" : "nosort"}" data-k="${c[0]}">${c[1]}${SORT && SORT[0] === c[0] ? (SORT[1] > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>";
+  let h = "<tr>" + COLS.map(c => `<th class="${c[2] ? "" : "nosort"}" data-k="${c[0]}" title="${esc(c[3])}${c[2] ? "（點欄名可排序）" : ""}">${c[1]}${SORT && SORT[0] === c[0] ? (SORT[1] > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>";
   const page = RES.slice(PAGE * PER, PAGE * PER + PER);
   for (const r of page) {
     const a = answer(r);
     let ans = a.t == null ? "—" : tlink(a.t);
-    if (a.how === "cand") ans += ` <span class="cand">（候選第 1 名${r.cp && r.cp[0] != null ? "，機率 " + r.cp[0] : ""}）</span>`;
-    h += `<tr class="r${OPEN === r.f ? " open" : ""}" data-f="${esc(r.f)}"><td>${esc(r.f)}</td><td>${ans}</td><td>${basisHtml(r)}</td><td>${reliab(r)}</td>` +
-         `<td>${r.sc ?? "—"}</td><td>${r.mg ?? "—"}</td><td>${tags(r)}</td></tr>`;
-    if (OPEN === r.f) h += `<tr class="det"><td colspan="${COLS.length}">${detail(r)}</td></tr>`;
+    if (a.how === "cand") ans += ` <span class="cand">（候選第 1 名${r.p1 != null ? "，機率 " + r.p1 : ""}）</span>`;
+    h += `<tr class="r${OPEN === r.f ? " open" : ""}" data-f="${esc(r.f)}"><td class="cf">${esc(r.f)}</td><td data-l="答案">${ans}</td><td>${basisHtml(r)}</td><td data-l="可信度">${reliab(r)}</td>` +
+         `<td data-l="score" class="${r.sc == null ? "na" : ""}">${r.sc ?? "—"}</td><td data-l="margin" class="${r.mg == null ? "na" : ""}">${r.mg ?? "—"}</td><td class="${tags(r) ? "" : "na"}">${tags(r)}</td></tr>`;
+    if (OPEN === r.f) h += `<tr class="det"><td colspan="${COLS.length}">${r._d ? detail(r) : "載入細節中…"}</td></tr>`;
   }
   tab.innerHTML = h;
+  $("tools").innerHTML = (RES.length > 1 ? `<label class="msort">排序 <select id="msort"><option value="">（預設）</option>${COLS.filter(c => c[2]).map(c => [1, -1].map(d => `<option value="${c[0]}|${d}"${SORT && SORT[0] === c[0] && SORT[1] === d ? " selected" : ""}>${c[1]}${d > 0 ? "（小到大）" : "（大到小）"}</option>`).join("")).join("")}</select></label> ` : "") +
+    (RES.length ? `<button id="csv" title="把下表目前列出的全部神經元（所有頁）存成 CSV，可用 Excel 開">下載目前列出的 ${RES.length.toLocaleString()} 個（CSV）</button>` : "");
+  if ($("csv")) $("csv").onclick = downloadCsv;
+  if ($("msort")) $("msort").onchange = e => { const v = e.target.value; if (!v) return; const [k, d] = v.split("|"); SORT = [k, +d]; doSort(); PAGE = 0; draw(); };
   const np = Math.ceil(RES.length / PER);
   $("pager").innerHTML = np > 1 ? `<button id="pv" ${PAGE ? "" : "disabled"}>上一頁</button> 第 ${PAGE + 1}／${np} 頁（每頁 ${PER} 個） <button id="nx" ${PAGE < np - 1 ? "" : "disabled"}>下一頁</button>` : "";
   if ($("pv")) $("pv").onclick = () => { PAGE--; OPEN = null; draw(); };
   if ($("nx")) $("nx").onclick = () => { PAGE++; OPEN = null; draw(); };
   report();
-  if (OPEN) { const r = RES.find(x => x.f === OPEN); if (r) initOv(r).then(report); }
+  if (OPEN) { const r = RES.find(x => x.f === OPEN); if (r) { if (r._d) initOv(r).then(report); else ensureDet(r).then(() => { if (OPEN === r.f) draw(); }); } }
+}
+// 細節檔：det/det_<k>.json，k ＝ crc32(名稱) % ndet
+const DETC = {};
+function ensureDet(r) {
+  if (r._d) return Promise.resolve();
+  const k = crc32(r.f) % DB.ndet;
+  if (!DETC[k]) DETC[k] = fetch(`det/det_${k}.json`).then(x => x.json());
+  return DETC[k].then(d => { Object.assign(r, d[r.f] || {}); r._d = 1; });
+}
+let EMRG = null;
+const getEmRg = () => EMRG || (EMRG = fetch("det/em_regions.json").then(x => x.json()));
+function rgText(rg) { return rg && rg.length ? rg.map(([i, p]) => `${esc(DB.regnames[i])} ${p}%`).join("、") : null; }
+function downloadCsv() {
+  const tagTxt = r => tags(r).replace(/<[^>]+>/g, "|").split("|").filter(Boolean).join("；");
+  const head = ["FlyCircuit", "品系", "性別", "影像", "骨架", "答案type", "答案依據", "估計可信度", "score", "margin", "second_type", "原答案", "兩模型一致的答案", "候選第1名", "候選第1名機率", "要多看一眼"];
+  const lines = [head];
+  for (const r of RES) {
+    const p = parseFc(r.f), a = answer(r);
+    lines.push([r.f, p.line, p.sex, r.k ? "Fa" : "全腦", r.sw === 1 ? "SWC" : r.sw === 2 ? "自動骨架" : "", tn(a.t) ?? "",
+      inDict(r) ? `字典「${CONF[r.cf]}」` : (r.pl != null ? LEVEL[r.pl] : ""), reliab(r), r.sc ?? "", r.mg ?? "", tn(r.st) ?? "", tn(r.bo) ?? "",
+      tn(r.pt) ?? "", tn(r.c1) ?? "", r.p1 ?? "", tagTxt(r)]);
+  }
+  const csv = "\ufeff" + lines.map(L => L.map(v => { v = String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = "fc_dictionary_query.csv"; document.body.appendChild(a); a.click(); a.remove();
 }
 function kv(pairs) { return `<div class="kv">${pairs.filter(p => p[1] != null && p[1] !== "").map(p => `<div>${p[0]}</div><div>${p[1]}</div>`).join("")}</div>`; }
 function candList(ts, ps) {
@@ -264,7 +322,10 @@ function candList(ts, ps) {
 function detail(r) {
   const p = parseFc(r.f);
   let h = kv([["品系／性別／影像", `${esc(p.line)}／${p.sex === "F" ? "雌" : "雄"}／${r.k ? "局部放大（Fa）" : "全腦"}`],
-              ["骨架", r.sw === 1 ? "有 SWC" : r.sw === 2 ? "自動骨架（程式從 3D 影像描出）" : "沒有骨架"]]);
+              ["骨架", r.sw === 1 ? "有 SWC" : r.sw === 2 ? "自動骨架（程式從 3D 影像描出）" : "沒有骨架"],
+              ["分支落在哪些腦區（FlyCircuit）", rgText(r.rg)],
+              ["分支落在哪些腦區（EM 答案神經元）", rgText(r.rgb)],
+              ["", r.rg ? `<span class="hint">腦區比例＝分支長度落在該區的百分比（標準腦 JRC2018U 上 MaleCNS 的 337 個腦區，取最細的一層）；只列 ≥ 3% 的區。兩個神經元在不同側時，左右標記會相反。</span>` : null]]);
   if (inDict(r)) {
     h += `<h4>字典（NBLAST 比對骨架）</h4>` + kv([
       ["答案 best_type", tlink(r.bt)], ["EM 神經元 best_bodyId", r.bb],
@@ -340,7 +401,7 @@ function makeViewer(cv, layers) {
     const add = a => { for (let i = 0; i < a.length; i += 3) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], a[i + j]); hi[j] = Math.max(hi[j], a[i + j]); } };
     for (const l of layers) if (all ? true : !l.ref) (l.type === "lines" ? l.data.forEach(add) : add(l.data));
     V.c = lo.map((v, j) => (v + hi[j]) / 2); V.ext = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1.1 + 10; V.scale = null; };
-  V.view = v => { if (v === "front") { V.yaw = 0; V.pitch = 0; } else if (v === "side") { V.yaw = Math.PI / 2; V.pitch = 0; } else if (v === "top") { V.yaw = 0; V.pitch = -Math.PI / 2; } else V.fit(v === "all"); V.draw(); };
+  V.view = v => { if (v === "front") { V.yaw = 0; V.pitch = 0; } else if (v === "side") { V.yaw = Math.PI / 2; V.pitch = 0; } else if (v === "top") { V.yaw = 0; V.pitch = -Math.PI / 2; } else V.fit(v === "all"); V.draw(); if (v !== "fit" && v !== "all") V.sync(); };
   V.draw = () => {
     if (!document.body.contains(cv)) return;
     if (cv.parentElement.clientWidth !== V.w) V.size();
@@ -360,18 +421,73 @@ function makeViewer(cv, layers) {
     }
     ctx.globalAlpha = 1;
   };
-  cv.onpointerdown = e => { const s = {x: e.clientX, y: e.clientY, yaw: V.yaw, pitch: V.pitch}; cv.setPointerCapture(e.pointerId);
-    cv.onpointermove = m => { V.yaw = s.yaw + (m.clientX - s.x) * 0.01; V.pitch = Math.max(-1.57, Math.min(1.57, s.pitch + (m.clientY - s.y) * 0.01)); V.draw(); }; };
-  cv.onpointerup = () => { cv.onpointermove = null; };
+  const P = new Map(); let s = null, pin = null;
+  const pd = () => { const [a, b] = [...P.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (P.size === 1) { s = {x: e.clientX, y: e.clientY, yaw: V.yaw, pitch: V.pitch}; pin = null; }
+    else if (P.size === 2) { pin = {d: pd(), sc: V.scale}; s = null; } };
+  cv.onpointermove = m => { if (!P.has(m.pointerId)) return; P.set(m.pointerId, {x: m.clientX, y: m.clientY});
+    if (pin && P.size === 2) { V.scale = pin.sc * pd() / pin.d; V.draw(); return; }
+    if (!s) return;
+    V.yaw = s.yaw + (m.clientX - s.x) * 0.01; V.pitch = Math.max(-1.57, Math.min(1.57, s.pitch + (m.clientY - s.y) * 0.01)); V.draw(); V.sync(); };
+  cv.onpointerup = cv.onpointercancel = e => { P.delete(e.pointerId); if (P.size < 2) pin = null; if (P.size === 0) s = null; };
+  V.sync = () => { if (V.peer && V.linked && V.linked()) { V.peer.yaw = V.yaw; V.peer.pitch = V.pitch; V.peer.draw(); } };
   cv.onwheel = e => { e.preventDefault(); V.scale *= e.deltaY < 0 ? 1.15 : 1 / 1.15; V.draw(); };
   V.size(); V.fit(false); V.draw();
   return V;
 }
+// ---- 粗略對齊：主軸（PCA）＋ 8 種正負號組合，取最像的一種（雙向平均最近距離，先各自除以大小）----
+function flatLines(sk) { let n = 0; for (const a of sk) n += a.length; const f = new Float32Array(n); let o = 0; for (const a of sk) { f.set(a, o); o += a.length; } return f; }
+function pcaOf(P) {
+  const n = P.length / 3, m = [0, 0, 0]; for (let i = 0; i < P.length; i += 3) { m[0] += P[i]; m[1] += P[i + 1]; m[2] += P[i + 2]; } m.forEach((v, j) => m[j] = v / n);
+  const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (let i = 0; i < P.length; i += 3) { const d = [P[i] - m[0], P[i + 1] - m[1], P[i + 2] - m[2]]; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += d[a] * d[b] / n; }
+  // Jacobi 求 3×3 對稱矩陣的特徵向量
+  const A = C.map(r => r.slice()), V = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let it = 0; it < 50; it++) {
+    let p = 0, q = 1; if (Math.abs(A[0][2]) > Math.abs(A[p][q])) { p = 0; q = 2; } if (Math.abs(A[1][2]) > Math.abs(A[p][q])) { p = 1; q = 2; }
+    if (Math.abs(A[p][q]) < 1e-12) break;
+    const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), s = Math.sin(th);
+    for (let k = 0; k < 3; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = c * akp - s * akq; A[k][q] = s * akp + c * akq; }
+    for (let k = 0; k < 3; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - s * aqk; A[q][k] = s * apk + c * aqk; }
+    for (let k = 0; k < 3; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq; }
+  }
+  const ord = [0, 1, 2].sort((a, b) => A[b][b] - A[a][a]);
+  const E = ord.map(j => [V[0][j], V[1][j], V[2][j]]);   // E[k]：第 k 主軸
+  let rms = 0; for (let i = 0; i < P.length; i += 3) rms += (P[i] - m[0]) ** 2 + (P[i + 1] - m[1]) ** 2 + (P[i + 2] - m[2]) ** 2;
+  return {m, E, rms: Math.sqrt(rms / n) || 1};
+}
+function sub(P, k) { const n = P.length / 3, st = Math.max(1, Math.floor(n / k)), out = []; for (let i = 0; i < n; i += st) out.push(P[3 * i], P[3 * i + 1], P[3 * i + 2]); return out; }
+function alignTo(vol, sk) {
+  const B = flatLines(sk), pa = pcaOf(vol), pb = pcaOf(B);
+  const sa = sub(vol, 300), sb = sub(B, 300);
+  const nb = []; for (let i = 0; i < sb.length; i += 3) nb.push([(sb[i] - pb.m[0]) / pb.rms, (sb[i + 1] - pb.m[1]) / pb.rms, (sb[i + 2] - pb.m[2]) / pb.rms]);
+  // FC 點投到自己的主軸座標（除以大小）
+  const ca = []; for (let i = 0; i < sa.length; i += 3) { const d = [sa[i] - pa.m[0], sa[i + 1] - pa.m[1], sa[i + 2] - pa.m[2]]; ca.push(pa.E.map(e => (e[0] * d[0] + e[1] * d[1] + e[2] * d[2]) / pa.rms)); }
+  const toB = (c, S) => [0, 1, 2].map(j => S[0] * c[0] * pb.E[0][j] + S[1] * c[1] * pb.E[1][j] + S[2] * c[2] * pb.E[2][j]);
+  const nn = (X, Y) => { let s = 0; for (const x of X) { let b = 1e9; for (const y of Y) { const d = (x[0] - y[0]) ** 2 + (x[1] - y[1]) ** 2 + (x[2] - y[2]) ** 2; if (d < b) b = d; } s += Math.sqrt(b); } return s / X.length; };
+  let best = null;
+  for (const S of [[1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1], [-1, 1, 1], [-1, 1, -1], [-1, -1, 1], [-1, -1, -1]]) {
+    const X = ca.map(c => toB(c, S)), sc = nn(X, nb) + nn(nb, X);
+    if (!best || sc < best.sc) best = {S, sc};
+  }
+  // 轉換全部點：FC 主軸座標 → EM 主軸方向，保留 FC 自己的大小，放在 EM 重心
+  const out = new Float32Array(vol.length), S = best.S;
+  for (let i = 0; i < vol.length; i += 3) {
+    const d = [vol[i] - pa.m[0], vol[i + 1] - pa.m[1], vol[i + 2] - pa.m[2]], c = pa.E.map(e => e[0] * d[0] + e[1] * d[1] + e[2] * d[2]);
+    for (let j = 0; j < 3; j++) out[i + j] = pb.m[j] + S[0] * c[0] * pb.E[0][j] + S[1] * c[1] * pb.E[1][j] + S[2] * c[2] * pb.E[2][j];
+  }
+  // 行列式 < 0 表示含左右翻轉
+  const det3 = M => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+  const mirror = det3(pa.E) * det3(pb.E) * S[0] * S[1] * S[2] < 0;
+  return {pts: out, mirror};
+}
 function bindControls(root, V) {
   root.querySelectorAll("[data-ov]").forEach(el => el.onchange = () => { V.show[el.dataset.ov] = el.checked; V.draw(); });
   root.querySelectorAll("[data-vw]").forEach(el => el.onclick = () => V.view(el.dataset.vw));
+  root.querySelectorAll("[data-zm]").forEach(el => el.onclick = () => { V.scale *= +el.dataset.zm; V.draw(); });
 }
-const VWBTN = (extra) => `<div class="ovbtn"><button data-vw="front">正面</button><button data-vw="side">側面</button><button data-vw="top">上面</button><button data-vw="fit">放大到神經元</button>${extra ? `<button data-vw="all">看全腦</button>` : ""}</div>`;
+const VWBTN = (extra) => `<div class="ovbtn"><button data-vw="front">正面</button><button data-vw="side">側面</button><button data-vw="top">上面</button><button data-vw="fit">放大到神經元</button><button data-zm="1.25" title="放大（也可滾輪或雙指縮放）">＋</button><button data-zm="0.8" title="縮小">－</button>${extra ? `<button data-vw="all">看全腦</button>` : ""}</div>`;
 const OV_COL = {fc: "#0a7f8c", bb: "#e4572e", sb: "#7b4fbf", boi: "#9a7b2f", brain: "rgba(150,165,172,0.9)"};
 const chk = (k, txt) => `<label><input type="checkbox" data-ov="${k}" checked> <span style="color:${OV_COL[k]}">■</span> ${txt}</label>`;
 
@@ -386,7 +502,7 @@ function ovHtml(r) {
     ${r.boi && r.boi === r.sb ? `<div class="hint">原答案就是 second_type 這顆（bodyId ${r.boi}）。</div>` : ""}
     ${chk("brain", "腦的外形（參考）")}
     ${VWBTN(true)}
-    <div class="hint">拖曳可旋轉，滾輪可縮放。MaleCNS 是雄蠅，只畫腦的部分。MaleCNS 神經元在另一側時，已鏡像到 FlyCircuit 神經元的同一側（NBLAST 也是這樣比）。骨架已抽點：剪掉短於 5 µm 的小刺，沿路每 3 µm 留一點。</div>
+    <div class="hint">拖曳可旋轉，滾輪或＋－鈕可縮放（手機：單指拖曳旋轉、雙指縮放）。MaleCNS 是雄蠅，只畫腦的部分。MaleCNS 神經元在另一側時，已鏡像到 FlyCircuit 神經元的同一側（NBLAST 也是這樣比）。骨架已抽點：剪掉短於 5 µm 的小刺，沿路每 3 µm 留一點。</div>
   </div></div>`;
   // 沒有骨架：左邊 FlyCircuit 3D 影像點雲，右邊選定 type 的代表 EM 神經元
   const opts = [];
@@ -396,12 +512,14 @@ function ovHtml(r) {
   const sel = opts.length ? `<select id="ovtype">${opts.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join("")}</select>` : "";
   return `<div class="ov2">
    <div class="ovp" id="ovL"><div class="ovh"><b>FlyCircuit 3D 影像</b>：${esc(r.f)}<span class="hint">（點雲，沒有對齊標準腦）</span></div>
-     <div class="ovc"><canvas></canvas><div class="ovmsg">載入影像中…</div></div>${VWBTN(false)}</div>
+     <div class="ovc"><canvas></canvas><div class="ovmsg">載入影像中…</div></div>${VWBTN(false)}
+     <div id="alctl" style="display:none"><label><input type="radio" name="al" value="1" checked> 自動轉成右邊 EM 的方向（兩邊一起轉）</label>
+       <label><input type="radio" name="al" value="0"> 影像原始方向</label> <span class="hint" id="alnote"></span></div></div>
    <div class="ovp" id="ovR"><div class="ovh"><b>MaleCNS</b>：${sel || "沒有可畫的 type"} <span id="ovbody" class="hint"></span></div>
      <div class="ovc"><canvas></canvas><div class="ovmsg">${opts.length ? "載入骨架中…" : ""}</div></div>${VWBTN(true)}
-     ${opts.length ? chk("brain", "腦的外形（參考）") : ""}</div>
+     ${opts.length ? chk("brain", "腦的外形（參考）") : ""}<div class="hint" id="ovrg"></div></div>
   </div>
-  <div class="hint">兩邊各自拖曳旋轉、滾輪縮放。左邊是 FlyCircuit 原始 3D 影像中較亮的體素（每格留一點），影像沒有對齊標準腦，所以方向、大小、位置都只供參考，不能和右邊疊在一起比。右邊是這個 type 的一顆代表 MaleCNS 神經元（字典裡最常當答案的那顆；字典沒有這個 type 就取 MaleCNS 中的一顆），只畫腦的部分。</div>`;
+  <div class="hint">兩邊各自拖曳旋轉、滾輪縮放。左邊是 FlyCircuit 原始 3D 影像中較亮的體素（每格留一點），影像沒有對齊標準腦，所以方向、大小、位置都只供參考，不能和右邊疊在一起比。右邊是這個 type 的一顆代表 MaleCNS 神經元（字典裡最常當答案的那顆；字典沒有這個 type 就取 MaleCNS 中的一顆），只畫腦的部分。「自動轉向」用兩邊點雲的主軸（形狀最長、次長、最短的方向）把左邊轉成和右邊大致同向，必要時左右翻轉；這只是粗略對齊，不是配準，形狀很對稱或很小的神經元可能轉錯，可切回原始方向。</div>`;
 }
 async function initOv(r) {
   VIEWS = VIEWS.filter(V => V.cv.closest("#tov"));
@@ -427,10 +545,21 @@ async function initOv(r) {
   const vol = await getVol(r.f);
   if (!document.body.contains(L)) return;
   if (!vol) L.querySelector(".ovmsg").textContent = "沒有可用的 3D 影像。";
-  else { L.querySelector(".ovmsg").textContent = `${(vol.length / 3).toLocaleString()} 點`;
-    const V = makeViewer(L.querySelector("canvas"), [{key: "fc", type: "points", data: vol, color: OV_COL.fc, size: 1.8, alpha: 0.75}]); bindControls(L, V); VIEWS.push(V); }
+  let VL = null;
+  if (vol) { L.querySelector(".ovmsg").textContent = `${(vol.length / 3).toLocaleString()} 點`;
+    VL = makeViewer(L.querySelector("canvas"), [{key: "fc", type: "points", data: vol, color: OV_COL.fc, size: 1.8, alpha: 0.75}]); bindControls(L, VL); VIEWS.push(VL); }
   const sel = $("ovtype"); if (!sel) return;
-  let VR = null;
+  let VR = null, AL = null;
+  const alOn = () => { const e = document.querySelector("input[name=al]:checked"); return e && e.value === "1"; };
+  const applyAlign = () => {
+    if (!VL) return;
+    const on = alOn() && AL;
+    VL.layers[0].data = on ? AL.pts : vol; VL.fit(false);
+    if (on && VR) { VL.yaw = VR.yaw; VL.pitch = VR.pitch; }
+    VL.draw();
+    $("alnote").textContent = on ? (AL.mirror ? "（自動判定：左右翻轉後較像）" : "") : "";
+  };
+  document.querySelectorAll("input[name=al]").forEach(e => e.onchange = applyAlign);
   const showType = async () => {
     const t = +sel.value, b = DB.rep[t], msg = R.querySelector(".ovmsg");
     $("ovbody").textContent = b ? `（代表神經元 bodyId ${b}）` : "";
@@ -441,6 +570,13 @@ async function initOv(r) {
     const layers = [{key: "brain", type: "points", data: await getBrain(), color: "#96a5ac", alpha: 0.35, ref: true}, {key: "bb", type: "lines", data: sk, color: OV_COL.bb, width: 1.2}];
     if (!VR) { VR = makeViewer(R.querySelector("canvas"), layers); bindControls(R, VR); VIEWS.push(VR); }
     else { VR.layers.splice(0, VR.layers.length, ...layers); VR.show.bb = true; VR.fit(false); VR.draw(); }
+    getEmRg().then(m => { const e = $("ovrg"); if (e) e.innerHTML = m[b] && m[b].length ? `這顆的分支落在：${rgText(m[b])}` : ""; });
+    if (VL) {
+      AL = alignTo(vol, sk);
+      $("alctl").style.display = "";
+      VL.peer = VR; VR.peer = VL; VL.linked = VR.linked = alOn;
+      applyAlign();
+    }
   };
   // 用 type 反查時，右邊預設畫查詢的那個 type
   if (QIDS) { const o = [...sel.options].find(o => QIDS.has(+o.value)); if (o) sel.value = o.value; }
@@ -485,26 +621,34 @@ $("tab").addEventListener("click", e => {
   const tr = e.target.closest("tr.r"); if (!tr) return;
   OPEN = OPEN === tr.dataset.f ? null : tr.dataset.f; draw();
 });
-$("go").onclick = () => run(true);
-$("q").addEventListener("keydown", e => { if (e.key === "Enter") run(true); });
+$("go").onclick = () => { BATCH = null; run(true); };
+$("bbtn").onclick = () => { const b = $("batch"); b.style.display = b.style.display === "none" ? "" : "none"; report(); };
+$("bgo").onclick = () => { const L = $("qm").value.split(/[\s,;，、；]+/).map(x => x.trim()).filter(Boolean); BATCH = L.length ? L : null; run(false); };
+$("bclr").onclick = () => { $("qm").value = ""; BATCH = null; run(false); };
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") { BATCH = null; run(true); } });
 for (const id of ["line", "sex", "kind", "lvl", "m_bt", "m_st", "m_pt", "m_c1"]) $(id).addEventListener("change", () => run(false));
 document.querySelectorAll("input[name=mode]").forEach(el => el.addEventListener("change", () => {
   const t = el.value === "type" && el.checked;
   $("typeopts").style.display = t ? "" : "none"; $("typepick").style.display = t ? "" : "none";
+  $("bbtn").style.display = t ? "none" : ""; if (t) $("batch").style.display = "none";
   if (t) $("q").setAttribute("list", "tlist"); else $("q").removeAttribute("list");
   $("q").placeholder = t ? "打幾個字會出現清單，例：LPLC" : "例：VGlut-F-200431";
   run(false);
 }));
 window.addEventListener("resize", report);
 
-fetch("data.json").then(r => r.json()).then(d => {
-  DB = d; TYPES = d.types; LINKED = d.linked; NOTES = d.notes; ROWS = d.rows;
+fetch("core.json").then(r => r.json()).then(d => {
+  DB = d; TYPES = d.types; LINKED = d.linked; NOTES = d.notes;
+  const K = Object.keys(d.cols), N = d.cols.f.length;
+  ROWS = new Array(N);
+  for (let i = 0; i < N; i++) { const r = {}; for (const k of K) { const v = d.cols[k][i]; if (v != null) r[k] = v; } ROWS[i] = r; }
+  ROWS.forEach(r => FCMAP.set(r.f.toLowerCase(), r));
   const cnt = {}; for (const r of ROWS) { const l = parseFc(r.f).line; cnt[l] = (cnt[l] || 0) + 1; }
   Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = `${l}（${cnt[l].toLocaleString()}）`; $("line").appendChild(o); });
   $("status").textContent = `已載入 ${ROWS.length.toLocaleString()} 個神經元（字典 ${d.n_dict.toLocaleString()} 列）。點一列看全部欄位。`;
   // type 清單：有出現在字典答案、兩模型一致的答案、候選第 1 名的 type，附個數
   const tc = new Map(), add = i => { if (i != null && TYPES[i] !== OTHER) tc.set(i, (tc.get(i) || 0) + 1); };
-  for (const r of ROWS) { if (inDict(r)) add(r.bt); else if (r.pl === 0) add(r.pt); else if (r.c) add(r.c[0]); }
+  for (const r of ROWS) { if (inDict(r)) add(r.bt); else if (r.pl === 0) add(r.pt); else add(r.c1); }
   const tl = [...tc].sort((a, b) => TYPES[a[0]].localeCompare(TYPES[b[0]], "en", {numeric: true}));
   $("tlist").innerHTML = tl.map(([i, n]) => `<option value="${esc(TYPES[i])}">${n} 個 FlyCircuit</option>`).join("");
   $("tsel").innerHTML = `<option value="">或從清單選 type（${tl.length.toLocaleString()} 種）…</option>` + tl.map(([i, n]) => `<option value="${esc(TYPES[i])}">${esc(TYPES[i])}（${n}）</option>`).join("");

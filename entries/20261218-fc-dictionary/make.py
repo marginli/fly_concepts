@@ -4,13 +4,14 @@
   ~/work/fly_dictionary/results/dict_flycircuit_malecns.csv   字典（28,648 列，有骨架的神經元）
   ~/work/fly_dictionary/results/image_predictions.parquet      影像預測（91,283 列，全部 FlyCircuit 神經元）
 這兩個檔和 Excel 版 dict_flycircuit_malecns.xlsx 的「字典」「影像預測」工作表內容相同。
-輸出 data.json：type 名稱用編號代替以縮小檔案；demo.html 讀它在瀏覽器裡查詢。
+輸出 core.json（查詢用，依欄存放）與 det/（點開一列才載入的細節、腦區比例）；type 名稱用編號代替以縮小檔案。
 另讀 ~/fly_data/dict_work/em_meta.parquet（MaleCNS 有骨架的神經元與 type），替每種 type 選一顆代表神經元。
-用法：python3 make.py（需要 pandas、pyarrow）；之後跑 make_skel.py、make_vol.py
+用法：python3 make.py（需要 pandas、pyarrow）；順序：make.py → make_skel.py → make_regions.py → 再跑一次 make.py（把腦區放進細節檔）→ make_vol.py
 """
 import json
 import math
 import os
+import zlib
 
 import pandas as pd
 
@@ -107,9 +108,48 @@ freq = D.reset_index().dropna(subset=["best_bodyId"]).groupby("best_type").best_
 EMM = EMM.dropna(subset=["type"]).assign(r=lambda e: (e.side != "R").astype(int)).sort_values(["type", "r", "id"])
 first = EMM.groupby("type").id.first()
 rep = [int(t[5:]) if t.startswith("body:") else int(freq[t]) if t in freq.index else (int(first[t]) if t in first.index else None) for t in types]
-out = {"types": types, "linked": [1 if t in known else 0 for t in types], "rep": rep, "notes": notes, "rows": rows,
-       "n_dict": int(len(D)), "n_all": int(len(P))}
-with open(os.path.join(HERE, "data.json"), "w") as f:
+# ---- 輸出：core.json（查詢、篩選、表格需要的欄位，依欄存放）＋ det/det_<k>.json（點開一列才載入的細節）----
+CORE = ["f", "k", "pl", "pt", "rb", "rp", "c1", "p1", "ca", "n", "sw", "cf", "cfo", "bt", "bb", "mi", "sc", "mg",
+        "st", "sb", "id", "ef", "bo", "boi", "nt"]
+RG = json.load(open(os.path.join(HERE, "regions.json"))) if os.path.exists(os.path.join(HERE, "regions.json")) else None
+NDET = 64
+det = [dict() for _ in range(NDET)]
+for r in rows:
+    if r.get("c"):
+        r["c1"] = r["c"][0]
+    if r.get("cp"):
+        r["p1"] = r["cp"][0]
+    extra = {k: v for k, v in r.items() if k not in CORE and k not in ("c1", "p1")}
+    if RG:
+        if r["f"] in RG["fc"]:
+            extra["rg"] = RG["fc"][r["f"]]
+        if r.get("bb") is not None and str(r["bb"]) in RG["em"]:
+            extra["rgb"] = RG["em"][str(r["bb"])]
+    if extra:
+        det[zlib.crc32(r["f"].encode()) % NDET][r["f"]] = extra
+cols = {k: [r.get(k) for r in rows] for k in CORE}
+out = {"types": types, "linked": [1 if t in known else 0 for t in types], "rep": rep, "notes": notes,
+       "regnames": RG["names"] if RG else [], "n_dict": int(len(D)), "n_all": int(len(P)), "ndet": NDET, "cols": cols}
+with open(os.path.join(HERE, "core.json"), "w") as f:
     json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-print("寫出 data.json：", len(rows), "列、", len(types), "種 type；",
-      round(os.path.getsize(os.path.join(HERE, "data.json")) / 1e6, 1), "MB")
+os.makedirs(os.path.join(HERE, "det"), exist_ok=True)
+for k, d in enumerate(det):
+    with open(os.path.join(HERE, "det", f"det_{k}.json"), "w") as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+# 每種 type 有幾個 FlyCircuit 神經元以它為答案（字典答案；沒有骨架的用兩模型一致的答案，再沒有用候選第 1 名）。
+# 神經元型別簡介條目讀這個檔，決定資料卡要不要放「到字典反查」的連結。
+from collections import Counter
+cnt = Counter()
+for r in rows:
+    t = r.get("bt") if r.get("cf") is not None else (r.get("pt") if r.get("pl") == 0 else r.get("c1"))
+    if t is not None and types[t] != "（其他）":
+        cnt[types[t]] += 1
+with open(os.path.join(HERE, "fc_types.json"), "w") as f:
+    json.dump(dict(sorted(cnt.items())), f, ensure_ascii=False, separators=(",", ":"))
+if RG:   # 代表神經元與答案神經元的腦區（沒有骨架的列並排畫時用）
+    with open(os.path.join(HERE, "det", "em_regions.json"), "w") as f:
+        json.dump(RG["em"], f, separators=(",", ":"))
+if os.path.exists(os.path.join(HERE, "data.json")):
+    os.remove(os.path.join(HERE, "data.json"))
+print("寫出 core.json：", len(rows), "列、", len(types), "種 type；",
+      round(os.path.getsize(os.path.join(HERE, "core.json")) / 1e6, 1), "MB；細節檔", NDET, "個")
