@@ -85,7 +85,7 @@ function card(a){const r=BY[a]; const c=document.getElementById('card'); if(!r){
   const kids=R.filter(x=>x.parent===r.acr).map(x=>rlink(x.acr)).join('、');
   c.innerHTML=`<b style="font-size:18px">${esc(r.acr)}</b>　${esc(r.zh||'')}　<span class="note">${esc(r.name)}</span>
   <div class="path">路徑：${r.path.map(rlink).join(' › ')}</div>
-  <div>所屬大區：${r.major?rlink(r.major)+(BY[r.major]&&BY[r.major].zh?'（'+esc(BY[r.major].zh)+'）':''):'—'}　體積（兩側合計）：${r.vol} mm³${r.unassigned!=null?`　其中未細分部分 ${r.unassigned} mm³`:''}</div>
+  <div>屬於 12 大區中的：${r.major?rlink(r.major)+(BY[r.major]&&BY[r.major].zh?'（'+esc(BY[r.major].zh)+'）':''):'—'}　體積（兩側合計）：${r.vol} mm³${r.unassigned!=null?`　其中未細分部分 ${r.unassigned} mm³`:''}</div>
   <div>出現在這些分法：${ins}</div>
   ${r.lpu?`<div>鼠腦 LPU 第 1 版：${lpuTxt(r)}</div>`:''}
   ${kids?`<div>下一層（${r.nkids}）：${kids}</div>`:''}`;
@@ -96,7 +96,7 @@ function draw(){const q=document.getElementById('qs').value.trim().toLowerCase()
   if(q) rows=rows.filter(r=>r.acr.toLowerCase().includes(q)||(r.zh||'').includes(q)||r.name.toLowerCase().includes(q));
   document.getElementById('cnt').textContent=`${rows.length} 區`;
   const shown=rows.slice(0,400);
-  document.getElementById('list').innerHTML='<tr><th>縮寫</th><th>中文</th><th>英文全名</th><th>上一層</th><th>大區</th><th class="num">體積 mm³</th>'+SCH.map(([,t])=>`<th>${t}</th>`).join('')+'<th>LPU 判定</th></tr>'+
+  document.getElementById('list').innerHTML='<tr><th>縮寫</th><th>中文</th><th>英文全名</th><th>上一層</th><th>屬於 12 大區中的</th><th class="num">體積 mm³</th>'+SCH.map(([,t])=>`<th>${t}</th>`).join('')+'<th>LPU 判定</th></tr>'+
    shown.map(r=>`<tr data-a="${esc(r.acr)}"><td><b>${esc(r.acr)}</b></td><td>${esc(r.zh||'')}</td><td>${esc(r.name)}</td><td>${esc(r.parent)}</td><td>${esc(r.major)}</td><td class="num">${r.vol}</td>`+
    SCH.map(([k])=>`<td>${r[k]?'<span class="yes">✓</span>':'<span class="no">·</span>'}</td>`).join('')+`<td>${r.lpu?r.lpu.map(x=>vtag(x.vfin)).join(''):''}</td></tr>`).join('')+
    (rows.length>400?`<tr><td colspan="12" class="note">只列前 400 區，請用搜尋縮小範圍。</td></tr>`:'');
