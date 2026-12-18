@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyCircuit → MaleCNS 對照字典查詢</title>
+<style>
+  :root { --ink:#1f2a30; --mut:#5b6770; --line:#d9e1e4; --bg2:#f2f6f7; --acc:#2a9d8f; --hi:#2a9d8f; --mid:#d98e04; --lo:#c8414f; }
+  body { margin:0; font-family: "Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); font-size:15px; }
+  .wrap { padding:12px 14px 18px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; background:var(--bg2); padding:12px; border-radius:8px; }
+  .bar label { font-size:14px; color:var(--mut); }
+  .bar input[type=text] { font-size:16px; padding:6px 9px; width:260px; border:1px solid #b8c4c8; border-radius:6px; }
+  .bar select { font-size:14px; padding:4px; }
+  .modes label { margin-right:8px; color:var(--ink); }
+  .row2 { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:8px; font-size:14px; color:var(--mut); }
+  .summary { margin:12px 2px 6px; font-size:15px; }
+  .summary b { color:var(--acc); }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th { text-align:left; background:#15384a; color:#fff; padding:6px 7px; cursor:pointer; white-space:nowrap; position:sticky; top:0; }
+  th.nosort { cursor:default; }
+  td { padding:5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr.r:hover td { background:#f7fbfb; cursor:pointer; }
+  tr.open td { background:#eef6f5; }
+  .lv { display:inline-block; padding:0 7px; border-radius:10px; font-size:13px; color:#fff; white-space:nowrap; }
+  .lv1 { background:var(--hi); } .lv2 { background:var(--mid); } .lv3 { background:var(--lo); }
+  .lvp { background:#6b7b8c; } .lvc { background:#a3adb5; }
+  .tag { display:inline-block; margin:1px 3px 1px 0; padding:0 6px; border:1px solid #e0a43b; color:#9a6400; border-radius:4px; font-size:12px; white-space:nowrap; }
+  .tag.red { border-color:#d1495b; color:#a3283a; }
+  .cand { color:var(--mut); font-size:12px; }
+  a.t { color:#14607a; text-decoration:none; border-bottom:1px dotted #14607a; }
+  .det td { background:#fbfdfd; padding:10px 12px 14px; }
+  .det h4 { margin:6px 0 4px; font-size:14px; color:#15384a; }
+  .kv { display:grid; grid-template-columns: 190px 1fr; gap:3px 12px; font-size:14px; }
+  .kv div:nth-child(odd) { color:var(--mut); }
+  .pager { margin:10px 0; display:flex; gap:8px; align-items:center; font-size:14px; }
+  .pager button, .bar button { font-size:14px; padding:4px 10px; }
+  .hint { color:var(--mut); font-size:13px; }
+  .tbl { overflow-x:auto; }
+  @media (max-width:700px) { .kv { grid-template-columns: 1fr; } .bar input[type=text]{ width:180px; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="bar">
+    <div class="modes">
+      <label><input type="radio" name="mode" value="fc" checked> 用 FlyCircuit 名稱查</label>
+      <label><input type="radio" name="mode" value="type"> 用 MaleCNS type 反查</label>
+    </div>
+    <input type="text" id="q" placeholder="例：VGlut-F-200431" autocomplete="off">
+    <button id="go">查詢</button>
+    <span class="hint" id="status">載入資料中（約 4 MB）…</span>
+  </div>
+  <div class="row2">
+    <span>品系 <select id="line"><option value="">全部</option></select></span>
+    <span>性別 <select id="sex"><option value="">全部</option><option value="F">雌（F）</option><option value="M">雄（M）</option></select></span>
+    <span>影像 <select id="kind"><option value="">全部</option><option value="0">全腦（-F-、-M-）</option><option value="1">局部放大（Fa）</option></select></span>
+    <span>答案依據 <select id="lvl">
+      <option value="">全部</option>
+      <option value="d">字典（全部）</option><option value="d1">字典「高」</option><option value="d2">字典「中」</option><option value="d3">字典「低」</option>
+      <option value="p0">影像預測：兩模型一致</option><option value="p1">影像預測：前5名候選</option><option value="p2">影像預測：Fa 前5名候選</option><option value="p3">無影像</option>
+    </select></span>
+    <span id="typeopts" style="display:none">反查比對：
+      <label><input type="checkbox" id="m_bt" checked> 字典答案</label>
+      <label><input type="checkbox" id="m_st" checked> second_type</label>
+      <label><input type="checkbox" id="m_pt" checked> 兩模型一致的答案</label>
+      <label><input type="checkbox" id="m_c1"> 候選第 1 名</label>
+    </span>
+  </div>
+  <div class="summary" id="summary"></div>
+  <div class="tbl"><table id="tab"></table></div>
+  <div class="pager" id="pager"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let DB = null, TYPES = [], LINKED = [], NOTES = [], ROWS = [], RES = [], PAGE = 0, SORT = null, OPEN = null;
+const PER = 100;
+const CONF = {1: "高", 2: "中", 3: "低"};
+const LEVEL = ["兩模型一致", "前5名候選", "Fa 前5名候選", "無影像"];
+const FLAG = {1: "不支持（字典答案不在影像模型前 5 名）", 2: "範圍外（字典答案不在影像模型認得的 1,260 種裡）", 3: "無影像"};
+const OTHER = "（其他）";
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function fp(x) { return x < 0.001 ? "<0.001" : x; }
+function tn(i) { return i == null ? null : TYPES[i]; }
+function tlink(i) {
+  if (i == null) return "—";
+  const t = TYPES[i];
+  if (!LINKED[i]) return esc(t);
+  return `<a class="t" target="_top" title="看這個 type 的資料卡" href="../20261209-cell-types/?t=${encodeURIComponent(t)}">${esc(t)}</a>`;
+}
+function parseFc(f) { const p = f.split("-"); return {line: p.slice(0, -2).join("-"), sex: p[p.length - 2].replace("a", "")}; }
+function inDict(r) { return r.cf != null; }
+
+// 主答案：字典答案優先；否則影像預測
+function answer(r) {
+  if (inDict(r)) return {t: r.bt, how: "dict"};
+  if (r.pl === 0) return {t: r.pt, how: "agree"};
+  if (r.pl === 1 || r.pl === 2) return {t: r.c ? r.c[0] : null, how: "cand"};
+  return {t: null, how: "none"};
+}
+function basisHtml(r) {
+  if (inDict(r)) return `<span class="lv lv${r.cf}">字典「${CONF[r.cf]}」</span>`;
+  if (r.pl === 0) return `<span class="lv lvp">兩模型一致</span>`;
+  if (r.pl === 3) return `<span class="lv lvc">無影像</span>`;
+  return `<span class="lv lvc">${LEVEL[r.pl]}</span>`;
+}
+function reliab(r) {
+  if (inDict(r)) {
+    const base = {1: "判對約 82%（目視 46／56）", 2: "判對約 63%（目視 29／46）", 3: "判對約 48%（目視 23／48）"}[r.cf];
+    return r.id ? base + "；每側一顆 type 判對約 52%" : base;
+  }
+  if (r.pl === 0) return "判對約 70%（目視 14／20）";
+  if (r.pl === 1) return r.ca != null ? `第 1 名和字典一致率約 ${Math.round(r.ca * 100)}%` : "—";
+  if (r.pl === 2) {
+    if (r.c && tn(r.c[0]) !== OTHER && r.cp && r.cp[0] >= 0.9) return "判對約 50%（目視 10／20）";
+    return "沒有抽查";
+  }
+  return "—";
+}
+function tags(r) {
+  const out = [];
+  if (r.id) out.push(`<span class="tag">每側一顆 type</span>`);
+  if (r.st != null) out.push(`<span class="tag">有 second_type</span>`);
+  if (r.bo != null) out.push(`<span class="tag">答案改過</span>`);
+  if (r.sw === 2) out.push(`<span class="tag">自動骨架</span>`);
+  if (r.cfo === 1 && r.cf === 2) out.push(`<span class="tag">影像模型不支持，已降級</span>`);
+  if (r.n != null && /不可靠|易錯/.test(NOTES[r.n])) out.push(`<span class="tag red">易錯 type</span>`);
+  const ln = parseFc(r.f).line;
+  if (ln === "Gad1" && inDict(r) && r.nt === "acetylcholine") out.push(`<span class="tag red" title="Gad1 是 GABA 品系，答案卻是乙醯膽鹼神經元">品系和傳遞物質不符</span>`);
+  if (ln === "Gad1" && r.k === 1) out.push(`<span class="tag red" title="Gad1 品系的 Fa，被判到 type 的有 87% 是乙醯膽鹼 type，是已知的系統性錯誤">Gad1 Fa 常判錯</span>`);
+  return out.join("");
+}
+
+function matchesFilters(r) {
+  const L = $("line").value, S = $("sex").value, K = $("kind").value, V = $("lvl").value;
+  if (L || S) { const p = parseFc(r.f); if (L && p.line !== L) return false; if (S && p.sex !== S) return false; }
+  if (K !== "" && String(r.k) !== K) return false;
+  if (V) {
+    if (V === "d" && !inDict(r)) return false;
+    if (V[0] === "d" && V.length === 2 && r.cf !== +V[1]) return false;
+    if (V[0] === "p" && (inDict(r) || r.pl !== +V[1])) return false;
+  }
+  return true;
+}
+
+function run(push) {
+  if (!DB) return;
+  const mode = document.querySelector("input[name=mode]:checked").value;
+  const q = $("q").value.trim();
+  OPEN = null; PAGE = 0;
+  let res = [];
+  let sum = "";
+  if (mode === "fc") {
+    const ql = q.toLowerCase();
+    for (const r of ROWS) if ((!ql || r.f.toLowerCase().includes(ql)) && matchesFilters(r)) res.push(r);
+    // 完全相同的排最前面
+    res.sort((a, b) => (b.f.toLowerCase() === ql) - (a.f.toLowerCase() === ql));
+    if (res.length === 1) OPEN = res[0].f;
+    sum = q ? `名稱含「${esc(q)}」：<b>${res.length.toLocaleString()}</b> 個神經元` : `符合篩選：<b>${res.length.toLocaleString()}</b> 個神經元（共 ${ROWS.length.toLocaleString()} 個）`;
+  } else {
+    if (!q) { $("summary").innerHTML = "請輸入 MaleCNS type 名稱，例如 LPLC4、KCab、T5c。"; RES = []; draw(); return; }
+    const ql = q.toLowerCase();
+    const ids = new Set(); TYPES.forEach((t, i) => { if (t.toLowerCase() === ql) ids.add(i); });
+    if (!ids.size) { $("summary").innerHTML = `找不到 type「${esc(q)}」。type 名稱要完全相同（大小寫不拘），例如 KCab-c、LPLC4。`; RES = []; draw(); return; }
+    const mb = $("m_bt").checked, ms = $("m_st").checked, mp = $("m_pt").checked, mc = $("m_c1").checked;
+    const cnt = {bt: [0, 0, 0, 0], st: 0, pt: 0, c1: 0};
+    for (const r of ROWS) {
+      let hit = false;
+      if (ids.has(r.bt)) { cnt.bt[r.cf]++; cnt.bt[0]++; if (mb) hit = true; }
+      if (ids.has(r.st)) { cnt.st++; if (ms) hit = true; }
+      if (!inDict(r) && r.pl === 0 && ids.has(r.pt)) { cnt.pt++; if (mp) hit = true; }
+      if (!inDict(r) && r.c && ids.has(r.c[0]) && r.pl !== 0) { cnt.c1++; if (mc) hit = true; }
+      if (hit && matchesFilters(r)) res.push(r);
+    }
+    const i0 = [...ids][0];
+    sum = `type ${tlink(i0)}：字典答案 <b>${cnt.bt[0].toLocaleString()}</b> 列（高 ${cnt.bt[1]}、中 ${cnt.bt[2]}、低 ${cnt.bt[3]}）；second_type <b>${cnt.st}</b> 列；` +
+          `沒有骨架、兩模型一致 <b>${cnt.pt}</b> 個；沒有骨架、只是候選第 1 名 <b>${cnt.c1}</b> 個。下表列出 ${res.length.toLocaleString()} 個（依上方勾選與篩選）。`;
+  }
+  RES = res;
+  if (SORT) doSort();
+  $("summary").innerHTML = sum;
+  if (push) {
+    const u = new URL(location.href);
+    u.searchParams.delete("fc"); u.searchParams.delete("t");
+    if (q) u.searchParams.set(mode === "fc" ? "fc" : "t", q);
+    history.replaceState(null, "", u);
+  }
+  draw();
+}
+
+const COLS = [
+  ["fc", "FlyCircuit 神經元", r => r.f],
+  ["ans", "答案 type", r => { const a = answer(r); return tn(a.t) || "~"; }],
+  ["basis", "答案依據", r => inDict(r) ? r.cf : 10 + (r.pl ?? 9)],
+  ["rel", "估計可信度", null],
+  ["sc", "score", r => r.sc ?? -9],
+  ["mg", "margin", r => r.mg ?? -9],
+  ["tag", "要多看一眼", null],
+];
+function doSort() {
+  const [k, dir] = SORT; const f = COLS.find(c => c[0] === k)[2];
+  RES.sort((a, b) => { const x = f(a), y = f(b); return (x < y ? -1 : x > y ? 1 : 0) * dir; });
+}
+function draw() {
+  const tab = $("tab");
+  let h = "<tr>" + COLS.map(c => `<th class="${c[2] ? "" : "nosort"}" data-k="${c[0]}">${c[1]}${SORT && SORT[0] === c[0] ? (SORT[1] > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>";
+  const page = RES.slice(PAGE * PER, PAGE * PER + PER);
+  for (const r of page) {
+    const a = answer(r);
+    let ans = a.t == null ? "—" : tlink(a.t);
+    if (a.how === "cand") ans += ` <span class="cand">（候選第 1 名${r.cp && r.cp[0] != null ? "，機率 " + r.cp[0] : ""}）</span>`;
+    h += `<tr class="r${OPEN === r.f ? " open" : ""}" data-f="${esc(r.f)}"><td>${esc(r.f)}</td><td>${ans}</td><td>${basisHtml(r)}</td><td>${reliab(r)}</td>` +
+         `<td>${r.sc ?? "—"}</td><td>${r.mg ?? "—"}</td><td>${tags(r)}</td></tr>`;
+    if (OPEN === r.f) h += `<tr class="det"><td colspan="${COLS.length}">${detail(r)}</td></tr>`;
+  }
+  tab.innerHTML = h;
+  const np = Math.ceil(RES.length / PER);
+  $("pager").innerHTML = np > 1 ? `<button id="pv" ${PAGE ? "" : "disabled"}>上一頁</button> 第 ${PAGE + 1}／${np} 頁（每頁 ${PER} 個） <button id="nx" ${PAGE < np - 1 ? "" : "disabled"}>下一頁</button>` : "";
+  if ($("pv")) $("pv").onclick = () => { PAGE--; OPEN = null; draw(); };
+  if ($("nx")) $("nx").onclick = () => { PAGE++; OPEN = null; draw(); };
+  report();
+}
+function kv(pairs) { return `<div class="kv">${pairs.filter(p => p[1] != null && p[1] !== "").map(p => `<div>${p[0]}</div><div>${p[1]}</div>`).join("")}</div>`; }
+function candList(ts, ps) {
+  if (!ts) return null;
+  return ts.map((t, i) => t == null ? null : `${tlink(t)}${ps && ps[i] != null ? "（" + fp(ps[i]) + "）" : ""}`).filter(Boolean).join("、");
+}
+function detail(r) {
+  const p = parseFc(r.f);
+  let h = kv([["品系／性別／影像", `${esc(p.line)}／${p.sex === "F" ? "雌" : "雄"}／${r.k ? "局部放大（Fa）" : "全腦"}`],
+              ["骨架", r.sw === 1 ? "有 SWC" : r.sw === 2 ? "自動骨架（程式從 3D 影像描出）" : "沒有骨架"]]);
+  if (inDict(r)) {
+    h += `<h4>字典（NBLAST 比對骨架）</h4>` + kv([
+      ["答案 best_type", tlink(r.bt)], ["EM 神經元 best_bodyId", r.bb],
+      ["score（兩方向平均）", r.sc != null ? `${r.sc}（FlyCircuit 比 EM ${r.fw ?? "—"}；EM 比 FlyCircuit ${r.rv ?? "—"}）` : null],
+      ["margin（和第二名 type 的分數差）", r.mg],
+      ["信心等級", `「${CONF[r.cf]}」` + (r.cfo && r.cfo !== r.cf ? `（原本「${CONF[r.cfo]}」${r.cfo === 1 ? "，影像模型不支持而降級" : ""}）` : "")],
+      ["影像模型意見 em_flag", r.ef ? FLAG[r.ef] : "支持（字典答案在影像模型前 5 名）"],
+      ["影像模型前 5 名（機率）", candList(r.e5, r.e5p)],
+      ["second_type", r.st != null ? `${tlink(r.st)}（bodyId ${r.sb ?? "—"}，NBLAST 分數 ${r.ss ?? "—"}）：影像模型提出的另一個答案，兩個都疊圖看` : null],
+      ["每側一顆 type", r.id ? "是：這種 type 左右腦各只有一顆，目視判對約 52%，用前先目視確認" : null],
+      ["答案改過", r.bo != null ? `原答案 ${tlink(r.bo)}（bodyId ${r.boi ?? "—"}，分數 ${r.so ?? "—"}），盲測後改成現在的答案` : null],
+      ["NBLAST 前 5 名 bodyId", r.t5b ? esc(r.t5b.replace(/;/g, "、")) : null],
+      ["NBLAST 前 5 名分數", r.t5s ? esc(r.t5s.replace(/;/g, "、")) : null],
+      ["對側最佳 bodyId", r.cb],
+      ["細胞本體距離最近的替代 type", r.sat != null ? tlink(r.sat) : null],
+      ["superclass／傳遞物質", [r.sup, r.nt].filter(Boolean).map(esc).join("／") || null],
+      ["雌雄不同形 dimorphism", r.dm ? esc(r.dm) : null],
+      ["FlyWire／hemibrain 名稱", [r.fwt, r.hbt].filter(Boolean).map(esc).join("／") || null],
+      ["字典裡同 type 的 FlyCircuit 數", r.nst],
+    ]);
+  }
+  h += `<h4>影像預測（從影像判 type${inDict(r) ? "；這個神經元有骨架，以字典為準，這裡供對照" : ""}）</h4>` + kv([
+    ["pred_level", r.pl != null ? LEVEL[r.pl] : null],
+    ["pred_type（兩模型一致的答案）", r.pt != null ? tlink(r.pt) : null],
+    ["路線 B 模型答案（機率）", r.rb != null ? `${tlink(r.rb)}（${r.rp ?? "—"}）` : null],
+    ["候選 cand1–cand5（機率）", candList(r.c, r.cp)],
+    ["候選第 1 名和字典一致率", r.ca != null ? `約 ${Math.round(r.ca * 100)}%（有骨架的神經元依機率分段算出）` : null],
+    ["備註", r.n != null ? esc(NOTES[r.n]) : null],
+  ]);
+  return h;
+}
+
+let lastH = 0;
+function report() {
+  if (parent === window) return;
+  const hh = Math.ceil($("wrap").getBoundingClientRect().bottom + 16);
+  if (Math.abs(hh - lastH) > 2) { lastH = hh; parent.postMessage({demoH: hh}, "*"); }
+}
+
+$("tab").addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const th = e.target.closest("th");
+  if (th) { const k = th.dataset.k; const c = COLS.find(x => x[0] === k); if (!c[2]) return;
+    SORT = SORT && SORT[0] === k ? [k, -SORT[1]] : [k, 1]; doSort(); PAGE = 0; draw(); return; }
+  const tr = e.target.closest("tr.r"); if (!tr) return;
+  OPEN = OPEN === tr.dataset.f ? null : tr.dataset.f; draw();
+});
+$("go").onclick = () => run(true);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") run(true); });
+for (const id of ["line", "sex", "kind", "lvl", "m_bt", "m_st", "m_pt", "m_c1"]) $(id).addEventListener("change", () => run(false));
+document.querySelectorAll("input[name=mode]").forEach(el => el.addEventListener("change", () => {
+  const t = el.value === "type" && el.checked;
+  $("typeopts").style.display = t ? "" : "none";
+  $("q").placeholder = t ? "例：LPLC4" : "例：VGlut-F-200431";
+  run(false);
+}));
+window.addEventListener("resize", report);
+
+fetch("data.json").then(r => r.json()).then(d => {
+  DB = d; TYPES = d.types; LINKED = d.linked; NOTES = d.notes; ROWS = d.rows;
+  const cnt = {}; for (const r of ROWS) { const l = parseFc(r.f).line; cnt[l] = (cnt[l] || 0) + 1; }
+  Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).forEach(l => { const o = document.createElement("option"); o.value = l; o.textContent = `${l}（${cnt[l].toLocaleString()}）`; $("line").appendChild(o); });
+  $("status").textContent = `已載入 ${ROWS.length.toLocaleString()} 個神經元（字典 ${d.n_dict.toLocaleString()} 列）。點一列看全部欄位。`;
+  const u = new URL(location.href);
+  if (u.searchParams.get("t")) { document.querySelector("input[name=mode][value=type]").checked = true; $("typeopts").style.display = ""; $("q").value = u.searchParams.get("t"); }
+  else if (u.searchParams.get("fc")) $("q").value = u.searchParams.get("fc");
+  run(false);
+}).catch(e => { $("status").textContent = "資料載入失敗：" + e; });
+</script>
+</body>
+</html>

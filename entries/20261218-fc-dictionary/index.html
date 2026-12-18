@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>FlyCircuit → MaleCNS 對照字典查詢｜果蠅概念圖庫</title>
+<link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap full">
+<p><a href="../../">← 回條目清單</a></p>
+<header><h1>FlyCircuit → MaleCNS 對照字典查詢</h1><p class="sub">2026-12-18　資料：FlyCircuit（光學顯微鏡單一神經元影像）＋ MaleCNS v1.0</p></header>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=91114f9a" style="width:100%;height:1200px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<div class="desc"><h2>這個工具做什麼</h2>
+<p>FlyCircuit 是用光學顯微鏡拍的果蠅單一神經元影像庫，每個神經元有一個名稱，例如 VGlut-F-200431（品系－性別－編號）。品系是標記某一類神經元的基因改造果蠅株，名稱多半取自那類神經元送訊號用的化學物質（傳遞物質）的相關基因，例如 VGlut（麩胺酸）、Gad1（GABA）、Cha（乙醯膽鹼）。MaleCNS 是一隻雄蠅整個中樞神經的電子顯微鏡（EM）連結體：連結體就是描出每個神經元和它們之間每個連接的完整線路圖。MaleCNS 裡每個神經元都有細胞種類名稱，稱為 type。這個工具告訴你：一個 FlyCircuit 神經元最可能是 MaleCNS 的哪一種 type，以及這個答案大約多可信。</p>
+
+<h2>答案從哪裡來</h2>
+<p>FlyCircuit 有些神經元另外描了骨架（描出神經元形狀的線條檔），有些只有影像。兩種神經元用不同方法找答案；表上「答案依據」欄寫的就是用哪一種方法、結果多可靠。</p>
+<p><b>有骨架的神經元</b>（約 2.9 萬個）：先把兩套資料的座標對齊到同一個「標準腦」（共用的 3D 座標系），再用 NBLAST 拿這個 FlyCircuit 骨架和每個 MaleCNS 神經元比形狀。分數最高的 MaleCNS 神經元，它的 type 就是答案。這套用骨架算出的答案稱為「字典」，答案依據寫「字典」。</p>
+<ul>
+<li><b>score</b>：答案的 NBLAST 分數。完全相同得 1，形狀無關接近 0 或負數；這份字典的答案中位數約 0.53。0.495 是由目視抽查訂出的門檻：低於它，判對不到一半。</li>
+<li><b>margin</b>：第一名和第二名 type 的分數差（type 的分數取該 type 中分數最高的神經元）。小於 0.01 表示兩個 type 幾乎同分，分不清是哪一個。</li>
+<li><b>信心等級</b>：依 score、margin 分成「高」「中」「低」三級，顯示為字典「高」「中」「低」。高＝score ≥ 0.495 且 margin ≥ 0.01；中＝score 夠但 margin 小；低＝score 低於 0.495。影像模型（只看影像判 type 的電腦程式，下一段介紹）如果不同意字典答案，「高」會降為「中」。</li>
+</ul>
+<p><b>沒有骨架的神經元</b>（約 6.3 萬個）：不能比形狀，改用電腦影像模型直接看影像判斷 type。影像分兩種（篩選的「影像」）：全腦影像（名稱中間是 -F- 或 -M-），和 Fa 局部放大影像（名稱中間那段是 -Fa-，代替性別；只拍到腦的一小部分）。答案依據有四種：</p>
+<ul>
+<li>「兩模型一致」：兩個獨立的影像模型第 1 名相同，給單一答案。</li>
+<li>「前5名候選」：兩個模型不同意，或其中一個沒有把握；只列影像模型機率最高的 5 個 type，表上顯示第 1 名。</li>
+<li>「Fa 前5名候選」：Fa 影像用另一個專門的模型，也只有 5 個候選。</li>
+<li>「無影像」：影像檔缺少或損壞（82 個），沒有答案。</li>
+</ul>
+
+<h2>怎麼查</h2>
+<ul>
+<li><b>用 FlyCircuit 名稱查</b>：輸入完整名稱或名稱的一部分（例如 Gad1-F-1），按「查詢」。</li>
+<li><b>用 MaleCNS type 反查</b>：輸入 type 名稱（例如 LPLC4），列出答案是這個 type 的所有 FlyCircuit 神經元；上方先統計各種答案依據各有幾個。</li>
+<li><b>篩選</b>：可依品系、性別、影像、答案依據縮小範圍；不輸入名稱也可以只用篩選列出。</li>
+<li>點表頭可排序；點任何一列可展開全部欄位，包括骨架有無、影像模型的意見、雌雄不同形（dimorphism）等。type 名稱有底線的，點了會開那個 type 的資料卡（另一個條目「神經元型別簡介」）。</li>
+</ul>
+
+<h2>估計可信度怎麼讀</h2>
+<p>「判對約 82%（目視 46／56）」的意思是：研究者從字典「高」抽出 56 個神經元，把它和答案的形狀疊在一起看，46 個判斷是同一種神經元。「中」是 29／46（約 63%），「低」是 23／48（約 48%），兩模型一致是 14／20（約 70%）。抽查數少，所以這些百分比只是大約值。</p>
+<p>「和字典一致率」是另一種估計，用在「前5名候選」：拿有骨架的神經元，看影像模型的第 1 名和字典答案相同的比率。字典本身也會錯，所以不等於判對比率。</p>
+
+<h2>用之前要注意</h2>
+<ul>
+<li>「要多看一眼」欄的標記：每側一顆 type（左右腦各只有一顆，判對約 52%）、有 second_type（影像模型提出另一個答案）、答案改過（61 列經二選一盲測後改了答案）、自動骨架（程式從影像描的骨架）、影像模型不支持而降級、易錯 type（已知常判錯的 type，例如 TmY14）、品系和傳遞物質不符（例如 Gad1 品系應是 GABA 神經元，答案卻是乙醯膽鹼神經元）。有標記的列，用前最好自己疊圖看一次。</li>
+<li>字典「低」約一半判對，不表示是錯的，只是分數分不出是哪一半。</li>
+<li>MaleCNS 是雄蠅；雌蠅的神經元如果對到雌雄形狀不同的 type（展開後看 dimorphism 欄），可能配錯。</li>
+<li>這份對照是我們自己做的分析，不是 FlyCircuit 或 MaleCNS 的官方資料。</li>
+</ul>
+</div>
+<p class="meta">條目編號 20261218-fc-dictionary。產生這一頁的程式：<a href="make.py">make.py</a>。</p>
+<p class="meta"><a class="del" href="https://github.com/marginli/fly_concepts/issues/new?title=%E5%88%AA%E9%99%A4%E6%A2%9D%E7%9B%AE%2020261218-fc-dictionary&body=%E9%80%81%E5%87%BA%E5%BE%8C%E6%9C%83%E8%87%AA%E5%8B%95%E5%88%AA%E9%99%A4%E9%80%99%E5%80%8B%E6%A2%9D%E7%9B%AE%E4%B8%A6%E6%9B%B4%E6%96%B0%E7%B6%B2%E7%AB%99%EF%BC%88%E7%B4%84%E4%B8%80%E5%85%A9%E5%88%86%E9%90%98%EF%BC%89%E3%80%82%E4%B8%8D%E6%83%B3%E5%88%AA%E5%B0%B1%E7%9B%B4%E6%8E%A5%E9%97%9C%E6%8E%89%E9%80%99%E4%B8%80%E9%A0%81%E3%80%82%E5%8F%AA%E6%9C%89%E7%AB%99%E4%B8%BB%E5%B8%B3%E8%99%9F%E9%80%81%E5%87%BA%E6%89%8D%E6%9C%89%E6%95%88%E3%80%82" target="_blank" rel="noopener">刪除這個條目</a>　會開一個 GitHub 頁面，按綠色的送出鈕（Create）就會刪除，約一兩分鐘後網站更新。</p></div>
+</body></html>
