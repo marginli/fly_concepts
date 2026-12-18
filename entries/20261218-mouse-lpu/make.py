@@ -40,6 +40,41 @@ def link_regions(html):
     return ''.join(parts)
 
 
+GLOSS = []   # (列 id, 別名)；link_sections 填入
+
+
+def link_terms(html):
+    """每一節（名詞表則每一列）第一次出現的名詞，連到名詞表那一列。標題、既有連結、名詞表第一欄不動。"""
+    al = sorted({(a, tid) for tid, als in GLOSS for a in als}, key=lambda x: -len(x[0]))
+    look = dict(al)
+    def pat(a):
+        e = re.escape(a)
+        if re.match(r'[A-Za-z0-9]', a): e = r'(?<![A-Za-z0-9\-])' + e
+        if re.search(r'[A-Za-z0-9]$', a): e = e + r'(?![A-Za-z0-9\-])'
+        return e
+    rx = re.compile('|'.join(pat(a) for a, _ in al))
+    def do(seg, used, own=None):
+        parts = re.split(r'(<h[1-6][^>]*>.*?</h[1-6]>|<a\b.*?</a>|<[^>]+>)', seg, flags=re.S)
+        for k in range(0, len(parts), 2):
+            def sub(m):
+                tid = look[m.group(0)]
+                if tid in used or tid == own: return m.group(0)
+                used.add(tid); return f'<a class="gl" href="#{tid}" title="看名詞表的定義">{m.group(0)}</a>'
+            parts[k] = rx.sub(sub, parts[k])
+        return ''.join(parts)
+    secs = re.split(r'(?=<h2)', html); out = []
+    for sec in secs:
+        if sec.startswith('<h2 id="s3"'):
+            rows = re.split(r'(?=<tr)', sec); res = []
+            for r in rows:
+                m = re.match(r'<tr id="(t-[^"]+)">\s*(<td>.*?</td>)(.*)', r, flags=re.S)
+                res.append(f'<tr id="{m.group(1)}">\n{m.group(2)}' + do(m.group(3), set(), m.group(1)) if m else r)
+            out.append(''.join(res))
+        else:
+            out.append(do(sec, set()))
+    return ''.join(out)
+
+
 def link_sections(html):
     """網頁版不寫「第幾節」：大標題加 id，名詞表每列加 id，內文的「第 X 節」換成指向該節（或該名詞）的連結，連結文字用節名。"""
     titles = {}
@@ -52,15 +87,21 @@ def link_sections(html):
     i = html.find('id="s3"'); j = html.find('<h2', i + 1)
     terms = {}
     def tr(m):
-        term = re.sub(r'（.*', '', m.group(1)).strip(); terms[term] = 1
-        return f'<tr id="t-{term}">\n<td>{m.group(1)}</td>'
+        cell = m.group(1); term = re.sub(r'（.*', '', cell).strip(); tid = 't-' + term.replace(' ', '_')
+        terms[term] = tid
+        als = [x.strip() for x in term.split('／')] + [x.strip() for x in re.findall(r'（(.*?)）', cell)]
+        GLOSS.append((tid, [x for x in als if len(x) >= 2]))
+        return f'<tr id="{tid}">\n<td>{cell}</td>'
+    def tab(m):                                   # 只有「名詞」「資料庫」兩張表算名詞表
+        t = m.group(0); h = re.search(r'<th>(.*?)</th>', t)
+        return re.sub(r'<tr>\s*<td>(.*?)</td>', tr, t) if h and h.group(1) in ('名詞', '資料庫') else t
     if i > 0:
-        html = html[:i] + re.sub(r'<tr>\s*<td>(.*?)</td>', tr, html[i:j]) + html[j:]
+        html = html[:i] + re.sub(r'<table>.*?</table>', tab, html[i:j], flags=re.S) + html[j:]
     def a(n): return f'<a href="#s{n}">「{titles[n]}」</a>'
     def ref(m):
         body, term = m.group(1), m.group(2)
         if term and term in terms and body == '三':
-            return f'<a href="#t-{term}">名詞表的「{term}」</a>'
+            return f'<a href="#{terms[term]}">名詞表的「{term}」</a>'
         r = re.match(r'([一二三四五六七八九十]+)到第([一二三四五六七八九十]+)$', body)
         if r: return f'{a(cn(r.group(1)))}到{a(cn(r.group(2)))}各節'
         ns = [cn(x) for x in body.split('、')]
@@ -83,6 +124,7 @@ for m in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', src):            # 圖複製到�
     src = src.replace(f']({m})', f']({a.ver}/{os.path.basename(m)})')
 html = markdown.markdown(src, extensions=['tables', 'sane_lists'])
 html = link_sections(html)
+html = link_terms(html)
 html = link_regions(html)
 open(os.path.join(out, 'report.html'), 'w', encoding='utf-8').write(html)
 docx = None

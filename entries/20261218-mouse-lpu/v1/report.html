@@ -1,7 +1,6 @@
 <h2 id="s1">一、摘要</h2>
-<p>本報告把果蠅的 LPU 判定方法搬到小鼠腦，用公開的全腦單神經元形態資料判定。LPU（local processing unit，區域處理單元）是 Chiang 等人在果蠅腦上定的判準 [1]：一個腦區要有自己的局部神經元族群，也要有自己的長程神經束，才算一個 LPU。</p>
-<p>LN 是「局部神經元」：纖維幾乎都留在同一個腦區裡的神經元。hub 是 LN 不到 10 顆、但有自己神經束的腦區。完整定義在<a href="#s3">「名詞」</a>一節。</p>
-<p>主要結果如下。起始腦區是 Allen 小鼠腦地圖 CCFv3 的 328 個分區 [2]，只算左腦，因為所有神經元都翻到左腦判定（<a href="#t-鏡射">名詞表的「鏡射」</a>）。照果蠅第 2 代規則併區後剩 322 區，這是本報告的最終結果。</p>
+<p>本報告把果蠅的 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 判定方法搬到小鼠腦，用公開的全腦單神經元形態資料判定。LPU 是 local processing unit（區域處理單元）的縮寫。文中名詞的定義都集中在<a href="#s3">「名詞」</a>一節。</p>
+<p>主要結果如下。起始腦區是 <a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 的 328 個分區 [2]。小鼠左右腦各有這 328 區。胞體在右腦的神經元先<a class="gl" href="#t-鏡射" title="看名詞表的定義">鏡射</a>到左腦，所以全部神經元的胞體都在左腦，LPU 判定也只對左腦的 328 區做。照果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>後剩 322 區，這是本報告的最終結果。</p>
 <table>
 <thead>
 <tr>
@@ -13,40 +12,43 @@
 </thead>
 <tbody>
 <tr>
-<td>單一 LPU</td>
+<td><a class="gl" href="#t-單一_LPU" title="看名詞表的定義">單一 LPU</a></td>
 <td>16</td>
 <td>19</td>
-<td>LN ≥ 10 顆、密度場切不開、有自己的神經束</td>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> ≥ 10 顆、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a><a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切不開</a>、有自己的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a></td>
 </tr>
 <tr>
-<td>hub</td>
+<td><a class="gl" href="#t-hub" title="看名詞表的定義">hub</a></td>
 <td>157</td>
 <td>154</td>
 <td>LN &lt; 10 顆，有自己的神經束</td>
 </tr>
 <tr>
-<td>兩者皆非</td>
+<td><a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a></td>
 <td>155</td>
 <td>149</td>
 <td>LN &lt; 10 顆，沒有自己的神經束</td>
 </tr>
 </tbody>
 </table>
-<p>表中的「密度場切不開」是指：LN 在腦區裡的分布只有一個密集中心，所以不能切成兩個以上的 LPU（<a href="#s3">「名詞」</a>、<a href="#s7">「密度場：16 區中有 6 區可能切得開」</a>兩節）。</p>
-<p>「併區」是果蠅規則的一步：把幾個相鄰、LN 都不到 10 顆的區併成一區，再重新判定（<a href="#s10">「併區與粗分區」</a>一節）。併區多出 3 個 LPU：下視丘一組（<a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、下視丘未細分部分）、海馬下托（<a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>）、無名質與嗅結節（<a class="rg" href="../20261218-mouse-brain-regions/?r=SI" target="_top" title="看 SI 在各種分法裡的位置">SI</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=OT" target="_top" title="看 OT 在各種分法裡的位置">OT</a>）。這 3 個 LPU 照規則列入最終結果，但要注意：它們的 LN 大多是併區後才算成 LN 的，纖維伸得比原本的 LN 遠得多（<a href="#s10">「併區與粗分區」</a>一節）。</p>
+<p>圖 1 是最終結果的整個鼠腦。左圖從背側看腦的表面，中圖從左側看，右圖是左腦內部的矢狀切面。每個 LPU 一種顏色；hub 是深灰，兩者皆非是淺灰，<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>是白色。</p>
+<p><img alt="圖 1" src="v1/fig5_wholebrain.png" /></p>
+<p>圖 2 是同一個結果的 10 張冠狀切面，從腦的前端排到後端，看得到圖 1 看不到的深部腦區。</p>
+<p><img alt="圖 2" src="v1/fig4_brainmap.png" /></p>
+<p>併區（<a href="#s10">「併區與粗分區」</a>一節）多出 3 個 LPU：下視丘一組（<a class="rg" href="../20261218-mouse-brain-regions/?r=ARH" target="_top" title="看 ARH 在各種分法裡的位置">ARH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=PVH" target="_top" title="看 PVH 在各種分法裡的位置">PVH</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=AHN" target="_top" title="看 AHN 在各種分法裡的位置">AHN</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=TU" target="_top" title="看 TU 在各種分法裡的位置">TU</a>、下視丘未細分部分）、海馬下托（<a class="rg" href="../20261218-mouse-brain-regions/?r=ProS" target="_top" title="看 ProS 在各種分法裡的位置">ProS</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SUB" target="_top" title="看 SUB 在各種分法裡的位置">SUB</a>）、無名質與嗅結節（<a class="rg" href="../20261218-mouse-brain-regions/?r=SI" target="_top" title="看 SI 在各種分法裡的位置">SI</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=OT" target="_top" title="看 OT 在各種分法裡的位置">OT</a>）。這 3 個 LPU 照規則列入最終結果，但要注意：它們的 LN 大多是併區後才算成 LN 的，<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>伸得比原本的 LN 遠得多（<a href="#s10">「併區與粗分區」</a>一節）。</p>
 <p>本報告的主要發現是資料的限制，不是腦的結構：</p>
 <ul>
 <li>現有資料沒有突觸。本版用整顆神經元的纖維長度判定，不分軸突和樹突。</li>
-<li>現有資料以長程投射神經元為主。328 區中只有 16 區的 LN 達到 10 顆，有 263 區一顆 LN 都沒有。</li>
+<li>現有資料以<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>為主。328 區中只有 16 區的 LN 達到 10 顆，有 263 區一顆 LN 都沒有。</li>
 <li>併區前的 16 個 LPU 全部是一整個 Allen 分區，沒有一區被切成兩個以上的 LPU。併區後的 3 個 LPU 也都是單一 LPU。</li>
-<li>「兩者皆非」的區，末梢落在這一區的神經元本來就少（<a href="#s9">「16 個 LPU 都有自己的神經束」</a>一節），所以這個判定很可能反映取樣不足，不一定是腦區本身的性質。</li>
+<li>「兩者皆非」的區，<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>落在這一區的神經元本來就少（<a href="#s9">「16 個 LPU 都有自己的神經束」</a>一節），所以這個判定很可能反映取樣不足，不一定是腦區本身的性質。</li>
 </ul>
 <h2 id="s2">二、為什麼要做這件事</h2>
-<p>果蠅的 LPU 判定已經在三份果蠅資料上做過。這次要回答的問題是：同一套判準搬到哺乳類的腦，會得到什麼樣的分區。</p>
-<p>Allen 地圖的分區是依細胞構築與基因表現畫的，不是依神經元的連線。LPU 判準改用另一種依據：一群神經元是不是只在一區裡面處理訊號，再用神經束和別區連接。如果兩種分法一致，表示 Allen 的分區也是連線上的單位；如果不一致，LPU 可以指出哪些 Allen 分區該合併或該切開。</p>
-<p>小鼠有一個果蠅沒有的困難：小鼠沒有全腦電子顯微鏡連結體。果蠅的判定用到每一顆神經元，小鼠只有光學顯微鏡描出的一部分神經元，而且描哪些神經元由各實驗室的研究目的決定。本報告把這個取樣問題當成主要結果之一。</p>
+<p>果蠅的 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 判定已經在三份果蠅資料上做過。這次要回答的問題是：同一套判準搬到哺乳類的腦，會得到什麼樣的分區。</p>
+<p><a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 的分區是依<a class="gl" href="#t-細胞構築" title="看名詞表的定義">細胞構築</a>與基因表現畫的，不是依神經元的連線。LPU 判準改用另一種依據：一群神經元是不是只在一區裡面處理訊號，再用<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>和別區連接。如果兩種分法一致，表示 Allen 的分區也是連線上的單位；如果不一致，LPU 可以指出哪些 Allen 分區該合併或該切開。</p>
+<p>小鼠有一個果蠅沒有的困難：小鼠沒有全腦電子顯微鏡<a class="gl" href="#t-連結體" title="看名詞表的定義">連結體</a>。果蠅的判定用到每一顆神經元，小鼠只有光學顯微鏡<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>的一部分神經元，而且描哪些神經元由各實驗室的研究目的決定。本報告把這個取樣問題當成主要結果之一。</p>
 <h2 id="s3">三、名詞</h2>
-<p>下列名詞在全文只用這一個意思。</p>
+<p>文中名詞的定義都集中在本節的兩張表，正文不再重寫。</p>
 <table>
 <thead>
 <tr>
@@ -55,29 +57,125 @@
 </tr>
 </thead>
 <tbody>
+<tr id="t-LPU">
+<td>LPU（區域處理單元）</td>
+<td>有自己的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 族群、也有自己的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>的腦區。判準由 Chiang 等人在果蠅腦上提出 [1]。</td>
+</tr>
+<tr id="t-單一_LPU">
+<td>單一 LPU</td>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> ≥ 10 顆、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a><a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切不開</a>、而且有自己的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>的腦區。整區算一個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。</td>
+</tr>
+<tr id="t-hub">
+<td>hub</td>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 不到 10 顆，但有自己的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>的腦區。在果蠅，hub 是神經束交會、本身沒有局部處理族群的地方。在本資料中，hub 只表示「沒有看到足夠的 LN」，不一定表示腦區本身沒有局部神經元。</td>
+</tr>
+<tr id="t-兩者皆非">
+<td>兩者皆非</td>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 不到 10 顆，也沒有自己的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>的腦區。</td>
+</tr>
+<tr id="t-LN">
+<td>LN（局部神經元）</td>
+<td>符合三個條件的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>：<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%；主腦區和胞體在同一側；<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>。</td>
+</tr>
+<tr id="t-投射神經元">
+<td>投射神經元</td>
+<td><a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>伸到遠處其他腦區的神經元，和 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 相反。</td>
+</tr>
+<tr id="t-神經束">
+<td>神經束</td>
+<td>一群連接同一對腦區、路線相近的神經元，至少 3 顆。一條束的兩端腦區都算「有自己的神經束」。<a href="#s9">「16 個 LPU 都有自己的神經束」</a>一節有判定方法。</td>
+</tr>
+<tr id="t-神經束距離門檻">
+<td>神經束距離門檻</td>
+<td>兩條路徑能放進同一條<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>的最大端點距離。果蠅用 30 µm。小鼠的主要距離門檻是 0.83 × 兩端腦區<a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>的平均（0.83 ＝ 30 ÷ 36，36 µm 是果蠅腦區等效半徑的中位數）；對照距離門檻是全腦 420 µm（30 µm 放大 14 倍）。</td>
+</tr>
+<tr id="t-第_2_代規則">
+<td>第 2 代規則</td>
+<td>果蠅 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 判定程式的第二版規則。本報告照用它的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 判定、<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>、<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>與<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>步驟。</td>
+</tr>
+<tr id="t-纖維版／突觸版">
+<td>纖維版／突觸版</td>
+<td><a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>的兩種版本。纖維版用<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度算<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>；突觸版用突觸數算份額。本報告用纖維版。</td>
+</tr>
+<tr id="t-第_3_代規則">
+<td>第 3 代規則</td>
+<td>同事 RL 提出的另一套 <a class="gl" href="#t-hub" title="看名詞表的定義">hub</a> 合併條件。合併的<a class="gl" href="#t-候選組" title="看名詞表的定義">候選組</a>和通過門檻都和<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>不同。</td>
+</tr>
+<tr id="t-Allen_CCFv3">
+<td>Allen CCFv3</td>
+<td>Allen 研究所的小鼠腦通用座標架構第 3 版 [2]：一個標準小鼠腦的 3D 影像，每一小格都標了屬於哪一個腦區。各實驗室的神經元對齊到它以後，就能用同一套腦區名稱。</td>
+</tr>
+<tr id="t-Allen_12_大區">
+<td>Allen 12 大區</td>
+<td>Allen 官方最粗的分法：把<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>分成等皮質、嗅區、海馬結構、皮質板下、紋狀體、蒼白球、丘腦、下視丘、中腦、橋腦、延腦、小腦 12 區。</td>
+</tr>
+<tr id="t-上一層">
+<td>上一層</td>
+<td><a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 的腦區名稱排成一棵樹，下層區完整包在上層區裡。一區的上一層是樹上直接包含它的那一區，例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a>（海馬角）。</td>
+</tr>
+<tr id="t-未細分區">
+<td>未細分區</td>
+<td>一個上層區中，Allen 沒有分給任何下層區的部分。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY-unassigned</a> 是下視丘裡沒有再細分的部分。328 區中有 13 個。</td>
+</tr>
+<tr id="t-灰質">
+<td>灰質</td>
+<td>神經元胞體與突觸所在的腦組織。<a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 中，<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>與腦室以外的腦區都是灰質。</td>
+</tr>
+<tr id="t-纖維束">
+<td>纖維束（白質）</td>
+<td>大量軸突成束通過、沒有胞體的腦組織，<a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a> 另外標出。纖維束是解剖結構；<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>是本報告從神經元找出的路徑群，兩者不同。</td>
+</tr>
+<tr id="t-細胞構築">
+<td>細胞構築</td>
+<td>腦組織中細胞的種類、大小與排列方式。</td>
+</tr>
+<tr id="t-連結體">
+<td>連結體</td>
+<td>用電子顯微鏡<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>一個腦裡所有神經元與突觸的完整線路圖。果蠅有全腦連結體，小鼠沒有。</td>
+</tr>
+<tr id="t-描出">
+<td>描出（重建）</td>
+<td>從顯微鏡影像把一顆神經元的形狀逐段追出來，存成 <a class="gl" href="#t-SWC_格式" title="看名詞表的定義">SWC 格式</a>。</td>
+</tr>
+<tr id="t-SWC_格式">
+<td>SWC 格式</td>
+<td>存神經元形狀的文字檔格式。每一列是一個<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>，記錄座標、類型（胞體、軸突、樹突）和父節點。</td>
+</tr>
+<tr id="t-節點">
+<td>節點</td>
+<td><a class="gl" href="#t-SWC_格式" title="看名詞表的定義">SWC 格式</a>裡的一個點。相連的節點串成<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>。</td>
+</tr>
 <tr id="t-纖維">
 <td>纖維</td>
-<td>神經元的軸突與樹突，在資料裡是一串有父子關係的節點（SWC 格式）。</td>
+<td>神經元的軸突與樹突，在資料裡是一串有父子關係的<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>。</td>
 </tr>
 <tr id="t-末梢">
 <td>末梢</td>
-<td>纖維上沒有子節點的節點，也就是一條分支的末端。軸突與樹突的末端都算。</td>
+<td><a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>上沒有子<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>的節點，也就是一條分支的末端。軸突與樹突的末端都算。</td>
+</tr>
+<tr id="t-主幹">
+<td>主幹</td>
+<td>果蠅資料中，胞體連到主要分支的那一段<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>。果蠅的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>扣掉主幹再算。</td>
 </tr>
 <tr id="t-鏡射">
 <td>鏡射</td>
-<td>胞體在右腦的神經元，整顆以中線為鏡面翻到左腦。翻過之後胞體都在左腦，但纖維仍可越過中線伸到右腦，所以「對側」指右腦。</td>
+<td>胞體在右腦的神經元，整顆以中線為鏡面翻到左腦。翻過之後胞體都在左腦，但<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>仍可越過中線伸到右腦。</td>
+</tr>
+<tr id="t-對側">
+<td>對側</td>
+<td><a class="gl" href="#t-鏡射" title="看名詞表的定義">鏡射</a>後的右腦，也就是胞體的另一側。</td>
 </tr>
 <tr id="t-份額">
 <td>份額</td>
-<td>一顆神經元落在某一區的纖維長度，除以它落在所有灰質腦區的纖維長度。落在纖維束（白質）與地圖外的長度不算。</td>
+<td>一顆神經元落在某一區的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度，除以它落在所有<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>腦區的纖維長度。落在<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>與地圖外的長度不算。</td>
 </tr>
 <tr id="t-參與者">
 <td>參與者</td>
-<td>纖維總長中至少 80% 落在灰質腦區的神經元。只有參與者能當 LN。</td>
+<td><a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>總長中至少 80% 落在<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>腦區的神經元。只有參與者能當 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>。</td>
 </tr>
 <tr id="t-主腦區">
 <td>主腦區</td>
-<td>一顆神經元份額最大的那一區。計算份額時，左腦和右腦的同名區算成兩區。LPU 判定只對左腦的 328 區做。</td>
+<td>一顆神經元<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>最大的那一區。計算份額時，左腦和右腦的同名區算成兩區。<a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 判定只對左腦的 328 區做。</td>
 </tr>
 <tr id="t-等效半徑">
 <td>等效半徑</td>
@@ -85,43 +183,136 @@
 </tr>
 <tr id="t-reach">
 <td>reach（伸展距離）</td>
-<td>一顆神經元落在主腦區外的纖維點，離主腦區表面最遠的距離。</td>
+<td>一顆神經元落在<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>外的<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>，離主腦區表面最遠的距離。</td>
 </tr>
-<tr id="t-LN">
-<td>LN（局部神經元）</td>
-<td>符合三個條件的參與者：主腦區的份額 ≥ 80%；主腦區和胞體在同一側；reach ≤ 0.55 × 主腦區的等效半徑。</td>
+<tr id="t-reach_門檻">
+<td>reach 門檻</td>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 的 <a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> 上限：reach 門檻 ＝ <a class="gl" href="#t-reach_係數" title="看名詞表的定義">reach 係數</a> × <a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>。</td>
 </tr>
-<tr id="t-神經束">
-<td>神經束</td>
-<td>一群連接同一對腦區、路線相近的神經元，至少 3 顆。一條束的兩端腦區都算「有自己的神經束」。<a href="#s9">「16 個 LPU 都有自己的神經束」</a>一節有判定方法。</td>
+<tr id="t-reach_係數">
+<td>reach 係數</td>
+<td><a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>和<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a><a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>的比值。本報告主要用 0.55：果蠅的 reach 門檻是固定距離 20 µm，果蠅腦區等效半徑的中位數是 36 µm，20 ÷ 36 ≈ 0.55。小鼠腦區大小差很多，所以 reach 門檻依每一區的大小訂。對照用 0.275 和 0.83（果蠅的 10 µm 和 30 µm）。</td>
+</tr>
+<tr id="t-纖維分布半徑">
+<td>纖維分布半徑</td>
+<td>一顆神經元所有<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>離胞體的距離，取第 95 <a class="gl" href="#t-百分位" title="看名詞表的定義">百分位</a>。<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> 只量<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>外的節點離主腦區表面多遠，纖維分布半徑量整顆神經元伸多遠。</td>
+</tr>
+<tr id="t-百分位">
+<td>百分位</td>
+<td>把一組數由小到大排好，第 N 百分位是有 N% 的數比它小的那個值。</td>
+</tr>
+<tr id="t-併區">
+<td>併區</td>
+<td>把幾個相鄰、<a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 都不到 10 顆的區合成一區，再重新判定。<a href="#s10">「併區與粗分區」</a>一節有規則。</td>
+</tr>
+<tr id="t-候選組">
+<td>候選組</td>
+<td>一顆<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>把各區照<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>由大到小加進組裡，累計份額 ≥ 80% 而且組裡的區連成一塊時的那組區。</td>
+</tr>
+<tr id="t-住戶">
+<td>住戶</td>
+<td>能撐起一個<a class="gl" href="#t-候選組" title="看名詞表的定義">候選組</a>的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>：在這組的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%；拿掉組裡任何一區就不到 80%；<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ 0.55 × 整組的<a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>。</td>
+</tr>
+<tr id="t-分析格">
+<td>分析格</td>
+<td><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>用的小方格。主要分析格每區依大小訂，讓每區約有 4,000 格；對照分析格全腦都是 55 µm。</td>
+</tr>
+<tr id="t-標籤格">
+<td>標籤格</td>
+<td>果蠅腦區地圖的最小方格，名義上邊長 1 µm。果蠅的<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>是 4 個標籤格。</td>
 </tr>
 <tr id="t-密度場">
 <td>密度場</td>
-<td>把一個腦區切成小方格（分析格），每一格記錄有幾顆不同的 LN 經過。<a href="#s7">「密度場：16 區中有 6 區可能切得開」</a>一節有做法。</td>
+<td>把一個腦區切成<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>，每一格記錄有幾顆不同的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 經過。<a href="#s7">「密度場：16 區中有 6 區可能切得開」</a>一節有做法。</td>
+</tr>
+<tr id="t-熱點">
+<td>熱點</td>
+<td><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>中密度最高的 25% <a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>。</td>
+</tr>
+<tr id="t-UPGMA">
+<td>UPGMA</td>
+<td>一種階層分群法：由下而上，每次合併距離最近的兩群。</td>
+</tr>
+<tr id="t-分群樹">
+<td>分群樹</td>
+<td><a class="gl" href="#t-UPGMA" title="看名詞表的定義">UPGMA</a> 合併過程畫成的樹。每一次合併的高度是那兩群的距離。</td>
+</tr>
+<tr id="t-切割高度">
+<td>切割高度</td>
+<td>在<a class="gl" href="#t-分群樹" title="看名詞表的定義">分群樹</a>上切一刀的高度，單位是<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>的邊長。切下去之後還連在一起的<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>算一群。</td>
+</tr>
+<tr id="t-平台">
+<td>平台</td>
+<td><a class="gl" href="#t-切割高度" title="看名詞表的定義">切割高度</a> 14–20 這一段，照用果蠅的設定。</td>
 </tr>
 <tr id="t-切得開／切不開">
 <td>切得開／切不開</td>
-<td>密度場的高密度格如果穩定地分成兩群以上，就是切得開；只有一群就是切不開。切得開的區可能含兩個以上 LPU。</td>
+<td><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>的<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>如果穩定地分成兩群以上，就是切得開；只有一群就是切不開。切得開的區可能含兩個以上 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。</td>
 </tr>
 <tr id="t-候選多個">
 <td>候選多個</td>
-<td>密度場在第一輪檢查時出現兩群以上的區。這種區要再做<a href="#s8">「切分都不成立」</a>一節的切分檢查，才決定是一個還是多個 LPU。</td>
+<td><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>在第一輪檢查時出現兩群以上的區。這種區要再做<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>，才決定是一個還是多個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。</td>
 </tr>
-<tr id="t-單一 LPU">
-<td>單一 LPU</td>
-<td>LN ≥ 10 顆、密度場切不開、而且有自己的神經束的腦區。</td>
+<tr id="t-切分">
+<td>切分</td>
+<td>檢查一個<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>的區能不能切成兩個以上 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。<a href="#s8">「切分都不成立」</a>一節有規則。</td>
 </tr>
-<tr id="t-hub">
-<td>hub</td>
-<td>LN 不到 10 顆，但有自己的神經束的腦區。在果蠅，hub 是神經束交會、本身沒有局部處理族群的地方。在本資料中，hub 只表示「沒有看到足夠的 LN」，不一定表示腦區本身沒有局部神經元。</td>
+<tr id="t-子區／母區">
+<td>子區／母區</td>
+<td><a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>後的每一塊叫子區；切分前的原區叫母區。</td>
 </tr>
-<tr id="t-兩者皆非">
-<td>兩者皆非</td>
-<td>LN 不到 10 顆，也沒有自己的神經束的腦區。</td>
+<tr id="t-密度谷檢查">
+<td>密度谷檢查</td>
+<td>兩群交界處的密度中位數，除以兩群密度峰值的較小者。比值大於 0.5 表示兩群之間沒有明顯的低谷。</td>
+</tr>
+<tr id="t-對半一致檢查">
+<td>對半一致檢查</td>
+<td>把 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 隨機分成兩半，兩半各自<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>，檢查兩半的切法是否一致。</td>
+</tr>
+<tr id="t-ARI">
+<td>ARI（調整蘭德指數）</td>
+<td>衡量兩種分法有多一致：1 是完全一致，0 是和亂分差不多。</td>
+</tr>
+<tr id="t-讀法_A／讀法_B">
+<td>讀法 A／讀法 B</td>
+<td><a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>後怎麼算 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 的兩種讀法。讀法 A：每個<a class="gl" href="#t-子區／母區" title="看名詞表的定義">子區</a>都有 10 顆以上 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>，切分才成立；否則母區整區算一個 LPU。讀法 B：LN 夠的子區各算一個 LPU，LN 不夠的子區丟掉。讀法 A 是果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>的最終判定規則，本報告也用讀法 A。</td>
 </tr>
 </tbody>
 </table>
-<p>reach 的係數 0.55 從果蠅換算而來。果蠅用 20 µm 當 reach 門檻，果蠅腦區等效半徑的中位數是 36 µm，20 ÷ 36 ≈ 0.55。小鼠腦區大小差很多，所以門檻依每一區的大小訂，不用同一個距離。</p>
+<table>
+<thead>
+<tr>
+<th>資料庫</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr id="t-ION_數位腦">
+<td>ION 數位腦</td>
+<td>中國科學院神經科學研究所（ION）的小鼠單神經元形態資料庫。</td>
+</tr>
+<tr id="t-MouseLight">
+<td>MouseLight</td>
+<td>美國 Janelia 研究園區的小鼠全腦單神經元<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>計畫 [3]。</td>
+</tr>
+<tr id="t-SEU-ALLEN">
+<td>SEU-ALLEN</td>
+<td>東南大學與 Allen 研究所合作<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>的小鼠單神經元資料 [4]。本報告用放在公開資料網站 Zenodo 上的版本。</td>
+</tr>
+<tr id="t-NeuroMorpho">
+<td>NeuroMorpho</td>
+<td>收集各實驗室神經元形態檔的公開資料庫。</td>
+</tr>
+<tr id="t-MICrONS">
+<td>MICrONS</td>
+<td>用電子顯微鏡<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>小鼠視覺皮質一小塊的計畫，有突觸資料。</td>
+</tr>
+<tr id="t-FlyCircuit">
+<td>FlyCircuit</td>
+<td>果蠅單神經元光學影像資料庫。Chiang 等人用它提出 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> [1]。</td>
+</tr>
+</tbody>
+</table>
 <p>本報告用到的 16 個 LPU 腦區縮寫如下（Allen 地圖的標準縮寫）：</p>
 <table>
 <thead>
@@ -131,52 +322,52 @@
 </tr>
 </thead>
 <tbody>
-<tr id="t-CA1、CA3、DG">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a></td>
 <td>海馬 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 區、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 區、齒狀迴</td>
 </tr>
-<tr id="t-ENTm">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a></td>
 <td>內嗅皮質內側區</td>
 </tr>
-<tr id="t-RSPd、RSPv">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a></td>
 <td>背側、腹側壓後皮質</td>
 </tr>
-<tr id="t-SSp-bfd、SSp-m、SSp-tr、SSp-ll">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a></td>
 <td>初級體感覺皮質的桶狀區、口部區、軀幹區、下肢區</td>
 </tr>
-<tr id="t-SSs、VISp">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a></td>
 <td>輔助體感覺皮質、初級視覺皮質</td>
 </tr>
-<tr id="t-MOp、MOs">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a></td>
 <td>初級、次級運動皮質</td>
 </tr>
-<tr id="t-CP、CEA">
+<tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a></td>
 <td>尾殼核（紋狀體的主要部分）、杏仁核中央核</td>
 </tr>
 </tbody>
 </table>
-<p>其他縮寫在第一次出現時加註。</p>
+<p>其他縮寫在第一次出現時加註中文名稱。</p>
 <h2 id="s4">四、LPU 的判定流程</h2>
-<p>判定照果蠅第 2 代的纖維版規則，依序做下面 7 步。每一步的細節在後面各節。</p>
+<p>判定照果蠅第 2 代的<a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">纖維版</a>規則，依序做下面 7 步。每一步的細節在後面各節。</p>
 <ol>
-<li>準備資料：把各來源的神經元對到同一個標準腦（Allen CCFv3），去掉重複的神經元，把胞體在右腦的神經元鏡射到左腦（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節）。</li>
-<li>算份額：每顆神經元在每一區的纖維長度，除以它在所有灰質腦區的纖維長度（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節）。</li>
-<li>判定 LN：份額最大的區（主腦區）份額 ≥ 80%，而且伸出主腦區外的纖維不遠（reach 門檻），就是這一區的 LN（<a href="#s6">「LN 太少：只有 16 區能做密度場判定」</a>一節）。</li>
-<li>併區：相鄰、LN 都不到 10 顆的區，如果有至少 10 顆神經元需要這幾區合起來才容納得下，就併成一區，再從第 3 步重判（<a href="#s10">「併區與粗分區」</a>一節）。</li>
-<li>密度場：LN ≥ 10 顆的區，看 LN 在區內的分布有幾個密集中心。只有一個中心就是單一 LPU；有兩個以上就是「候選多個」（<a href="#s7">「密度場：16 區中有 6 區可能切得開」</a>一節）。</li>
-<li>切分：候選多個的區，檢查兩個中心之間有沒有低谷、用一半的 LN 能不能切出一樣的結果、切開後每塊是否仍有 10 顆以上 LN。都成立才切成多個 LPU（<a href="#s8">「切分都不成立」</a>一節）。</li>
-<li>神經束：每一區檢查有沒有自己的神經束。LN ≥ 10 顆、而且有神經束的區是 LPU；LN 不到 10 顆的區，有神經束是 hub，沒有就是兩者皆非（<a href="#s9">「16 個 LPU 都有自己的神經束」</a>一節）。</li>
+<li>準備資料：把各來源的神經元對到同一個標準腦（<a class="gl" href="#t-Allen_CCFv3" title="看名詞表的定義">Allen CCFv3</a>），去掉重複的神經元，把胞體在右腦的神經元<a class="gl" href="#t-鏡射" title="看名詞表的定義">鏡射</a>到左腦（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節）。</li>
+<li>算<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>：每顆神經元在每一區的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度，除以它在所有<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>腦區的纖維長度（<a href="#s5">「資料：沒有突觸，以投射神經元為主」</a>一節）。</li>
+<li>判定 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>：找出每顆<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>的<a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>，檢查 LN 的三個條件（<a href="#s6">「LN 太少：只有 16 區能做密度場判定」</a>一節）。</li>
+<li><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>：相鄰、LN 都不到 10 顆的區，如果有至少 10 顆<a class="gl" href="#t-住戶" title="看名詞表的定義">住戶</a>，就併成一區，再從第 3 步重判（<a href="#s10">「併區與粗分區」</a>一節）。</li>
+<li><a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>：LN ≥ 10 顆的區，把<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>分群。在<a class="gl" href="#t-平台" title="看名詞表的定義">平台</a>上只有一群就是<a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切不開</a>；出現兩群以上就是<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>（<a href="#s7">「密度場：16 區中有 6 區可能切得開」</a>一節）。</li>
+<li><a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>：候選多個的區做<a class="gl" href="#t-密度谷檢查" title="看名詞表的定義">密度谷檢查</a>、<a class="gl" href="#t-對半一致檢查" title="看名詞表的定義">對半一致檢查</a>，再照<a class="gl" href="#t-讀法_A／讀法_B" title="看名詞表的定義">讀法 A</a> 判定。都成立才切成多個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>（<a href="#s8">「切分都不成立」</a>一節）。</li>
+<li><a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>：每一區檢查有沒有自己的神經束。LN ≥ 10 顆、而且有神經束的區是 LPU；LN 不到 10 顆的區，有神經束是 <a class="gl" href="#t-hub" title="看名詞表的定義">hub</a>，沒有就是<a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a>（<a href="#s9">「16 個 LPU 都有自己的神經束」</a>一節）。</li>
 </ol>
 <p>本報告先在 Allen 的 328 區上做第 1–3、5–7 步，再做第 4 步併區並重做其餘步驟（<a href="#s10">「併區與粗分區」</a>一節）。另外用一種較粗的分區當對照，看結果隨分區粗細怎麼變。</p>
 <h2 id="s5">五、資料：沒有突觸，以投射神經元為主</h2>
 <h3>資料來源</h3>
-<p>本分析用三份已經對齊到 Allen 地圖、描出整顆神經元的資料：</p>
+<p>本分析用三份已經對齊到 Allen 地圖、<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>整顆神經元的資料：</p>
 <table>
 <thead>
 <tr>
@@ -187,33 +378,33 @@
 </thead>
 <tbody>
 <tr>
-<td>ION 數位腦（中國科學院神經科學研究所）</td>
+<td><a class="gl" href="#t-ION_數位腦" title="看名詞表的定義">ION 數位腦</a>（中國科學院神經科學研究所）</td>
 <td>7 個專案：皮質、海馬、下視丘、投射到脊髓、杏仁核中央核（2 個）、室旁核催產素神經元</td>
 <td>39,022</td>
 </tr>
 <tr>
-<td>MouseLight（Janelia 研究園區）[3]</td>
-<td>以運動皮質、丘腦、下視丘、下托的投射神經元為主</td>
+<td><a class="gl" href="#t-MouseLight" title="看名詞表的定義">MouseLight</a>（Janelia 研究園區）[3]</td>
+<td>以運動皮質、丘腦、下視丘、下托的<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>為主</td>
 <td>1,651</td>
 </tr>
 <tr>
-<td>SEU-ALLEN 完整形態（Zenodo 公開版）</td>
+<td><a class="gl" href="#t-SEU-ALLEN" title="看名詞表的定義">SEU-ALLEN</a> 完整形態（Zenodo 公開版）</td>
 <td>皮質、屏狀核、丘腦、紋狀體等；同一團隊 2021 年發表的版本是 1,741 顆 [4]</td>
 <td>1,876</td>
 </tr>
 </tbody>
 </table>
-<p>三份資料以「胞體相距 20 µm 內、總長相差 20% 內」當重複，共找到 7 對重複，都從 ION 刪除（ION 原有 39,029 顆）。刪除重複的神經元後，三份合計 42,549 顆。算份額時再排除胞體在地圖外或在纖維束裡的 1,573 顆，剩 40,976 顆進入判定。地圖外的胞體大多屬於 ION 的脊髓專案，胞體座標落在 Allen 地圖後端之外；Allen 地圖不含脊髓。</p>
+<p>三份資料以「胞體相距 20 µm 內、總長相差 20% 內」當重複，共找到 7 對重複，都從 ION 刪除（ION 原有 39,029 顆）。刪除重複的神經元後，三份合計 42,549 顆。算<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>時再排除胞體在地圖外或在<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>裡的 1,573 顆，剩 40,976 顆進入判定。地圖外的胞體大多屬於 ION 的脊髓專案，胞體座標落在 Allen 地圖後端之外；Allen 地圖不含脊髓。</p>
 <p>另外兩份資料只清點、沒有使用：</p>
 <ul>
-<li>NeuroMorpho 的小鼠資料共 356,214 筆，大多只有樹突。有軸突的 14,965 筆是以胞體為原點的座標，沒有對齊到 Allen 地圖。</li>
-<li>MICrONS 視覺皮質電子顯微鏡資料有突觸，但只涵蓋視覺皮質一小塊，而且要申請帳號。</li>
+<li><a class="gl" href="#t-NeuroMorpho" title="看名詞表的定義">NeuroMorpho</a> 的小鼠資料共 356,214 筆，大多只有樹突。有軸突的 14,965 筆是以胞體為原點的座標，沒有對齊到 Allen 地圖。</li>
+<li><a class="gl" href="#t-MICrONS" title="看名詞表的定義">MICrONS</a> 視覺皮質電子顯微鏡資料有突觸，但只涵蓋視覺皮質一小塊，而且要申請帳號。</li>
 </ul>
 <h3>沒有突觸資料</h3>
-<p>三份資料都沒有突觸。果蠅的第 2 代規則有纖維版和突觸版。本版用纖維版：份額用整顆神經元的纖維長度算，不分軸突和樹突。資料裡大部分神經元有標出哪些纖維是樹突、哪些是軸突，所以也可以用軸突近似輸出、用樹突近似輸入，做法接近突觸版；這會在下一版做。</p>
+<p>三份資料都沒有突觸，所以本版用<a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">纖維版</a>：份額用整顆神經元的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度算，不分軸突和樹突。資料裡大部分神經元有標出哪些纖維是樹突、哪些是軸突，所以也可以用軸突近似輸出、用樹突近似輸入，做法接近突觸版；這會在下一版做。</p>
 <h3>神經元集中在 Allen 12 大區中的三區</h3>
-<p>Allen 12 大區是 Allen 官方最粗的一種分法：把灰質分成等皮質、嗅區、海馬結構、皮質板下、紋狀體、蒼白球、丘腦、下視丘、中腦、橋腦、延腦、小腦 12 區。圖 1 依胞體在 12 大區中的哪一區，列出 40,976 顆神經元（藍）和其中的 LN（橘）。縱軸是對數刻度。</p>
-<p><img alt="圖 1" src="v1/fig1_soma_coarse.png" /></p>
+<p>圖 3 依胞體在 12 大區中的哪一區，列出 40,976 顆神經元（藍）和其中的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a>（橘）。縱軸是對數刻度。</p>
+<p><img alt="圖 3" src="v1/fig1_soma_coarse.png" /></p>
 <ul>
 <li>藍柱：皮質（<a class="rg" href="../20261218-mouse-brain-regions/?r=Isocortex" target="_top" title="看 Isocortex 在各種分法裡的位置">Isocortex</a>）19,867 顆、海馬結構（<a class="rg" href="../20261218-mouse-brain-regions/?r=HPF" target="_top" title="看 HPF 在各種分法裡的位置">HPF</a>）10,155 顆、下視丘（<a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY</a>）7,554 顆，三區合計占 92%。</li>
 <li>藍柱：嗅區（<a class="rg" href="../20261218-mouse-brain-regions/?r=OLF" target="_top" title="看 OLF 在各種分法裡的位置">OLF</a>）只有 46 顆，小腦（<a class="rg" href="../20261218-mouse-brain-regions/?r=CB" target="_top" title="看 CB 在各種分法裡的位置">CB</a>）只有 103 顆。</li>
@@ -222,50 +413,50 @@
 <p>資料的分布由各實驗室的研究題目決定，不是隨機取樣。這是後面 LN 太少的主要原因。</p>
 <h2 id="s6">六、LN 太少：只有 16 區能做密度場判定</h2>
 <h3>LN 的判定結果</h3>
-<p>LN 照三個條件逐步篩選（定義見<a href="#s3">「名詞」</a>一節）：</p>
+<p><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 照下面的順序逐步篩選：</p>
 <ol>
-<li>參與者：纖維總長中至少 80% 落在灰質腦區。落在纖維束（白質）或地圖外的纖維太多的神經元，份額算不準，所以不參加判定。40,976 顆神經元中有 38,019 顆是參與者。</li>
-<li>主腦區份額 ≥ 80%：參與者中有 1,566 顆。主腦區是份額最大的那一區。其中 10 顆的主腦區在胞體對側，不計。</li>
-<li>reach 門檻：伸出主腦區外的纖維，離主腦區表面不超過 0.55 × 主腦區的等效半徑。剩下的神經元用這條篩，得到 1,175 顆 LN。</li>
+<li><a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>：40,976 顆神經元中有 38,019 顆。</li>
+<li><a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a> ≥ 80%：參與者中有 1,566 顆。其中 10 顆的主腦區在胞體<a class="gl" href="#t-對側" title="看名詞表的定義">對側</a>，不計。</li>
+<li><a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> ≤ <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>（<a class="gl" href="#t-reach_係數" title="看名詞表的定義">reach 係數</a> 0.55）：剩下的神經元中有 1,175 顆通過，就是 LN。</li>
 </ol>
-<p>圖 2 列出 328 個腦區各有幾顆 LN。</p>
-<p><img alt="圖 2" src="v1/fig2_ln_bins.png" /></p>
+<p>圖 4 列出 328 個腦區各有幾顆 LN。</p>
+<p><img alt="圖 4" src="v1/fig2_ln_bins.png" /></p>
 <ul>
 <li>灰柱：263 區沒有 LN，31 區只有 1–2 顆。</li>
 <li>橘柱：18 區有 3–9 顆。</li>
 <li>綠柱：只有 16 區有 10 顆以上。</li>
 </ul>
 <h3>reach 係數的影響</h3>
-<p>果蠅的 reach 門檻有 10、20、30 µm 三種，20 µm 是主要設定。換算成係數就是 0.275、0.55、0.83。</p>
+<p>下面用三個 reach 係數 0.275、0.55、0.83 各判一次 LN。reach 係數越大，reach 門檻越寬，LN 越多。</p>
 <ul>
-<li>係數 0.275 時，LN 總數 942 顆，LN ≥ 10 顆的區有 11 區。少掉的 5 區是 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>，這 5 區在係數 0.55 時的 LN 都只有 10–16 顆。</li>
-<li>係數 0.83 時，LN 總數 1,269 顆，LN ≥ 10 顆的區和係數 0.55 時是同樣的 16 區。</li>
+<li>reach 係數 0.275 時，LN 總數 942 顆，LN ≥ 10 顆的區有 11 區。少掉的 5 區是 <a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>，這 5 區在係數 0.55 時的 LN 都只有 10–16 顆。</li>
+<li>reach 係數 0.83 時，LN 總數 1,269 顆，LN ≥ 10 顆的區和係數 0.55 時是同樣的 16 區。</li>
 </ul>
 <p>所以 16 區中有 11 區在三種係數下都成立。另外 5 區剛好在 10 顆的門檻附近，結論對 reach 係數比較敏感。</p>
 <h2 id="s7">七、密度場：16 區中有 6 區可能切得開</h2>
 <h3>方法：用 LN 的密度找「熱點群」</h3>
-<p>這一步照果蠅 LPU 程式的密度場步驟，判斷一區能不能切開：</p>
+<p>這一步照果蠅 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 程式的<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>步驟，判斷一區能不能切開：</p>
 <ol>
-<li>把腦區切成小方格（分析格）。每一格數有幾顆不同的 LN 經過，再用相鄰 3×3×3 格平均，得到密度場。</li>
-<li>取密度最高的 25% 分析格，當作熱點。</li>
-<li>用 UPGMA（一種由下而上、逐步合併最近兩群的階層分群法）把熱點分群。</li>
-<li>在不同的切割高度把分群樹切開，數有幾群。只算大於全區分析格數 1% 的群。切割高度是分群樹上的距離，單位是分析格。</li>
+<li>把腦區切成<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>。每一格數有幾顆不同的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 經過，再用相鄰 3×3×3 格平均，得到密度場。</li>
+<li>取<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>。</li>
+<li>用 <a class="gl" href="#t-UPGMA" title="看名詞表的定義">UPGMA</a> 把熱點分群，得到<a class="gl" href="#t-分群樹" title="看名詞表的定義">分群樹</a>。</li>
+<li>在不同的<a class="gl" href="#t-切割高度" title="看名詞表的定義">切割高度</a>把分群樹切開，數有幾群。只算大於全區分析格數 1% 的群。</li>
 <li>把熱點的順序打亂，重做 9 次。熱點在整齊的方格上，很多對熱點的距離完全相同。距離相同時，UPGMA 先合併哪一對取決於輸入順序，所以順序會改變分群樹。打亂重做是在量這個順序效應。</li>
-<li>切割高度 14–20 這一段稱為平台。平台的範圍照用果蠅的設定，單位是分析格的邊長。平台上每個高度、9 次都只有 1 群，就判「單一 LPU」；有任何一次出現 2 群以上，就判「候選多個」。</li>
+<li><a class="gl" href="#t-平台" title="看名詞表的定義">平台</a>上每個高度、9 次都只有 1 群，就判「<a class="gl" href="#t-單一_LPU" title="看名詞表的定義">單一 LPU</a>」；有任何一次出現 2 群以上，就判「<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>」。</li>
 </ol>
 <h3>分析格的大小</h3>
 <p>果蠅的平台高度用分析格計算，所以分析格的大小決定分群的尺度。本分析用兩種分析格：</p>
 <ul>
-<li>主要做法：每區依大小訂，讓每區都約有 4,000 個分析格，和果蠅 FlyCircuit 資料 75 個腦區的中位數 4,042 格相當。分析格邊長從 60 µm（<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>）到 162 µm（<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>）。</li>
-<li>對照做法：全腦都用同一個大小 55 µm。這個對照的用意是檢查：分析格不隨腦區大小改變時，結果會不會不同。</li>
+<li>主要分析格：每區依大小訂，讓每區都約有 4,000 個分析格，和果蠅 <a class="gl" href="#t-FlyCircuit" title="看名詞表的定義">FlyCircuit</a> 資料 75 個腦區的中位數 4,042 格相當。分析格邊長從 60 µm（<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>）到 162 µm（<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>）。</li>
+<li>對照分析格：全腦都用同一個大小 55 µm。這個對照的用意是檢查：分析格不隨腦區大小改變時，結果會不會不同。</li>
 </ul>
-<p>55 µm 的由來：果蠅的分析格邊長是 4 個標籤格；標籤格是果蠅腦區地圖的最小方格，名義上邊長 1 µm，所以果蠅分析格名義上是 4 µm。小鼠腦約是果蠅腦的 14 倍大，4 µm × 14 ≈ 55 µm。55 µm 比主要做法的分析格（60–162 µm）都小，所以對照做法的每區分析格數比主要做法多：從約 5,000 格（<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>）到約 85,000 格（<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>）。</p>
+<p>55 µm 的由來：果蠅的分析格邊長是 4 個<a class="gl" href="#t-標籤格" title="看名詞表的定義">標籤格</a>，名義上 4 µm。小鼠腦約是果蠅腦的 14 倍大，4 µm × 14 ≈ 55 µm。55 µm 比主要分析格（60–162 µm）都小，所以對照分析格的每區格數比主要分析格多：從約 5,000 格（<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>）到約 85,000 格（<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a>）。</p>
 <h3>結果</h3>
-<p>圖 3 是 16 區的群數曲線。橫軸是切割高度，縱軸是 9 次打亂的群數中位數，灰底是平台。線的顏色依判定結果上色，不依中位數：只要 9 次中有任何一次在平台上出現 2 群以上，那一區就畫成紅線。所以有的紅線（例如主要做法的 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>）中位數一直是 1 群。</p>
-<p><img alt="圖 3" src="v1/fig3_m6_curves.png" /></p>
+<p>圖 5 是 16 區的群數曲線。橫軸是切割高度，縱軸是 9 次打亂的群數中位數，灰底是平台。線的顏色依判定結果上色，不依中位數：只要 9 次中有任何一次在平台上出現 2 群以上，那一區就畫成紅線。所以有的紅線（例如主要分析格的 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>）中位數一直是 1 群。</p>
+<p><img alt="圖 5" src="v1/fig3_m6_curves.png" /></p>
 <ul>
-<li>左圖（主要做法）：紅線是平台上出現 2 群以上的 6 區，灰線是 10 區單一。</li>
-<li>右圖（對照做法）：紅線有 13 區，灰線只有 3 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>）。</li>
+<li>左圖（主要分析格）：紅線是平台上出現 2 群以上的 6 區，灰線是 10 區單一。</li>
+<li>右圖（對照分析格）：紅線有 13 區，灰線只有 3 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>）。</li>
 <li>左圖的曲線在平台上都不超過 2 群；右圖有幾區在平台上有 3–6 群。曲線在切割高度很低時是 0 群，因為群太小、不到全區分析格數的 1%，不算進去。</li>
 </ul>
 <p>下表列出兩種分析格的判定。</p>
@@ -274,8 +465,8 @@
 <tr>
 <th>腦區</th>
 <th>LN</th>
-<th>主要做法</th>
-<th>對照做法</th>
+<th>主要分析格</th>
+<th>對照分析格</th>
 </tr>
 </thead>
 <tbody>
@@ -299,16 +490,16 @@
 </tr>
 </tbody>
 </table>
-<p>兩種分析格有 9 區判得一樣。判得不一樣的 7 區，都是主要做法判單一、對照做法判候選多個。平台高度 14–20 的單位是分析格，所以分析格越小，平台對應的實際距離越短：主要做法約 0.8–3 mm，對照做法約 0.8–1.1 mm。對照做法用比較短的距離分群，所以比較容易分出 2 群以上。本報告的規則是：兩種分析格都判「候選多個」的區，才進入<a href="#s8">「切分都不成立」</a>一節的切分檢查。所以進入切分的是 6 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>），其他 10 區判單一。</p>
+<p>兩種分析格有 9 區判得一樣。判得不一樣的 7 區，都是主要分析格判單一、對照分析格判候選多個。平台高度 14–20 的單位是分析格，所以分析格越小，平台對應的實際距離越短：主要分析格約 0.8–3 mm，對照分析格約 0.8–1.1 mm。對照分析格用比較短的距離分群，所以比較容易分出 2 群以上。本報告的規則是：兩種分析格都判「候選多個」的區，才進入<a href="#s8">「切分都不成立」</a>一節的<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>檢查。所以進入切分的是 6 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>），其他 10 區判單一。</p>
 <h2 id="s8">八、切分都不成立</h2>
 <h3>方法</h3>
-<p>對兩種分析格都判「候選多個」的 6 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>）照果蠅第 2 代的切分規則做：</p>
+<p>對兩種<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>都判「<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>」的 6 區（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>）照果蠅第 2 代的<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>規則做：</p>
 <ol>
-<li>在切割高度 17 把熱點分群，區內每個分析格歸給最近的熱點群。17 照用果蠅的值，是平台 14–20 的中點。</li>
-<li>密度谷檢查：兩群交界處的密度中位數，除以兩群密度峰值的較小者。峰值是群內熱點密度的第 90 百分位。比值大於 0.5 表示兩群之間沒有明顯的低谷，就把兩群合併。</li>
-<li>對半一致檢查：把 LN 隨機分成兩半，兩半各自重做第 1–2 步，重複 20 次。至少 10 次兩半都切得開，而且這些次兩種切法的 ARI 中位數 ≥ 0.54，才算切分穩定。ARI（調整蘭德指數）衡量兩種分法有多一致：1 是完全一致，0 是和亂分差不多。比較的對象是區內每個分析格被分到哪一塊：兩半的 LN 不同，但分析格相同。0.54 照用果蠅的門檻。果蠅從「用全部 LN 不會切開」的區隨機抽出少量 LN，故意製造假的切分，共 175 次；這些假切分的 ARI 第 95 百分位是 0.54。</li>
-<li>切開後，在新的子區上重新判定 LN。</li>
-<li>讀法 A（果蠅第 2 代的最終判定規則）：每個子區都有 10 顆以上 LN，切分才成立；否則母區整區算一個 LPU。果蠅也考慮過讀法 B：LN 夠的子區各算一個 LPU，LN 不夠的子區丟掉。果蠅沒有採用讀法 B，本報告也不用。</li>
+<li>在<a class="gl" href="#t-切割高度" title="看名詞表的定義">切割高度</a> 17 把<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>分群，區內每個分析格歸給最近的熱點群。17 照用果蠅的值，是<a class="gl" href="#t-平台" title="看名詞表的定義">平台</a> 14–20 的中點。</li>
+<li><a class="gl" href="#t-密度谷檢查" title="看名詞表的定義">密度谷檢查</a>：峰值取群內熱點密度的第 90 <a class="gl" href="#t-百分位" title="看名詞表的定義">百分位</a>。比值大於 0.5，就把兩群合併。</li>
+<li><a class="gl" href="#t-對半一致檢查" title="看名詞表的定義">對半一致檢查</a>：兩半各自重做第 1–2 步，重複 20 次。至少 10 次兩半都<a class="gl" href="#t-切得開／切不開" title="看名詞表的定義">切得開</a>，而且這些次兩種切法的 <a class="gl" href="#t-ARI" title="看名詞表的定義">ARI</a> 中位數 ≥ 0.54，才算切分穩定。比較的對象是區內每個分析格被分到哪一塊：兩半的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 不同，但分析格相同。0.54 照用果蠅的門檻。果蠅從「用全部 LN 不會切開」的區隨機抽出少量 LN，故意製造假的切分，共 175 次；這些假切分的 ARI 第 95 百分位是 0.54。</li>
+<li>切開後，在<a class="gl" href="#t-子區／母區" title="看名詞表的定義">子區</a>上重新判定 LN。</li>
+<li>照<a class="gl" href="#t-讀法_A／讀法_B" title="看名詞表的定義">讀法 A</a> 判定。</li>
 </ol>
 <h3>結果</h3>
 <table>
@@ -373,11 +564,11 @@
 </tr>
 </tbody>
 </table>
-<p>6 區最後都是 1 個 LPU。<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的切法穩定，但切開後小的子區 LN 不到 10 顆，讀法 A 不成立。子區的 LN 比母區少，因為 reach 門檻跟著子區的大小變小。</p>
+<p>6 區最後都是 1 個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a>。<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的切法穩定，但切開後小的子區 LN 不到 10 顆，讀法 A 不成立。子區的 LN 比母區少，因為 <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a>跟著子區的大小變小。</p>
 <p>對半一致檢查是隨機把 LN 分成兩半，所以 LN 少的區結果會隨抽法變動。<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a> 只有 11 顆 LN：本表的抽法是 7/20 次兩半都切開，不過關；另一種 LN 排列順序下是 12/20 次、ARI 0.65，會過關。兩種抽法下 <a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a> 最後都是 1 個 LPU，因為過關時子區 LN 也只有 6 顆和 2 顆。本報告的 LN 名單一律先依編號排序再抽，讓結果可以重現。</p>
-<p><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 在密度場的 9 次打亂中，高度 17 有幾次是 1 群、幾次是 2 群。切分照果蠅的做法只用一種順序：熱點依座標排序的原始順序。這次剛好是 1 群，所以 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 沒有進入對半一致檢查。<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 的結論因此取決於這一種順序，這是本分析的一個弱點。</p>
+<p><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 在<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>的 9 次打亂中，高度 17 有幾次是 1 群、幾次是 2 群。切分照果蠅的做法只用一種順序：熱點依座標排序的原始順序。這次剛好是 1 群，所以 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 沒有進入對半一致檢查。<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 的結論因此取決於這一種順序，這是本分析的一個弱點。</p>
 <h3>取樣檢查：分群是不是來自不同隻小鼠</h3>
-<p>ION 的做法是在一隻小鼠的一個位置注射病毒，讓注射點附近少數幾顆神經元發光，再描出這些神經元。所以一隻小鼠的神經元都集中在一個注射點附近。本節檢查兩個可能：</p>
+<p>ION 的做法是在一隻小鼠的一個位置注射病毒，讓注射點附近少數幾顆神經元發光，再<a class="gl" href="#t-描出" title="看名詞表的定義">描出</a>這些神經元。所以一隻小鼠的神經元都集中在一個注射點附近。本節檢查兩個可能：</p>
 <ul>
 <li>可能 1：一群 LN 全部來自同一隻小鼠。結果不是：每一群的 LN 都來自好幾隻小鼠。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 的小群在切分前有 5 顆 LN，來自 4 隻（切分後重判，只剩第 4 步的 1 顆）；<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a> 的 103 顆 LN 來自 53 隻。</li>
 <li>可能 2：分群反映的是注射點分布在哪裡。如果研究者把注射點集中打在一區的兩個位置，LN 就會聚成兩群，即使腦區本身是一個單位。每隻小鼠只貢獻 1–5 顆 LN，而且這幾顆都在它的注射點附近。所以 LN 分布在哪裡，就等於注射點分布在哪裡，群的位置也就是注射點的位置。現有資料無法排除這個可能。</li>
@@ -385,20 +576,16 @@
 <p>所以這項檢查排除了可能 1，但不能排除可能 2。</p>
 <h2 id="s9">九、16 個 LPU 都有自己的神經束</h2>
 <h3>方法</h3>
-<p>本節照果蠅 LPU 程式的神經束步驟找神經束，用全部 40,976 顆神經元：</p>
+<p>本節照果蠅 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 程式的<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>步驟找神經束，用全部 40,976 顆神經元：</p>
 <ol>
-<li>每顆神經元找末梢最多的兩區，兩區各要有 5 個以上末梢。</li>
-<li>在兩區各取末梢的平均位置，再取離平均位置最近的節點當兩端，沿樹狀結構找出連接兩端的路徑。</li>
-<li>比較連接同一對腦區的兩條路徑：兩條路徑在 A 區的端點相距多遠、在 B 區的端點相距多遠，取較大的一個當距離。距離在門檻內、而且路徑長度相近（短的除以長的大於 0.6），兩條路徑就相容。一束裡的每兩條路徑都要相容。</li>
-<li>一束至少 3 顆神經元。一區是某一束的端點，這區就有自己的神經束。果蠅也用同一條判準。現有資料以投射神經元為主，所以這條門檻在小鼠很容易過。</li>
+<li>每顆神經元找<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>最多的兩區，兩區各要有 5 個以上末梢。</li>
+<li>在兩區各取末梢的平均位置，再取離平均位置最近的<a class="gl" href="#t-節點" title="看名詞表的定義">節點</a>當兩端，沿樹狀結構找出連接兩端的路徑。</li>
+<li>比較連接同一對腦區的兩條路徑：兩條路徑在 A 區的端點相距多遠、在 B 區的端點相距多遠，取較大的一個當距離。距離在<a class="gl" href="#t-神經束距離門檻" title="看名詞表的定義">神經束距離門檻</a>內、而且路徑長度相近（短的除以長的大於 0.6），兩條路徑就相容。一束裡的每兩條路徑都要相容。</li>
+<li>一束至少 3 顆神經元。一區是某一束的端點，這區就有自己的神經束。果蠅也用同一條判準。現有資料以<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>為主，所以這條門檻在小鼠很容易過。</li>
 </ol>
-<p>果蠅的距離門檻是 30 µm。小鼠用兩種門檻：</p>
-<ul>
-<li>主要做法：0.83 × 兩端腦區等效半徑的平均。0.83 ＝ 30 ÷ 36，36 µm 是果蠅腦區等效半徑的中位數。</li>
-<li>對照做法：全腦都用 420 µm（30 µm 放大 14 倍）。</li>
-</ul>
+<p>第 3 步的門檻是神經束距離門檻。小鼠用主要距離門檻和對照距離門檻各做一次。</p>
 <h3>結果</h3>
-<p>主要做法綁出 4,615 條神經束，對照做法 4,414 條。下表列出 16 個 LPU 各是幾條束的端點。最後一欄列出神經元數最多的前幾條束連到哪一區；同一對腦區之間可以有好幾條束，所以同一個目標可能出現在好幾條大束。</p>
+<p>主要距離門檻找出 4,615 條神經束，對照距離門檻找出 4,414 條。下表列出 16 個 LPU 各是幾條束的端點。最後一欄列出神經元數最多的前幾條束連到哪一區；同一對腦區之間可以有好幾條束，所以同一個目標可能出現在好幾條大束。</p>
 <table>
 <thead>
 <tr>
@@ -413,7 +600,7 @@
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
 <td>546</td>
 <td>496</td>
-<td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、對側 <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
+<td><a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>、<a class="gl" href="#t-對側" title="看名詞表的定義">對側</a> <a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a></td>
 </tr>
 <tr>
 <td><a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a></td>
@@ -509,29 +696,29 @@
 </table>
 <ul>
 <li>束數最少的 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a> 也有 50 條以上，所以 16 區都通過「要有自己的神經束」這一條。</li>
-<li>最大的束連到解剖上已知的目標，例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a> 連到 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、皮質連到尾殼核與對側同名區。綁束的結果和已知解剖一致。</li>
+<li>最大的束連到解剖上已知的目標，例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a> 連到 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>、皮質連到尾殼核與對側同名區。找出的神經束和已知解剖一致。</li>
 </ul>
 <h3>LN 不到 10 顆的 312 區</h3>
-<p>LN 不到 10 顆的區，用有沒有神經束分成兩類：</p>
+<p><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 不到 10 顆的區，用有沒有神經束分成兩類：</p>
 <ul>
-<li>主要做法：hub 157 區、兩者皆非 155 區。</li>
-<li>對照做法：hub 154 區、兩者皆非 158 區。</li>
+<li>主要距離門檻：<a class="gl" href="#t-hub" title="看名詞表的定義">hub</a> 157 區、<a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a> 155 區。</li>
+<li>對照距離門檻：hub 154 區、兩者皆非 158 區。</li>
 </ul>
-<p>決定一區有沒有神經束的，是「末梢最多的兩區包含這一區」的神經元有幾顆（第 1 步）。這種神經元在兩者皆非的區，中位數只有 2 顆；在 hub 是 137 顆。一束至少要 3 顆，所以兩者皆非的區大多連候選的神經元都不夠。相比之下，有纖維經過這一區的參與者多很多：兩者皆非的區中位數 586 顆、hub 3,010 顆。但只是經過的纖維不算進神經束。所以沒有神經束很可能是取樣不足。</p>
+<p>決定一區有沒有神經束的，是「末梢最多的兩區包含這一區」的神經元有幾顆（第 1 步）。這種神經元在兩者皆非的區，中位數只有 2 顆；在 hub 是 137 顆。一束至少要 3 顆，所以兩者皆非的區大多連候選的神經元都不夠。相比之下，有<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>經過這一區的<a class="gl" href="#t-參與者" title="看名詞表的定義">參與者</a>多很多：兩者皆非的區中位數 586 顆、hub 3,010 顆。但只是經過的纖維不算進神經束。所以沒有神經束很可能是取樣不足。</p>
 <h2 id="s10">十、併區與粗分區</h2>
 <h3>為什麼要併區</h3>
-<p>328 區中只有 16 區的 LN 達到 10 顆。果蠅第 2 代規則在判定前有一步「併區」：幾個相鄰、LN 都不到 10 顆的區，如果有夠多神經元的纖維同時落在這幾區，就併成一區再判定。本節補做這一步，並用另一種較粗的分區當對照。</p>
+<p>328 區中只有 16 區的 <a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 達到 10 顆。果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a>在判定前有<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>這一步。本節補做這一步，並用另一種較粗的分區當對照。</p>
 <h3>方法 (a)：照果蠅第 2 代併區</h3>
 <ol>
-<li>候選組：每顆參與者把各區照份額由大到小一區一區加進組裡，加到同時符合兩個條件就停：累計份額 ≥ 80%；組裡的區在空間上連成一塊（每一區都能經由相鄰的區走到其他區）。至少 2 區才算一個候選組。每顆神經元只產生一組。份額是對左右腦所有的區計算；如果加到符合條件時組裡有右腦的區，或加完所有區仍不符合，這顆神經元就不產生候選組。</li>
-<li>住戶：一顆參與者在某組的份額 ≥ 80%；拿掉組裡任何一區就不到 80%；reach（到整組表面的距離）≤ 0.55 × 整組的等效半徑。第二個條件確保住戶的纖維真的需要整組才容納得下，不是只住在其中一兩區。這是果蠅第 2 代規則的設計：決定「要不要併」時用這個比較嚴的住戶數，避免只靠其中一區的神經元就把整組併起來；併完後，新區和其他區一樣照一般規則算 LN。所有神經元都已鏡射到左腦，一組也只含左腦的區，所以住戶的胞體一定和這組同側。</li>
-<li>能不能併：住戶 ≥ 10 顆，而且組裡每一區的 LN 都不到 10 顆。這一步只看 LN，不看神經束，所以兩者皆非的區也可以併。已經有 10 顆以上 LN 的 16 區永遠不會被併。</li>
+<li><a class="gl" href="#t-候選組" title="看名詞表的定義">候選組</a>：連成一塊是指每一區都能經由相鄰的區走到組裡其他區。至少 2 區才算一個候選組。每顆神經元只產生一組。<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>是對左右腦所有的區計算；如果加到符合條件時組裡有右腦的區，或加完所有區仍不符合，這顆神經元就不產生候選組。</li>
+<li><a class="gl" href="#t-住戶" title="看名詞表的定義">住戶</a>：<a class="gl" href="#t-reach" title="看名詞表的定義">reach</a> 量到整組的表面。住戶的第二個條件確保住戶的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>真的需要整組才容納得下，不是只住在其中一兩區。這是果蠅第 2 代規則的設計：決定「要不要併」時用這個比較嚴的住戶數，避免只靠其中一區的神經元就把整組併起來；併完後，新區和其他區一樣照一般規則算 LN。所有神經元都已<a class="gl" href="#t-鏡射" title="看名詞表的定義">鏡射</a>到左腦，一組也只含左腦的區，所以住戶的胞體一定和這組同側。</li>
+<li>能不能併：住戶 ≥ 10 顆，而且組裡每一區的 LN 都不到 10 顆。這一步只看 LN，不看<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>，所以<a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a>的區也可以併。已經有 10 顆以上 LN 的 16 區永遠不會被併。</li>
 <li>候選組重疊時，住戶最多的組先併。用掉的區從其他候選組拿掉，再重算住戶，直到沒有組能併。</li>
-<li>併出的新區照<a href="#s6">「LN 太少：只有 16 區能做密度場判定」</a>到<a href="#s9">「16 個 LPU 都有自己的神經束」</a>各節重做 LN、密度場、切分與神經束檢查。</li>
+<li>併出的新區照<a href="#s6">「LN 太少：只有 16 區能做密度場判定」</a>到<a href="#s9">「16 個 LPU 都有自己的神經束」</a>各節重做 LN、<a class="gl" href="#t-密度場" title="看名詞表的定義">密度場</a>、<a class="gl" href="#t-切分" title="看名詞表的定義">切分</a>與神經束檢查。</li>
 </ol>
 <p>一組最多幾區不設上限，和果蠅相同。一組只能有左腦的區。另外試了「一組可以同時有左腦和右腦的區」，結果完全相同（見下）。</p>
 <h3>方法 (b)：Allen 腦區樹的上一層（對照）</h3>
-<p>把每個分區併到 Allen 腦區樹上的上一層；如果上一層已經是 Allen 12 大區之一（例如整個丘腦），或比 12 大區更上層（例如整個大腦皮質），就保留原區。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a> 的 7 個子區併成 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a>，<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA2" target="_top" title="看 CA2 在各種分法裡的位置">CA2</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 併成 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a>（海馬角）。原本的 328 區是 315 個灰質分區，加上 13 個「未細分區」（例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=HY" target="_top" title="看 HY 在各種分法裡的位置">HY-unassigned</a>：屬於下視丘、但 Allen 地圖沒有再細分的部分）。灰質從 315 區變成 88 區，13 個未細分區不變，共 101 區。未細分區和灰質分區一樣判定 LN。之後同樣重做<a href="#s6">「LN 太少：只有 16 區能做密度場判定」</a>到<a href="#s9">「16 個 LPU 都有自己的神經束」</a>各節。</p>
+<p>把每個分區併到 Allen 腦區樹上的<a class="gl" href="#t-上一層" title="看名詞表的定義">上一層</a>；如果上一層已經是 <a class="gl" href="#t-Allen_12_大區" title="看名詞表的定義">Allen 12 大區</a>之一（例如整個丘腦），或比 12 大區更上層（例如整個大腦皮質），就保留原區。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a> 的 7 個<a class="gl" href="#t-子區／母區" title="看名詞表的定義">子區</a>併成 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a>，<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA2" target="_top" title="看 CA2 在各種分法裡的位置">CA2</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a> 併成 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a>（海馬角）。原本的 328 區是 315 個<a class="gl" href="#t-灰質" title="看名詞表的定義">灰質</a>分區，加上 13 個<a class="gl" href="#t-未細分區" title="看名詞表的定義">未細分區</a>。灰質從 315 區變成 88 區，13 個未細分區不變，共 101 區。未細分區和灰質分區一樣判定 LN。之後同樣重做<a href="#s6">「LN 太少：只有 16 區能做密度場判定」</a>到<a href="#s9">「16 個 LPU 都有自己的神經束」</a>各節。</p>
 <h3>結果</h3>
 <p>(a) 只併出 3 組：</p>
 <table>
@@ -564,8 +751,8 @@
 </tr>
 </tbody>
 </table>
-<p>併區後的 LN 比住戶多，因為 LN 不要求「拿掉任何一區就不到 80%」這一條。3 個新區最後都判單一 LPU，也都有自己的神經束。其中下視丘一組和海馬下托一組在兩種分析格都判「候選多個」，所以進到切分。下視丘一組在切割高度 17 只有 1 群，不切。海馬下托一組的對半一致沒過（19/20 次兩半都切開，但 ARI 中位數 0.53，低於門檻 0.54），也不切。</p>
-<p>只併出 3 組的原因：候選組很大，中位數約 8 區，最大 67 區，因為投射神經元的份額分散在很多區。區越多，越難同時符合「每一區的 LN 都不到 10 顆」和「住戶 ≥ 10」。只限左腦時，候選組共 8,084 種；允許一組同時有左右腦的區時，增加到 29,298 種。但跨左右的組沒有一組有 10 顆以上的神經元同時符合住戶的前兩個條件（份額 ≥ 80%、拿掉任何一區就不到 80%），所以併出的還是同樣 3 組。</p>
+<p>併區後的 LN 比住戶多，因為 LN 不要求「拿掉任何一區就不到 80%」這一條。3 個新區最後都判<a class="gl" href="#t-單一_LPU" title="看名詞表的定義">單一 LPU</a>，也都有自己的神經束。其中下視丘一組和海馬下托一組在兩種<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>都判「<a class="gl" href="#t-候選多個" title="看名詞表的定義">候選多個</a>」，所以進到切分。下視丘一組在<a class="gl" href="#t-切割高度" title="看名詞表的定義">切割高度</a> 17 只有 1 群，不切。海馬下托一組的對半一致沒過（19/20 次兩半都切開，但 <a class="gl" href="#t-ARI" title="看名詞表的定義">ARI</a> 中位數 0.53，低於門檻 0.54），也不切。</p>
+<p>只併出 3 組的原因：候選組很大，中位數約 8 區，最大 67 區，因為<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>的份額分散在很多區。區越多，越難同時符合「每一區的 LN 都不到 10 顆」和「住戶 ≥ 10」。只限左腦時，候選組共 8,084 種；允許一組同時有左右腦的區時，增加到 29,298 種。但跨左右的組沒有一組有 10 顆以上的神經元同時符合住戶的前兩個條件（份額 ≥ 80%、拿掉任何一區就不到 80%），所以併出的還是同樣 3 組。</p>
 <p>下表比較三種分區的結果。</p>
 <table>
 <thead>
@@ -602,7 +789,7 @@
 <td>16</td>
 </tr>
 <tr>
-<td>hub</td>
+<td><a class="gl" href="#t-hub" title="看名詞表的定義">hub</a></td>
 <td>157</td>
 <td>154</td>
 <td>67</td>
@@ -615,12 +802,12 @@
 </tr>
 </tbody>
 </table>
-<p>(a) 的 hub 和兩者皆非的變化，不只來自被併掉的區。3 組用掉 9 區，都是 hub，所以 hub 少 9 區。併區後重新找神經束時，神經束的兩端改成以新區計算。一顆神經元原本末梢最多的兩區如果被併成一區，第二名就換成別的區，所以沒被併的區也可能多了或少了神經束。結果有 8 區從兩者皆非變成 hub，2 區從 hub 變成兩者皆非。所以 hub 是 157 − 9 + 8 − 2 = 154 區，兩者皆非是 155 − 8 + 2 = 149 區。</p>
-<p>(b) 的 LN 多了 756 顆，大多落在原本就有很多 LN 的區。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a> 的 LN 共 608 顆，其中新增 193 顆；<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a> 共 362 顆，新增 174 顆；<a class="rg" href="../20261218-mouse-brain-regions/?r=VIS" target="_top" title="看 VIS 在各種分法裡的位置">VIS</a>（視覺皮質）共 219 顆，新增 146 顆。LN ≥ 10 顆的也是 16 區，但不是原本那 16 區：原本的 16 個 LPU 併成 10 區，另外 6 區是新出現的（見下面兩段）。</p>
-<p>先說明「上一層」怎麼取。上一層是照 Allen 腦區樹每區各自往上一層，所以同一個大結構裡的區可能停在不同層。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a>（海馬角），<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>（齒狀迴）的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a>（海馬區）；<a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a> 本身也在 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a> 底下，但只往上一層，所以 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a> 和 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a> 在 (b) 是並列的兩區。同理，<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a> 的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a>（初級體感覺皮質），<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>（輔助體感覺皮質）的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>（體感覺皮質）。</p>
+<p>(a) 的 hub 和兩者皆非的變化，不只來自被併掉的區。3 組用掉 9 區，都是 hub，所以 hub 少 9 區。併區後重新找神經束時，神經束的兩端改成以新區計算。一顆神經元原本<a class="gl" href="#t-末梢" title="看名詞表的定義">末梢</a>最多的兩區如果被併成一區，第二名就換成別的區，所以沒被併的區也可能多了或少了神經束。結果有 8 區從兩者皆非變成 hub，2 區從 hub 變成兩者皆非。所以 hub 是 157 − 9 + 8 − 2 = 154 區，兩者皆非是 155 − 8 + 2 = 149 區。</p>
+<p>(b) 的 LN 多了 756 顆，大多落在原本就有很多 LN 的區。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a> 的 LN 共 608 顆，其中新增 193 顆；<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a> 共 362 顆，新增 174 顆；<a class="rg" href="../20261218-mouse-brain-regions/?r=VIS" target="_top" title="看 VIS 在各種分法裡的位置">VIS</a>（視覺皮質）共 219 顆，新增 146 顆。LN ≥ 10 顆的也是 16 區，但不是原本那 16 區：原本的 16 個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 併成 10 區，另外 6 區是新出現的（見下面兩段）。</p>
+<p>每區各自取上一層，所以同一個大結構裡的區可能停在不同層。例如 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a> 的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a>（海馬角），<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>（齒狀迴）的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a>（海馬區）；<a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a> 本身也在 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a> 底下，但只往上一層，所以 <a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a> 和 <a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a> 在 (b) 是並列的兩區。同理，<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a> 的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a>（初級體感覺皮質），<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>（輔助體感覺皮質）的上一層是 <a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>（體感覺皮質）。</p>
 <p>原本的 16 個 LPU 併成的 10 區是：<a class="rg" href="../20261218-mouse-brain-regions/?r=CA" target="_top" title="看 CA 在各種分法裡的位置">CA</a>（<a class="rg" href="../20261218-mouse-brain-regions/?r=CA1" target="_top" title="看 CA1 在各種分法裡的位置">CA1</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=CA3" target="_top" title="看 CA3 在各種分法裡的位置">CA3</a>）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a>（<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-bfd" target="_top" title="看 SSp-bfd 在各種分法裡的位置">SSp-bfd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-m" target="_top" title="看 SSp-m 在各種分法裡的位置">SSp-m</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-ll" target="_top" title="看 SSp-ll 在各種分法裡的位置">SSp-ll</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp-tr" target="_top" title="看 SSp-tr 在各種分法裡的位置">SSp-tr</a>；<a class="rg" href="../20261218-mouse-brain-regions/?r=SSp" target="_top" title="看 SSp 在各種分法裡的位置">SSp</a> 共 7 個子區，這 4 個是 LPU）、<a class="rg" href="../20261218-mouse-brain-regions/?r=MO" target="_top" title="看 MO 在各種分法裡的位置">MO</a>（運動皮質：<a class="rg" href="../20261218-mouse-brain-regions/?r=MOp" target="_top" title="看 MOp 在各種分法裡的位置">MOp</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=MOs" target="_top" title="看 MOs 在各種分法裡的位置">MOs</a>）、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSP" target="_top" title="看 RSP 在各種分法裡的位置">RSP</a>（壓後皮質：<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPd" target="_top" title="看 RSPd 在各種分法裡的位置">RSPd</a>、<a class="rg" href="../20261218-mouse-brain-regions/?r=RSPv" target="_top" title="看 RSPv 在各種分法裡的位置">RSPv</a>）、<a class="rg" href="../20261218-mouse-brain-regions/?r=VIS" target="_top" title="看 VIS 在各種分法裡的位置">VIS</a>（<a class="rg" href="../20261218-mouse-brain-regions/?r=VISp" target="_top" title="看 VISp 在各種分法裡的位置">VISp</a>）、<a class="rg" href="../20261218-mouse-brain-regions/?r=STRd" target="_top" title="看 STRd 在各種分法裡的位置">STRd</a>（背側紋狀體：<a class="rg" href="../20261218-mouse-brain-regions/?r=CP" target="_top" title="看 CP 在各種分法裡的位置">CP</a> 尾殼核）、<a class="rg" href="../20261218-mouse-brain-regions/?r=HIP" target="_top" title="看 HIP 在各種分法裡的位置">HIP</a>（<a class="rg" href="../20261218-mouse-brain-regions/?r=DG" target="_top" title="看 DG 在各種分法裡的位置">DG</a>）、<a class="rg" href="../20261218-mouse-brain-regions/?r=ENT" target="_top" title="看 ENT 在各種分法裡的位置">ENT</a>（內嗅皮質：<a class="rg" href="../20261218-mouse-brain-regions/?r=ENTm" target="_top" title="看 ENTm 在各種分法裡的位置">ENTm</a>）、<a class="rg" href="../20261218-mouse-brain-regions/?r=sAMY" target="_top" title="看 sAMY 在各種分法裡的位置">sAMY</a>（杏仁核紋狀體樣部：<a class="rg" href="../20261218-mouse-brain-regions/?r=CEA" target="_top" title="看 CEA 在各種分法裡的位置">CEA</a> 中央杏仁核）、<a class="rg" href="../20261218-mouse-brain-regions/?r=SS" target="_top" title="看 SS 在各種分法裡的位置">SS</a>（<a class="rg" href="../20261218-mouse-brain-regions/?r=SSs" target="_top" title="看 SSs 在各種分法裡的位置">SSs</a>）。另外 6 區是新出現的：<a class="rg" href="../20261218-mouse-brain-regions/?r=MBmot" target="_top" title="看 MBmot 在各種分法裡的位置">MBmot</a>（中腦運動區）、<a class="rg" href="../20261218-mouse-brain-regions/?r=RHP" target="_top" title="看 RHP 在各種分法裡的位置">RHP</a>（海馬旁區）、<a class="rg" href="../20261218-mouse-brain-regions/?r=MEZ" target="_top" title="看 MEZ 在各種分法裡的位置">MEZ</a>（下視丘內側區）、<a class="rg" href="../20261218-mouse-brain-regions/?r=AUD" target="_top" title="看 AUD 在各種分法裡的位置">AUD</a>（聽覺皮質）、<a class="rg" href="../20261218-mouse-brain-regions/?r=AI" target="_top" title="看 AI 在各種分法裡的位置">AI</a>（無顆粒島葉皮質）、<a class="rg" href="../20261218-mouse-brain-regions/?r=ACA" target="_top" title="看 ACA 在各種分法裡的位置">ACA</a>（前扣帶皮質）。兩者皆非從 155 區降到 18 區，是因為小區被併進 (b) 裡有神經束的上一層區，不是取樣變好。</p>
 <h3>新增 LN 的纖維分布範圍</h3>
-<p>這裡用「纖維分布半徑」量一顆神經元的纖維伸多遠：把神經元所有節點離胞體的距離排序，取第 95 百分位。纖維分布半徑和 reach 不同：reach 只量主腦區外的纖維離主腦區表面多遠。下表比較原本的 LN 和新增的 LN。</p>
+<p>下表用<a class="gl" href="#t-纖維分布半徑" title="看名詞表的定義">纖維分布半徑</a>比較原本的 LN 和新增的 LN。</p>
 <table>
 <thead>
 <tr>
@@ -647,7 +834,7 @@
 </tr>
 </tbody>
 </table>
-<p>新區比原區大，LN 在比較大的區裡本來就可能伸得比較遠。所以下表再用區的大小當基準：纖維分布半徑 ÷ 主腦區的等效半徑。</p>
+<p>新區比原區大，LN 在比較大的區裡本來就可能伸得比較遠。所以下表再用區的大小當基準：纖維分布半徑 ÷ <a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a>的<a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a>。</p>
 <table>
 <thead>
 <tr>
@@ -675,61 +862,61 @@
 <p>本報告照果蠅規則，把 (a) 併區後的 322 區當最終結果：19 個 LPU、154 個 hub、149 個兩者皆非。這 3 個新 LPU 的 183 顆 LN 中，有 171 顆是併區後才算成 LN 的；這些 LN 的纖維原本跨好幾個小區，纖維分布半徑比原本的 LN 大。(b) 只當對照，不列入最終結果。</p>
 <h2 id="s11">十一、限制</h2>
 <ol>
-<li>資料偏向投射神經元。ION 和 MouseLight 的專案目的是描長程投射，局部中間神經元很少被描。LN 少可能是資料的選擇，不是小鼠腦缺少局部神經元。</li>
-<li>沒有突觸。纖維經過一區不等於在那一區有突觸，所以份額可能高估或低估神經元在一區的實際作用。</li>
-<li>取樣和注射位置綁在一起。同一隻小鼠的神經元集中在注射點附近，所以密度熱點可能反映注射位置。</li>
-<li>尺度參數由果蠅換算。reach 係數、分析格大小、神經束距離都從果蠅換算而來。本報告每一項都用兩種以上的設定做對照，但沒有獨立的小鼠資料可以校準。</li>
-<li>只看左腦。右腦神經元全部鏡射到左腦，所以左右兩側的差異無法判定。</li>
-<li>兩者皆非的判定不可靠。這些區（併區前 155 區、併區後 149 區）被描到的神經元太少，無法分辨是「真的沒有神經束」還是「沒描到」。</li>
+<li>資料偏向<a class="gl" href="#t-投射神經元" title="看名詞表的定義">投射神經元</a>。ION 和 <a class="gl" href="#t-MouseLight" title="看名詞表的定義">MouseLight</a> 的專案目的是描長程投射，局部中間神經元很少被描。<a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 少可能是資料的選擇，不是小鼠腦缺少局部神經元。</li>
+<li>沒有突觸。<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>經過一區不等於在那一區有突觸，所以<a class="gl" href="#t-份額" title="看名詞表的定義">份額</a>可能高估或低估神經元在一區的實際作用。</li>
+<li>取樣和注射位置綁在一起。同一隻小鼠的神經元集中在注射點附近，所以密度<a class="gl" href="#t-熱點" title="看名詞表的定義">熱點</a>可能反映注射位置。</li>
+<li>尺度參數由果蠅換算。<a class="gl" href="#t-reach_係數" title="看名詞表的定義">reach 係數</a>、<a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a>大小、<a class="gl" href="#t-神經束" title="看名詞表的定義">神經束</a>距離都從果蠅換算而來。本報告每一項都用兩種以上的設定做對照，但沒有獨立的小鼠資料可以校準。</li>
+<li>只看左腦。右腦神經元全部<a class="gl" href="#t-鏡射" title="看名詞表的定義">鏡射</a>到左腦，所以左右兩側的差異無法判定。</li>
+<li><a class="gl" href="#t-兩者皆非" title="看名詞表的定義">兩者皆非</a>的判定不可靠。這些區（<a class="gl" href="#t-併區" title="看名詞表的定義">併區</a>前 155 區、併區後 149 區）被描到的神經元太少，無法分辨是「真的沒有神經束」還是「沒描到」。</li>
 </ol>
 <h2 id="s12">十二、和果蠅做法的差異</h2>
 <table>
 <thead>
 <tr>
 <th>項目</th>
-<th>果蠅第 2 代纖維版</th>
+<th>果蠅<a class="gl" href="#t-第_2_代規則" title="看名詞表的定義">第 2 代規則</a><a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">纖維版</a></th>
 <th>小鼠</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>份額</td>
-<td>扣掉主幹後的纖維長度</td>
-<td>不扣主幹；落在纖維束與地圖外的長度不算</td>
+<td><a class="gl" href="#t-份額" title="看名詞表的定義">份額</a></td>
+<td>扣掉<a class="gl" href="#t-主幹" title="看名詞表的定義">主幹</a>後的<a class="gl" href="#t-纖維" title="看名詞表的定義">纖維</a>長度</td>
+<td>不扣主幹；落在<a class="gl" href="#t-纖維束" title="看名詞表的定義">纖維束</a>與地圖外的長度不算</td>
 </tr>
 <tr>
-<td>LN 的 reach 門檻</td>
+<td><a class="gl" href="#t-LN" title="看名詞表的定義">LN</a> 的 <a class="gl" href="#t-reach_門檻" title="看名詞表的定義">reach 門檻</a></td>
 <td>20 µm</td>
-<td>0.55 × 主腦區等效半徑</td>
+<td>0.55 × <a class="gl" href="#t-主腦區" title="看名詞表的定義">主腦區</a><a class="gl" href="#t-等效半徑" title="看名詞表的定義">等效半徑</a></td>
 </tr>
 <tr>
-<td>分析格</td>
-<td>4 個標籤格（名義上 4 µm）</td>
+<td><a class="gl" href="#t-分析格" title="看名詞表的定義">分析格</a></td>
+<td>4 個<a class="gl" href="#t-標籤格" title="看名詞表的定義">標籤格</a>（名義上 4 µm）</td>
 <td>每區約 4,000 格（對照：55 µm）</td>
 </tr>
 <tr>
-<td>神經束距離門檻</td>
+<td><a class="gl" href="#t-神經束距離門檻" title="看名詞表的定義">神經束距離門檻</a></td>
 <td>30 µm</td>
 <td>0.83 × 兩區等效半徑平均（對照：420 µm）</td>
 </tr>
 <tr>
 <td>左右</td>
 <td>左右腦分開判定</td>
-<td>全部鏡射到左腦，只判左腦</td>
+<td>全部<a class="gl" href="#t-鏡射" title="看名詞表的定義">鏡射</a>到左腦，只判左腦</td>
 </tr>
 <tr>
-<td>併區</td>
-<td>有：hub 和相鄰區合併後重判</td>
-<td>有，規則相同；只併左腦（允許左右合併時結果相同）。併出的 3 個 LPU 列入最終結果，但它們的 LN 纖維伸得特別遠</td>
+<td><a class="gl" href="#t-併區" title="看名詞表的定義">併區</a></td>
+<td>有：<a class="gl" href="#t-hub" title="看名詞表的定義">hub</a> 和相鄰區合併後重判</td>
+<td>有，規則相同；只併左腦（允許左右合併時結果相同）。併出的 3 個 <a class="gl" href="#t-LPU" title="看名詞表的定義">LPU</a> 列入最終結果，但它們的 LN 纖維伸得特別遠</td>
 </tr>
 </tbody>
 </table>
-<p>果蠅的主幹是胞體連到主要分支的那一段纖維。小鼠的主幹常是長距離軸突的一部分，扣除的規則不明確，所以本分析不扣。</p>
+<p>小鼠的主幹常是長距離軸突的一部分，扣除的規則不明確，所以本分析不扣。</p>
 <h2 id="s13">十三、下一步</h2>
 <ol>
-<li>分軸突與樹突：用軸突近似輸出、樹突近似輸入，照果蠅突觸版的做法重做一次。</li>
-<li>補局部神經元資料：把 NeuroMorpho 有軸突的小鼠神經元對齊到 Allen 地圖，或申請 MICrONS 的電子顯微鏡資料。</li>
-<li>用果蠅第 3 代規則重做一次，當作對照。第 3 代規則是同事 RL 提出的另一套 hub 合併條件，合併的候選組和通過門檻都和第 2 代不同。</li>
+<li>分軸突與樹突：用軸突近似輸出、樹突近似輸入，照果蠅<a class="gl" href="#t-纖維版／突觸版" title="看名詞表的定義">突觸版</a>的做法重做一次。</li>
+<li>補<a class="gl" href="#t-LN" title="看名詞表的定義">局部神經元</a>資料：把 <a class="gl" href="#t-NeuroMorpho" title="看名詞表的定義">NeuroMorpho</a> 有軸突的小鼠神經元對齊到 Allen 地圖，或申請 <a class="gl" href="#t-MICrONS" title="看名詞表的定義">MICrONS</a> 的電子顯微鏡資料。</li>
+<li>用果蠅<a class="gl" href="#t-第_3_代規則" title="看名詞表的定義">第 3 代規則</a>重做一次，當作對照。</li>
 </ol>
 <h2>文獻</h2>
 <ol>
