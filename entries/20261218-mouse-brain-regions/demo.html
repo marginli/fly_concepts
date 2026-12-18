@@ -36,7 +36,6 @@ th{background:#f0f2f5}
 <div class="tw"><table>
 <tr><th>分法</th><th class="num">半腦區數</th><th>怎麼來的</th><th>和其他分法的差別</th></tr>
 <tr><td><a href="#q" data-f="s12">12 大區</a></td><td class="num">12</td><td>Allen 官方的分區組「Mouse - Coarse」。依發育來源和大體解剖，把灰質分成等皮質、嗅區、海馬結構、皮質板下、紋狀體、蒼白球、丘腦、下視丘、中腦、橋腦、延腦、小腦。</td><td>最粗。一區很大，例如整個等皮質（新皮質）是一區，裡面包含運動、感覺、視覺等功能完全不同的區域。</td></tr>
-<tr><td><a href="#q" data-f="s101">摘要分區往上一層</a></td><td class="num">101</td><td>鼠腦 LPU 分析自己定的對照分法：把下面「摘要分區」的每一區換成它在樹上的上一層；如果上一層已經是很大的區（例如整個皮質），就保留原區。灰質 88 區，加上 13 個未細分區（見表下說明）。</td><td>每區各自往上一層，所以同一個大結構裡的區可能停在不同層。例如 CA1 的上一層是 CA（海馬角），DG 的上一層是 HIP（海馬區），兩者在這個分法裡並列。</td></tr>
 <tr><td><a href="#q" data-f="s293">連結圖譜摘要分區</a></td><td class="num">293</td><td>Allen 官方的分區組「Mouse Connectivity - Summary」，Allen 小鼠連結圖譜 [2] 網站用的分區。</td><td>和下面的 316 區大致相同，少了一些區。</td></tr>
 <tr><td><a href="#q" data-f="s316">摘要分區</a></td><td class="num">316</td><td>Allen 官方的分區組「Brain – Summary Structures」。Allen 的說明是「在樹的中間層挑出、彼此不重疊的一組區」。316 區中有 1 區是纖維束，灰質 315 區。</td><td>小鼠全腦投射研究最常用的層級。皮質分到功能區（例如初級體感覺皮質的桶狀區），但不分層。鼠腦 LPU 第 1 版用這一層的 315 個灰質區，另外加 13 個「未細分區」，每側共 328 區，左右腦各判一次。</td></tr>
 <tr><td><a href="#q" data-f="fine">最細標註</a></td><td class="num" id="nFine"></td><td>CCFv3 2017 版標註影像裡實際用到的所有標籤。</td><td>最細。皮質再分成第 1、2/3、4、5、6a、6b 層，所以標籤比摘要分區多很多。有些大區裡還有一部分沒有再細分，直接標成大區本身（下面稱為「未細分區」）。</td></tr>
@@ -52,7 +51,7 @@ th{background:#f0f2f5}
 <p class="note">輸入縮寫、中文或英文名稱搜尋；點一列看詳細資料。「LPU 判定」是「鼠腦 LPU 分析」條目第 1 版的結果。LPU（區域處理單元）是有自己的局部神經元族群、也有自己對外神經束的腦區；判定結果分三種：LPU、hub（局部神經元不到 10 顆，但有神經束）、兩者皆非。那份分析在全腦判定，左腦和右腦的同名區各判一次；幾個相鄰、局部神經元都不夠的小區會先「併區」成一區再判定。表中列出左腦和右腦各自的最終判定；如果一區被併進別的區，詳細資料會寫出併區後屬於哪一區。體積是 0 的節點，表示 2017 版標註影像沒有用到這個名稱（例如運動皮質 MO 底下分成初級運動皮質 MOp 和次級運動皮質 MOs；影像只標到 MOp、MOs 的各層，所以 MO 自己的各層體積是 0）。</p>
 <div class="bar"><input id="qs" placeholder="例如 CA1、海馬、thalamus">
 <label>只看：<select id="qf">
-<option value="">全部灰質節點</option><option value="s12">12 大區</option><option value="s101">摘要分區往上一層（101）</option>
+<option value="">全部灰質節點</option><option value="s12">12 大區</option>
 <option value="s293">連結圖譜摘要分區（293）</option><option value="s316">摘要分區（316）</option><option value="fine">最細標註</option>
 <option value="lpu">鼠腦 LPU 第 1 版判定過的區</option></select></label><span id="cnt" class="note"></span></div>
 <div id="card"></div>
@@ -71,7 +70,7 @@ th{background:#f0f2f5}
 const W=document.querySelector('.wrap'); let lastH=0;
 function tell(){const h=Math.ceil(W.getBoundingClientRect().bottom)+16; if(h!==lastH){lastH=h; parent.postMessage({demoH:h},"*");}}
 new ResizeObserver(tell).observe(W);
-const SCH=[['s12','12 大區'],['s101','往上一層（101）'],['s293','連結摘要（293）'],['s316','摘要分區（316）'],['fine','最細標註']];
+const SCH=[['s12','12 大區'],['s293','連結摘要（293）'],['s316','摘要分區（316）'],['fine','最細標註']];
 let R=[],BY={};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const vtag=v=>v==='LPU'?`<span class="tag lpu">LPU</span>`:v==='hub'?`<span class="tag hub">hub</span>`:v?`<span class="tag nei">${v}</span>`:'';
