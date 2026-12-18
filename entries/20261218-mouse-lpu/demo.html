@@ -12,6 +12,7 @@ body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;color:#222;line-he
 #rep th,#rep td{border:1px solid #ccc;padding:4px 8px;vertical-align:top}
 #rep th{background:#f0f2f5}
 #rep img{max-width:100%;height:auto}
+#rep tr:target td,#rep h2:target,.flash{background:#fff3b0}
 #rep code{background:#f3f3f3;padding:0 3px;border-radius:3px}
 </style></head><body><div class="wrap">
 <div class="bar"><label>版本：<select id="ver"></select></label><span id="date" class="note"></span><a id="dl" href="#" style="display:none">下載 Word 檔</a></div>
@@ -22,6 +23,10 @@ body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;color:#222;line-he
 const W=document.querySelector('.wrap'); let lastH=0;
 function tell(){const h=Math.ceil(W.getBoundingClientRect().bottom)+16; if(h!==lastH){lastH=h; parent.postMessage({demoH:h},"*");}}
 new ResizeObserver(tell).observe(W);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; const el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!el) return; e.preventDefault();
+  document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash')); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),2500);
+  try{const f=window.frameElement; if(f){const y=f.getBoundingClientRect().top+parent.scrollY+el.getBoundingClientRect().top-60; parent.scrollTo({top:y,behavior:'smooth'}); return;}}catch(_){}
+  el.scrollIntoView({behavior:'smooth',block:'start'});});
 let VS=[];
 async function show(id){
   const v=VS.find(x=>x.id===id)||VS[0];

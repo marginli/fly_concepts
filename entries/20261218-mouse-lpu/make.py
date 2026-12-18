@@ -11,6 +11,45 @@ import argparse, json, os, re, shutil
 import markdown
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+NUM = {c: i + 1 for i, c in enumerate('一二三四五六七八九')}
+
+
+def cn(x):
+    """中文數字 1–19：一…九、十、十一…"""
+    if x == '十': return 10
+    if x.startswith('十'): return 10 + NUM[x[1]]
+    return NUM[x]
+
+
+def link_sections(html):
+    """網頁版不寫「第幾節」：大標題加 id，名詞表每列加 id，內文的「第 X 節」換成指向該節（或該名詞）的連結，連結文字用節名。"""
+    titles = {}
+    def h2(m):
+        t = m.group(1); mm = re.match(r'([一二三四五六七八九十]+)、(.*)', t)
+        if not mm: return m.group(0)
+        n = cn(mm.group(1)); titles[n] = re.sub(r'（M[0-9M–、]+）$', '', mm.group(2)).strip()
+        return f'<h2 id="s{n}">{t}</h2>'
+    html = re.sub(r'<h2>(.*?)</h2>', h2, html)
+    i = html.find('id="s3"'); j = html.find('<h2', i + 1)
+    terms = {}
+    def tr(m):
+        term = re.sub(r'（.*', '', m.group(1)).strip(); terms[term] = 1
+        return f'<tr id="t-{term}">\n<td>{m.group(1)}</td>'
+    if i > 0:
+        html = html[:i] + re.sub(r'<tr>\s*<td>(.*?)</td>', tr, html[i:j]) + html[j:]
+    def a(n): return f'<a href="#s{n}">「{titles[n]}」</a>'
+    def ref(m):
+        body, term = m.group(1), m.group(2)
+        if term and term in terms and body == '三':
+            return f'<a href="#t-{term}">名詞表的「{term}」</a>'
+        r = re.match(r'([一二三四五六七八九十]+)到第([一二三四五六七八九十]+)$', body)
+        if r: return f'{a(cn(r.group(1)))}到{a(cn(r.group(2)))}各節'
+        ns = [cn(x) for x in body.split('、')]
+        return '、'.join(a(n) for n in ns) + ('一節' if len(ns) == 1 else '兩節') + (f'「{term}」' if term else '')
+    parts = re.split(r'(<h[1-6][^>]*>.*?</h[1-6]>)', html)
+    for k in range(0, len(parts), 2):
+        parts[k] = re.sub(r'第([一二三四五六七八九十、到第]+?)節(?:「([^」]+)」)?', ref, parts[k])
+    return ''.join(parts)
 ap = argparse.ArgumentParser()
 ap.add_argument('--ver', required=True); ap.add_argument('--label', required=True); ap.add_argument('--date', required=True)
 ap.add_argument('--md', required=True); ap.add_argument('--docx'); ap.add_argument('--note', default='')
@@ -24,6 +63,7 @@ for m in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', src):            # 圖複製到�
     shutil.copy(os.path.join(os.path.dirname(a.md), m), os.path.join(out, os.path.basename(m)))
     src = src.replace(f']({m})', f']({a.ver}/{os.path.basename(m)})')
 html = markdown.markdown(src, extensions=['tables', 'sane_lists'])
+html = link_sections(html)
 open(os.path.join(out, 'report.html'), 'w', encoding='utf-8').write(html)
 docx = None
 if a.docx:
