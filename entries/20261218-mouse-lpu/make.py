@@ -126,6 +126,7 @@ html = markdown.markdown(src, extensions=['tables', 'sane_lists'])
 html = link_sections(html)
 html = link_terms(html)
 html = link_regions(html)
+html = re.sub(r'<a href="(https?://[^"]+)">', r'<a href="\1" target="_top">', html)   # 外部連結開在整頁，不在嵌入框裡
 open(os.path.join(out, 'report.html'), 'w', encoding='utf-8').write(html)
 docx = None
 if a.docx:
