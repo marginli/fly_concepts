@@ -83,7 +83,7 @@ for r in P.itertuples(index=False):
         p5 = [num(x) for x in str(d.em_top5_probs).split(";")] if s(d.em_top5_probs) else None
         row.update({
             "sw": 2 if d.source == "自動骨架" else 1, "cf": CONF.get(d.confidence), "cfo": CONF.get(s(d.confidence_orig)),
-            "bt": T(d.best_type), "bb": iv(d.best_bodyId), "sc": num(d.score), "mg": num(d.margin),
+            "bt": T(d.best_type), "bb": iv(d.best_bodyId), "mi": iv(d.mirrored), "sc": num(d.score), "mg": num(d.margin),
             "fw": num(d.fwd), "rv": num(d.rev),
             "st": T(d.second_type), "sb": iv(d.second_bodyId), "ss": num(d.second_score),
             "id": 1 if iv(d.identified_type) == 1 else 0, "ef": FLAG.get(s(d.em_flag)),

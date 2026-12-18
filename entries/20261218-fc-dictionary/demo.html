@@ -38,6 +38,13 @@
   .hint { color:var(--mut); font-size:13px; }
   .tbl { overflow-x:auto; }
   @media (max-width:700px) { .kv { grid-template-columns: 1fr; } .bar input[type=text]{ width:180px; } }
+  .ov { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+  .ovc { flex:1 1 560px; min-width:300px; position:relative; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .ovc canvas { display:block; cursor:grab; touch-action:none; }
+  .ovmsg { position:absolute; left:12px; top:10px; color:var(--mut); font-size:14px; }
+  .ovside { flex:0 1 330px; display:flex; flex-direction:column; gap:6px; font-size:14px; }
+  .ovbtn { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; }
+  .ovbtn button { font-size:13px; padding:3px 8px; }
 </style>
 </head>
 <body>
@@ -220,6 +227,7 @@ function draw() {
   if ($("pv")) $("pv").onclick = () => { PAGE--; OPEN = null; draw(); };
   if ($("nx")) $("nx").onclick = () => { PAGE++; OPEN = null; draw(); };
   report();
+  if (OPEN) { const r = RES.find(x => x.f === OPEN); if (r) initOv(r).then(report); }
 }
 function kv(pairs) { return `<div class="kv">${pairs.filter(p => p[1] != null && p[1] !== "").map(p => `<div>${p[0]}</div><div>${p[1]}</div>`).join("")}</div>`; }
 function candList(ts, ps) {
@@ -259,8 +267,105 @@ function detail(r) {
     ["候選第 1 名和字典一致率", r.ca != null ? `約 ${Math.round(r.ca * 100)}%（有骨架的神經元依機率分段算出）` : null],
     ["備註", r.n != null ? esc(NOTES[r.n]) : null],
   ]);
-  return h;
+  return ovHtml(r) + h;
 }
+
+// ===== 骨架疊圖 =====
+const MIDW = 627.38;  // JRC2018U 寬度；鏡像 x' = 627.38 − x
+const SKC = {fc: {}, em: {}};
+let BRAIN = null, VIEW = null;
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(s) { const b = new TextEncoder().encode(s); let c = 0xFFFFFFFF; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function getSkel(kind, key) {
+  const s = crc32(String(key)) % 256;
+  if (!SKC[kind][s]) SKC[kind][s] = fetch(`skel/${kind}_${s}.json`).then(r => r.json());
+  return SKC[kind][s].then(d => d[String(key)] ? decodeSk(d[String(key)]) : null);
+}
+function decodeSk(pl) {
+  return pl.map(a => { const f = new Float32Array(a.length); let x = 0, y = 0, z = 0;
+    for (let i = 0; i < a.length; i += 3) { x += a[i]; y += a[i + 1]; z += a[i + 2]; f[i] = x / 2; f[i + 1] = y / 2; f[i + 2] = z / 2; } return f; });
+}
+function mirrorSk(sk) { return sk.map(a => { const f = a.slice(); for (let i = 0; i < f.length; i += 3) f[i] = MIDW - f[i]; return f; }); }
+function centroid(sk) { let s = [0, 0, 0], n = 0; for (const a of sk) for (let i = 0; i < a.length; i += 3) { s[0] += a[i]; s[1] += a[i + 1]; s[2] += a[i + 2]; n++; } return s.map(v => v / n); }
+function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); }
+
+const OV_COL = {fc: "#0a7f8c", bb: "#e4572e", sb: "#7b4fbf", boi: "#9a7b2f"};
+function ovHtml(r) {
+  if (!r.sw) return `<p class="hint">這個神經元沒有骨架，無法疊圖。</p>`;
+  const opt = (k, txt, on) => `<label><input type="checkbox" data-ov="${k}" ${on ? "checked" : ""}> <span style="color:${OV_COL[k]}">■</span> ${txt}</label>`;
+  return `<div class="ov"><div class="ovc"><canvas id="ovcv"></canvas><div class="ovmsg" id="ovmsg">載入骨架中…</div></div>
+  <div class="ovside">
+    <div><b>骨架疊圖</b>（標準腦 JRC2018U，單位 µm）</div>
+    ${opt("fc", `FlyCircuit：${esc(r.f)}${r.sw === 2 ? "（自動骨架）" : ""}`, true)}
+    ${opt("bb", `MaleCNS 答案：${esc(tn(r.bt))}（bodyId ${r.bb}）`, true)}
+    ${r.sb ? opt("sb", `second_type：${esc(tn(r.st))}（bodyId ${r.sb}）`, true) : ""}
+    ${r.boi && r.boi !== r.sb ? opt("boi", `原答案：${esc(tn(r.bo))}（bodyId ${r.boi}）`, true) : ""}
+    ${r.boi && r.boi === r.sb ? `<div class="hint">原答案就是 second_type 這顆（bodyId ${r.boi}）。</div>` : ""}
+    <label><input type="checkbox" data-ov="brain" checked> <span style="color:#b9c2c6">■</span> 腦的外形（參考）</label>
+    <div class="ovbtn"><button data-vw="front">正面</button><button data-vw="side">側面</button><button data-vw="top">上面</button>
+    <button data-vw="fit">放大到神經元</button><button data-vw="all">看全腦</button></div>
+    <div class="hint">拖曳可旋轉，滾輪可縮放。MaleCNS 是雄蠅，只畫腦的部分。MaleCNS 神經元在另一側時，已鏡像到 FlyCircuit 神經元的同一側（NBLAST 也是這樣比）。骨架已抽點：剪掉短於 5 µm 的小刺，沿路每 3 µm 留一點。</div>
+  </div></div>`;
+}
+async function initOv(r) {
+  const cv = $("ovcv"); if (!cv || !r.sw) return;
+  if (!BRAIN) BRAIN = fetch("skel/brain.json").then(x => x.json()).then(a => Float32Array.from(a, v => v / 2));
+  const fc = await getSkel("fc", r.f);
+  if (!fc) { $("ovmsg").textContent = "找不到這個 FlyCircuit 骨架。"; return; }
+  const cf = centroid(fc), parts = {fc};
+  for (const k of ["bb", "sb", "boi"]) {
+    if (!r[k] || (k === "boi" && r.boi === r.sb)) continue;
+    let sk = await getSkel("em", r[k]); if (!sk) continue;
+    // 答案那顆依字典的 mirrored；其他顆依重心較近的一側
+    const mir = k === "bb" ? r.mi === 1 : dist(cf, centroid(mirrorSk(sk))) < dist(cf, centroid(sk));
+    parts[k] = mir ? mirrorSk(sk) : sk;
+  }
+  const brain = await BRAIN;
+  if ($("ovcv") !== cv) return;  // 使用者已換列
+  $("ovmsg").textContent = "";
+  VIEW = {cv, parts, brain, yaw: 0, pitch: 0, show: {fc: 1, bb: 1, sb: 1, boi: 1, brain: 1}};
+  fitView("fit"); sizeCv(); drawOv();
+  cv.onpointerdown = e => { const s = {x: e.clientX, y: e.clientY, yaw: VIEW.yaw, pitch: VIEW.pitch}; cv.setPointerCapture(e.pointerId);
+    cv.onpointermove = m => { VIEW.yaw = s.yaw + (m.clientX - s.x) * 0.01; VIEW.pitch = Math.max(-1.57, Math.min(1.57, s.pitch + (m.clientY - s.y) * 0.01)); drawOv(); }; };
+  cv.onpointerup = () => { cv.onpointermove = null; };
+  cv.onwheel = e => { e.preventDefault(); VIEW.scale *= e.deltaY < 0 ? 1.15 : 1 / 1.15; drawOv(); };
+  document.querySelectorAll("[data-ov]").forEach(el => el.onchange = () => { VIEW.show[el.dataset.ov] = el.checked; drawOv(); });
+  document.querySelectorAll("[data-vw]").forEach(el => el.onclick = () => {
+    const v = el.dataset.vw;
+    if (v === "front") { VIEW.yaw = 0; VIEW.pitch = 0; } else if (v === "side") { VIEW.yaw = Math.PI / 2; VIEW.pitch = 0; }
+    else if (v === "top") { VIEW.yaw = 0; VIEW.pitch = -Math.PI / 2; } else fitView(v);
+    drawOv(); });
+}
+function sizeCv() {
+  const cv = VIEW.cv, w = cv.parentElement.clientWidth, h = Math.round(Math.min(560, Math.max(360, w * 0.62))), d = devicePixelRatio || 1;
+  cv.style.width = w + "px"; cv.style.height = h + "px"; cv.width = w * d; cv.height = h * d; VIEW.w = w; VIEW.h = h; VIEW.d = d;
+}
+function fitView(mode) {
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  const add = a => { for (let i = 0; i < a.length; i += 3) for (let j = 0; j < 3; j++) { lo[j] = Math.min(lo[j], a[i + j]); hi[j] = Math.max(hi[j], a[i + j]); } };
+  if (mode === "all") add(VIEW.brain); else for (const k in VIEW.parts) VIEW.parts[k].forEach(add);
+  VIEW.c = lo.map((v, j) => (v + hi[j]) / 2);
+  VIEW.ext = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1.1 + 10;
+  VIEW.scale = null;
+}
+function drawOv() {
+  const V = VIEW; if (!V || !document.body.contains(V.cv)) return;
+  if (V.cv.parentElement.clientWidth !== V.w) sizeCv();
+  if (V.scale == null) V.scale = Math.min(V.w, V.h) / V.ext;
+  const ctx = V.cv.getContext("2d"); ctx.setTransform(V.d, 0, 0, V.d, 0, 0); ctx.clearRect(0, 0, V.w, V.h);
+  const cy = Math.cos(V.yaw), sy = Math.sin(V.yaw), cp = Math.cos(V.pitch), sp = Math.sin(V.pitch), s = V.scale, ox = V.w / 2, oy = V.h / 2, [c0, c1, c2] = V.c;
+  const P = (x, y, z) => { x -= c0; y -= c1; z -= c2; const x1 = x * cy - z * sy, z1 = x * sy + z * cy; return [ox + x1 * s, oy + (y * cp - z1 * sp) * s]; };
+  if (V.show.brain) { ctx.fillStyle = "rgba(150,165,172,0.35)"; const b = V.brain;
+    for (let i = 0; i < b.length; i += 3) { const [u, v] = P(b[i], b[i + 1], b[i + 2]); ctx.fillRect(u - 0.8, v - 0.8, 1.6, 1.6); } }
+  for (const k of ["boi", "sb", "bb", "fc"]) {
+    if (!V.parts[k] || !V.show[k]) continue;
+    ctx.strokeStyle = OV_COL[k]; ctx.lineWidth = k === "fc" ? 1.4 : 1.1; ctx.globalAlpha = k === "fc" || k === "bb" ? 0.95 : 0.8; ctx.beginPath();
+    for (const a of V.parts[k]) { let [u, v] = P(a[0], a[1], a[2]); ctx.moveTo(u, v);
+      for (let i = 3; i < a.length; i += 3) { [u, v] = P(a[i], a[i + 1], a[i + 2]); ctx.lineTo(u, v); } }
+    ctx.stroke(); ctx.globalAlpha = 1;
+  }
+}
+window.addEventListener("resize", () => { if (VIEW) drawOv(); });
 
 let lastH = 0;
 function report() {
