@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;color:#222;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:8px 14px 28px}
+h2{border-bottom:1px solid #ddd;padding-bottom:3px;margin-top:1.6em}
+table{border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #ccc;padding:4px 8px;vertical-align:top;text-align:left}
+th{background:#f0f2f5}
+.num{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.ref{font-size:13px;color:#555}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.bar input{font-size:15px;padding:4px 8px;width:260px}
+.bar select{font-size:15px;padding:3px}
+#list tr{cursor:pointer}
+#list tr:hover td{background:#f6f8fb}
+#list tr.sel td{background:#fff3b0}
+.yes{color:#0a7a2f;font-weight:600}
+.no{color:#bbb}
+#card{border:2px solid #e0b400;background:#fffbea;border-radius:6px;padding:10px 14px;margin:10px 0;display:none}
+#card .path a{margin:0 2px}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;margin:1px 3px 1px 0;font-size:13px;background:#eef1f5}
+.lpu{background:#ffe1e1}.hub{background:#e4ecff}.nei{background:#eee}
+.note{color:#555;font-size:14px}
+</style></head><body><div class="wrap">
+
+<h2 id="tree">Allen 小鼠腦地圖的腦區是一棵樹</h2>
+<p>Allen 小鼠腦通用座標架構第 3 版（CCFv3）是一個標準小鼠腦：一個 3D 影像，每一小格都標了屬於哪一個腦區 [1]。不同實驗的神經元，對到這個標準腦以後，就能用同一套腦區名稱比較。</p>
+<p>CCFv3 的腦區名稱排成一棵樹（Allen 稱為 ontology）。最上面是「全腦」，往下分成大區，大區再分成中區、小區。下一層一定完整包在上一層裡面。這棵樹共有 <b id="nNodes"></b> 個節點，其中灰質（神經元胞體所在的區域）<b id="nGrey"></b> 個，其餘是纖維束（白質）和腦室。</p>
+<p>「把腦分成幾區」就是「在這棵樹上選一組節點」：選出的節點彼此不重疊，合起來蓋滿全腦。選的層越淺，區越少、越大；選的層越深，區越多、越小。不同的大區也可以停在不同層，所以可選的分法組合非常多。下表是灰質節點在各層的個數（第 1 層是「灰質」本身）。</p>
+<div class="tw"><table id="depth"></table></div>
+
+<h2 id="schemes">常見的分法</h2>
+<p>下表的區數都是「一個半腦」的區數。CCFv3 裡左右同名的區用同一個名稱，所以全腦的區數是表中數字的兩倍。</p>
+<div class="tw"><table>
+<tr><th>分法</th><th class="num">半腦區數</th><th>怎麼來的</th><th>和其他分法的差別</th></tr>
+<tr><td><a href="#q" data-f="s12">12 大區</a></td><td class="num">12</td><td>Allen 官方的分區組「Mouse - Coarse」。依發育來源和大體解剖，把灰質分成等皮質、嗅區、海馬結構、皮質板下、紋狀體、蒼白球、丘腦、下視丘、中腦、橋腦、延腦、小腦。</td><td>最粗。一區很大，例如整個等皮質（新皮質）是一區，裡面包含運動、感覺、視覺等功能完全不同的區域。</td></tr>
+<tr><td>研究者自訂的粗分區</td><td class="num">約 30–40</td><td>研究者從腦區樹上自己挑一層。例如另一份小鼠 LPU 分析用每側 33 區。</td><td>不是 Allen 官方的分區組，每份研究挑的不一樣，要看原文的清單才能比較。</td></tr>
+<tr><td><a href="#q" data-f="s101">摘要分區往上一層</a></td><td class="num">101</td><td>鼠腦 LPU 分析自己定的對照分法：把下面「摘要分區」的每一區換成它在樹上的上一層；如果上一層已經是很大的區（例如整個皮質），就保留原區。灰質 88 區，加上 13 個未細分區（見表下說明）。</td><td>每區各自往上一層，所以同一個大結構裡的區可能停在不同層。例如 CA1 的上一層是 CA（海馬角），DG 的上一層是 HIP（海馬區），兩者在這個分法裡並列。</td></tr>
+<tr><td><a href="#q" data-f="s293">連結圖譜摘要分區</a></td><td class="num">293</td><td>Allen 官方的分區組「Mouse Connectivity - Summary」，Allen 小鼠連結圖譜 [2] 網站用的分區。</td><td>和下面的 316 區大致相同，少了一些區。</td></tr>
+<tr><td><a href="#q" data-f="s316">摘要分區</a></td><td class="num">316</td><td>Allen 官方的分區組「Brain – Summary Structures」。Allen 的說明是「在樹的中間層挑出、彼此不重疊的一組區」。316 區中有 1 區是纖維束，灰質 315 區。</td><td>小鼠全腦投射研究最常用的層級。皮質分到功能區（例如初級體感覺皮質的桶狀區），但不分層。鼠腦 LPU 第 1 版用這一層的 315 個灰質區，另外加 13 個「未細分區」，共 328 區。</td></tr>
+<tr><td><a href="#q" data-f="fine">最細標註</a></td><td class="num" id="nFine"></td><td>CCFv3 2017 版標註影像裡實際用到的所有標籤。</td><td>最細。皮質再分成第 1、2/3、4、5、6a、6b 層，所以標籤比摘要分區多很多。有些大區裡還有一部分沒有再細分，直接標成大區本身（下面稱為「未細分區」）。</td></tr>
+</table></div>
+<p><b>未細分區</b>：CCFv3 有些地方只標到大區，沒有標到小區，例如下視丘裡有一部分只標成「HY」。用摘要分區時，這些地方不屬於任何一個摘要分區。鼠腦 LPU 分析把它們各自當成一區，例如「HY-unassigned」，共 13 區。</p>
+<p><b>Allen 以外的圖譜</b>：Paxinos 與 Franklin 的小鼠腦立體定位圖譜 [3] 是一張張切片的手繪分區，分得比 CCFv3 細，很多實驗用它定位注射點。Chon 等 [4] 把這套圖譜的分區對到 CCFv3 的 3D 座標上，讓兩套名稱可以互相轉換。本頁的表只列 CCFv3。</p>
+
+<h2 id="eg">同一個位置，在不同分法裡叫什麼</h2>
+<p>下表挑三個位置，列出它在各分法裡屬於哪一區。點區名可以在下方查詢表看詳細資料。</p>
+<div class="tw"><table id="examples"></table></div>
+
+<h2 id="q">查詢所有腦區</h2>
+<p class="note">輸入縮寫、中文或英文名稱搜尋；點一列看詳細資料。「LPU 判定」是「鼠腦 LPU 分析」條目第 1 版的結果。LPU（區域處理單元）是有自己的局部神經元族群、也有自己對外神經束的腦區；判定結果分三種：LPU、hub（局部神經元不到 10 顆，但有神經束）、兩者皆非。那份分析先在 328 區上判定，再把幾個相鄰、局部神經元都不夠的小區「併區」成一區重判；表中列出併區前的判定與併區後的最終判定。體積是 0 的節點，表示 2017 版標註影像沒有用到這個名稱（例如運動皮質 MO 底下分成初級運動皮質 MOp 和次級運動皮質 MOs；影像只標到 MOp、MOs 的各層，所以 MO 自己的各層體積是 0）。</p>
+<div class="bar"><input id="qs" placeholder="例如 CA1、海馬、thalamus">
+<label>只看：<select id="qf">
+<option value="">全部灰質節點</option><option value="s12">12 大區</option><option value="s101">摘要分區往上一層（101）</option>
+<option value="s293">連結圖譜摘要分區（293）</option><option value="s316">摘要分區（316）</option><option value="fine">最細標註</option>
+<option value="lpu">鼠腦 LPU 第 1 版判定過的區</option></select></label><span id="cnt" class="note"></span></div>
+<div id="card"></div>
+<div class="tw"><table id="list"></table></div>
+
+<h2 id="refs">文獻</h2>
+<ol class="ref">
+<li>Q. Wang et al. The Allen Mouse Brain Common Coordinate Framework: a 3D reference atlas. Cell 181, 936–953 (2020). doi:10.1016/j.cell.2020.04.007</li>
+<li>S. W. Oh et al. A mesoscale connectome of the mouse brain. Nature 508, 207–214 (2014). doi:10.1038/nature13186</li>
+<li>G. Paxinos, K. B. J. Franklin. Paxinos and Franklin's the Mouse Brain in Stereotaxic Coordinates, 5th ed. Academic Press (2019).</li>
+<li>U. Chon et al. Enhanced and unified anatomical labeling for a common mouse brain atlas. Nature Communications 10, 5067 (2019). doi:10.1038/s41467-019-13057-w</li>
+</ol>
+<p class="ref">資料：腦區樹與 25 µm 標註影像取自 Allen Institute 的 CCFv3 2017 版；分區組名稱與說明取自 Allen 的 structure sets。體積是 25 µm 標註影像算出的左右兩側合計。</p>
+</div>
+<script>
+const W=document.querySelector('.wrap'); let lastH=0;
+function tell(){const h=Math.ceil(W.getBoundingClientRect().bottom)+16; if(h!==lastH){lastH=h; parent.postMessage({demoH:h},"*");}}
+new ResizeObserver(tell).observe(W);
+const SCH=[['s12','12 大區'],['s101','往上一層（101）'],['s293','連結摘要（293）'],['s316','摘要分區（316）'],['fine','最細標註']];
+let R=[],BY={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vtag=v=>v==='LPU'?`<span class="tag lpu">LPU</span>`:v==='hub'?`<span class="tag hub">hub</span>`:v?`<span class="tag nei">${v}</span>`:'';
+function rlink(a){return BY[a]?`<a href="#q" data-r="${esc(a)}">${esc(a)}</a>`:esc(a);}
+function lpuTxt(r){if(!r.lpu) return '';
+  return r.lpu.map(x=>{const g=x.group!==x.r?`，併區後屬於 ${esc(x.group)}`:''; return `${esc(x.r)}：${vtag(x.v328)}${g}${x.group!==x.r||x.vfin!==x.v328?'→ 最終 '+vtag(x.vfin):''}`;}).join('<br>');}
+function rep(r,key){for(let i=r.path.length-1;i>=0;i--){const n=BY[r.path[i]]; if(n&&n[key]) return n.acr;} return '';}
+function card(a){const r=BY[a]; const c=document.getElementById('card'); if(!r){c.style.display='none';return;}
+  const ins=SCH.filter(([k])=>r[k]).map(([,t])=>`<span class="tag">${t}</span>`).join('')||'<span class="note">不在任何一種表列分法裡（是更細或更粗的節點）</span>';
+  const kids=R.filter(x=>x.parent===r.acr).map(x=>rlink(x.acr)).join('、');
+  c.innerHTML=`<b style="font-size:18px">${esc(r.acr)}</b>　${esc(r.zh||'')}　<span class="note">${esc(r.name)}</span>
+  <div class="path">路徑：${r.path.map(rlink).join(' › ')}</div>
+  <div>所屬大區：${r.major?rlink(r.major)+(BY[r.major]&&BY[r.major].zh?'（'+esc(BY[r.major].zh)+'）':''):'—'}　體積（兩側合計）：${r.vol} mm³${r.unassigned!=null?`　其中未細分部分 ${r.unassigned} mm³`:''}</div>
+  <div>出現在這些分法：${ins}</div>
+  ${r.lpu?`<div>鼠腦 LPU 第 1 版：${lpuTxt(r)}</div>`:''}
+  ${kids?`<div>下一層（${r.nkids}）：${kids}</div>`:''}`;
+  c.style.display='block';}
+function draw(){const q=document.getElementById('qs').value.trim().toLowerCase(), f=document.getElementById('qf').value;
+  let rows=R.filter(r=>r.path.includes('grey')||r.acr==='fiber tracts');
+  if(f==='lpu') rows=rows.filter(r=>r.lpu); else if(f) rows=rows.filter(r=>r[f]);
+  if(q) rows=rows.filter(r=>r.acr.toLowerCase().includes(q)||(r.zh||'').includes(q)||r.name.toLowerCase().includes(q));
+  document.getElementById('cnt').textContent=`${rows.length} 區`;
+  const shown=rows.slice(0,400);
+  document.getElementById('list').innerHTML='<tr><th>縮寫</th><th>中文</th><th>英文全名</th><th>上一層</th><th>大區</th><th class="num">體積 mm³</th>'+SCH.map(([,t])=>`<th>${t}</th>`).join('')+'<th>LPU 判定</th></tr>'+
+   shown.map(r=>`<tr data-a="${esc(r.acr)}"><td><b>${esc(r.acr)}</b></td><td>${esc(r.zh||'')}</td><td>${esc(r.name)}</td><td>${esc(r.parent)}</td><td>${esc(r.major)}</td><td class="num">${r.vol}</td>`+
+   SCH.map(([k])=>`<td>${r[k]?'<span class="yes">✓</span>':'<span class="no">·</span>'}</td>`).join('')+`<td>${r.lpu?r.lpu.map(x=>vtag(x.vfin)).join(''):''}</td></tr>`).join('')+
+   (rows.length>400?`<tr><td colspan="12" class="note">只列前 400 區，請用搜尋縮小範圍。</td></tr>`:'');
+  tell();}
+function select(a,scroll){document.getElementById('qs').value=''; document.getElementById('qf').value=''; draw();
+  card(a); document.querySelectorAll('#list tr.sel').forEach(x=>x.classList.remove('sel'));
+  const tr=document.querySelector(`#list tr[data-a="${CSS.escape(a)}"]`); if(tr) tr.classList.add('sel');
+  const u=new URL(location); u.searchParams.set('r',a); history.replaceState(null,'',u);
+  if(scroll) goTo(document.getElementById('card'));}
+function goTo(el){try{const f=window.frameElement; if(f){parent.scrollTo({top:f.getBoundingClientRect().top+parent.scrollY+el.getBoundingClientRect().top-60,behavior:'smooth'});return;}}catch(_){}
+  el.scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('click',e=>{const a=e.target.closest('a'); const tr=e.target.closest('#list tr[data-a]');
+  if(a&&a.dataset.r){e.preventDefault(); select(a.dataset.r,true); return;}
+  if(a&&a.dataset.f){e.preventDefault(); document.getElementById('qf').value=a.dataset.f; document.getElementById('qs').value=''; draw(); goTo(document.getElementById('q')); return;}
+  if(a&&a.getAttribute('href')&&a.getAttribute('href').startsWith('#')){const el=document.getElementById(a.getAttribute('href').slice(1)); if(el){e.preventDefault(); goTo(el);} return;}
+  if(tr){select(tr.dataset.a,false);}});
+fetch('regions.json').then(r=>r.json()).then(d=>{R=d.regions; R.forEach(r=>BY[r.acr]=r); const S=d.stats;
+  document.getElementById('nNodes').textContent=S.n_nodes.toLocaleString(); document.getElementById('nGrey').textContent=S.n_grey.toLocaleString();
+  document.getElementById('nFine').innerHTML=`${S.n_annot_grey}<br><span class="note">（全部標籤 ${S.n_annot}）</span>`;
+  const dc=Object.entries(S.depth_counts).sort((a,b)=>a[0]-b[0]);
+  document.getElementById('depth').innerHTML='<tr><th>樹的層</th>'+dc.map(([k])=>`<td class="num">${k}</td>`).join('')+'</tr><tr><th>灰質節點數</th>'+dc.map(([,v])=>`<td class="num">${v}</td>`).join('')+'</tr>';
+  const EX=[['SSp-bfd','初級體感覺皮質的桶狀區'],['CA1','海馬 CA1 區'],['ARH','下視丘的弓狀核']];
+  const fineTxt=a=>{const r=BY[a]; if(r.fine) return rlink(a); const k=R.filter(x=>x.parent===a&&x.fine); return k.length?`分成 ${k.length} 個標籤（${k.slice(0,2).map(x=>rlink(x.acr)).join('、')}…）`:'—';};
+  document.getElementById('examples').innerHTML='<tr><th>位置</th>'+SCH.map(([,t])=>`<th>${t}</th>`).join('')+'</tr>'+EX.map(([a,t])=>`<tr><td>${t}</td>`+
+    SCH.map(([k])=>`<td>${k==='fine'?fineTxt(a):rlink(rep(BY[a],k))||'—'}</td>`).join('')+'</tr>').join('');
+  const q=new URL(location).searchParams.get('r'); if(q&&BY[q]) select(q,false); else draw();
+  if(q&&BY[q]){setTimeout(()=>goTo(document.getElementById('card')),800); setTimeout(()=>goTo(document.getElementById('card')),1800);}
+});
+</script></body></html>

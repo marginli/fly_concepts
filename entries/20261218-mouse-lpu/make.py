@@ -21,6 +21,25 @@ def cn(x):
     return NUM[x]
 
 
+REGF = os.path.join(HERE, '..', '20261218-mouse-brain-regions', 'regions.json')
+SKIP = {'B', 'RL'}   # 「讀法 B」「同事 RL」不是腦區
+
+
+def link_regions(html):
+    """內文的 Allen 腦區縮寫（例如 CA1、SSp-bfd、HY-unassigned）連到腦區分法頁；標題與既有連結內不動。"""
+    if not os.path.exists(REGF): return html
+    acr = {r['acr'] for r in json.load(open(REGF, encoding='utf-8'))['regions']} - SKIP
+    tok = re.compile(r'(?<![A-Za-z0-9\-/])([A-Za-z][A-Za-z0-9\-/]*)(?![A-Za-z0-9\-/])')
+    def sub(m):
+        t = m.group(1); base = t[:-len('-unassigned')] if t.endswith('-unassigned') else t
+        if base not in acr: return t
+        return f'<a class="rg" href="../20261218-mouse-brain-regions/?r={base}" target="_top" title="看 {base} 在各種分法裡的位置">{t}</a>'
+    parts = re.split(r'(<h[1-6][^>]*>.*?</h[1-6]>|<a\b.*?</a>|<[^>]+>)', html, flags=re.S)
+    for k in range(0, len(parts), 2):
+        parts[k] = tok.sub(sub, parts[k])
+    return ''.join(parts)
+
+
 def link_sections(html):
     """網頁版不寫「第幾節」：大標題加 id，名詞表每列加 id，內文的「第 X 節」換成指向該節（或該名詞）的連結，連結文字用節名。"""
     titles = {}
@@ -64,6 +83,7 @@ for m in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', src):            # 圖複製到�
     src = src.replace(f']({m})', f']({a.ver}/{os.path.basename(m)})')
 html = markdown.markdown(src, extensions=['tables', 'sane_lists'])
 html = link_sections(html)
+html = link_regions(html)
 open(os.path.join(out, 'report.html'), 'w', encoding='utf-8').write(html)
 docx = None
 if a.docx:
