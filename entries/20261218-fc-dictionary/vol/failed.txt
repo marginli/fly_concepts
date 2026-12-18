@@ -1,0 +1,16 @@
+Gad1-F-300841: 影像全黑
+Gad1-Fa-000757: 影像全黑
+Gad1-Fa-200480: 影像全黑
+Gad1-Fa-200985: 影像全黑
+Gad1-Fa-300475: 影像全黑
+Gad1-Fa-301253: cannot reshape array of size 3874906 into shape (155,1024,1024)
+Gad1-Fa-500427: 影像全黑
+Gad1-Fa-500471: buffer size must be a multiple of element size
+Gad1-Fa-500810: 影像全黑
+Gad1-Fa-700440: Error -3 while decompressing data: unknown compression method
+Gad1-Fa-700777: 影像全黑
+Gad1-Fa-800327: 影像全黑
+Gad1-Fa-800500: Error -3 while decompressing data: unknown compression method
+Gad1-Fa-900692: Error -3 while decompressing data: unknown compression method
+Trh-F-300085: cannot reshape array of size 102787348 into shape (102,1024,1024)
+VT4419-F-200000: 沒有 3D 影像

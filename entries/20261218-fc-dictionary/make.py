@@ -5,7 +5,8 @@
   ~/work/fly_dictionary/results/image_predictions.parquet      影像預測（91,283 列，全部 FlyCircuit 神經元）
 這兩個檔和 Excel 版 dict_flycircuit_malecns.xlsx 的「字典」「影像預測」工作表內容相同。
 輸出 data.json：type 名稱用編號代替以縮小檔案；demo.html 讀它在瀏覽器裡查詢。
-用法：python3 make.py（需要 pandas、pyarrow）
+另讀 ~/fly_data/dict_work/em_meta.parquet（MaleCNS 有骨架的神經元與 type），替每種 type 選一顆代表神經元。
+用法：python3 make.py（需要 pandas、pyarrow）；之後跑 make_skel.py、make_vol.py
 """
 import json
 import math
@@ -99,7 +100,14 @@ for r in P.itertuples(index=False):
 known = set()
 if os.path.exists(CELLTYPES):
     known = {x[0] for x in json.load(open(CELLTYPES))}
-out = {"types": types, "linked": [1 if t in known else 0 for t in types], "notes": notes, "rows": rows,
+# 每種 type 一顆代表 EM 神經元（沒有骨架的列並排畫用）：
+# 字典裡這個 type 最常被當答案的 bodyId；字典沒有這個 type 就取 MaleCNS 中這個 type 的第一顆（右側優先）
+EMM = pd.read_parquet(os.path.expanduser("~/fly_data/dict_work/em_meta.parquet"))
+freq = D.reset_index().dropna(subset=["best_bodyId"]).groupby("best_type").best_bodyId.agg(lambda s: int(s.value_counts().index[0]))
+EMM = EMM.dropna(subset=["type"]).assign(r=lambda e: (e.side != "R").astype(int)).sort_values(["type", "r", "id"])
+first = EMM.groupby("type").id.first()
+rep = [int(t[5:]) if t.startswith("body:") else int(freq[t]) if t in freq.index else (int(first[t]) if t in first.index else None) for t in types]
+out = {"types": types, "linked": [1 if t in known else 0 for t in types], "rep": rep, "notes": notes, "rows": rows,
        "n_dict": int(len(D)), "n_all": int(len(P))}
 with open(os.path.join(HERE, "data.json"), "w") as f:
     json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
