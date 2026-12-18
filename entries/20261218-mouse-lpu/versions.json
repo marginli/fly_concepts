@@ -1,5 +1,13 @@
 [
  {
+  "id": "v2",
+  "label": "第 2 版：起始腦區改成 Allen 12 大區，14 個 LPU（2026-12-18）",
+  "date": "2026-12-18",
+  "html": "v2/report.html",
+  "docx": "v2/mouse_lpu_report_v2_20261218.docx",
+  "note": ""
+ },
+ {
   "id": "v1",
   "label": "第 1 版：全腦判定，27 個 LPU（2026-12-18）",
   "date": "2026-12-18",
