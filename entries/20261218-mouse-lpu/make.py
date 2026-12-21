@@ -5,6 +5,8 @@
   python make.py --ver v1 --label "第 1 版：M0–M8（328 區，16 個 LPU）" --date 2026-12-18 \
       --md /home/wanju/work/mouse_lpu/report/report.md --docx /home/wanju/work/mouse_lpu/report/mouse_lpu_report_20261218.docx
 同一個 --ver 再跑一次會覆蓋那一版；新版本排在選單最前面。
+3D 檢視（demo.html）的資料在 d3/<版本>/：由 /home/wanju/work/mouse_lpu/web3d/run.sh（code/export.py）產生到 web3d/out/<版本>/，
+再複製 data.json、meshes.bin.gz、outline.bin.gz、tracts.bin.gz、ln/*.bin.gz 過來；demo.html 是 web3d/viewer.html 的複本。
 網頁版拿掉報告的「附錄：檔案位置」（只對本機有用）。
 """
 import argparse, json, os, re, shutil

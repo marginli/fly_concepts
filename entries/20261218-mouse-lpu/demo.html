@@ -1,48 +1,437 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鼠腦 LPU：3D 檢視</title>
+<link rel="icon" href="data:,">
 <style>
-body{margin:0;font-family:system-ui,"Noto Sans TC",sans-serif;color:#222;line-height:1.7}
-.wrap{max-width:980px;margin:0 auto;padding:8px 14px 24px}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:#f3f5f8;border:1px solid #dde2ea;border-radius:6px}
-.bar select{font-size:15px;padding:3px 6px}
-.bar a{font-size:14px}
-.note{color:#555;font-size:14px}
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2329;--muted:#5d6670;--line:#dde1e6;--accent:#2563c9;
+  --lpu:#2f6fd6;--hub:#8a939d;--neither:#c9ced4;--sel:#e8590c;--chip:#eef1f5;--canvas:#fbfcfd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.6}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+header h1{font-size:16px;margin:0 6px 0 0}
+header select{font:inherit;font-size:14px;padding:3px 6px;max-width:100%}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+header a{font-size:13px}
+section.page{display:none}section.page.on{display:block}
+#viewWrap{display:grid;grid-template-columns:260px minmax(200px,1fr) 340px;height:calc(100vh - 52px);min-height:560px}
+#left,#right{background:var(--panel);overflow:auto;padding:10px 12px}
+#left{border-right:1px solid var(--line)}#right{border-left:1px solid var(--line)}
+#stage{position:relative;background:var(--canvas);overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.ctl{margin-bottom:10px}.ctl .h{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;margin:2px 0}
+#search{width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:14px}
+.grp{font-size:12px;color:var(--muted);margin:10px 0 3px;font-weight:700}
+.item{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:6px;cursor:pointer;font-size:13px}
+.item:hover{background:var(--chip)}.item.sel{outline:2px solid var(--sel)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.item .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend,.stat,.views{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:12px}
+.legend{left:10px;bottom:10px;padding:6px 10px}.legend div{display:flex;align-items:center;gap:6px}
+.stat{left:10px;top:10px;padding:5px 10px;max-width:60%}
+.views{right:10px;top:10px;display:flex;gap:4px;padding:4px;flex-wrap:wrap;border:0;background:transparent}
+.views button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;display:none;white-space:nowrap}
+.card h2{font-size:18px;margin:0 0 2px}
+.badge{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;color:#fff}
+.card table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.card td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.card td:first-child{color:var(--muted);width:38%}
+.card h3{font-size:14px;margin:12px 0 4px}
+.tr{display:flex;gap:6px;align-items:center;font-size:12.5px;padding:2px 4px;border-radius:4px;cursor:pointer}
+.tr:hover{background:var(--chip)}.tr.on{background:#fff1e6}
+.tr .sw{width:16px;height:4px;flex:none;border-radius:2px}
+.tr .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}.small{font-size:12px}
+button.b{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit;font-size:13px}
+.doc{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+.doc table{border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+.doc th,.doc td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.doc th{background:var(--chip);cursor:pointer;white-space:nowrap}
+#regTable td:first-child{white-space:nowrap}
+.doc td.num{text-align:right;font-variant-numeric:tabular-nums}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.fbar select,.fbar input{font:inherit;font-size:14px;padding:3px 6px;border:1px solid var(--line);border-radius:6px}
 #rep h2{border-bottom:1px solid #ddd;padding-bottom:3px;margin-top:1.8em}
 #rep table{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto}
-#rep th,#rep td{border:1px solid #ccc;padding:4px 8px;vertical-align:top}
-#rep th{background:#f0f2f5}
+#rep th,#rep td{border:1px solid #ccc;padding:4px 8px;vertical-align:top}#rep th{background:#f0f2f5;cursor:auto}
 #rep img{max-width:100%;height:auto}
 #rep tr:target td,#rep h2:target,.flash{background:#fff3b0}
-#rep a.gl{color:inherit;text-decoration:underline dotted #b06a2a}
-#rep a.rg{color:inherit;text-decoration:underline dotted #2a6fb0}
+#rep a.gl{color:inherit;text-decoration:underline dotted #b06a2a}#rep a.rg{color:inherit;text-decoration:underline dotted #2a6fb0}
 #rep code{background:#f3f3f3;padding:0 3px;border-radius:3px}
-</style></head><body><div class="wrap">
-<div class="bar"><label>版本：<select id="ver"></select></label><span id="date" class="note"></span><a id="dl" href="#" style="display:none">下載 Word 檔</a></div>
-<p id="vnote" class="note"></p>
-<div id="rep">載入中…</div>
-</div>
-<script>
-const W=document.querySelector('.wrap'); let lastH=0;
-function tell(){const h=Math.ceil(W.getBoundingClientRect().bottom)+16; if(h!==lastH){lastH=h; parent.postMessage({demoH:h},"*");}}
-new ResizeObserver(tell).observe(W);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; const el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if(!el) return; e.preventDefault();
-  document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash')); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),2500);
-  try{const f=window.frameElement; if(f){const y=f.getBoundingClientRect().top+parent.scrollY+el.getBoundingClientRect().top-60; parent.scrollTo({top:y,behavior:'smooth'}); return;}}catch(_){}
-  el.scrollIntoView({behavior:'smooth',block:'start'});});
-let VS=[];
-async function show(id){
-  const v=VS.find(x=>x.id===id)||VS[0];
-  document.getElementById('date').textContent=v.date;
-  document.getElementById('vnote').textContent=v.note||'';
-  const dl=document.getElementById('dl'); if(v.docx){dl.href=v.docx; dl.style.display='';} else dl.style.display='none';
-  const r=await fetch(v.html,{cache:'no-cache'}); document.getElementById('rep').innerHTML=await r.text();
-  document.querySelectorAll('#rep img').forEach(i=>i.addEventListener('load',tell));
-  const u=new URL(location); u.searchParams.set('v',v.id); history.replaceState(null,'',u); tell();
+.note{background:var(--chip);border-left:4px solid var(--accent);padding:8px 12px;border-radius:4px;margin:10px 0;font-size:14px}
+@media (max-width:900px){
+  #viewWrap{grid-template-columns:1fr;height:auto}#stage{height:62vh;order:1}#right{order:2}#left{order:3}
+  #left,#right{border:0}.legend{bottom:auto;top:44px}
 }
-fetch('versions.json',{cache:'no-cache'}).then(r=>r.json()).then(vs=>{
-  VS=vs; const s=document.getElementById('ver');
-  vs.forEach(v=>{const o=document.createElement('option'); o.value=v.id; o.textContent=v.label; s.appendChild(o);});
-  const q=new URL(location).searchParams.get('v'); if(q&&vs.some(v=>v.id===q)) s.value=q;
-  s.onchange=()=>show(s.value); show(s.value);
+</style>
+</head>
+<body>
+<header>
+  <h1>鼠腦 LPU</h1>
+  <label class="small">版本：<select id="ver"></select></label>
+  <nav id="tabs"><button data-p="view" class="on">3D 檢視</button><button data-p="table">結果總表</button><button data-p="rep">報告</button></nav>
+  <a id="dl" href="#" style="display:none">下載 Word 檔</a>
+  <span style="flex:1"></span>
+  <a href="demo.html" target="_blank" id="full">在新分頁全螢幕開啟</a>
+</header>
+<main>
+<section class="page on" id="p-view">
+ <div id="viewWrap">
+  <div id="left">
+   <div class="ctl"><span class="h">顯示哪些腦區的外形</span>
+    <label class="chk"><input type="checkbox" id="cLPU" checked>LPU</label>
+    <label class="chk"><input type="checkbox" id="cHub">hub</label>
+    <label class="chk"><input type="checkbox" id="cNei">兩者皆非</label>
+    <label class="chk"><input type="checkbox" id="cOut" checked>全腦輪廓</label></div>
+   <div class="ctl"><span class="h">點一個腦區時畫出</span>
+    <label class="chk"><input type="checkbox" id="cLN" checked>全部局部神經元（LN）</label>
+    <label class="chk"><input type="checkbox" id="cTr" checked>以這一區為端點的神經束</label></div>
+   <input id="search" placeholder="搜尋腦區縮寫或中文名">
+   <div id="list"></div>
+  </div>
+  <div id="stage">
+   <div class="stat" id="stat">載入中…</div>
+   <div class="views"><button data-v="dorsal">背側看</button><button data-v="left">左側看</button><button data-v="front">前方看</button><button data-v="reset">重設</button></div>
+   <div class="legend" id="legend"></div>
+   <div id="tip"></div>
+  </div>
+  <div id="right"><div class="card" id="card"></div></div>
+ </div>
+</section>
+<section class="page" id="p-table"><div class="doc">
+ <div class="note" id="tnote"></div>
+ <div class="fbar"><label>判定：<select id="fV"><option value="">全部</option><option>LPU</option><option>hub</option><option value="neither">兩者皆非</option></select></label>
+  <label>側：<select id="fS"><option value="">全部</option><option>左</option><option>右</option><option>跨</option></select></label>
+  <input id="fQ" placeholder="搜尋"><span id="fN" class="muted small"></span></div>
+ <div style="overflow:auto"><table id="regTable"></table></div>
+</div></section>
+<section class="page" id="p-rep"><div class="doc"><div id="rep">載入中…</div></div></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
+const DATA_VER = "20261221a";   // 資料更新時改這個，瀏覽器才會抓新檔
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const VNAME = {LPU:"LPU", hub:"hub", neither:"兩者皆非"};
+const VCOL = {LPU:"#2f6fd6", hub:"#8a939d", neither:"#c9ced4"};
+const SIDE = {"左":"左腦","右":"右腦","跨":"跨兩側"};
+let VS = [], ZH = {}, D = null, cur = {v:null, p:"view", sel:null, partner:null};
+const bufCache = {};
+
+// ---------- 讀檔 ----------
+async function bin(url){
+  if (bufCache[url]) return bufCache[url];
+  const r = await fetch(url + "?v=" + DATA_VER); if (!r.ok) throw new Error(url);
+  let b = await r.arrayBuffer();
+  if (url.endsWith(".gz")) { const gz = b.byteLength; b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); b.gz = gz; }
+  return bufCache[url] = b;
+}
+function meshGeo(buf, m){
+  const g = new THREE.BufferGeometry();
+  const u = new Uint16Array(buf, m.off, m.nv * 3), p = new Float32Array(m.nv * 3);
+  for (let k = 0; k < p.length; k += 3) { p[k] = u[k+2]; p[k+1] = -u[k+1]; p[k+2] = u[k]; }   // (AP,DV,LR) → x=LR, y=−DV, z=AP
+  g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+  g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, m.foff, m.nf * 3), 1));
+  g.computeVertexNormals(); g.computeBoundingSphere(); return g;
+}
+function decodeLines(buf){   // 見 export.py pack_lines
+  const h = new Uint32Array(buf, 0, 3), nN = h[0], nL = h[1], nP = h[2];
+  const nl = new Uint32Array(buf, 12, nN), lens = new Uint16Array(buf, 12 + 4*nN, nL);
+  let o = 12 + 4*nN + 2*nL; o += (4 - o % 4) % 4;
+  const d = new Int16Array(buf, o, nP * 3), xyz = new Float32Array(nP * 3);
+  let a = 0, b = 0, c = 0;
+  for (let k = 0; k < nP; k++) { a += d[k]; b += d[nP + k]; c += d[2*nP + k]; xyz[3*k] = c; xyz[3*k+1] = -b; xyz[3*k+2] = a; }
+  return {nN, nL, nP, nl, lens, xyz};
+}
+
+// ---------- 3D ----------
+const stage = $("stage"), renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#fbfcfd");
+const camera = new THREE.PerspectiveCamera(35, 1, 50, 200000);
+scene.add(new THREE.AmbientLight(0xffffff, 0.75)); const dl = new THREE.DirectionalLight(0xffffff, 0.7); camera.add(dl); scene.add(camera);
+const ctrl = new OrbitControls(camera, renderer.domElement); ctrl.enableDamping = false; ctrl.addEventListener("change", render);
+const regGroup = new THREE.Group(), lnGroup = new THREE.Group(), trGroup = new THREE.Group(); scene.add(regGroup, lnGroup, trGroup);
+let outline = null, meshes = {}, raf = 0;
+function render(){ if (raf) return; raf = requestAnimationFrame(() => { raf = 0; renderer.render(scene, camera); }); }
+function resize(){ const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); render(); }
+new ResizeObserver(resize).observe(stage);
+const CENTER = new THREE.Vector3(5700, -4000, 6600);
+function view(v){
+  const R = 26000; ctrl.target.copy(CENTER); camera.up.set(0, 1, 0);
+  if (v === "dorsal") { camera.position.set(CENTER.x, CENTER.y + R, CENTER.z + 1); camera.up.set(0, 0, -1); }
+  else if (v === "left") camera.position.set(CENTER.x - R, CENTER.y, CENTER.z);
+  else if (v === "front") camera.position.set(CENTER.x, CENTER.y, CENTER.z - R);
+  else camera.position.set(CENTER.x - R * 0.62, CENTER.y + R * 0.5, CENTER.z - R * 0.6);
+  ctrl.update(); render();
+}
+document.querySelectorAll(".views button").forEach(b => b.onclick = () => view(b.dataset.v));
+function palColor(i){ return new THREE.Color().setHSL((i * 0.618034 + 0.05) % 1, 0.62, [0.5, 0.4, 0.6][i % 3]); }
+const lpuIdx = () => D.regions.filter(r => r.verdict === "LPU");
+function regColor(r){
+  if (r.verdict === "LPU") { const k = lpuNames.indexOf(r.name); return palColor(k < 0 ? 0 : k); }
+  return new THREE.Color(VCOL[r.verdict] || "#ccc");
+}
+let lpuNames = [];
+function shown(r){ return r.i === cur.sel || r.i === cur.partner || (r.verdict === "LPU" ? $("cLPU").checked : r.verdict === "hub" ? $("cHub").checked : $("cNei").checked); }
+function styleMeshes(){
+  for (const r of D.regions) {
+    const m = meshes[r.i]; if (!m) continue;
+    m.visible = shown(r);
+    const sel = r.i === cur.sel, par = r.i === cur.partner;
+    m.material.color = sel ? new THREE.Color("#e8590c") : par ? new THREE.Color("#7b2cbf") : regColor(r);
+    m.material.opacity = sel ? 0.28 : par ? 0.3 : cur.sel != null ? 0.08 : (r.verdict === "LPU" ? 0.42 : 0.16);
+    m.material.depthWrite = !sel && cur.sel == null && r.verdict === "LPU";
+  }
+  if (outline) outline.visible = $("cOut").checked;
+  render();
+}
+async function loadVersion(v){
+  $("stat").textContent = "載入中…";
+  D = await (await fetch(`d3/${v}/data.json?v=${DATA_VER}`)).json();
+  lpuNames = [...new Set(lpuIdx().map(r => r.name))];
+  for (const m of Object.values(meshes)) { regGroup.remove(m); m.geometry.dispose(); m.material.dispose(); }
+  meshes = {}; clearDraw();
+  const [mb, ob] = await Promise.all([bin(`d3/${v}/meshes.bin.gz`), bin(`d3/${v}/outline.bin.gz`)]);
+  for (const r of D.regions) {
+    const mm = D.meshes[r.i]; if (!mm) continue;
+    const mesh = new THREE.Mesh(meshGeo(mb, mm), new THREE.MeshLambertMaterial({transparent:true, side:THREE.DoubleSide}));
+    mesh.userData.r = r; meshes[r.i] = mesh; regGroup.add(mesh);
+  }
+  if (outline) scene.remove(outline);
+  outline = new THREE.Mesh(meshGeo(ob, D.outline), new THREE.MeshLambertMaterial({color:0x8899aa, transparent:true, opacity:0.07, depthWrite:false, side:THREE.DoubleSide}));
+  scene.add(outline);
+  trBuf = decodeLines(await bin(`d3/${v}/tracts.bin.gz`));
+  trStart = new Uint32Array(trBuf.nL + 1); for (let k = 0; k < trBuf.nL; k++) trStart[k+1] = trStart[k] + trBuf.lens[k];
+  legend(); styleMeshes(); listUI(); tableUI();
+  const n = D.regions.length, c = cnt => D.regions.filter(r => r.verdict === cnt).length;
+  $("stat").innerHTML = `${n} 區：LPU ${c("LPU")}、hub ${c("hub")}、兩者皆非 ${c("neither")}。拖曳旋轉、滾輪縮放、右鍵平移；點腦區看細節。`;
+  if (cur.sel != null && !D.regions.some(r => r.i === cur.sel)) cur.sel = null;
+  select(cur.sel, true);
+}
+let trBuf = null, trStart = null;
+function legend(){
+  $("legend").innerHTML = `<div><span class="dot" style="background:${VCOL.LPU}"></span>LPU（每個 LPU 一種顏色）</div><div><span class="dot" style="background:${VCOL.hub}"></span>hub</div><div><span class="dot" style="background:${VCOL.neither}"></span>兩者皆非</div><div><span class="dot" style="background:#e8590c"></span>選取的腦區</div><div><span class="dot" style="background:#7b2cbf"></span>選取的神經束另一端（和連到它的束）</div><div><span class="dot" style="background:#d6336c"></span>神經束（代表路徑）</div><div class="muted">局部神經元：每顆一種顏色，和腦區顏色無關</div>`;
+}
+function clearDraw(){
+  for (const g of [lnGroup, trGroup]) { for (const l of [...g.children]) { g.remove(l); l.geometry.dispose(); l.material.dispose(); } }
+}
+let drawTok = 0;
+async function drawSel(){
+  const tok = ++drawTok; clearDraw(); render();
+  const r = D.regions.find(x => x.i === cur.sel); if (!r) return;
+  if ($("cTr").checked) drawTracts(r);
+  const st = $("lnStat");
+  if (!$("cLN").checked || !r.lnfile) { if (st) st.textContent = r.lnfile ? "（未勾選「全部局部神經元」）" : "這一區沒有 LN。"; return; }
+  if (st) st.textContent = `載入 ${r.ln.toLocaleString()} 顆 LN 骨架中…`;
+  let L, b;
+  try { b = await bin(`d3/${cur.v}/ln/${r.i}.bin.gz`); L = decodeLines(b); } catch (e) { if (st) st.textContent = "讀不到 LN 檔。"; return; }
+  if (tok !== drawTok) return;
+  const nS = L.nP - L.nL, pos = new Float32Array(nS * 6), col = new Float32Array(nS * 6);
+  let p = 0, m = 0, li = 0;
+  for (let j = 0; j < L.nN; j++) {
+    const c = palColor(j * 7 + 3);
+    for (let q = 0; q < L.nl[j]; q++, li++) {
+      const n = L.lens[li];
+      for (let k = 0; k < n - 1; k++) {
+        const a = 3 * (p + k), z = 3 * (p + k + 1);
+        pos[m] = L.xyz[a]; pos[m+1] = L.xyz[a+1]; pos[m+2] = L.xyz[a+2]; pos[m+3] = L.xyz[z]; pos[m+4] = L.xyz[z+1]; pos[m+5] = L.xyz[z+2];
+        col[m] = col[m+3] = c.r; col[m+1] = col[m+4] = c.g; col[m+2] = col[m+5] = c.b; m += 6;
+      }
+      p += n;
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const ls = new THREE.LineSegments(g, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity: L.nN > 1500 ? 0.3 : L.nN > 300 ? 0.5 : 0.85, depthTest:false})); ls.renderOrder = 8; lnGroup.add(ls);
+  if (st) st.textContent = `已畫出 ${L.nN.toLocaleString()} 顆 LN（下載 ${b.gz > 1e6 ? (b.gz / 1e6).toFixed(1) + " MB" : Math.ceil(b.gz / 1024) + " KB"}）。`;
+  render();
+}
+function drawTracts(r){
+  const mine = D.tracts.filter(t => t[0] === r.i || t[1] === r.i);
+  const pos = [], col = [];
+  for (const t of mine) {
+    const other = t[0] === r.i ? t[1] : t[0], hi = cur.partner == null || other === cur.partner;
+    if (!hi) continue;
+    const c = new THREE.Color(cur.partner != null ? "#7b2cbf" : "#d6336c");
+    const s = trStart[t[3]], n = trBuf.lens[t[3]];
+    for (let k = s; k < s + n - 1; k++) { pos.push(...trBuf.xyz.subarray(3*k, 3*k+6)); col.push(c.r, c.g, c.b, c.r, c.g, c.b); }
+  }
+  if (!pos.length) return;
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  const nT = pos.length / 6;   // 線段數；束很多時調淡，免得蓋住 LN
+  const ls = new THREE.LineSegments(g, new THREE.LineBasicMaterial({vertexColors:true, depthTest:false, transparent:true, opacity: cur.partner != null ? 0.95 : nT > 20000 ? 0.25 : nT > 4000 ? 0.45 : 0.85}));
+  ls.renderOrder = 6; trGroup.add(ls); render();
+}
+
+// ---------- 點選 ----------
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+function hit(e){
+  const b = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - b.left) / b.width * 2 - 1, -(e.clientY - b.top) / b.height * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hs = ray.intersectObjects(Object.values(meshes).filter(m => m.visible), false);
+  return hs.length ? hs[0].object.userData.r : null;
+}
+let down = null;
+renderer.domElement.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener("pointerup", e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 4) { const r = hit(e); select(r ? r.i : null); } down = null; });
+renderer.domElement.addEventListener("pointermove", e => {
+  if (e.buttons) { $("tip").style.display = "none"; return; }
+  const r = hit(e), t = $("tip");
+  if (!r) { t.style.display = "none"; return; }
+  const b = stage.getBoundingClientRect(); t.style.display = "block"; t.style.left = (e.clientX - b.left + 12) + "px"; t.style.top = (e.clientY - b.top + 8) + "px";
+  t.textContent = `${label(r)}：${VNAME[r.verdict] || r.verdict}，LN ${r.ln}`;
 });
-</script></body></html>
+function zh(acr){ return acr.split("+").map(a => ZH[a.replace(/（.）$/, "")] || "").filter(Boolean).join("＋"); }
+function label(r){ return (SIDE[r.side] || "") + " " + r.name; }
+function select(i, keep){
+  cur.sel = i; if (!keep) cur.partner = null;
+  styleMeshes(); listUI(); card(); drawSel(); writeHash();
+}
+
+// ---------- 左欄清單 ----------
+function listUI(){
+  const q = $("search").value.trim().toLowerCase();
+  const ok = r => !q || r.name.toLowerCase().includes(q) || zh(r.name).includes(q);
+  let h = "";
+  for (const [v, title] of [["LPU", "LPU"], ["hub", "hub"], ["neither", "兩者皆非"]]) {
+    const rs = D.regions.filter(r => r.verdict === v && ok(r)).sort((a, b) => b.ln - a.ln || a.name.localeCompare(b.name));
+    if (!rs.length) continue;
+    h += `<div class="grp">${title}（${rs.length} 區）</div>`;
+    for (const r of rs.slice(0, v === "LPU" ? 999 : (q ? 999 : 60)))
+      h += `<div class="item${r.i === cur.sel ? " sel" : ""}" data-i="${r.i}"><span class="dot" style="background:#${regColor(r).getHexString()}"></span>${esc(label(r))}<span class="n">LN ${r.ln}</span></div>`;
+    if (v !== "LPU" && !q && rs.length > 60) h += `<div class="small muted">（只列 LN 最多的 60 區，其餘請搜尋）</div>`;
+  }
+  $("list").innerHTML = h;
+  $("list").querySelectorAll(".item").forEach(d => d.onclick = () => select(+d.dataset.i));
+}
+$("search").oninput = listUI;
+["cLPU", "cHub", "cNei", "cOut"].forEach(id => $(id).onchange = styleMeshes);
+["cLN", "cTr"].forEach(id => $(id).onchange = drawSel);
+
+// ---------- 右欄卡片 ----------
+function card(){
+  const r = D.regions.find(x => x.i === cur.sel);
+  if (!r) { $("card").innerHTML = `<p class="muted">在 3D 圖或左邊清單點一個腦區，這裡會顯示它的判定、局部神經元（LN）和神經束。</p>
+    <h3>名詞</h3><ul class="small">
+<li><b>骨架</b>：把一顆神經元的纖維描成一棵由折線組成的樹。</li>
+<li><b>LN（局部神經元）</b>：纖維長度至少 80% 在同一區、伸出區外不超過 0.55 × 該區等效半徑的神經元。等效半徑是體積和這一區相同的球的半徑。</li>
+<li><b>神經束</b>：至少 3 顆神經元的纖維連接同一對腦區，而且走的路徑相近（兩端位置相近、長度相近）。同一對腦區之間如果有幾群走不同路徑的神經元，就算幾條束。</li>
+<li><b>密度場</b>：檢查一區的 LN 纖維是聚成一團還是好幾團。做法：把這一區切成小方格（分析格），數每格有幾顆 LN 經過；取最密的 25% 格子，叫「熱點」；把熱點逐步合併：每次把距離最近的兩群併成一群（UPGMA 平均連結法）。</li>
+<li><b>切割高度</b>：合併過程畫成一棵樹時，樹的高度就是合併時的距離。在某個高度切斷，還連在一起的熱點算一群。單位是格（格子邊長）。切割高度 × 格子邊長＝實際距離。</li>
+<li><b>平台</b>：切割高度 14–20 格這一段，照用果蠅的設定。換成實際距離，約是腦區等效半徑的 1.6–2.2 倍（主要分析格）。只算大於全區格數 1% 的群。</li>
+<li><b>主要／對照分析格</b>：主要分析格的邊長依腦區大小訂，大區用大格子，讓每區約 4,000 格，和果蠅相當。對照分析格全腦都是 55 µm，用來檢查換格子大小時結果變不變；格子越小，平台對應的距離越短，群數就越多。</li>
+<li><b>試切</b>：兩種分析格在平台上都出現 2 群以上，才試著切開。試切要通過幾項檢查（見選取腦區後的說明）；沒通過，整區仍算 1 個 LPU。</li>
+<li><b>LPU</b>：LN ≥ 10 顆、有神經束的區；如果試切通過，就切成幾個 LPU。兩版裡 LN ≥ 10 顆的區都有神經束，也都沒有試切通過，所以每一區都是 1 個 LPU。</li>
+<li><b>hub</b>：LN 不到 10 顆，但有神經束。<b>兩者皆非</b>：LN 不到 10 顆，也沒有神經束。</li>
+<li><b>併區</b>：幾個相鄰的小區，如果有至少 10 顆神經元的纖維 80% 以上落在這幾區合起來的範圍，就合成一區再判定。名字裡有「+」的就是併成的區。<b>跨兩側</b>：由左腦和右腦的區併成的一區。</li>
+<li><b>資料來源</b>：ION（中國科學院神經科學研究所）、MouseLight（美國 Janelia 研究園區）、SEU-ALLEN（東南大學與 Allen 研究所），都是全腦單神經元重建資料。</li></ul>
+<p class="small muted">完整定義見上方「報告」分頁的名詞表。</p>`; return; }
+  const zn = zh(r.name), base = r.name.split("+")[0].replace(/（.）$/, "");
+  let h = `<h2>${esc(label(r))}</h2>${zn ? `<div class="small muted">${esc(zn)}</div>` : ""}
+    <span class="badge" style="background:${VCOL[r.verdict]}">${VNAME[r.verdict] || esc(r.verdict)}</span>
+    <table><tr><td>LN</td><td>${r.ln.toLocaleString()} 顆</td></tr>
+    <tr><td>以此區為端點的神經束</td><td>${r.nt.toLocaleString()} 條</td></tr>
+    <tr><td>體積</td><td>${r.vol} mm³</td></tr>`;
+  if (r.src) h += `<tr><td>LN 的資料來源</td><td>${Object.entries(r.src).map(([k, n]) => `${{ion:"ION", mouselight:"MouseLight", zenodo_full:"SEU-ALLEN"}[k] || k} ${n}`).join("、")}</td></tr>`;
+  if (r.m6) {
+    const f = s => r.m6[s] ? `${r.m6[s].plateau[1] === 1 ? "每次都 1 群" : `最少 ${r.m6[s].plateau[0]} 群、最多 ${r.m6[s].plateau[1]} 群`}；格子 ${r.m6[s].grid} µm` : "—";
+    h += `<tr><td>密度場：主要分析格</td><td>${f("b")}</td></tr><tr><td>密度場：對照分析格</td><td>${f("a")}</td></tr>`;
+  }
+  if (r.m7) h += `<tr><td>試切的結果</td><td>${esc(r.m7)}</td></tr>`;
+  h += `</table>${r.m6 ? `<p class="small muted">密度場：在平台（切割高度 14–20 格）的每個高度數熱點有幾群；只算大於全區格數 1% 的群，所以熱點散成很多小群時會是 0 群。熱點在整齊的方格上，很多對距離完全相同，先合併哪一對取決於輸入順序，所以把熱點順序打亂重算 9 次，表中是最少和最多的群數。${r.m6.a && r.m6.b && r.m6.a.plateau[1] > 1 && r.m6.b.plateau[1] > 1 ? "兩種分析格在平台上都出現過 2 群以上（任何一個高度、任何一次就算），所以這一區做了試切。" : "沒有兩種分析格都出現 2 群以上，所以不試切。"}</p>` : ""}${r.m7 ? `<p class="small muted">試切的檢查依序是：(1) 在切割高度 17 格（平台中點）分群。(2) 密度谷：兩群交界處的密度中位數除以兩群峰值的較小者，比值大於 0.5 表示中間沒有明顯低谷，兩群合併。(3) 對半一致：把 LN 隨機分成兩半，各自重做 (1)、(2)，重複 20 次；至少 10 次兩半都切得開，而且兩種切法的 ARI（一致程度，1 是完全一致，0 是和亂分差不多）中位數 ≥ 0.54，才算穩定；比的是區內每個分析格被分到哪一群。「3/20」表示 20 次裡有 3 次兩半都切得開。(4) 在切出的每一塊（子區）重新判定 LN。(5) 讀法 A（報告另定義了讀法 B，本分析不用）：每個子區都有 10 顆以上 LN，切分才成立；否則原區（母區）整區算 1 個 LPU。</p>` : ""}<p class="small"><a href="../20261218-mouse-brain-regions/?r=${encodeURIComponent(base)}" target="_top">看 ${esc(base)} 在 Allen 各種分法裡的位置</a></p>`;
+  h += `<h3>局部神經元</h3><p class="small" id="lnStat">${r.lnfile ? "" : "這一區沒有 LN。"}</p>`;
+  if (r.lnfile) h += `<p class="small muted">每顆一種顏色。骨架沿纖維每 ${D.step_um} µm 留一點（分岔點與末梢都保留），整顆都畫，包括伸到區外的部分。</p>`;
+  const mine = D.tracts.filter(t => t[0] === r.i || t[1] === r.i), by = {};
+  for (const t of mine) { const o = t[0] === r.i ? t[1] : t[0]; (by[o] ||= {n:0, k:0}); by[o].k++; by[o].n += t[2]; }
+  const ps = Object.entries(by).sort((a, b) => b[1].n - a[1].n);
+  h += `<h3>神經束（${mine.length} 條，連到 ${ps.length} 區）</h3>`;
+  if (ps.length) {
+    h += `<p class="small muted">每條束畫一顆代表神經元：每顆神經元在兩區各有一群末梢，取兩群末梢的平均位置；代表神經元是兩個平均位置最接近整束平均的那一顆。只畫它沿纖維連接這兩個位置的一段。右邊的「條」是束的數目，「顆」是這些束的神經元總數。點區名，只看連到那一區的束。</p>`;
+    h += ps.map(([o, v]) => { const q = D.regions.find(x => x.i === +o); return `<div class="tr${+o === cur.partner ? " on" : ""}" data-o="${o}"><span class="sw" style="background:${+o === cur.partner ? "#7b2cbf" : "#d6336c"}"></span>${esc(q ? label(q) : o)}<span class="n">${v.k} 條、${v.n} 顆</span></div>`; }).join("");
+  }
+  $("card").innerHTML = h;
+  $("card").querySelectorAll(".tr").forEach(d => d.onclick = () => { const o = +d.dataset.o; cur.partner = cur.partner === o ? null : o; styleMeshes(); card(); drawSel(); });
+}
+
+// ---------- 結果總表 ----------
+let sortK = "ln", sortD = -1;
+function tableUI(){
+  if (!D) return;
+  $("tnote").innerHTML = `共 ${D.regions.length} 區（併區後：相鄰小區併成的區算一區，名字有「+」）。「跨」表示由左腦和右腦的區併成。點欄名排序；點「3D」跳到 3D 檢視並選取那一區。「密度場群數」是平台上最少到最多的群數（名詞見 3D 檢視右欄）。判定條件：LPU＝LN ≥ 10 顆、有神經束（兩版都沒有一區被切成幾個 LPU）；hub＝LN 不到 10 顆、有神經束；兩者皆非＝LN 不到 10 顆、沒有神經束。`;
+  const fv = $("fV").value, fs = $("fS").value, q = $("fQ").value.trim().toLowerCase();
+  let rs = D.regions.filter(r => (!fv || r.verdict === fv) && (!fs || r.side === fs) && (!q || r.name.toLowerCase().includes(q) || zh(r.name).includes(q)));
+  const key = {side: r => r.side, name: r => r.name, verdict: r => r.verdict, ln: r => r.ln, nt: r => r.nt, vol: r => r.vol}[sortK];
+  rs.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * sortD; });
+  const cols = [["side","側"],["name","腦區"],["","中文名"],["verdict","判定"],["ln","LN"],["nt","神經束"],["vol","體積 mm³"],["","密度場群數（主要／對照）"],["","神經束另一端最多的三區（依神經元數）"],["",""]];
+  let h = `<tr>${cols.map(([k, t]) => `<th data-k="${k}">${t}${k === sortK ? (sortD > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>`;
+  for (const r of rs) {
+    const g = x => x ? `${x.plateau[0]}–${x.plateau[1]} 群` : "—";
+    const m = r.m6 ? `${g(r.m6.b)}／${g(r.m6.a)}` : "";
+    h += `<tr><td>${SIDE[r.side] || r.side}</td><td>${esc(r.name)}</td><td>${esc(zh(r.name))}</td><td>${VNAME[r.verdict] || esc(r.verdict)}</td><td class="num">${r.ln}</td><td class="num">${r.nt}</td><td class="num">${r.vol}</td><td>${esc(m)}</td><td class="small">${esc(r.top)}</td><td>${r.i in D.meshes ? `<a href="#" data-i="${r.i}">3D</a>` : ""}</td></tr>`;
+  }
+  $("regTable").innerHTML = h; $("fN").textContent = `列出 ${rs.length} 區`;
+  $("regTable").querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { if (!th.dataset.k) return; if (sortK === th.dataset.k) sortD = -sortD; else { sortK = th.dataset.k; sortD = th.dataset.k === "name" || th.dataset.k === "side" ? 1 : -1; } tableUI(); });
+  $("regTable").querySelectorAll("a[data-i]").forEach(a => a.onclick = e => { e.preventDefault(); page("view"); select(+a.dataset.i); });
+}
+["fV", "fS"].forEach(id => $(id).onchange = tableUI); $("fQ").oninput = tableUI;
+
+// ---------- 報告 ----------
+async function loadReport(){
+  const v = VS.find(x => x.id === cur.v);
+  const r = await fetch(v.html, {cache:"no-cache"}); $("rep").innerHTML = await r.text();
+  $("rep").querySelectorAll("img").forEach(i => i.addEventListener("load", tell));
+  tell();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("#rep a[href^='#']"); if (!a) return;
+  const el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); if (!el) return;
+  e.preventDefault(); document.querySelectorAll(".flash").forEach(x => x.classList.remove("flash")); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 2500);
+  try { const f = window.frameElement; if (f) { const y = f.getBoundingClientRect().top + parent.scrollY + el.getBoundingClientRect().top - 60; parent.scrollTo({top:y, behavior:"smooth"}); return; } } catch (_) {}
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+// ---------- 分頁、版本、網址 ----------
+function tell(){   // 告訴外層網頁 iframe 要多高
+  if (parent === window) return;
+  const h = cur.p === "view" ? "screen" : Math.ceil(document.querySelector(`#p-${cur.p}`).getBoundingClientRect().bottom + scrollY) + 60;
+  parent.postMessage({demoH: h}, "*");
+}
+function page(p){
+  cur.p = p; document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  document.querySelectorAll("section.page").forEach(s => s.classList.toggle("on", s.id === "p-" + p));
+  if (p === "rep") loadReport(); if (p === "view") resize(); writeHash(); tell();
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => page(b.dataset.p));
+function writeHash(){
+  const u = new URL(location); u.searchParams.set("v", cur.v); u.searchParams.set("p", cur.p);
+  if (cur.sel != null) u.searchParams.set("r", cur.sel); else u.searchParams.delete("r");
+  history.replaceState(null, "", u);
+}
+async function setVersion(v){
+  cur.v = v; const x = VS.find(y => y.id === v);
+  const dlk = $("dl"); if (x.docx) { dlk.href = x.docx; dlk.style.display = ""; } else dlk.style.display = "none";
+  await loadVersion(v); if (cur.p === "rep") loadReport(); writeHash();
+}
+(async () => {
+  const [vs, zr] = await Promise.all([fetch("versions.json", {cache:"no-cache"}).then(r => r.json()), fetch("../20261218-mouse-brain-regions/regions.json").then(r => r.json()).catch(() => ({regions:[]}))]);
+  VS = vs; for (const r of zr.regions) ZH[r.acr] = r.zh;
+  const s = $("ver"); vs.forEach(v => { const o = document.createElement("option"); o.value = v.id; o.textContent = v.label; s.appendChild(o); });
+  const q = new URL(location).searchParams;
+  cur.v = vs.some(v => v.id === q.get("v")) ? q.get("v") : vs[0].id; s.value = cur.v;
+  cur.p = ["view", "table", "rep"].includes(q.get("p")) ? q.get("p") : "view";
+  if (q.get("r") != null) cur.sel = +q.get("r");
+  s.onchange = () => { cur.sel = null; setVersion(s.value); };
+  view("reset"); resize();
+  await setVersion(cur.v); page(cur.p);
+})();
+</script>
+</body>
+</html>
