@@ -48,7 +48,7 @@ input[type=range]{width:100%}
   <label><input type="checkbox" id="anim" checked>路徑流動</label>
   <label><input type="checkbox" id="outline" checked>全腦輪廓</label>
   <div class="row"><button data-v="front">正面</button><button data-v="top">上面</button><button data-v="side">側面</button></div>
-  <div class="note">左鍵拖曳旋轉，右鍵拖曳平移，滾輪縮放。滑鼠移到 LPU 或路徑上，它會變亮，名稱和流量顯示在 3D 視窗右上角。正面圖的右邊是果蠅的左側。</div>
+  <div class="note">左鍵拖曳旋轉，右鍵拖曳平移，滾輪縮放。滑鼠移到 LPU 或路徑上，它會變亮，名稱和流量顯示在 3D 視窗的左緣或右緣，高度跟滑鼠一樣。正面圖的右邊是果蠅的左側。</div>
  </div>
  <div id="view"><div id="load">載入中…</div><div id="tip"></div></div>
 </div>
@@ -191,10 +191,15 @@ renderer.domElement.addEventListener('pointermove',ev=>{
  if(ev.buttons){tip.style.display='none';return;}
  const h=hit(ev);setHover(h?h.object:null);
  if(!h){tip.style.display='none';return;}
- const u=h.object.userData;tip.innerHTML=u.tip||u.node.tip;tip.style.display='block';return;
+ const u=h.object.userData;tip.innerHTML=u.tip||u.node.tip;tip.style.display='block';
+ // 提示框跟著滑鼠的高度，貼在 3D 視窗的左緣或右緣（滑鼠在左半就貼右緣），不蓋住腦區，捲動頁面也看得到
+ const r=renderer.domElement.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top;
+ const th=tip.offsetHeight;tip.style.top=Math.max(8,Math.min(r.height-th-8,my-th/2))+'px';
+ if(mx<r.width/2){tip.style.right='8px';tip.style.left='auto';}else{tip.style.left='8px';tip.style.right='auto';}
+ return;
 });
 renderer.domElement.addEventListener('pointerleave',()=>{tip.style.display='none';setHover(null);});
-// 被指到的 LPU／入口／管子變亮（提示框固定在右上角，不蓋住腦區）
+// 被指到的 LPU／入口／管子變亮（提示框貼在視窗邊緣，不蓋住腦區）
 let hovObj=null,hovSave=null;
 function setHover(o){if(o===hovObj)return;
  if(hovObj){const m=hovObj.material;if(m.isShaderMaterial)hovObj.material=hovSave;else{m.emissive.copy(hovSave.c);m.emissiveIntensity=hovSave.i;}}
