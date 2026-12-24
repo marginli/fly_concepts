@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPU 之間的感覺流量</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5d6670;--line:#dcd8cf;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e3;--muted:#9aa1a9;--line:#33373d;--card:#1e2126}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:8px;padding:8px;height:880px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr;height:auto}#view{height:600px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;overflow:auto}
+.panel h3{font-size:.92rem;margin:10px 0 4px}.panel h3:first-child{margin-top:0}
+.panel label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.86rem}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.note{color:var(--muted);font-size:.78rem;line-height:1.4}
+#view{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#101216}
+#view canvas{display:block}
+#tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.92);color:#eee;border:1px solid #444;border-radius:6px;padding:5px 8px;font-size:.8rem;display:none;max-width:300px;line-height:1.4}
+#tip b{font-size:.95rem}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ccc}
+button{font:inherit;font-size:.82rem;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+input[type=range]{width:100%}
+.row{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="wrap">
+ <div class="panel">
+  <h3>LPU 的顏色</h3>
+  <div id="legSt"></div>
+  <div class="note">LPU 是腦裡一塊處理訊號的區域。單感覺的 LPU 用它偏向的那種感覺上色；6 個多感覺匯集 LPU 用紫色。這裡的 LPU 也包含 hub（LN 不夠多的區域）。</div>
+  <h3>路徑要看哪幾種感覺</h3>
+  <div id="modSel"></div>
+  <div class="note">路徑的顏色＝勾選的感覺裡流量最大的那一種。</div>
+  <h3>顯示流量最大的幾條路徑</h3>
+  <input type="range" id="topN" min="10" max="600" step="10" value="120">
+  <div class="note" id="topTxt"></div>
+  <label><input type="checkbox" id="showEntry" checked>畫感覺入口到 LPU 的路徑</label>
+  <label><input type="checkbox" id="showVnc" checked>畫腹神經索進出的路徑</label>
+  <h3>LPU 內部</h3>
+  <label><input type="checkbox" id="allIn">全部展示內部的 LN 纖維</label>
+  <div class="note">不展示時，LPU 畫成不透明的實體。點一下某個 LPU，只切換那一個。</div>
+  <h3>其他</h3>
+  <label><input type="checkbox" id="showName">常駐顯示 LPU 名稱</label>
+  <label><input type="checkbox" id="anim" checked>路徑流動</label>
+  <label><input type="checkbox" id="outline" checked>全腦輪廓</label>
+  <div class="row"><button data-v="front">正面</button><button data-v="top">上面</button><button data-v="side">側面</button></div>
+  <div class="note">左鍵拖曳旋轉，右鍵拖曳平移，滾輪縮放。滑鼠移到 LPU 或路徑上會顯示名稱和流量。正面圖的右邊是果蠅的左側。</div>
+ </div>
+ <div id="view"><div id="load">載入中…</div><div id="tip"></div></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const COL={'視覺':'#3d8ef0','嗅覺':'#2fb86a','聽覺與機械':'#f08c1e','味覺':'#e0479e','其他':'#9aa0a8','多感覺匯集':'#9b6cf0'};
+const ST_KEYS=['視覺','嗅覺','聽覺與機械','味覺','其他','多感覺匯集'];
+const [D,MESH,LN]=await Promise.all(['data.json','mesh.json','ln.json'].map(f=>fetch(f).then(r=>r.json())));
+document.getElementById('load').remove();
+const MODS=D.mods, C=D.brain_c;
+const P=(x,y,z)=>new THREE.Vector3(x-C[0],-(y-C[1]),-(z-C[2]));          // 上＝−y、前＝−z
+const PA=a=>P(a[0],a[1],a[2]);
+
+// ---- 面板
+const legSt=document.getElementById('legSt');
+legSt.innerHTML=ST_KEYS.map(k=>`<div style="display:flex;gap:6px;align-items:center;font-size:.86rem"><span class="sw" style="background:${COL[k]}"></span>${k}${k==='其他'?'（沒有 LPU 偏向這一類）':''}</div>`).join('');
+const modSel=document.getElementById('modSel');
+modSel.innerHTML=MODS.map((m,i)=>`<label><input type="checkbox" data-m="${i}" checked><span class="sw" style="background:${COL[m]}"></span>${m}</label>`).join('');
+
+// ---- 場景
+const view=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+view.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#101216');
+const cam=new THREE.PerspectiveCamera(40,1,5,20000);
+const ctl=new OrbitControls(cam,renderer.domElement);ctl.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x334455,1.6));
+const dl=new THREE.DirectionalLight(0xffffff,1.2);cam.add(dl);dl.position.set(300,400,600);scene.add(cam);
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view);resize();
+function setView(v){const R=1350;ctl.target.set(0,0,0);
+ if(v==='front')cam.position.set(0,0,R);if(v==='top')cam.position.set(0,R,0.01);if(v==='side')cam.position.set(R,0,0);
+ cam.up.set(0,1,0);if(v==='top')cam.up.set(0,0,-1);ctl.update();}
+setView('front');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+
+function geo(m){const g=new THREE.BufferGeometry();const v=new Float32Array(m.v.length);
+ for(let i=0;i<m.v.length;i+=3){const p=P(m.v[i]/10,m.v[i+1]/10,m.v[i+2]/10);v[i]=p.x;v[i+1]=p.y;v[i+2]=p.z;}
+ g.setAttribute('position',new THREE.BufferAttribute(v,3));if(m.f){g.setIndex(m.f);g.computeVertexNormals();}return g;}
+
+// 全腦輪廓
+const outline=new THREE.Mesh(geo(MESH.outline),new THREE.MeshBasicMaterial({color:0x8899aa,transparent:true,opacity:.06,depthWrite:false,side:THREE.BackSide}));
+scene.add(outline);
+
+// ---- 節點
+const nodes={};const pick=[];const labels=[];
+function label(text,pos,color){const c=document.createElement('canvas');const s=48;const x=c.getContext('2d');x.font=`600 ${s}px sans-serif`;
+ const w=x.measureText(text).width+20;c.width=w;c.height=s+16;const y=c.getContext('2d');y.font=`600 ${s}px sans-serif`;
+ y.fillStyle='rgba(0,0,0,.55)';y.fillRect(0,0,w,s+16);y.fillStyle=color||'#fff';y.textBaseline='middle';y.fillText(text,10,(s+16)/2);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(w/(s+16)*16,16,1);sp.position.copy(pos);sp.renderOrder=10;scene.add(sp);return sp;}
+const pct=a=>MODS.map((m,i)=>`${m} ${a[i].toFixed(1)}%`).join('、');
+for(const n of D.nodes){
+ n.p=PA(n.pos);nodes[n.id]=n;
+ if(n.kind==='station'){
+  const g=geo(MESH.stations[n.id]);
+  const mat=new THREE.MeshStandardMaterial({color:COL[n.color],roughness:.65,metalness:0});
+  const mesh=new THREE.Mesh(g,mat);mesh.userData={node:n};scene.add(mesh);pick.push(mesh);n.mesh=mesh;
+  const L=LN[n.id];
+  if(L){const lg=geo({v:L.v});lg.setIndex(L.s);
+   const lm=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:new THREE.Color(COL[n.color]).lerp(new THREE.Color('#ffffff'),.35),transparent:true,opacity:.75}));
+   lm.visible=false;scene.add(lm);n.ln=lm;}
+  const cls=n.cls==='多感覺匯集'?'多感覺匯集（比全腦平均多出來的部分分散在兩種以上感覺）':`偏向${n.bias}，偏離比例 ${n.ratio.toFixed(2)}（0＝和全腦平均一樣，1＝只有${n.bias}）`;
+  n.tip=`<b>${n.id}</b>（${n.label}）<br>${cls}<br>輸入的感覺組成：${pct(n.comp)}<br>`+(L?`內部 LN ${L.n_ln} 顆、${L.n_type} 型；畫出 ${L.n_used} 顆（${L.n_type_used} 型）`:'這一站沒有可以畫的 LN');
+  n.lab=label(n.id,n.p,'#fff');n.lab.visible=false;n.inside=false;
+ }else{
+  const r=n.kind==='vnc'?14:9;
+  const m=new THREE.Mesh(n.kind==='vnc'?new THREE.BoxGeometry(60,24,40):new THREE.SphereGeometry(r,24,16),new THREE.MeshStandardMaterial({color:COL[n.color],emissive:COL[n.color],emissiveIntensity:.3}));
+  m.position.copy(n.p);m.userData={node:n};scene.add(m);pick.push(m);n.mesh=m;
+  n.tip=n.kind==='vnc'?'<b>腹神經索</b><br>從腹神經索往腦送（或從腦往腹神經索送）的神經元，流量照它們的感覺組成分色。':`<b>${n.id}</b><br>${n.n_neuron.toLocaleString()} 顆${n.color}感覺神經元，從這裡進到腦裡的各個 LPU。`;
+  label(n.kind==='vnc'?'腹神經索':n.id,n.p.clone().add(new THREE.Vector3(0,r+10,0)),COL[n.color]);
+ }
+}
+function setInside(n,on){if(!n.mesh||n.kind!=='station')return;n.inside=on;const m=n.mesh.material;
+ m.transparent=on;m.opacity=on?.14:1;m.depthWrite=!on;m.needsUpdate=true;if(n.ln)n.ln.visible=on;}
+
+// ---- 路徑（管子＋流動條紋）
+const tubeMat=new THREE.ShaderMaterial({uniforms:{t:{value:0}},vertexShader:`
+ attribute float along;attribute vec3 col;varying float vA;varying vec3 vC;varying vec3 vN;varying vec3 vV;
+ void main(){vA=along;vC=col;vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vV=-mv.xyz;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float t;varying float vA;varying vec3 vC;varying vec3 vN;varying vec3 vV;
+ void main(){float s=fract(vA/28.-t);float b=.35+.95*pow(s,2.5);float l=.55+.45*abs(dot(normalize(vN),normalize(vV)));
+ gl_FragColor=vec4(vC*b*l,1.);}`});
+const tubes=new THREE.Group();scene.add(tubes);
+function curvePts(a,b,lane,r){
+ const mid=a.clone().add(b).multiplyScalar(.5);const len=a.distanceTo(b);
+ let out=mid.clone();if(out.length()<1)out.set(0,1,0);out.normalize();
+ const ctrl=mid.clone().add(out.multiplyScalar(len*.28));
+ const dir=b.clone().sub(a).normalize();const camd=new THREE.Vector3(0,0,1);
+ let side=new THREE.Vector3().crossVectors(dir,ctrl.clone().sub(mid).normalize());if(side.length()<1e-3)side.crossVectors(dir,camd);side.normalize();
+ const pts=[];for(let i=0;i<=40;i++){const u=i/40;
+  const p=a.clone().multiplyScalar((1-u)*(1-u)).add(ctrl.clone().multiplyScalar(2*u*(1-u))).add(b.clone().multiplyScalar(u*u));
+  p.add(side.clone().multiplyScalar(lane*Math.sin(Math.PI*u)));pts.push(p);}
+ return pts;}
+const sel=()=>[...modSel.querySelectorAll('input')].map(x=>x.checked);
+function rebuild(){
+ tubes.children.forEach(m=>m.geometry.dispose());tubes.clear();
+ const s=sel(),N=+topN.value,se=showEntry.checked,sv=showVnc.checked;
+ let E=D.edges.map(e=>({a:e[0],b:e[1],f:e[2],v:e[2].reduce((t,x,i)=>t+(s[i]?x:0),0)}))
+  .filter(e=>e.v>0&&nodes[e.a]&&nodes[e.b]&&(se||nodes[e.a].kind!=='entry')&&(sv||(nodes[e.a].kind!=='vnc'&&nodes[e.b].kind!=='vnc')));
+ E.sort((x,y)=>y.v-x.v);const tot=E.length;E=E.slice(0,N);
+ const fmax=E.length?E[0].v:1;const R=f=>.5+4.5*Math.sqrt(f/fmax);
+ const key=new Set(E.map(e=>e.a+'→'+e.b));
+ for(const e of E){
+  const A=nodes[e.a],B=nodes[e.b];const r=R(e.v);
+  const rev=key.has(e.b+'→'+e.a);const canon=e.a<e.b?1:-1;
+  const lane=rev?canon*(r+R(E.find(x=>x.a===e.b&&x.b===e.a).v)+1.5):0;
+  const pts=curvePts(canon>0?A.p:B.p,canon>0?B.p:A.p,lane,r);if(canon<0)pts.reverse();   // 兩個方向用同一條基準曲線，往兩側偏
+  const cv=new THREE.CatmullRomCurve3(pts);const g=new THREE.TubeGeometry(cv,48,r,8,false);
+  const L=cv.getLength();const uv=g.attributes.uv;const al=new Float32Array(uv.count);for(let i=0;i<uv.count;i++)al[i]=uv.getX(i)*L;
+  let mi=0;e.f.forEach((x,i)=>{if(s[i]&&x>(s[mi]?e.f[mi]:-1))mi=i;});
+  const c=new THREE.Color(COL[MODS[mi]]);const ca=new Float32Array(uv.count*3);for(let i=0;i<uv.count;i++){ca[3*i]=c.r;ca[3*i+1]=c.g;ca[3*i+2]=c.b;}
+  g.setAttribute('along',new THREE.BufferAttribute(al,1));g.setAttribute('col',new THREE.BufferAttribute(ca,3));
+  const m=new THREE.Mesh(g,tubeMat);
+  const tf=e.f.reduce((a,b)=>a+b,0);
+  m.userData={tip:`<b>${e.a} → ${e.b}</b><br>勾選的感覺合計流量 ${Math.round(e.v).toLocaleString()}（單位：突觸）<br>全部感覺 ${Math.round(tf).toLocaleString()}：`+MODS.map((x,i)=>`${x} ${(100*e.f[i]/tf).toFixed(0)}%`).join('、')};
+  tubes.add(m);}
+ topTxt.textContent=`目前畫 ${E.length} 條，符合條件的共 ${tot} 條。最粗的一條流量 ${Math.round(fmax).toLocaleString()}；管子的截面積和流量成正比。`;
+}
+const topN=document.getElementById('topN'),showEntry=document.getElementById('showEntry'),showVnc=document.getElementById('showVnc'),topTxt=document.getElementById('topTxt');
+[topN,showEntry,showVnc,...modSel.querySelectorAll('input')].forEach(x=>x.addEventListener('input',rebuild));
+rebuild();
+document.getElementById('allIn').onchange=e=>{for(const n of Object.values(nodes))setInside(n,e.target.checked);};
+document.getElementById('showName').onchange=e=>{for(const n of Object.values(nodes))if(n.lab)n.lab.visible=e.target.checked;};
+document.getElementById('outline').onchange=e=>outline.visible=e.target.checked;
+
+// ---- 滑鼠
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let hoverLab=null,down=null;
+function hit(ev){const r=renderer.domElement.getBoundingClientRect();mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(mouse,cam);
+ const objs=[...tubes.children,...pick.filter(m=>m.visible&&!(m.userData.node.inside))];
+ return ray.intersectObjects(objs,false)[0];}
+renderer.domElement.addEventListener('pointermove',ev=>{
+ if(ev.buttons){tip.style.display='none';return;}
+ const h=hit(ev);if(hoverLab&&!showName.checked)hoverLab.visible=false;hoverLab=null;
+ if(!h){tip.style.display='none';return;}
+ const u=h.object.userData;tip.innerHTML=u.tip||u.node.tip;tip.style.display='block';
+ const r=view.getBoundingClientRect();let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;
+ if(x+300>r.width)x-=320;tip.style.left=x+'px';tip.style.top=y+'px';
+ if(u.node&&u.node.lab){u.node.lab.visible=true;hoverLab=u.node.lab;}
+});
+renderer.domElement.addEventListener('pointerleave',()=>{tip.style.display='none';if(hoverLab&&!showName.checked)hoverLab.visible=false;hoverLab=null;});
+renderer.domElement.addEventListener('pointerdown',ev=>down=[ev.clientX,ev.clientY]);
+renderer.domElement.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>4)return;
+ const r=renderer.domElement.getBoundingClientRect();mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
+ const h=ray.intersectObjects(pick.filter(m=>m.userData.node.kind==='station'),false)[0];
+ if(h){const n=h.object.userData.node;setInside(n,!n.inside);}});
+const showName=document.getElementById('showName'),anim=document.getElementById('anim');
+const clock=new THREE.Clock();
+renderer.setAnimationLoop(()=>{if(anim.checked)tubeMat.uniforms.t.value+=clock.getDelta()*0.8;else clock.getDelta();ctl.update();renderer.render(scene,cam);});
+</script>
+</body></html>

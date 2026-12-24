@@ -1,0 +1,7 @@
+{"title": "LPU 之間的感覺流量（3D）",
+ "date": "2026-12-24",
+ "dataset": "MaleCNS v1.0（traced-only、突觸可信度 0.5）；LPU 範圍：董人龍 MaleCNS LPU 正式版（2026-12-18，分割層）",
+ "tags": ["LPU", "感覺", "連結體", "3D"],
+ "summary": "從感覺神經元開始，畫訊號在 51 個 LPU（含 hub）之間怎麼往內傳。管子上的亮紋表示方向，粗細表示流量，兩個方向的流量並排成雙向道；LPU 依單感覺五類和多感覺匯集上六種顏色，點一下可以看裡面的 LN 纖維。",
+ "embed": {"src": "demo.html", "height": 900},
+ "full_width": true}
