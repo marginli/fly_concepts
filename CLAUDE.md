@@ -94,5 +94,6 @@
 - `make.py` 要用 `/home/wanju/work/centrifugal_neuron/.venv/bin/python`（需要 scikit-image、fast-simplification，12-24 用 uv 裝進去），約 2 分鐘；讀 centrifugal_neuron 的 data_lpu_step2、data_lpu_mod（不重算感覺組成）。
 - 流量＝(神經元在 A 的輸入 ÷ 在全部站＋腹神經索的輸入) × 在 B 的輸出 × 神經元的感覺組成；感覺入口＝感覺神經元在各站的輸出。入口位置是示意（正面平面上固定角度；嗅覺放嗅葉正前方）。
 - 滑桿挑「連結」（兩站之間不分方向，依兩方向合計排序），挑中的連結兩個方向都畫成並排的兩條管子（12-24 改；原本依單一方向挑，反方向常落選）。
+- 守恆版流量（每顆神經元送出的量不超過收到的量）只有規則草案、尚未採用：centrifugal_neuron/plans/lpu_flow_conserved_draft.md；使用者回答草案裡 4 題之前不要算、不要改頁面。
 - 左欄三種畫法（實體／半透明＋LN／只畫參考點，參考點＝站的小格重心，也是路徑端點）。LN 先依纖維長度抽稀到每顆 ≤ 400 點，每站 ≤ 6,000 點。
 - LN 骨架是 ~/fly_data/male_cns/skeletons_jrc2018u（JRC2018U 框），用 1,500 顆 LN 的突觸點擬合仿射＋局部修正換到原生 µm（未參與的 300 顆：中位數 2.0 µm）。
