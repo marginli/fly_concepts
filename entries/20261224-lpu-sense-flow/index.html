@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap full">
 <p><a href="../../">← 回條目清單</a></p>
 <header><h1>LPU 之間的感覺流量（3D）</h1><p class="sub">2026-12-24　資料：MaleCNS v1.0（traced-only、突觸可信度 0.5）；LPU 範圍：董人龍 MaleCNS LPU 正式版（2026-12-18，分割層）</p></header>
-<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=98f96f48" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=7b12ce51" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
 <div class="desc"><h2>這一頁在畫什麼</h2>
 <p>果蠅的感覺神經元把眼睛、觸角、口器和身體收到的訊號送進腦。這一頁畫出這些訊號進腦以後，在 LPU 之間怎麼往內傳。資料是 MaleCNS v1.0：一份雄果蠅腦和腹神經索的連結體，也就是用電子顯微鏡描出每一顆神經元和每一個突觸的完整資料。LPU 的範圍取自董人龍的 MaleCNS LPU 正式版（2026-12-18）。下方名詞表說明頁面上用到的詞。</p>
 
@@ -37,7 +37,7 @@
 <li>圓球是感覺入口。每種感覺左右各一個。入口的位置是示意位置，不是神經真正進腦的點；只有嗅覺入口放在嗅葉正前方，和觸角神經進腦的位置相近。灰色方塊是腹神經索，代表身體送上來、和腦送下去的訊號。</li>
 <li>管子是路徑，管子上的亮紋沿著訊號的方向移動。管子的截面積和流量成正比。兩站之間如果兩個方向都有流量，就畫成並排的兩條管子，每一條各自依流量決定粗細。</li>
 <li>管子的粗細只算左欄勾選的感覺的流量合計。管子的顏色是勾選的感覺裡，流量最大的那一種。只勾一種感覺，就只看那一種感覺的流量。</li>
-<li>左欄的滑桿決定畫流量最大的前幾條路徑，預設 120 條。腹神經索的路徑流量很大；取消勾選左欄的「畫腹神經索進出的路徑」，比較容易看到腦內的路徑。</li>
+<li>左欄的滑桿決定畫流量最大的前幾條連結，預設 120 條。連結是兩站之間的路，不分方向；連結的流量是兩個方向的合計。挑中的連結，兩個方向都畫。腹神經索的路徑流量很大；取消勾選左欄的「畫腹神經索進出的路徑」，比較容易看到腦內的路徑。</li>
 <li>用前兩種畫法時，點一下某個站，可以只切換那一站的半透明和 LN 纖維。每站只畫一部分 LN：先把每顆 LN 的骨架抽稀到最多約 400 個點，再每型挑一顆、再挑第二顆，直到每站約 6,000 個骨架點。滑鼠提示會寫出全部和畫出的顆數。51 站裡有 11 站沒有可以畫的 LN：這些站在 LN 名單裡沒有 LN，或 LN 沒有骨架檔。</li>
 <li>滑鼠移到站或參考點上，它會變亮，站名、分類和感覺組成顯示在 3D 視窗的左緣或右緣，高度跟滑鼠一樣。移到管子上，同一個位置顯示兩端的站名和流量。</li>
 </ul>

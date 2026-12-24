@@ -33,7 +33,7 @@ input[type=range]{width:100%}
   <h3>路徑要看哪幾種感覺</h3>
   <div id="modSel"></div>
   <div class="note">路徑的顏色＝勾選的感覺裡流量最大的那一種。</div>
-  <h3>顯示流量最大的幾條路徑</h3>
+  <h3>顯示流量最大的幾條連結</h3>
   <input type="range" id="topN" min="10" max="600" step="10" value="120">
   <div class="note" id="topTxt"></div>
   <label><input type="checkbox" id="showEntry" checked>畫感覺入口到 LPU 的路徑</label>
@@ -144,7 +144,7 @@ function curvePts(a,b,lane,r){
  let side=new THREE.Vector3().crossVectors(dir,ctrl.clone().sub(mid).normalize());if(side.length()<1e-3)side.crossVectors(dir,camd);side.normalize();
  const pts=[];for(let i=0;i<=40;i++){const u=i/40;
   const p=a.clone().multiplyScalar((1-u)*(1-u)).add(ctrl.clone().multiplyScalar(2*u*(1-u))).add(b.clone().multiplyScalar(u*u));
-  p.add(side.clone().multiplyScalar(lane*Math.sin(Math.PI*u)));pts.push(p);}
+  p.add(side.clone().multiplyScalar(lane*Math.pow(Math.sin(Math.PI*u),.35)));pts.push(p);}
  return pts;}
 const sel=()=>[...modSel.querySelectorAll('input')].map(x=>x.checked);
 function rebuild(){
@@ -152,13 +152,17 @@ function rebuild(){
  const s=sel(),N=+topN.value,se=showEntry.checked,sv=showVnc.checked;
  let E=D.edges.map(e=>({a:e[0],b:e[1],f:e[2],v:e[2].reduce((t,x,i)=>t+(s[i]?x:0),0)}))
   .filter(e=>e.v>0&&nodes[e.a]&&nodes[e.b]&&(se||nodes[e.a].kind!=='entry')&&(sv||(nodes[e.a].kind!=='vnc'&&nodes[e.b].kind!=='vnc')));
- E.sort((x,y)=>y.v-x.v);const tot=E.length;E=E.slice(0,N);
- const fmax=E.length?E[0].v:1;const R=f=>.5+4.5*Math.sqrt(f/fmax);
- const key=new Set(E.map(e=>e.a+'→'+e.b));
+ // 以「連結」（兩站之間，不分方向）為單位挑前 N 條；挑中的連結兩個方向都畫
+ const pk=e=>e.a<e.b?e.a+'|'+e.b:e.b+'|'+e.a;const byPair=new Map();
+ for(const e of E){const k=pk(e);if(!byPair.has(k))byPair.set(k,{v:0,es:[]});const q=byPair.get(k);q.v+=e.v;q.es.push(e);}
+ const pairs=[...byPair.values()].sort((x,y)=>y.v-x.v);const tot=pairs.length;const nPair=Math.min(N,tot);
+ E=pairs.slice(0,N).flatMap(q=>q.es);const nTwo=pairs.slice(0,N).filter(q=>q.es.length===2).length;
+ const fmax=E.length?Math.max(...E.map(e=>e.v)):1;const R=f=>.5+4.5*Math.sqrt(f/fmax);
+ const vOf=new Map(E.map(e=>[e.a+'→'+e.b,e.v]));
  for(const e of E){
   const A=nodes[e.a],B=nodes[e.b];const r=R(e.v);
-  const rev=key.has(e.b+'→'+e.a);const canon=e.a<e.b?1:-1;
-  const lane=rev?canon*(r+R(E.find(x=>x.a===e.b&&x.b===e.a).v)+1.5):0;
+  const vr=vOf.get(e.b+'→'+e.a);const rev=vr!==undefined;const canon=e.a<e.b?1:-1;
+  const lane=rev?canon*(r+R(vr)+1.5):0;
   const pts=curvePts(canon>0?A.p:B.p,canon>0?B.p:A.p,lane,r);if(canon<0)pts.reverse();   // 兩個方向用同一條基準曲線，往兩側偏
   const cv=new THREE.CatmullRomCurve3(pts);const g=new THREE.TubeGeometry(cv,48,r,8,false);
   const L=cv.getLength();const uv=g.attributes.uv;const al=new Float32Array(uv.count);for(let i=0;i<uv.count;i++)al[i]=uv.getX(i)*L;
@@ -167,9 +171,9 @@ function rebuild(){
   g.setAttribute('along',new THREE.BufferAttribute(al,1));g.setAttribute('col',new THREE.BufferAttribute(ca,3));
   const m=new THREE.Mesh(g,tubeMat);
   const tf=e.f.reduce((a,b)=>a+b,0);
-  m.userData={tip:`<b>${e.a} → ${e.b}</b><br>勾選的感覺合計流量 ${Math.round(e.v).toLocaleString()}（單位：突觸）<br>全部感覺 ${Math.round(tf).toLocaleString()}：`+MODS.map((x,i)=>`${x} ${(100*e.f[i]/tf).toFixed(0)}%`).join('、')};
+  m.userData={tip:`<b>${e.a} → ${e.b}</b><br>勾選的感覺合計流量 ${Math.round(e.v).toLocaleString()}（單位：突觸）<br>全部感覺 ${Math.round(tf).toLocaleString()}：`+MODS.map((x,i)=>`${x} ${(100*e.f[i]/tf).toFixed(0)}%`).join('、')+(rev?`<br>反方向 ${e.b} → ${e.a}：勾選的感覺合計 ${Math.round(vr).toLocaleString()}`:`<br>反方向 ${e.b} → ${e.a}：勾選的感覺合計流量 0，或小於 20 而沒有收錄`)};
   tubes.add(m);}
- topTxt.textContent=`目前畫 ${E.length} 條，符合條件的共 ${tot} 條。最粗的一條流量 ${Math.round(fmax).toLocaleString()}；管子的截面積和流量成正比。`;
+ topTxt.textContent=`目前畫 ${nPair} 條連結（共 ${E.length} 條管子；其中 ${nTwo} 條連結兩個方向都有流量，畫成並排的兩條管子）。符合條件的連結共 ${tot} 條。最粗的一條管子流量 ${Math.round(fmax).toLocaleString()}；管子的截面積和流量成正比。`;
 }
 const topN=document.getElementById('topN'),showEntry=document.getElementById('showEntry'),showVnc=document.getElementById('showVnc'),topTxt=document.getElementById('topTxt');
 [topN,showEntry,showVnc,...modSel.querySelectorAll('input')].forEach(x=>x.addEventListener('input',rebuild));
