@@ -194,21 +194,44 @@ res = np.concatenate(res)
 fit_note = f'未參與擬合的 {len(chk_ids)} 顆 LN：突觸點到最近骨架點的距離中位數 {np.median(res):.1f} µm、第 90 百分位 {np.percentile(res, 90):.1f} µm'
 say(fit_note)
 
-LN_BUDGET = 4500                                # 每站骨架點數上限
+LN_BUDGET, PER_CAP = 6000, 400                 # 每站骨架點數上限；每顆 LN 抽稀到最多約 400 點
+def thin(a, step):
+    """沿纖維抽稀：保留根、分岔點，以及離上一個保留點的纖維長度 ≥ step µm 的點；短於 step/2 的末端小枝丟掉。"""
+    ids = a[:, 0].astype(int); par = a[:, 6].astype(int); xyz = a[:, 2:5]
+    idx = {v: k for k, v in enumerate(ids)}; ch = [[] for _ in ids]; roots = []
+    for k, q in enumerate(par):
+        (ch[idx[q]].append(k) if q in idx else roots.append(k))
+    keep, link = [], []                           # link：(保留點, 它的保留祖先)
+    for r in roots:
+        st = [(r, -1, 0.0)]
+        while st:
+            k, anc, dist = st.pop()
+            nb = len(ch[k]); leaf = nb == 0
+            if anc < 0 or nb > 1 or dist >= step or (leaf and dist >= step / 2):
+                me = len(keep); keep.append(k)
+                if anc >= 0: link.append((me, anc))
+                anc, dist = me, 0.0
+            for c in ch[k]:
+                st.append((c, anc, dist + float(np.linalg.norm(xyz[c] - xyz[k]))))
+    return xyz[keep], link
 lnout = {}
 for s, g in ln.groupby('st'):
     g = g.sample(frac=1, random_state=0)
     g['r'] = g.groupby('細胞型別').cumcount(); g = g.sort_values('r', kind='stable')   # 先每型一顆，再第二顆…
-    pts, segs, n_used, types = [], [], 0, set()
+    pts, segs, n_used, types, npt = [], [], 0, set(), 0
     for b, ty in zip(g.bodyId, g.細胞型別):
         a = swc(b)
         if len(a) < 2: continue
-        if sum(len(p) for p in pts) + len(a) > LN_BUDGET and n_used > 0: continue
-        nid = {int(x): i for i, x in enumerate(a[:, 0])}; base = sum(len(p) for p in pts)
-        for i, par in enumerate(a[:, 6].astype(int)):
-            if par in nid: segs += [base + i, base + nid[par]]
-        pts.append(to_nat(a[:, 2:5])); n_used += 1; types.add(ty)
-        if sum(len(p) for p in pts) >= LN_BUDGET: break
+        step = 2.0
+        while True:
+            xyz, link = thin(a, step)
+            if len(xyz) <= PER_CAP or step > 64: break
+            step *= 2
+        if npt + len(xyz) > LN_BUDGET and n_used > 0: continue
+        segs += [v for m_, an in link for v in (npt + m_, npt + an)]
+        pts.append(to_nat(xyz)); npt += len(xyz); n_used += 1
+        if isinstance(ty, str): types.add(ty)
+        if npt >= LN_BUDGET - 50: break
     if not pts: continue
     lnout[s] = {'v': np.round(np.vstack(pts) * 10).astype(int).ravel().tolist(), 's': segs,
                 'n_used': n_used, 'n_ln': int(len(g)), 'n_type_used': len(types), 'n_type': int(g.細胞型別.nunique())}
