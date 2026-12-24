@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap full">
 <p><a href="../../">← 回條目清單</a></p>
 <header><h1>LPU 之間的感覺流量（3D）</h1><p class="sub">2026-12-24　資料：MaleCNS v1.0（traced-only、突觸可信度 0.5）；LPU 範圍：董人龍 MaleCNS LPU 正式版（2026-12-18，分割層）</p></header>
-<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=7b12ce51" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=bfcb1893" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
 <div class="desc"><h2>這一頁在畫什麼</h2>
 <p>果蠅的感覺神經元把眼睛、觸角、口器和身體收到的訊號送進腦。這一頁畫出這些訊號進腦以後，在 LPU 之間怎麼往內傳。資料是 MaleCNS v1.0：一份雄果蠅腦和腹神經索的連結體，也就是用電子顯微鏡描出每一顆神經元和每一個突觸的完整資料。LPU 的範圍取自董人龍的 MaleCNS LPU 正式版（2026-12-18）。下方名詞表說明頁面上用到的詞。</p>
 
@@ -12,7 +12,7 @@
 <tr><th>名詞</th><th>意思</th></tr>
 <tr><td>突觸</td><td>兩顆神經元之間傳訊號的接點。一顆神經元的突觸分成輸入突觸（收訊號）和輸出突觸（送訊號）。</td></tr>
 <tr><td>LPU</td><td>腦裡一塊自己處理訊號的區域（local processing unit，區域處理單元）。董人龍的判法：一塊區域有 10 顆以上 LN（見本表 LN 一列），而且有神經束（一批神經元沿同一條路連到另一區）連到別區，就是 LPU。</td></tr>
-<tr><td>hub</td><td>有神經束連到別區、但 LN 不到 10 顆的區域。這一頁把 hub 和 LPU 一起畫，滑鼠提示會寫出是哪一種。</td></tr>
+<tr><td>hub</td><td>有神經束連到別區、但 LN 不到 10 顆的區域。這一頁把 hub 和 LPU 一起畫。51 站裡有 15 個 hub。hub 的實體畫成半透明加斜線紋；只畫參考點時，hub 的參考點是方塊。取消勾選左欄的「畫 hub」，hub 和進出 hub 的路徑都不畫。滑鼠提示也會寫出是哪一種。</td></tr>
 <tr><td>官方腦區</td><td>MaleCNS 資料本身標註的腦區，例如 ME（視葉的髓質）、AVLP（前腹外側原腦）、GNG（咽下神經節）。滑鼠提示會顯示站名，不懂這些名稱也能看這一頁。</td></tr>
 <tr><td>站</td><td>這一頁畫的 51 個區域，是這一頁的基本單位。站來自董人龍 LPU 正式版的單位，每個單位判成 LPU 或 hub。董人龍的單位有兩種來源：(1) 幾個相鄰的官方腦區併成一個單位，名字用「+」連接或寫成「群」，取自占比較多的腦區。例如 PLP 群(R) 的突觸落在 PLP 28%、SMP 27%、SCL 17%、SLP 15%；(2) 一個官方腦區切成幾塊。第 (2) 種切出的幾塊，這一頁再合回一站，例如 ME 切出的幾塊合成 ME(L)。合回的幾塊裡只要有一塊是 LPU，這一站就標 LPU，否則標 hub。標題的「LPU 之間」指的就是站與站之間。</td></tr>
 <tr><td>小格地圖</td><td>董人龍把腦切成邊長 2.5 µm 的立方小格，每一格標上屬於哪一塊。這一頁用小格地圖畫站的立體外形。</td></tr>

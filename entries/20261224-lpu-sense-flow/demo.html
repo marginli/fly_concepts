@@ -29,7 +29,7 @@ input[type=range]{width:100%}
  <div class="panel">
   <h3>LPU 的顏色</h3>
   <div id="legSt"></div>
-  <div class="note">LPU 是腦裡一塊處理訊號的區域。單感覺的 LPU 用它偏向的那種感覺上色；6 個多感覺匯集 LPU 用紫色。這裡的 LPU 也包含 hub（LN 不夠多的區域）。</div>
+  <div class="note">LPU 是腦裡一塊處理訊號的區域。單感覺的 LPU 用它偏向的那種感覺上色；6 個多感覺匯集 LPU 用紫色。hub（LN 不夠多的區域）也照同樣規則上色，畫法見下方「LPU 的畫法」。</div>
   <h3>路徑要看哪幾種感覺</h3>
   <div id="modSel"></div>
   <div class="note">路徑的顏色＝勾選的感覺裡流量最大的那一種。</div>
@@ -43,6 +43,8 @@ input[type=range]{width:100%}
   <label><input type="radio" name="mode" value="2">半透明，畫出內部的 LN 纖維</label>
   <label><input type="radio" name="mode" value="3">只畫參考點</label>
   <div class="note">參考點是每個 LPU 裡路徑進出的點，畫成小球，顏色和 LPU 相同。前兩種畫法下，點一下某個 LPU，可以只切換那一個的半透明和 LN 纖維。</div>
+  <label><input type="checkbox" id="showHub" checked>畫 hub</label>
+  <div class="note">hub＝有神經束連到別區、但 LN 不到 10 顆的區域（51 站裡有 15 個）。hub 畫成半透明加斜線紋；只畫參考點時，hub 的參考點是方塊，LPU 的是圓球。取消勾選「畫 hub」，hub 和進出 hub 的路徑都不畫。</div>
   <h3>其他</h3>
   <label><input type="checkbox" id="showName">常駐顯示 LPU 名稱</label>
   <label><input type="checkbox" id="anim" checked>路徑流動</label>
@@ -95,7 +97,7 @@ const outline=new THREE.Mesh(geo(MESH.outline),new THREE.MeshBasicMaterial({colo
 scene.add(outline);
 
 // ---- 節點
-const nodes={};const pick=[];const labels=[];const refs=[];const refGeo=new THREE.SphereGeometry(6,20,14);
+const HUB_OP=.6;const hubGeo=new THREE.BoxGeometry(10,10,10);const nodes={};const pick=[];const labels=[];const refs=[];const refGeo=new THREE.SphereGeometry(6,20,14);
 function label(text,pos,color){const c=document.createElement('canvas');const s=48;const x=c.getContext('2d');x.font=`600 ${s}px sans-serif`;
  const w=x.measureText(text).width+20;c.width=w;c.height=s+16;const y=c.getContext('2d');y.font=`600 ${s}px sans-serif`;
  y.fillStyle='rgba(0,0,0,.55)';y.fillRect(0,0,w,s+16);y.fillStyle=color||'#fff';y.textBaseline='middle';y.fillText(text,10,(s+16)/2);
@@ -107,6 +109,11 @@ for(const n of D.nodes){
  if(n.kind==='station'){
   const g=geo(MESH.stations[n.id]);
   const mat=new THREE.MeshStandardMaterial({color:COL[n.color],roughness:.65,metalness:0});
+  n.hub=n.label==='hub';
+  if(n.hub){mat.transparent=true;mat.opacity=HUB_OP;mat.depthWrite=false;mat.side=THREE.DoubleSide;
+   mat.onBeforeCompile=sh=>{   // 斜線紋：依世界座標挖掉一條條斜帶
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(fract((vWP.x+vWP.y+vWP.z)/9.)<.4)discard;');};}
   const mesh=new THREE.Mesh(g,mat);mesh.userData={node:n};scene.add(mesh);pick.push(mesh);n.mesh=mesh;
   const L=LN[n.id];
   if(L){const lg=geo({v:L.v});lg.setIndex(L.s);
@@ -115,7 +122,7 @@ for(const n of D.nodes){
   const cls=n.cls==='多感覺匯集'?'多感覺匯集（比全腦平均多出來的部分分散在兩種以上感覺）':`偏向${n.bias}，偏離比例 ${n.ratio.toFixed(2)}（0＝和全腦平均一樣，1＝只有${n.bias}）`;
   n.tip=`<b>${n.id}</b>（${n.label}）<br>${cls}<br>輸入的感覺組成：${pct(n.comp)}<br>`+(L?`內部 LN ${L.n_ln} 顆、${L.n_type} 型；畫出 ${L.n_used} 顆（${L.n_type_used} 型）`:'這一站沒有可以畫的 LN');
   n.lab=label(n.id,n.p,'#fff');n.lab.visible=false;n.inside=false;
-  n.ref=new THREE.Mesh(refGeo,new THREE.MeshStandardMaterial({color:COL[n.color],roughness:.5}));n.ref.position.copy(n.p);
+  n.ref=new THREE.Mesh(n.hub?hubGeo:refGeo,new THREE.MeshStandardMaterial({color:COL[n.color],roughness:.5}));n.ref.position.copy(n.p);
   n.ref.userData={node:n,isRef:true};n.ref.visible=false;scene.add(n.ref);refs.push(n.ref);
  }else{
   const r=n.kind==='vnc'?14:9;
@@ -126,7 +133,8 @@ for(const n of D.nodes){
  }
 }
 function setInside(n,on){if(!n.mesh||n.kind!=='station')return;n.inside=on;const m=n.mesh.material;
- m.transparent=on;m.opacity=on?.14:1;m.depthWrite=!on;m.needsUpdate=true;if(n.ln)n.ln.visible=on;}
+ m.transparent=on||n.hub;m.opacity=on?.14:(n.hub?HUB_OP:1);m.depthWrite=!on&&!n.hub;m.needsUpdate=true;if(n.ln)n.ln.visible=on&&shown(n);}
+const shown=n=>!n.hub||document.getElementById('showHub').checked;
 
 // ---- 路徑（管子＋流動條紋）
 const tubeMat=new THREE.ShaderMaterial({uniforms:{t:{value:0}},vertexShader:`
@@ -151,7 +159,7 @@ function rebuild(){
  tubes.children.forEach(m=>m.geometry.dispose());tubes.clear();
  const s=sel(),N=+topN.value,se=showEntry.checked,sv=showVnc.checked;
  let E=D.edges.map(e=>({a:e[0],b:e[1],f:e[2],v:e[2].reduce((t,x,i)=>t+(s[i]?x:0),0)}))
-  .filter(e=>e.v>0&&nodes[e.a]&&nodes[e.b]&&(se||nodes[e.a].kind!=='entry')&&(sv||(nodes[e.a].kind!=='vnc'&&nodes[e.b].kind!=='vnc')));
+  .filter(e=>e.v>0&&nodes[e.a]&&nodes[e.b]&&(se||nodes[e.a].kind!=='entry')&&(sv||(nodes[e.a].kind!=='vnc'&&nodes[e.b].kind!=='vnc'))&&shown(nodes[e.a])&&shown(nodes[e.b]));
  // 以「連結」（兩站之間，不分方向）為單位挑前 N 條；挑中的連結兩個方向都畫
  const pk=e=>e.a<e.b?e.a+'|'+e.b:e.b+'|'+e.a;const byPair=new Map();
  for(const e of E){const k=pk(e);if(!byPair.has(k))byPair.set(k,{v:0,es:[]});const q=byPair.get(k);q.v+=e.v;q.es.push(e);}
@@ -178,11 +186,13 @@ function rebuild(){
 const topN=document.getElementById('topN'),showEntry=document.getElementById('showEntry'),showVnc=document.getElementById('showVnc'),topTxt=document.getElementById('topTxt');
 [topN,showEntry,showVnc,...modSel.querySelectorAll('input')].forEach(x=>x.addEventListener('input',rebuild));
 rebuild();
-let mode=1;
+const showName=document.getElementById('showName');let mode=1;
 function setMode(k){mode=k;for(const n of Object.values(nodes)){if(n.kind!=='station')continue;
- n.mesh.visible=k!==3;n.ref.visible=k===3;setInside(n,k===2);if(k===3&&n.ln)n.ln.visible=false;}}
+ n.mesh.visible=k!==3&&shown(n);n.ref.visible=k===3&&shown(n);setInside(n,k===2);if(k===3&&n.ln)n.ln.visible=false;
+ if(n.lab)n.lab.visible=showName.checked&&shown(n);}}
+document.getElementById('showHub').onchange=()=>{setMode(mode);rebuild();};
 document.querySelectorAll('input[name=mode]').forEach(r=>r.onchange=()=>setMode(+r.value));
-document.getElementById('showName').onchange=e=>{for(const n of Object.values(nodes))if(n.lab)n.lab.visible=e.target.checked;};
+document.getElementById('showName').onchange=e=>{for(const n of Object.values(nodes))if(n.lab)n.lab.visible=e.target.checked&&shown(n);};
 document.getElementById('outline').onchange=e=>outline.visible=e.target.checked;
 
 // ---- 滑鼠
@@ -214,9 +224,9 @@ const hiTube=tubeMat.clone();hiTube.uniforms=tubeMat.uniforms;hiTube.fragmentSha
 renderer.domElement.addEventListener('pointerdown',ev=>down=[ev.clientX,ev.clientY]);
 renderer.domElement.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>4)return;
  const r=renderer.domElement.getBoundingClientRect();mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
- const h=mode===3?null:ray.intersectObjects(pick.filter(m=>m.userData.node.kind==='station'),false)[0];
+ const h=mode===3?null:ray.intersectObjects(pick.filter(m=>m.userData.node.kind==='station'&&m.visible),false)[0];
  if(h){const n=h.object.userData.node;setInside(n,!n.inside);}});
-const showName=document.getElementById('showName'),anim=document.getElementById('anim');
+const anim=document.getElementById('anim');
 const clock=new THREE.Clock();
 renderer.setAnimationLoop(()=>{if(anim.checked)tubeMat.uniforms.t.value+=clock.getDelta()*0.8;else clock.getDelta();ctl.update();renderer.render(scene,cam);});
 </script>
