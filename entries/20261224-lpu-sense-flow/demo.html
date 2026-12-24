@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Noto Sans TC",
 .note{color:var(--muted);font-size:.78rem;line-height:1.4}
 #view{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#101216}
 #view canvas{display:block}
-#tip{position:absolute;pointer-events:none;background:rgba(20,22,26,.92);color:#eee;border:1px solid #444;border-radius:6px;padding:5px 8px;font-size:.8rem;display:none;max-width:300px;line-height:1.4}
+#tip{position:absolute;top:8px;right:8px;pointer-events:none;background:rgba(20,22,26,.92);color:#eee;border:1px solid #444;border-radius:6px;padding:5px 8px;font-size:.8rem;display:none;max-width:300px;line-height:1.4}
 #tip b{font-size:.95rem}
 #load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#ccc}
 button{font:inherit;font-size:.82rem;padding:2px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
@@ -46,7 +46,7 @@ input[type=range]{width:100%}
   <label><input type="checkbox" id="anim" checked>路徑流動</label>
   <label><input type="checkbox" id="outline" checked>全腦輪廓</label>
   <div class="row"><button data-v="front">正面</button><button data-v="top">上面</button><button data-v="side">側面</button></div>
-  <div class="note">左鍵拖曳旋轉，右鍵拖曳平移，滾輪縮放。滑鼠移到 LPU 或路徑上會顯示名稱和流量。正面圖的右邊是果蠅的左側。</div>
+  <div class="note">左鍵拖曳旋轉，右鍵拖曳平移，滾輪縮放。滑鼠移到 LPU 或路徑上，它會變亮，名稱和流量顯示在 3D 視窗右上角。正面圖的右邊是果蠅的左側。</div>
  </div>
  <div id="view"><div id="load">載入中…</div><div id="tip"></div></div>
 </div>
@@ -175,21 +175,26 @@ document.getElementById('showName').onchange=e=>{for(const n of Object.values(no
 document.getElementById('outline').onchange=e=>outline.visible=e.target.checked;
 
 // ---- 滑鼠
-const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let hoverLab=null,down=null;
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),tip=document.getElementById('tip');let down=null;
 function hit(ev){const r=renderer.domElement.getBoundingClientRect();mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);
  ray.setFromCamera(mouse,cam);
  const objs=[...tubes.children,...pick.filter(m=>m.visible&&!(m.userData.node.inside))];
  return ray.intersectObjects(objs,false)[0];}
 renderer.domElement.addEventListener('pointermove',ev=>{
  if(ev.buttons){tip.style.display='none';return;}
- const h=hit(ev);if(hoverLab&&!showName.checked)hoverLab.visible=false;hoverLab=null;
+ const h=hit(ev);setHover(h?h.object:null);
  if(!h){tip.style.display='none';return;}
- const u=h.object.userData;tip.innerHTML=u.tip||u.node.tip;tip.style.display='block';
- const r=view.getBoundingClientRect();let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;
- if(x+300>r.width)x-=320;tip.style.left=x+'px';tip.style.top=y+'px';
- if(u.node&&u.node.lab){u.node.lab.visible=true;hoverLab=u.node.lab;}
+ const u=h.object.userData;tip.innerHTML=u.tip||u.node.tip;tip.style.display='block';return;
 });
-renderer.domElement.addEventListener('pointerleave',()=>{tip.style.display='none';if(hoverLab&&!showName.checked)hoverLab.visible=false;hoverLab=null;});
+renderer.domElement.addEventListener('pointerleave',()=>{tip.style.display='none';setHover(null);});
+// 被指到的 LPU／入口／管子變亮（提示框固定在右上角，不蓋住腦區）
+let hovObj=null,hovSave=null;
+function setHover(o){if(o===hovObj)return;
+ if(hovObj){const m=hovObj.material;if(m.isShaderMaterial)hovObj.material=hovSave;else{m.emissive.copy(hovSave.c);m.emissiveIntensity=hovSave.i;}}
+ hovObj=o;if(!o)return;const m=o.material;
+ if(m.isShaderMaterial){hovSave=m;o.material=hiTube;}
+ else{hovSave={c:m.emissive.clone(),i:m.emissiveIntensity};m.emissive.set(0xffffff);m.emissiveIntensity=.45;}}
+const hiTube=tubeMat.clone();hiTube.uniforms=tubeMat.uniforms;hiTube.fragmentShader=tubeMat.fragmentShader.replace('gl_FragColor=vec4(vC*b*l,1.);','gl_FragColor=vec4(mix(vC*b*l,vec3(1.),.45),1.);');
 renderer.domElement.addEventListener('pointerdown',ev=>down=[ev.clientX,ev.clientY]);
 renderer.domElement.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>4)return;
  const r=renderer.domElement.getBoundingClientRect();mouse.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
