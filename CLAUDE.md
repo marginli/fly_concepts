@@ -88,3 +88,9 @@
 3. demo.html：canvas 畫，同色線合成一條路徑一次畫（逐條畫 29 萬條太慢）；篩選改變時 refilter() 重算可見連結。新模擬若輸入不是左右兩條滑桿，要改 demo 的控制列。
 4. 本機截圖：scratchpad 的 uv venv 裝 playwright，用系統 chrome headless。
 5. 12-16 使用者要「同一類型畫一個節點」→ 加大類層級畫面（現為 gus-w030-super，預設，排第一）：味覺每側合成一個、其他依 superclass×側，37 節點；make.py 的 VIEWS 列出各畫面與分組（type／super）。節點存 r（全部平均）、ra（放電者平均）、f（放電比例），demo「顏色」選單切換；N<300 視為小圖：節點大小依顆數、線有箭頭和粗細、標籤常駐、連結預設 ≥1000。型別層級畫面（gus-w030）在選單第二項。圓圈內只寫編號（由上到下、由左到右），右欄有編號對照表；名稱畫在連結線下面。
+
+## LPU 之間的感覺流量（entries/20261224-lpu-sense-flow，2026-12-24）
+- 獨立 demo.html（自己的 three.js 場景，不用 viewer.js），讀 data.json（節點、連結的五種感覺流量）、mesh.json（51 站外形＋腦輪廓）、ln.json（每站 LN 骨架）。座標＝MaleCNS 原生 µm（董人龍小格地圖的框），顯示時上＝−y、前＝−z。
+- `make.py` 要用 `/home/wanju/work/centrifugal_neuron/.venv/bin/python`（需要 scikit-image、fast-simplification，12-24 用 uv 裝進去），約 2 分鐘；讀 centrifugal_neuron 的 data_lpu_step2、data_lpu_mod（不重算感覺組成）。
+- 流量＝(神經元在 A 的輸入 ÷ 在全部站＋腹神經索的輸入) × 在 B 的輸出 × 神經元的感覺組成；感覺入口＝感覺神經元在各站的輸出。入口位置是示意（正面平面上固定角度；嗅覺放嗅葉正前方）。
+- LN 骨架是 ~/fly_data/male_cns/skeletons_jrc2018u（JRC2018U 框），用 1,500 顆 LN 的突觸點擬合仿射＋局部修正換到原生 µm（未參與的 300 顆：中位數 2.0 µm）。
