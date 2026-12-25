@@ -94,7 +94,7 @@ if (!cur) {
       + `<tr><td><span class="sw2" style="background:${n.color}"></span>模型第 ${D.round} 輪切的</td><td>${num(n.vol)}</td><td>${Math.round(n.z0)}–${Math.round(n.z1)}</td><td>${cutTxt(n)}</td></tr>`
       + (n.r0 ? `<tr><td><span class="sw2" style="background:${GREY}"></span>訓練前：第 0 輪在同一位置切的</td><td>${num(n.r0.vol)}</td><td>${Math.round(n.r0.z0)}–${Math.round(n.r0.z1)}</td><td>${cutTxt(n.r0)}</td></tr>` : "") + `</table>`
       + `<p>這顆還沒有人檢查，沒有正確答案可以比。${n.r0 ? `右邊可以勾選「訓練前」，看第 0 輪在同一個位置切出來的東西（和現在這顆的重疊率 ${pct(n.r0.iou)}）。` : "第 0 輪在這個位置沒有切出任何東西。"}`
-      + (n.vol < 10000 ? `這顆體積偏小（確認過的核都在 30,000 µm³ 以上），有可能不是細胞核。` : "") + `</p>`;
+      + (n.vol < 10000 ? `這顆體積偏小：可能是被影像邊界切剩的核，也可能不是細胞核。` : "") + `</p>`;
   }
 }
 document.getElementById("ttl").textContent = title;
