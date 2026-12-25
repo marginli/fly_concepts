@@ -1,0 +1,311 @@
+{
+"round": 6,
+"confirmed": 6,
+"unconfirmed": 23,
+"nuclei": [
+{
+"id": 1,
+"confirmed": true,
+"volume_um3": 86750,
+"z0_um": 7.8,
+"z1_um": 61.7,
+"cut": []
+},
+{
+"id": 2,
+"confirmed": true,
+"volume_um3": 88300,
+"z0_um": 26.4,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 3,
+"confirmed": true,
+"volume_um3": 42772,
+"z0_um": 22.2,
+"z1_um": 75.1,
+"cut": [
+"側邊"
+]
+},
+{
+"id": 4,
+"confirmed": true,
+"volume_um3": 38078,
+"z0_um": 0.0,
+"z1_um": 28.9,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 5,
+"confirmed": true,
+"volume_um3": 29815,
+"z0_um": 26.4,
+"z1_um": 70.1,
+"cut": [
+"側邊"
+]
+},
+{
+"id": 6,
+"confirmed": true,
+"volume_um3": 31656,
+"z0_um": 20.8,
+"z1_um": 76.5,
+"cut": [
+"側邊"
+]
+},
+{
+"id": 7,
+"confirmed": false,
+"volume_um3": 44909,
+"z0_um": 0.0,
+"z1_um": 41.2,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 8,
+"confirmed": false,
+"volume_um3": 26289,
+"z0_um": 58.5,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 9,
+"confirmed": false,
+"volume_um3": 24768,
+"z0_um": 13.4,
+"z1_um": 63.8,
+"cut": [
+"側邊"
+]
+},
+{
+"id": 10,
+"confirmed": false,
+"volume_um3": 16976,
+"z0_um": 0.0,
+"z1_um": 15.9,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 11,
+"confirmed": false,
+"volume_um3": 9519,
+"z0_um": 66.3,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 12,
+"confirmed": false,
+"volume_um3": 8421,
+"z0_um": 56.0,
+"z1_um": 75.8,
+"cut": []
+},
+{
+"id": 13,
+"confirmed": false,
+"volume_um3": 8045,
+"z0_um": 43.0,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 14,
+"confirmed": false,
+"volume_um3": 6349,
+"z0_um": 63.1,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 15,
+"confirmed": false,
+"volume_um3": 6008,
+"z0_um": 24.3,
+"z1_um": 49.0,
+"cut": [
+"側邊"
+]
+},
+{
+"id": 16,
+"confirmed": false,
+"volume_um3": 5935,
+"z0_um": 0.0,
+"z1_um": 12.3,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 17,
+"confirmed": false,
+"volume_um3": 5156,
+"z0_um": 0.0,
+"z1_um": 38.1,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 18,
+"confirmed": false,
+"volume_um3": 4521,
+"z0_um": 0.0,
+"z1_um": 13.7,
+"cut": [
+"頂端"
+]
+},
+{
+"id": 19,
+"confirmed": false,
+"volume_um3": 4346,
+"z0_um": 0.0,
+"z1_um": 12.0,
+"cut": [
+"頂端"
+]
+},
+{
+"id": 20,
+"confirmed": false,
+"volume_um3": 3830,
+"z0_um": 0.0,
+"z1_um": 24.0,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 21,
+"confirmed": false,
+"volume_um3": 2868,
+"z0_um": 0.0,
+"z1_um": 11.6,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 22,
+"confirmed": false,
+"volume_um3": 2525,
+"z0_um": 10.6,
+"z1_um": 33.1,
+"cut": [
+"側邊"
+]
+},
+{
+"id": 23,
+"confirmed": false,
+"volume_um3": 2486,
+"z0_um": 73.7,
+"z1_um": 78.6,
+"cut": [
+"底端"
+]
+},
+{
+"id": 24,
+"confirmed": false,
+"volume_um3": 1767,
+"z0_um": 61.0,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 25,
+"confirmed": false,
+"volume_um3": 1728,
+"z0_um": 63.1,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 26,
+"confirmed": false,
+"volume_um3": 1645,
+"z0_um": 61.0,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 27,
+"confirmed": false,
+"volume_um3": 1331,
+"z0_um": 0.0,
+"z1_um": 21.5,
+"cut": [
+"頂端",
+"側邊"
+]
+},
+{
+"id": 28,
+"confirmed": false,
+"volume_um3": 1261,
+"z0_um": 66.6,
+"z1_um": 78.6,
+"cut": [
+"底端",
+"側邊"
+]
+},
+{
+"id": 29,
+"confirmed": false,
+"volume_um3": 993,
+"z0_um": 0.0,
+"z1_um": 20.8,
+"cut": [
+"頂端",
+"側邊"
+]
+}
+]
+}
