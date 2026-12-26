@@ -18,6 +18,14 @@ h2#ttl{font-size:1.05rem;margin:10px 0 0}
 #info th:first-child,#info td:first-child{text-align:left}
 #info th{font-weight:600}
 #info p{margin:6px 0;max-width:760px}
+#slices{margin:12px 0 4px}
+#slices h3{font-size:1rem;margin:0 0 6px}
+#slices .row{display:flex;flex-wrap:wrap;gap:10px}
+#slices figure{margin:0;flex:1 1 220px;max-width:440px}
+#slices img,#slices .none{display:block;width:100%;aspect-ratio:1;border-radius:6px;background:#111}
+#slices .none{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1px dashed var(--line);color:var(--fg);box-sizing:border-box;padding:12px}
+#slices figcaption{font-size:.88rem;margin-top:4px}
+#slices p{margin:6px 0;max-width:760px;font-size:.9rem}
 .sw2{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -27,12 +35,14 @@ h2#ttl{font-size:1.05rem;margin:10px 0 0}
     <button id="prev">← 上一顆</button><button id="next">下一顆 →</button></div>
   <h2 id="ttl"></h2>
   <div class="stage"><div id="view"></div><div id="panel"></div></div>
+  <div id="slices"></div>
   <div id="info"></div>
 </div>
 <script type="module">
 import { mount } from "../../lib/viewer.js";
 const qs = new URLSearchParams(location.search);
 const D = await (await fetch("data.json?v=" + (qs.get("v") || ""))).json();
+const SL = await (await fetch("slices.json?v=" + (qs.get("v") || ""))).json();
 const N = D.nuclei, byId = new Map(N.map((n) => [n.id, n]));
 const cur = qs.get("n") && byId.has(+qs.get("n")) ? +qs.get("n") : 0;          // 0＝全部畫在一起
 const GREY = "#7d7d7d", AMBER = "#e69f00", BLUE = "#0072b2";
@@ -99,6 +109,20 @@ if (!cur) {
 }
 document.getElementById("ttl").textContent = title;
 document.getElementById("info").innerHTML = info;
+const sl = cur && SL.nuclei[cur];
+if (sl) {
+  const src = (k) => `slices/n${String(cur).padStart(2, "0")}_${k}.webp?v=${SL.round}`;
+  const fig = (k, cap, alt) => `<figure><img src="${src(k)}" alt="${alt}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
+  const sw = (c) => `<span class="sw2" style="background:${c}"></span>`;
+  const mTxt = sl.area_m ? `面積 ${num(sl.area_m)} µm²` : "模型在這一層沒有圈這顆";
+  document.getElementById("slices").innerHTML = `<h3>切面：第 ${sl.z + 1} 層（共 ${SL.planes} 層，深度 ${sl.depth} µm）</h3><div class="row">`
+    + fig("raw", "原始影像", `核 ${cur} 第 ${sl.z + 1} 層的原始影像`)
+    + (sl.human ? fig("human", `${sw("#ffd400")}人工標註（面積 ${num(sl.area_h)} µm²）`, `同一張影像加上人工標註的輪廓`)
+                : `<figure><div class="none">這顆還沒有人工標註</div><figcaption>人工標註</figcaption></figure>`)
+    + fig("model", `${sw("#56b4e9")}第 ${SL.round} 輪模型標註（${mTxt}）`, `同一張影像加上模型標註的輪廓`)
+    + `</div><p>三張是同一層、同一個範圍（邊長 ${sl.width} µm），選的是這顆核${sl.human ? "人工範圍" : ""}面積最大的那一層。粗線是這顆核，細白線是同一層其他的核，左下的白色橫線是 10 µm。`
+    + (sl.human ? `模型這張是它不看人工結果、自己切的。` : "") + `影像是上下相鄰共 3 層的平均。</p>`;
+}
 const sc = { title, up: [0, -1, 0], front: [0, 0, -1], groups };            // 正面＝從影像最淺的一面往深處看
 await mount(URL.createObjectURL(new Blob([JSON.stringify(sc)], { type: "application/json" })));
 

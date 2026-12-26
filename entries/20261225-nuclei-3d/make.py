@@ -11,7 +11,7 @@
 （最後一種模型已經看過這顆的答案，不是公平的測驗）。對應的那一顆＝落在人工範圍內體素最多的編號。
 
 用法（在任何地方）：/home/wanju/work/segmentation/fly/.venv/bin/python make.py   約 3 分鐘（多切一次整疊）
-每多確認一顆核、跑完新一輪後重跑，再 build.py、publish.sh。
+每多確認一顆核、跑完新一輪後重跑，再 build.py、publish.sh。最後會接著跑 slices.py（每顆核的切面圖）。
 """
 import colorsys, json, os, sys
 import numpy as np
@@ -98,3 +98,6 @@ json.dump(out, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
 for old in ("scene.json", "nuclei.json"):
     if os.path.exists(os.path.join(HERE, old)): os.remove(os.path.join(HERE, old))
 print(f"第 {rnd} 輪：確認 {locked} 顆、未確認 {len(nuclei) - locked} 顆；寫出 {p}（{os.path.getsize(p) / 1e6:.2f} MB）")
+
+import subprocess
+subprocess.run([sys.executable, os.path.join(HERE, "slices.py")], check=True)
