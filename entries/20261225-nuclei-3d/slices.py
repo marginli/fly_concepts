@@ -69,7 +69,7 @@ for c in range(1, int(lab.max()) + 1):
         mlayer = free[z]
     else:
         mc, mlayer = c, lab[z]
-    both = f[z] | (mlayer == mc)
+    both = f[z] | ((mlayer == mc) if mc else False)
     ys, xs = np.nonzero(both)
     side = max(ys.max() - ys.min() + 1, xs.max() - xs.min() + 1); side = min(int(side * 1.5) + 12, ny, nx)
     y0 = int(np.clip((ys.min() + ys.max() + 1 - side) // 2, 0, ny - side)); x0 = int(np.clip((xs.min() + xs.max() + 1 - side) // 2, 0, nx - side))

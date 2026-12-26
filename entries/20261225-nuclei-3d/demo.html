@@ -88,10 +88,12 @@ if (!cur) {
     const rows = [["人工確認的範圍", n.color, n, null]];
     its.push(item("訓練前：模型第 0 輪切的", S[n.r0.shape], GREY, 0.28, { tip: tip("訓練前（第 0 輪）", n.r0) })); rows.push(["訓練前：模型第 0 輪切的", GREY, n.r0, n.r0]);
     if (n.prop.round > 0) { its.push(item(`確認當時：模型第 ${n.prop.round} 輪的提案`, S[n.prop.shape], AMBER, 0.3, { tip: tip(`第 ${n.prop.round} 輪的提案`, n.prop), visible: false })); rows.push([`確認當時：模型第 ${n.prop.round} 輪的提案（還沒看過這顆）`, AMBER, n.prop, n.prop]); }
-    its.push(item(`訓練後：模型第 ${D.round} 輪自己切的`, S[n.after.shape], BLUE, 0.3, { tip: tip(`訓練後（第 ${D.round} 輪）`, n.after) })); rows.push([`訓練後：模型第 ${D.round} 輪自己切的（已學過這顆）`, BLUE, n.after, n.after]);
+    if (n.after) its.push(item(`訓練後：模型第 ${D.round} 輪自己切的`, S[n.after.shape], BLUE, 0.3, { tip: tip(`訓練後（第 ${D.round} 輪）`, n.after) }));
+    if (n.after) rows.push([`訓練後：模型第 ${D.round} 輪自己切的（已學過這顆）`, BLUE, n.after, n.after]);
     groups = [{ name: "這顆核的幾種範圍", items: its }, { name: "參考", items: [frame(true)] }];
     info = `<table><tr><th>範圍</th><th>體積（µm³）</th><th>深度（µm）</th><th>和人工確認的重疊率</th><th>比人工多圈的（µm³）</th><th>比人工少圈的（µm³）</th></tr>`
       + rows.map(([nm, c, o, cmp]) => `<tr><td><span class="sw2" style="background:${c}"></span>${nm}</td><td>${num(o.vol)}</td><td>${Math.round(o.z0)}–${Math.round(o.z1)}</td><td>${cmp ? pct(cmp.iou) : "—"}</td><td>${cmp ? num(cmp.removed) : "—"}</td><td>${cmp ? num(cmp.added) : "—"}</td></tr>`).join("") + `</table>`
+      + (n.after ? "" : `<p>訓練後（第 ${D.round} 輪）：模型自己切的時候，在這顆核的位置沒有留下任何東西，所以沒有藍色的範圍可以比。</p>`)
       + `<p>不透明的是人工確認的範圍，半透明的是模型切的。重疊率＝兩個範圍共同的部分 ÷ 兩個範圍合起來的部分，100% 表示完全一樣。`
       + (n.prop.round > 0 ? `「確認當時的提案」預設沒有畫出來，可以在右邊勾選。` : `這是第一顆被確認的核，確認當時的提案就是第 0 輪切的，所以只列一次。`) + `</p>`
       + `<p>「訓練後」那一列要保守看：模型訓練時已經看過這顆核的人工範圍，切得接近是應該的，不能當成它在沒看過的核上的表現。比較公平的數字是「確認當時的提案」那一列。</p>`;
