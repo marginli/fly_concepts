@@ -43,6 +43,7 @@ import { mount } from "../../lib/viewer.js";
 const qs = new URLSearchParams(location.search);
 const D = await (await fetch("data.json?v=" + (qs.get("v") || ""))).json();
 const SL = await (await fetch("slices.json?v=" + (qs.get("v") || ""))).json();
+let CE = { cells: {}, source: "" }; try { CE = await (await fetch("cells.json?v=" + (qs.get("v") || ""))).json(); } catch (e) {}
 const N = D.nuclei, byId = new Map(N.map((n) => [n.id, n]));
 const cur = qs.get("n") && byId.has(+qs.get("n")) ? +qs.get("n") : 0;          // 0＝全部畫在一起
 const GREY = "#7d7d7d", AMBER = "#e69f00", BLUE = "#0072b2";
@@ -52,6 +53,15 @@ const tip = (name, o) => `${name}｜體積 ${num(o.vol)} µm³｜深度 ${Math.r
 const PORE = "#ffffff", nPores = (n) => (n.pores ? n.pores.length / 3 : 0);
 const poreItem = (name, p, extra = {}) => ({ kind: "points", name, color: PORE, size: 1.6, p, ...extra });
 const item = (name, m, color, opacity, extra = {}) => ({ kind: "mesh", name, color, opacity, v: m.v, f: m.f, ...extra });
+
+// 細胞本體（細胞核＋核外到細胞膜）：cells.json，編號和細胞核相同
+const cellOf = (id) => CE.cells[id];
+const cellName = (id, c) => `細胞 ${id} 的細胞膜（${c.confirmed ? "人工確認" : CE.source + "切的，還沒確認"}）`;
+const cellItem = (n, c, visible) => item(cellName(n.id, c), c.mesh, n.color, c.confirmed ? 0.3 : 0.18, { visible,
+  tip: `${cellName(n.id, c)}｜細胞體積 ${num(c.vol)} µm³，其中核外 ${num(c.cyto)} µm³｜深度 ${Math.round(c.z0)}–${Math.round(c.z1)} µm` });
+const cellNote = (n, c) => `<p>半透明的外殼是這顆核所屬細胞的細胞膜：細胞體積 ${num(c.vol)} µm³，其中核外的部分 ${num(c.cyto)} µm³。`
+  + (c.confirmed ? "這顆細胞的外框是人工逐張確認的。" : `這是${CE.source}切的，還沒有人檢查，預設沒有畫出來，可以在右邊勾選。`)
+  + `細胞膜在這裡指核膜外面、標註者認定為細胞邊界的那條暗線，這個認定還沒有用別的方法證實（詳見下方說明）。</p>`;
 
 // 選單
 const sel = document.getElementById("sel");
@@ -81,6 +91,9 @@ if (!cur) {
             { name: `模型切出、還沒確認（${N.length - D.locked} 顆，半透明）`, items: N.filter((n) => !n.confirmed).map(mk) },
             { name: "參考", items: [frame(false)] }];
   const allP = N.flatMap((n) => n.pores || []);
+  const withCell = N.filter((n) => cellOf(n.id)), cOK = withCell.filter((n) => cellOf(n.id).confirmed), cNo = withCell.filter((n) => !cellOf(n.id).confirmed);
+  if (withCell.length) groups.splice(2, 0, { name: `細胞膜（半透明外殼；人工確認 ${cOK.length} 顆，${CE.source}切的 ${cNo.length} 顆預設不畫）`,
+    items: [...cOK.map((n) => cellItem(n, cellOf(n.id), true)), ...cNo.map((n) => cellItem(n, cellOf(n.id), false))] });
   if (allP.length) groups.splice(2, 0, { name: "核孔", items: [poreItem(`程式找到的高信心核孔（${allP.length / 3} 個，白點）`, allP)] });
   const rows = N.map((n) => `<tr><td><span class="sw2" style="background:${n.color}"></span><a href="?n=${n.id}">核 ${n.id}</a></td><td>${n.confirmed ? "已確認" : "未確認"}</td><td>${num(n.vol)}</td><td>${Math.round(n.z0)}–${Math.round(n.z1)}</td><td>${cutTxt(n)}</td></tr>`).join("");
   info = `<p>點表格裡的編號，或用上面的選單，可以單獨看一顆。</p><table><tr><th>編號</th><th>狀態</th><th>體積（µm³）</th><th>深度（µm）</th><th>是否完整</th></tr>${rows}</table>`;
@@ -115,6 +128,7 @@ if (!cur) {
       + (n.vol < 10000 ? `這顆體積偏小：可能是被影像邊界切剩的核，也可能不是細胞核。` : "") + `</p>`;
   }
 }
+if (cur && cellOf(cur)) { const n = byId.get(cur), c = cellOf(cur); groups[0].items.push(cellItem(n, c, c.confirmed)); info = cellNote(n, c) + info; }
 document.getElementById("ttl").textContent = title;
 document.getElementById("info").innerHTML = info;
 const sl = cur && SL.nuclei[cur];
