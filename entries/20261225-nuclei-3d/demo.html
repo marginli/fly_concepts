@@ -100,7 +100,8 @@ if (!cur) {
   const withCell = N.filter((n) => cellOf(n.id)), cOK = withCell.filter((n) => cellOf(n.id).confirmed), cNo = withCell.filter((n) => !cellOf(n.id).confirmed);
   if (withCell.length) groups.splice(2, 0, { name: `細胞膜（半透明外殼；人工確認 ${cOK.length} 顆，${CE.source}切的 ${cNo.length} 顆預設不畫）`,
     items: [...cOK.map((n) => cellItem(n, cellOf(n.id), true)), ...cNo.map((n) => cellItem(n, cellOf(n.id), false))] });
-  if (allP.length) groups.splice(2, 0, { name: "核孔", items: [poreItem(`程式找到的高信心核孔（${allP.length / 3} 個，白點）`, allP)] });
+  if (allP.length) groups.splice(2, 0, { name: `核孔（程式找到的高信心核孔，共 ${allP.length / 3} 個，白點；每顆核可以分別勾選）`,
+    items: N.filter((n) => n.pores).map((n) => poreItem(`核 ${n.id} 的核孔（${nPores(n)} 個）`, n.pores)) });
   const rows = N.map((n) => `<tr><td><span class="sw2" style="background:${n.color}"></span><a href="?n=${n.id}">核 ${n.id}</a></td><td>${n.confirmed ? "已確認" : "未確認"}</td><td>${num(n.vol)}</td><td>${Math.round(n.z0)}–${Math.round(n.z1)}</td><td>${cutTxt(n)}</td></tr>`).join("");
   info = `<p>點表格裡的編號，或用上面的選單，可以單獨看一顆。</p><table><tr><th>編號</th><th>狀態</th><th>體積（µm³）</th><th>深度（µm）</th><th>是否完整</th></tr>${rows}</table>`;
 } else {
