@@ -79,6 +79,23 @@ def other(key, vol, f):
             "added": round(int((f & ~p).sum()) * VOX), "removed": round(int((p & ~f).sum()) * VOX)}
 
 
+pores_path = f"rounds/r{rnd:02d}_pores3d.json"                 # 高信心核孔（~/work/segmentation/fly/pores_3d.py；base 不同就重算）
+if not (os.path.exists(pores_path) and json.load(open(pores_path))["base"] == info["base"]):
+    import subprocess
+    subprocess.run([sys.executable, "pores_3d.py", pores_path], check=True)
+PORES = json.load(open(pores_path))["pores"]
+LIFT = 0.8                                                     # 畫的時候把點從核的中心軸往外推 0.8 µm，免得一半埋在外形裡
+
+
+def pores(c, f):
+    P = np.array(PORES.get(str(c), []), dtype=float).reshape(-1, 4)
+    if not len(P):
+        return None
+    zz, yy, xx = np.nonzero(f); cx, cy = xx.mean() * XY_UM, yy.mean() * XY_UM
+    d = P[:, :2] - [cx, cy]; P[:, :2] += LIFT * d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6)
+    return np.round(P[:, :3], 1).ravel().tolist()
+
+
 nuclei = []
 for c in range(1, int(lab.max()) + 1):
     f = lab == c
@@ -89,6 +106,7 @@ for c in range(1, int(lab.max()) + 1):
         before = json.load(open(f"rounds/r{c:02d}_init_before.json"))["base"]      # 第 c 輪確認的就是核 c
         n["prop"] = other(f"p{c}", read(before), f); n["prop"]["round"] = c - 1
         n["after"] = other("free", free, f)
+        n["pores"] = pores(c, f)
     nuclei.append(n)
     print(c, "確認" if c <= locked else "未確認", n["vol"], "r0", n["r0"] and n["r0"]["iou"], "提案", n.get("prop", {}).get("iou"), "訓練後", n.get("after", {}) and n.get("after", {}).get("iou"), flush=True)
 
