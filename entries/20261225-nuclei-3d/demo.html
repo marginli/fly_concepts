@@ -9,6 +9,8 @@ body{margin:0}
 .bar button{cursor:pointer}
 .bar button:disabled{opacity:.4;cursor:default}
 .bar .lab{font-weight:600}
+.bar .chk{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer}
+.bar .chk input{width:18px;height:18px;margin:0}
 h2#ttl{font-size:1.05rem;margin:10px 0 0}
 #view{height:520px;min-height:0}
 #panel{max-height:520px}
@@ -32,7 +34,8 @@ h2#ttl{font-size:1.05rem;margin:10px 0 0}
 </head><body>
 <div class="wrap" id="wrap">
   <div class="bar"><span class="lab">畫面</span><select id="sel" aria-label="選擇畫面"></select>
-    <button id="prev">← 上一顆</button><button id="next">下一顆 →</button></div>
+    <button id="prev">← 上一顆</button><button id="next">下一顆 →</button>
+    <label class="chk"><input type="checkbox" id="cellchk"> 畫細胞膜</label></div>
   <h2 id="ttl"></h2>
   <div class="stage"><div id="view"></div><div id="panel"></div></div>
   <div id="slices"></div>
@@ -55,7 +58,8 @@ const poreItem = (name, p, extra = {}) => ({ kind: "points", name, color: PORE, 
 const item = (name, m, color, opacity, extra = {}) => ({ kind: "mesh", name, color, opacity, v: m.v, f: m.f, ...extra });
 
 // 細胞本體（細胞核＋核外到細胞膜）：cells.json，編號和細胞核相同
-const cellOf = (id) => CE.cells[id];
+const showCells = qs.get("cell") !== "0";                                     // 網址 ?cell=0＝不畫細胞膜；預設要畫
+const cellOf = (id) => showCells ? CE.cells[id] : undefined;
 const cellName = (id, c) => `細胞 ${id} 的細胞膜（${c.confirmed ? "人工確認" : CE.source + "切的，還沒確認"}）`;
 const cellItem = (n, c, visible) => item(cellName(n.id, c), c.mesh, n.color, c.confirmed ? 0.3 : 0.18, { visible,
   tip: `${cellName(n.id, c)}｜細胞體積 ${num(c.vol)} µm³，其中核外 ${num(c.cyto)} µm³｜深度 ${Math.round(c.z0)}–${Math.round(c.z1)} µm` });
@@ -73,6 +77,8 @@ for (const n of N) add(n.confirmed ? g1 : g2, n.id, `核 ${n.id}（${num(n.vol)}
 sel.append(g1, g2);
 const go = (id) => { const q = new URLSearchParams(location.search); if (id) q.set("n", id); else q.delete("n"); location.search = q.toString(); };
 sel.onchange = () => go(+sel.value);
+const chk = document.getElementById("cellchk"); chk.checked = showCells; chk.disabled = !Object.keys(CE.cells).length;
+chk.onchange = () => { const q = new URLSearchParams(location.search); if (chk.checked) q.delete("cell"); else q.set("cell", "0"); location.search = q.toString(); };
 const order = [0, ...N.map((n) => n.id)], at = order.indexOf(cur);
 document.getElementById("prev").disabled = at <= 0; document.getElementById("next").disabled = at >= order.length - 1;
 document.getElementById("prev").onclick = () => go(order[at - 1]); document.getElementById("next").onclick = () => go(order[at + 1]);

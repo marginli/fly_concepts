@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap">
 <p><a href="../../">← 回條目清單</a></p>
 <header><h1>共軛焦影像裡的細胞核（3D，修正進行中）</h1><p class="sub">2026-12-25　資料：共軛焦顯微影像一疊（果蠅腦，應為 KC 細胞；117 × 117 × 79 µm）</p></header>
-<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=294641f2" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=0fd92de6" style="width:100%;height:900px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
 <div class="desc"><h2>這張圖在看什麼</h2>
 <p>共軛焦顯微鏡可以一層一層地拍組織的內部。這裡是一疊果蠅腦組織的影像，拍的應該是 <b>KC</b>（Kenyon cell，凱尼恩細胞；組成蕈狀體的神經元，蕈狀體是果蠅腦裡把氣味和好壞經驗連起來的結構）的細胞本體，細胞種類還沒有另外查證。影像由 223 張由淺到深的切片疊成，範圍是 117 × 117 × 79 µm（灰色框線；79 µm 那一邊是深度）。圖裡每一團有顏色的東西是一顆<b>細胞核</b>的立體外形。顏色只用來區分不同的核，沒有其他意義。</p>
 <p>圖上的尺寸和體積都是照影像量到的數字。這裡的核直徑有幾十 µm，比一般果蠅神經元的核大得多，因為樣本經過膨脹處理（把組織等比例撐大再拍）。倍率大約是 16 倍，這是提供資料的人憑印象給的數字，還沒有對過實驗紀錄，所以圖上的數字都沒有換算回原本的大小。照 16 倍粗估，唯一完整拍到的核 1 原本直徑約 3.5 µm。</p>
@@ -29,9 +29,11 @@
 <ul>
 <li><b>細胞膜怎麼認的</b>：這疊影像沒有專門標細胞膜的染色。標註者把核膜外面、圍住細胞質的那條暗線當作細胞膜。這是目前採用的工作定義，還沒有用別的方法（例如膜的染色或電子顯微鏡）證實。</li>
 <li><b>人工確認的只有細胞 1</b>：標註者在 56 張切片上逐張圈出它的範圍，中間沒看的切片由前後兩張推算；圈好之後，程式再把外框對齊到那條暗線的正中央（平均往內移 0.7 µm）。它的體積約 154,200 µm³，其中核外的部分約 65,700 µm³。全部畫在一起時，只有這一顆的外殼預設畫出來。</li>
-<li><b>其餘 22 顆是電腦模型切的</b>：模型只學過細胞 1 這一個範例，還沒有人檢查，預設不畫，可以在右邊的清單勾選。</li>
+<li><b>要不要畫細胞膜可以自己選</b>：圖上方有「畫細胞膜」的勾選框，取消勾選後，所有外殼都不畫，只剩細胞核和核孔。</li>
+<li><b>其餘 17 顆是電腦模型切的</b>：模型只學過細胞 1 這一個範例，還沒有人檢查，預設不畫，可以在右邊的清單勾選。</li>
+<li><b>細胞 2 沒有外殼</b>：標註者在核 2 外面找不到明顯的細胞膜，所以先把核膜直接當成它的細胞膜，細胞的範圍就等於核。</li>
+<li><b>核 13、15、16、22 沒有外殼</b>：標註者檢查模型切的結果時，判定這四個不是細胞，所以拿掉。另外有四個（12、18、21、24）標註者看不出來是不是細胞：18、21、24 的外殼暫時保留；核 12 太小，模型本來就沒有切出核外的部分，所以沒有外殼。</li>
 <li><b>模型有多準</b>：目前只有一個粗略的檢查。讓模型只看細胞 1 的上半部來學，再去切它沒看過的下半部，切出的範圍和人工圈的重疊率是 82%。這只是一顆細胞的一半，不能代表它在其他細胞上的表現；外殼的形狀之後會變。</li>
-<li><b>核 12 沒有外殼</b>：它太小，模型沒有切出核外的部分。</li>
 </ul>
 <h2>白點：程式找到的核孔</h2>
 <p>核孔是核膜上讓分子進出細胞核的通道。在這疊影像裡，核膜看起來是一條暗線，核孔是把暗線截斷的亮點（這是標註者辨認核孔的方式）。2026-12-27 起，圖上的白點是程式在 10 顆確認過的核上找到的核孔，共 633 個；單獨看一顆核時，把半透明的範圍關掉會比較清楚。</p>
