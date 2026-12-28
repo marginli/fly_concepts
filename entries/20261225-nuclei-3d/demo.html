@@ -71,7 +71,8 @@ const cellNote = (n, c) => `<p>半透明的外殼是這顆核所屬細胞的細�
 
 // 粒線體與核仁：organelles.json（make_organelles.py）
 const seeIn = qs.get("in") === "1", NUC_OP = seeIn ? 0.3 : 1;                 // 網址 ?in=1＝確認過的核畫成半透明，才看得到核裡的核仁
-const MITO = "#ff5ad0", MITO_OK = "#00d26a", NCL = "#ffdc00", NCL_M = "#ff7a00";
+const MANY = "linear-gradient(90deg,#e0564f,#e6c84a,#4fc46a,#4a8fe0,#b05ad0)";   // 清單上的色塊：這一項裡每一塊各一色
+const MITO = MANY, MITO_OK = MANY, NCL = "#ffdc00", NCL_M = "#ff7a00";
 // 每一塊粒線體各一色：外形的 parts＝各塊的頂點數，依序取色相（黃金比例間隔），seed 讓不同組錯開
 const partColours = (m, seed) => { const c = new Array(m.v.length); let k = 0;
   m.parts.forEach((nv, i) => { const h = ((i + seed) * 0.61803398875) % 1, a = 0.75, f = (n) => { const q = (n + h * 12) % 12; return 0.6 - a * 0.4 * Math.max(-1, Math.min(q - 3, 9 - q, 1)); };
