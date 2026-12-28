@@ -43,7 +43,7 @@ h2#ttl{font-size:1.05rem;margin:10px 0 0}
   <div id="info"></div>
 </div>
 <script type="module">
-import { mount } from "../../lib/viewer.js?v=1228";
+import { mount } from "../../lib/viewer.js?v=1228b";
 const qs = new URLSearchParams(location.search);
 const D = await (await fetch("data.json?v=" + (qs.get("v") || ""))).json();
 const SL = await (await fetch("slices.json?v=" + (qs.get("v") || ""))).json();
@@ -75,7 +75,7 @@ const MANY = "linear-gradient(90deg,#e0564f,#e6c84a,#4fc46a,#4a8fe0,#b05ad0)";  
 const MITO = MANY, MITO_OK = MANY, NCL = "#ffdc00", NCL_M = "#ff7a00";
 // 每一塊粒線體各一色：外形的 parts＝各塊的頂點數，依序取色相（黃金比例間隔），seed 讓不同組錯開
 const partColours = (m, seed) => { const c = new Array(m.v.length); let k = 0;
-  m.parts.forEach((nv, i) => { const h = ((i + seed) * 0.61803398875) % 1, a = 0.75, f = (n) => { const q = (n + h * 12) % 12; return 0.6 - a * 0.4 * Math.max(-1, Math.min(q - 3, 9 - q, 1)); };
+  m.parts.forEach((nv, i) => { const h = ((i + seed) * 0.61803398875) % 1, L = [0.5, 0.62, 0.42][i % 3], f = (n) => { const q = (n + h * 12) % 12; return L - Math.min(L, 1 - L) * Math.max(-1, Math.min(q - 3, 9 - q, 1)); };   // 飽和度全滿，明暗三段輪流，相鄰的塊比較好分
     const r = f(0), g = f(8), b = f(4); for (let j = 0; j < nv; j++) { c[k++] = r; c[k++] = g; c[k++] = b; } }); return c; };
 const mitoName = (c) => (+c ? `細胞 ${c} 裡的粒線體` : "不在任何已切出的細胞裡的粒線體");
 const mitoItem = (c, m, visible) => item(`${mitoName(c)}（模型找的，${m.n} 塊）`, m.mesh, MITO, 1, { visible, c: partColours(m.mesh, +c * 7), tip: `${mitoName(c)}｜模型找的，沒有人逐個檢查｜${m.n} 塊，共 ${num(m.vol)} µm³` });
@@ -124,8 +124,8 @@ if (!cur) {
   const mk_ = Object.keys(OG.mito), nk_ = Object.keys(OG.nucleolus);
   if (nk_.length) groups.splice(2, 0, { name: `核仁（黃色＝看圖圈的 ${nk_.filter((k) => OG.nucleolus[k].eye).length} 顆；橘色＝模型找的，預設不畫。在核裡面，要勾上方的「核畫成半透明」才看得到）`,
     items: nk_.flatMap((k) => nclItems(k, OG.nucleolus[k])) });
-  if (mk_.length) groups.splice(2, 0, { name: `粒線體（每一塊各一種顏色；分兩種來源：標註者判定的，和${OG.mito_model}找的。後者沒有人逐個檢查，預設只畫細胞 1）`,
-    items: [...(OG.mito_judged ? [judgedItem()] : []), ...mk_.filter((k) => +k).map((k) => mitoItem(k, OG.mito[k], k === "1")), ...(OG.mito["0"] ? [mitoItem("0", OG.mito["0"], false)] : [])] });
+  if (mk_.length) groups.splice(2, 0, { name: `粒線體（每一塊各一種顏色；分兩種來源：標註者判定的，和${OG.mito_model}找的。後者沒有人逐個檢查，預設不畫，可以逐顆細胞勾選）`,
+    items: [...(OG.mito_judged ? [judgedItem()] : []), ...mk_.filter((k) => +k).map((k) => mitoItem(k, OG.mito[k], false)), ...(OG.mito["0"] ? [mitoItem("0", OG.mito["0"], false)] : [])] });
   const rows = N.map((n) => `<tr><td><span class="sw2" style="background:${n.color}"></span><a href="?n=${n.id}">核 ${n.id}</a></td><td>${n.confirmed ? "已確認" : "未確認"}</td><td>${num(n.vol)}</td><td>${Math.round(n.z0)}–${Math.round(n.z1)}</td><td>${cutTxt(n)}</td></tr>`).join("");
   info = `<p>點表格裡的編號，或用上面的選單，可以單獨看一顆。</p><table><tr><th>編號</th><th>狀態</th><th>體積（µm³）</th><th>深度（µm）</th><th>是否完整</th></tr>${rows}</table>`;
 } else {
@@ -161,10 +161,10 @@ if (!cur) {
 }
 if (cur && (OG.nucleolus[cur] || OG.mito[cur])) {
   const o = OG.nucleolus[cur], m = OG.mito[cur];
-  if (m) groups.splice(1, 0, { name: "這顆細胞裡的粒線體", items: [...(cur === 1 && OG.mito_judged ? [judgedItem()] : []), mitoItem(cur, m, true)] });
+  if (m) groups.splice(1, 0, { name: "這顆細胞裡的粒線體", items: [...(cur === 1 && OG.mito_judged ? [judgedItem()] : []), mitoItem(cur, m, !(cur === 1 && OG.mito_judged))] });
   if (o) groups.splice(1, 0, { name: "核仁", items: nclItems(cur, o) });
   info += (o ? `<p>核仁：${o.eye ? `黃色是看圖圈出、標註者同意的核仁，${num(o.eye.vol)} µm³，佔這顆核的 ${o.eye.pct}%。` : "這顆核沒有看圖圈出的核仁。"}${o.model ? `橘色是模型認為是核仁的部分（${o.model.n} 塊，共 ${num(o.model.vol)} µm³），沒有人檢查${o.eye ? "，預設不畫" : ""}。` : ""}核仁在核裡面，要勾上方的「核畫成半透明」才看得到。</p>` : "")
-    + (m ? `<p>粒線體每一塊各畫一種顏色（顏色只用來區分不同塊，沒有別的意思）。${OG.mito_model}在這顆細胞的範圍裡找到 ${m.n} 塊，共 ${num(m.vol)} µm³，沒有人逐個檢查${cur === 1 ? "；標註者逐個判定為粒線體的 18 塊另外列一項，兩項的位置大多重疊，可以在右邊分別勾選" : ""}。細胞的範圍${cellOf(cur) && cellOf(cur).confirmed ? "是人工確認的" : "是模型切的，還沒確認"}（詳見下方說明）。</p>` : "");
+    + (m ? `<p>粒線體每一塊各畫一種顏色（顏色只用來區分不同塊，沒有別的意思）。${OG.mito_model}在這顆細胞的範圍裡找到 ${m.n} 塊，共 ${num(m.vol)} µm³，沒有人逐個檢查${cur === 1 ? "；標註者逐個判定為粒線體的 18 塊另外列一項。兩項的位置大多重疊，同時畫會互相蓋住，所以這裡預設只畫標註者判定的，模型找的可以在右邊勾選" : ""}。細胞的範圍${cellOf(cur) && cellOf(cur).confirmed ? "是人工確認的" : "是模型切的，還沒確認"}（詳見下方說明）。</p>` : "");
 }
 if (cur && cellOf(cur)) { const n = byId.get(cur), c = cellOf(cur); groups[0].items.push(cellItem(n, c, c.confirmed)); info = cellNote(n, c) + info; }
 document.getElementById("ttl").textContent = title;
