@@ -35,7 +35,8 @@ h2#ttl{font-size:1.05rem;margin:10px 0 0}
 <div class="wrap" id="wrap">
   <div class="bar"><span class="lab">畫面</span><select id="sel" aria-label="選擇畫面"></select>
     <button id="prev">← 上一顆</button><button id="next">下一顆 →</button>
-    <label class="chk"><input type="checkbox" id="cellchk"> 畫細胞膜</label></div>
+    <label class="chk"><input type="checkbox" id="cellchk"> 畫細胞膜</label>
+    <label class="chk"><input type="checkbox" id="seechk"> 核畫成半透明（看核仁）</label></div>
   <h2 id="ttl"></h2>
   <div class="stage"><div id="view"></div><div id="panel"></div></div>
   <div id="slices"></div>
@@ -47,6 +48,7 @@ const qs = new URLSearchParams(location.search);
 const D = await (await fetch("data.json?v=" + (qs.get("v") || ""))).json();
 const SL = await (await fetch("slices.json?v=" + (qs.get("v") || ""))).json();
 let CE = { cells: {}, source: "" }; try { CE = await (await fetch("cells.json?v=" + (qs.get("v") || ""))).json(); } catch (e) {}
+let OG = { mito: {}, nucleolus: {} }; try { OG = await (await fetch("organelles.json?v=" + (qs.get("v") || ""))).json(); } catch (e) {}
 const N = D.nuclei, byId = new Map(N.map((n) => [n.id, n]));
 const cur = qs.get("n") && byId.has(+qs.get("n")) ? +qs.get("n") : 0;          // 0＝全部畫在一起
 const GREY = "#7d7d7d", AMBER = "#e69f00", BLUE = "#0072b2";
@@ -67,6 +69,16 @@ const cellNote = (n, c) => `<p>半透明的外殼是這顆核所屬細胞的細�
   + (c.confirmed ? "這顆細胞的外框是人工逐張確認的。" : `這是${CE.source}切的，還沒有人檢查，預設沒有畫出來，可以在右邊勾選。`)
   + `細胞膜在這裡指核膜外面、標註者認定為細胞邊界的那條暗線，這個認定還沒有用別的方法證實（詳見下方說明）。</p>`;
 
+// 粒線體與核仁：organelles.json（make_organelles.py）
+const seeIn = qs.get("in") === "1", NUC_OP = seeIn ? 0.3 : 1;                 // 網址 ?in=1＝確認過的核畫成半透明，才看得到核裡的核仁
+const MITO = "#ff5ad0", MITO_OK = "#00d26a", NCL = "#ffdc00", NCL_M = "#ff7a00";
+const mitoName = (c) => (+c ? `細胞 ${c} 裡的粒線體` : "不在任何已切出的細胞裡的粒線體");
+const mitoItem = (c, m, visible) => item(`${mitoName(c)}（模型找的，${m.n} 塊）`, m.mesh, MITO, 1, { visible, tip: `${mitoName(c)}｜模型找的，沒有人逐個檢查｜${m.n} 塊，共 ${num(m.vol)} µm³` });
+const judgedItem = () => item(`細胞 1：標註者判定為粒線體的 ${OG.mito_judged.n} 塊`, OG.mito_judged.mesh, MITO_OK, 1, { tip: `標註者判定為粒線體的 ${OG.mito_judged.n} 塊｜共 ${num(OG.mito_judged.vol)} µm³` });
+const nclItems = (id, o) => [
+  ...(o.eye ? [item(`核 ${id} 的核仁（看圖圈的，標註者同意）`, o.eye.mesh, NCL, 1, { tip: `核 ${id} 的核仁（看圖圈的）｜${num(o.eye.vol)} µm³，佔這顆核的 ${o.eye.pct}%` })] : []),
+  ...(o.model ? [item(`核 ${id}：模型認為是核仁的（${o.model.n} 塊）`, o.model.mesh, NCL_M, 0.75, { visible: !o.eye, tip: `核 ${id}：模型認為是核仁的｜${o.model.n} 塊，共 ${num(o.model.vol)} µm³，佔這顆核的 ${o.model.pct}%｜沒有人檢查` })] : [])];
+
 // 選單
 const sel = document.getElementById("sel");
 const add = (parent, v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; if (v === cur) o.selected = true; parent.appendChild(o); };
@@ -78,6 +90,8 @@ sel.append(g1, g2);
 const go = (id) => { const q = new URLSearchParams(location.search); if (id) q.set("n", id); else q.delete("n"); location.search = q.toString(); };
 sel.onchange = () => go(+sel.value);
 const chk = document.getElementById("cellchk"); chk.checked = showCells; chk.disabled = !Object.keys(CE.cells).length;
+const see = document.getElementById("seechk"); see.checked = seeIn; see.disabled = !Object.keys(OG.nucleolus).length;
+see.onchange = () => { const q = new URLSearchParams(location.search); if (see.checked) q.set("in", "1"); else q.delete("in"); location.search = q.toString(); };
 chk.onchange = () => { const q = new URLSearchParams(location.search); if (chk.checked) q.delete("cell"); else q.set("cell", "0"); location.search = q.toString(); };
 const order = [0, ...N.map((n) => n.id)], at = order.indexOf(cur);
 document.getElementById("prev").disabled = at <= 0; document.getElementById("next").disabled = at >= order.length - 1;
@@ -92,8 +106,8 @@ const frame = (ref) => ({ kind: "lines", name: `影像範圍（${Math.round(X)} 
 let groups, title, info;
 if (!cur) {
   title = `全部 ${N.length} 顆（第 ${D.round} 輪訓練後）`;
-  const mk = (n) => item(`核 ${n.id}`, n.mesh, n.color, n.confirmed ? 1 : 0.4, { tip: tip(`核 ${n.id}（${n.confirmed ? "已確認" : "模型切的，還沒確認"}）`, n) });
-  groups = [{ name: `人工確認過的核（${D.locked} 顆，不透明）`, items: N.filter((n) => n.confirmed).map(mk) },
+  const mk = (n) => item(`核 ${n.id}`, n.mesh, n.color, n.confirmed ? NUC_OP : 0.4, { tip: tip(`核 ${n.id}（${n.confirmed ? "已確認" : "模型切的，還沒確認"}）`, n) });
+  groups = [{ name: `人工確認過的核（${D.locked} 顆，${seeIn ? "半透明" : "不透明"}）`, items: N.filter((n) => n.confirmed).map(mk) },
             { name: `模型切出、還沒確認（${N.length - D.locked} 顆，半透明）`, items: N.filter((n) => !n.confirmed).map(mk) },
             { name: "參考", items: [frame(false)] }];
   const allP = N.flatMap((n) => n.pores || []);
@@ -102,13 +116,18 @@ if (!cur) {
     items: [...cOK.map((n) => cellItem(n, cellOf(n.id), true)), ...cNo.map((n) => cellItem(n, cellOf(n.id), false))] });
   if (allP.length) groups.splice(2, 0, { name: `核孔（程式找到的高信心核孔，共 ${allP.length / 3} 個，白點；每顆核可以分別勾選）`,
     items: N.filter((n) => n.pores).map((n) => poreItem(`核 ${n.id} 的核孔（${nPores(n)} 個）`, n.pores)) });
+  const mk_ = Object.keys(OG.mito), nk_ = Object.keys(OG.nucleolus);
+  if (nk_.length) groups.splice(2, 0, { name: `核仁（黃色＝看圖圈的 ${nk_.filter((k) => OG.nucleolus[k].eye).length} 顆；橘色＝模型找的，預設不畫。在核裡面，要勾上方的「核畫成半透明」才看得到）`,
+    items: nk_.flatMap((k) => nclItems(k, OG.nucleolus[k])) });
+  if (mk_.length) groups.splice(2, 0, { name: `粒線體（綠色＝標註者判定的；粉紅色＝${OG.mito_model}找的，沒有人逐個檢查，預設只畫細胞 1）`,
+    items: [...(OG.mito_judged ? [judgedItem()] : []), ...mk_.filter((k) => +k).map((k) => mitoItem(k, OG.mito[k], k === "1")), ...(OG.mito["0"] ? [mitoItem("0", OG.mito["0"], false)] : [])] });
   const rows = N.map((n) => `<tr><td><span class="sw2" style="background:${n.color}"></span><a href="?n=${n.id}">核 ${n.id}</a></td><td>${n.confirmed ? "已確認" : "未確認"}</td><td>${num(n.vol)}</td><td>${Math.round(n.z0)}–${Math.round(n.z1)}</td><td>${cutTxt(n)}</td></tr>`).join("");
   info = `<p>點表格裡的編號，或用上面的選單，可以單獨看一顆。</p><table><tr><th>編號</th><th>狀態</th><th>體積（µm³）</th><th>深度（µm）</th><th>是否完整</th></tr>${rows}</table>`;
 } else {
   const n = byId.get(cur), S = D.shapes;
   if (n.confirmed) {
     title = `核 ${n.id}：人工確認的範圍，和模型在訓練前、訓練後切的範圍`;
-    const its = [item("人工確認的範圍", n.mesh, n.color, 1, { tip: tip("人工確認", n) })];
+    const its = [item("人工確認的範圍", n.mesh, n.color, NUC_OP, { tip: tip("人工確認", n) })];
     const rows = [["人工確認的範圍", n.color, n, null]];
     its.push(item("訓練前：模型第 0 輪切的", S[n.r0.shape], GREY, 0.28, { tip: tip("訓練前（第 0 輪）", n.r0) })); rows.push(["訓練前：模型第 0 輪切的", GREY, n.r0, n.r0]);
     if (n.prop.round > 0) { its.push(item(`確認當時：模型第 ${n.prop.round} 輪的提案`, S[n.prop.shape], AMBER, 0.3, { tip: tip(`第 ${n.prop.round} 輪的提案`, n.prop), visible: false })); rows.push([`確認當時：模型第 ${n.prop.round} 輪的提案（還沒看過這顆）`, AMBER, n.prop, n.prop]); }
@@ -134,6 +153,13 @@ if (!cur) {
       + `<p>這顆還沒有人檢查，沒有正確答案可以比。${n.r0 ? `右邊可以勾選「訓練前」，看第 0 輪在同一個位置切出來的東西（和現在這顆的重疊率 ${pct(n.r0.iou)}）。` : "第 0 輪在這個位置沒有切出任何東西。"}`
       + (n.vol < 10000 ? `這顆體積偏小：可能是被影像邊界切剩的核，也可能不是細胞核。` : "") + `</p>`;
   }
+}
+if (cur && (OG.nucleolus[cur] || OG.mito[cur])) {
+  const o = OG.nucleolus[cur], m = OG.mito[cur];
+  if (m) groups.splice(1, 0, { name: "這顆細胞裡的粒線體", items: [...(cur === 1 && OG.mito_judged ? [judgedItem()] : []), mitoItem(cur, m, true)] });
+  if (o) groups.splice(1, 0, { name: "核仁", items: nclItems(cur, o) });
+  info += (o ? `<p>核仁：${o.eye ? `黃色是看圖圈出、標註者同意的核仁，${num(o.eye.vol)} µm³，佔這顆核的 ${o.eye.pct}%。` : "這顆核沒有看圖圈出的核仁。"}${o.model ? `橘色是模型認為是核仁的部分（${o.model.n} 塊，共 ${num(o.model.vol)} µm³），沒有人檢查${o.eye ? "，預設不畫" : ""}。` : ""}核仁在核裡面，要勾上方的「核畫成半透明」才看得到。</p>` : "")
+    + (m ? `<p>粉紅色是${OG.mito_model}在這顆細胞的範圍裡找到的粒線體，${m.n} 塊，共 ${num(m.vol)} µm³，沒有人逐個檢查${cur === 1 ? "；綠色是標註者逐個判定為粒線體的" : ""}。細胞的範圍${cellOf(cur) && cellOf(cur).confirmed ? "是人工確認的" : "是模型切的，還沒確認"}（詳見下方說明）。</p>` : "");
 }
 if (cur && cellOf(cur)) { const n = byId.get(cur), c = cellOf(cur); groups[0].items.push(cellItem(n, c, c.confirmed)); info = cellNote(n, c) + info; }
 document.getElementById("ttl").textContent = title;
