@@ -92,7 +92,7 @@
     <span>影像 <select id="kind"><option value="">全部</option><option value="0">全腦（-F-、-M-）</option><option value="1">局部放大（Fa）</option></select></span>
     <span>答案依據 <select id="lvl">
       <option value="">全部</option>
-      <option value="d">字典（全部）</option><option value="d1">字典「高」</option><option value="d2">字典「中」</option><option value="d3">字典「低」</option>
+      <option value="d">字典（全部）</option><option value="d1">字典「高」</option><option value="d2">字典「中」</option><option value="d3">字典「低」</option><option value="df">字典：需複查</option>
       <option value="p0">影像預測：兩模型一致</option><option value="p1">影像預測：前5名候選</option><option value="p2">影像預測：Fa 前5名候選</option><option value="p3">無影像</option>
     </select></span>
     <span id="typeopts" style="display:none">反查比對：
@@ -145,7 +145,7 @@ function basisHtml(r) {
 }
 function reliab(r) {
   if (inDict(r)) {
-    const base = {1: "判對約 82%（目視 46／56）", 2: "判對約 63%（目視 29／46）", 3: "判對約 48%（目視 23／48）"}[r.cf];
+    const base = {1: "判對約 82%（目視 46／56）", 2: "判對約 63%（目視 27／43）", 3: "判對約 49%（目視 25／51）"}[r.cf];
     return r.id ? base + "；每側一顆 type 判對約 52%" : base;
   }
   if (r.pl === 0) return "判對約 70%（目視 14／20）";
@@ -162,7 +162,8 @@ function tags(r) {
   if (r.st != null) out.push(`<span class="tag">有 second_type</span>`);
   if (r.bo != null) out.push(`<span class="tag">答案改過</span>`);
   if (r.sw === 2) out.push(`<span class="tag">自動骨架</span>`);
-  if (r.cfo === 1 && r.cf === 2) out.push(`<span class="tag">影像模型不支持，已降級</span>`);
+  if (r.cfo === 1 && r.cf >= 2) out.push(`<span class="tag">影像模型不支持，已降級</span>`);
+  if (r.df) out.push(`<span class="tag red" title="EM 答案的骨架很密（一整團），而且密度版分數 dens_score < 0。盲測已判定的 31 列中 23 列判錯">需複查${r.cfo <= 2 && r.cf === 3 ? "，已降為「低」" : ""}</span>`);
   if (r.n != null && /不可靠|易錯/.test(NOTES[r.n])) out.push(`<span class="tag red">易錯 type</span>`);
   const ln = parseFc(r.f).line;
   if (ln === "Gad1" && inDict(r) && r.nt === "acetylcholine") out.push(`<span class="tag red" title="Gad1 是 GABA 品系，答案卻是乙醯膽鹼神經元">品系和傳遞物質不符</span>`);
@@ -176,7 +177,8 @@ function matchesFilters(r) {
   if (K !== "" && String(r.k) !== K) return false;
   if (V) {
     if (V === "d" && !inDict(r)) return false;
-    if (V[0] === "d" && V.length === 2 && r.cf !== +V[1]) return false;
+    if (V === "df" && !r.df) return false;
+    if (V[0] === "d" && V.length === 2 && V !== "df" && r.cf !== +V[1]) return false;
     if (V[0] === "p" && (inDict(r) || r.pl !== +V[1])) return false;
   }
   return true;
@@ -259,7 +261,9 @@ const COLS = [
   ["rel", "估計可信度", null, "人工疊圖抽查的判對比率（括號是判對數／抽查數）；「和字典一致率」是影像模型第 1 名和字典答案相同的比率，不等於判對率。"],
   ["sc", "score", r => r.sc ?? -9, "NBLAST 形狀相似分數（兩方向平均）：完全相同為 1，形狀無關接近 0 或負數；低於 0.495 屬「低」。只有有骨架的神經元才有。"],
   ["mg", "margin", r => r.mg ?? -9, "第一名和第二名 type 的 score 差。小於 0.01 表示兩個 type 幾乎同分，分不清是哪一個。"],
-  ["tag", "要多看一眼", null, "需要自己疊圖確認的提醒，例如每側一顆 type、有 second_type、答案改過、易錯 type、品系和傳遞物質不符。滑鼠移到紅色標記上有說明。"],
+  ["nd", "距離部分", r => r.nd ?? -9, "nblast_dist：把 score 拆成兩部分的「距離部分」。查 NBLAST 分數表時把兩段的走向一律當成平行，只依兩段之間的距離給分。距離部分＋走向部分＝score。"],
+  ["nr", "走向部分", r => r.nr ?? -9, "nblast_dir：score 減掉距離部分，也就是兩段走向不一致造成的扣分，通常是負值（中位數 −0.082）。目視抽查中，走向部分幾乎分不出答案對錯（AUC 0.38），能分出對錯的主要是距離部分（AUC 0.751）。"],
+  ["tag", "要多看一眼", null, "需要自己疊圖確認的提醒，例如每側一顆 type、有 second_type、答案改過、需複查、易錯 type、品系和傳遞物質不符。滑鼠移到紅色標記上有說明。"],
 ];
 function doSort() {
   const [k, dir] = SORT; const f = COLS.find(c => c[0] === k)[2];
@@ -274,7 +278,7 @@ function draw() {
     let ans = a.t == null ? "—" : tlink(a.t);
     if (a.how === "cand") ans += ` <span class="cand">（候選第 1 名${r.p1 != null ? "，機率 " + r.p1 : ""}）</span>`;
     h += `<tr class="r${OPEN === r.f ? " open" : ""}" data-f="${esc(r.f)}"><td class="cf">${esc(r.f)}</td><td data-l="答案">${ans}</td><td>${basisHtml(r)}</td><td data-l="可信度">${reliab(r)}</td>` +
-         `<td data-l="score" class="${r.sc == null ? "na" : ""}">${r.sc ?? "—"}</td><td data-l="margin" class="${r.mg == null ? "na" : ""}">${r.mg ?? "—"}</td><td class="${tags(r) ? "" : "na"}">${tags(r)}</td></tr>`;
+         `<td data-l="score" class="${r.sc == null ? "na" : ""}">${r.sc ?? "—"}</td><td data-l="margin" class="${r.mg == null ? "na" : ""}">${r.mg ?? "—"}</td><td data-l="距離部分" class="${r.nd == null ? "na" : ""}">${r.nd ?? "—"}</td><td data-l="走向部分" class="${r.nr == null ? "na" : ""}">${r.nr ?? "—"}</td><td class="${tags(r) ? "" : "na"}">${tags(r)}</td></tr>`;
     if (OPEN === r.f) h += `<tr class="det"><td colspan="${COLS.length}">${r._d ? detail(r) : "載入細節中…"}</td></tr>`;
   }
   tab.innerHTML = h;
@@ -302,12 +306,12 @@ const getEmRg = () => EMRG || (EMRG = fetch("det/em_regions.json").then(x => x.j
 function rgText(rg) { return rg && rg.length ? rg.map(([i, p]) => `${esc(DB.regnames[i])} ${p}%`).join("、") : null; }
 function downloadCsv() {
   const tagTxt = r => tags(r).replace(/<[^>]+>/g, "|").split("|").filter(Boolean).join("；");
-  const head = ["FlyCircuit", "品系", "性別", "影像", "骨架", "答案type", "答案依據", "估計可信度", "score", "margin", "second_type", "原答案", "兩模型一致的答案", "候選第1名", "候選第1名機率", "要多看一眼"];
+  const head = ["FlyCircuit", "品系", "性別", "影像", "骨架", "答案type", "答案依據", "估計可信度", "score", "margin", "nblast_dist（距離部分）", "nblast_dir（走向部分）", "dens_score（密度版分數）", "dens_flag", "second_type", "原答案", "兩模型一致的答案", "候選第1名", "候選第1名機率", "要多看一眼"];
   const lines = [head];
   for (const r of RES) {
     const p = parseFc(r.f), a = answer(r);
     lines.push([r.f, p.line, p.sex, r.k ? "Fa" : "全腦", r.sw === 1 ? "SWC" : r.sw === 2 ? "自動骨架" : "", tn(a.t) ?? "",
-      inDict(r) ? `字典「${CONF[r.cf]}」` : (r.pl != null ? LEVEL[r.pl] : ""), reliab(r), r.sc ?? "", r.mg ?? "", tn(r.st) ?? "", tn(r.bo) ?? "",
+      inDict(r) ? `字典「${CONF[r.cf]}」` : (r.pl != null ? LEVEL[r.pl] : ""), reliab(r), r.sc ?? "", r.mg ?? "", r.nd ?? "", r.nr ?? "", r.ds ?? "", r.df ? "需複查" : "", tn(r.st) ?? "", tn(r.bo) ?? "",
       tn(r.pt) ?? "", tn(r.c1) ?? "", r.p1 ?? "", tagTxt(r)]);
   }
   const csv = "\ufeff" + lines.map(L => L.map(v => { v = String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(",")).join("\r\n");
@@ -318,6 +322,14 @@ function kv(pairs) { return `<div class="kv">${pairs.filter(p => p[1] != null &&
 function candList(ts, ps) {
   if (!ts) return null;
   return ts.map((t, i) => t == null ? null : `${tlink(t)}${ps && ps[i] != null ? "（" + fp(ps[i]) + "）" : ""}`).filter(Boolean).join("、");
+}
+function confWhy(r) {
+  const em = r.cfo === 1 && r.cf >= 2, dn = r.df && r.cfo <= 2 && r.cf === 3;
+  if (em && dn) return "影像模型不支持，先降為「中」；又標了需複查，再降為「低」";
+  if (em) return "影像模型不支持而降為「中」";
+  if (dn) return "標了需複查而降為「低」";
+  if (r.bo != null) return "答案改成 Cm25 後依盲測結果設為「中」";
+  return "";
 }
 function detail(r) {
   const p = parseFc(r.f);
@@ -330,8 +342,13 @@ function detail(r) {
     h += `<h4>字典（NBLAST 比對骨架）</h4>` + kv([
       ["答案 best_type", tlink(r.bt)], ["EM 神經元 best_bodyId", r.bb],
       ["score（兩方向平均）", r.sc != null ? `${r.sc}（FlyCircuit 比 EM ${r.fw ?? "—"}；EM 比 FlyCircuit ${r.rv ?? "—"}）` : null],
+      ["score 拆成兩部分", r.nd != null ? `距離部分 nblast_dist ${r.nd}＋走向部分 nblast_dir ${r.nr ?? "—"}<br><span class="hint">距離部分：查分數表時把走向一律當成平行、只看距離的分數。走向部分＝score − 距離部分，是走向不一致的扣分。目視抽查中能分出答案對錯的主要是距離部分。</span>` : null],
       ["margin（和第二名 type 的分數差）", r.mg],
-      ["信心等級", `「${CONF[r.cf]}」` + (r.cfo && r.cfo !== r.cf ? `（原本「${CONF[r.cfo]}」${r.cfo === 1 ? "，影像模型不支持而降級" : ""}）` : "")],
+      ["信心等級", `「${CONF[r.cf]}」` + (r.cfo && r.cfo !== r.cf ? `（NBLAST 原本「${CONF[r.cfo]}」；${confWhy(r)}）` : "")],
+      ["EM 骨架密度 em_dens", r.ed != null ? `${r.ed}（${esc(r.el || "—")}）<br><span class="hint">字典答案 EM 骨架每 1 µm 取一點，數每一點 5 µm 內有幾個點，取中位數。23 以下為稀，大於 23 到 32 為中，大於 32 為密。骨架越密，NBLAST 分數越容易偏高。</span>` : null],
+      ["密度版分數 dens_score", r.ds != null ? `${r.ds}<br><span class="hint">依 EM 骨架密度分三級重新訓練分數表算出的分數，參考用，不改答案。小於 0 表示不像的證據多於像的證據。尺度和 score 不同，不能直接比大小。</span>` : null],
+      ["需複查 dens_flag", r.df ? "是：EM 骨架密度為「密」，而且密度版分數 < 0。盲測中這類列判錯多（已判定 31 列中 23 列），用前請疊圖確認" : null],
+      ["備註 review_note", r.rn ? esc(r.rn) : null],
       ["影像模型意見 em_flag", r.ef ? FLAG[r.ef] : "支持（字典答案在影像模型前 5 名）"],
       ["影像模型前 5 名（機率）", candList(r.e5, r.e5p)],
       ["second_type", r.st != null ? `${tlink(r.st)}（bodyId ${r.sb ?? "—"}，NBLAST 分數 ${r.ss ?? "—"}）：影像模型提出的另一個答案，兩個都疊圖看` : null],

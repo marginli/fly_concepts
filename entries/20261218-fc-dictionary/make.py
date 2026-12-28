@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """FlyCircuit → MaleCNS 對照字典查詢頁的資料檔產生程式。
 來源（只在 fly_dictionary 那台工作機上有）：
-  ~/work/fly_dictionary/results/dict_flycircuit_malecns.csv   字典（28,648 列，有骨架的神經元）
+  ~/work/fly_dictionary/results/dict_flycircuit_malecns.csv   字典（28,648 列，有骨架的神經元；12-24 版，含 nblast_dist、nblast_dir、dens_flag 等欄）
   ~/work/fly_dictionary/results/image_predictions.parquet      影像預測（91,283 列，全部 FlyCircuit 神經元）
 這兩個檔和 Excel 版 dict_flycircuit_malecns.xlsx 的「字典」「影像預測」工作表內容相同。
 輸出 core.json（查詢用，依欄存放）與 det/（點開一列才載入的細節、腦區比例）；type 名稱用編號代替以縮小檔案。
@@ -95,6 +95,9 @@ for r in P.itertuples(index=False):
             "fwt": s(d.flywireType), "hbt": s(d.hemibrainType),
             "cb": iv(d.contra_best_bodyId), "sat": T(d.soma_alt_type),
             "t5b": s(d.top5_bodyIds), "t5s": s(d.top5_scores), "nst": iv(d.n_fc_same_type),
+            # 12-23／12-24 加入：NBLAST 拆成距離與走向、EM 骨架密度、密度版分數、需複查旗標、review_note
+            "nd": num(d.nblast_dist), "nr": num(d.nblast_dir), "ed": num(d.em_dens, 1), "el": s(d.em_dens_level),
+            "ds": num(d.dens_score), "df": 1 if s(d.dens_flag) == "需複查" else None, "rn": s(d.review_note),
         })
     rows.append({k: v for k, v in row.items() if v is not None and v != [None] * 5})
 
@@ -110,7 +113,7 @@ first = EMM.groupby("type").id.first()
 rep = [int(t[5:]) if t.startswith("body:") else int(freq[t]) if t in freq.index else (int(first[t]) if t in first.index else None) for t in types]
 # ---- 輸出：core.json（查詢、篩選、表格需要的欄位，依欄存放）＋ det/det_<k>.json（點開一列才載入的細節）----
 CORE = ["f", "k", "pl", "pt", "rb", "rp", "c1", "p1", "ca", "n", "sw", "cf", "cfo", "bt", "bb", "mi", "sc", "mg",
-        "st", "sb", "id", "ef", "bo", "boi", "nt"]
+        "st", "sb", "id", "ef", "bo", "boi", "nt", "df", "nd", "nr", "ds"]
 RG = json.load(open(os.path.join(HERE, "regions.json"))) if os.path.exists(os.path.join(HERE, "regions.json")) else None
 NDET = 64
 det = [dict() for _ in range(NDET)]
