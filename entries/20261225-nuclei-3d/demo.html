@@ -124,8 +124,8 @@ if (!cur) {
   const mk_ = Object.keys(OG.mito), nk_ = Object.keys(OG.nucleolus);
   if (nk_.length) groups.splice(2, 0, { name: `核仁（黃色＝看圖圈的 ${nk_.filter((k) => OG.nucleolus[k].eye).length} 顆；橘色＝模型找的，預設不畫。在核裡面，上方的「核畫成半透明」要勾著才看得到（預設有勾））`,
     items: nk_.flatMap((k) => nclItems(k, OG.nucleolus[k])) });
-  if (mk_.length) groups.splice(2, 0, { name: `粒線體（每一塊各一種顏色；分兩種來源：標註者判定的，和${OG.mito_model}找的。後者沒有人逐個檢查，預設不畫，可以逐顆細胞勾選）`,
-    items: [...(OG.mito_judged ? [judgedItem()] : []), ...mk_.filter((k) => +k).map((k) => mitoItem(k, OG.mito[k], false)), ...(OG.mito["0"] ? [mitoItem("0", OG.mito["0"], false)] : [])] });
+  if (mk_.length) groups.splice(2, 0, { name: `粒線體（每一塊各一種顏色；分兩種來源：標註者判定的，和${OG.mito_model}找的。後者沒有人逐個檢查；細胞 1 預設只畫標註者判定的，其他細胞畫模型找的，可以逐項勾選）`,
+    items: [...(OG.mito_judged ? [judgedItem()] : []), ...mk_.filter((k) => +k).map((k) => mitoItem(k, OG.mito[k], !(k === "1" && OG.mito_judged))), ...(OG.mito["0"] ? [mitoItem("0", OG.mito["0"], false)] : [])] });
   const rows = N.map((n) => `<tr><td><span class="sw2" style="background:${n.color}"></span><a href="?n=${n.id}">核 ${n.id}</a></td><td>${n.confirmed ? "已確認" : "未確認"}</td><td>${num(n.vol)}</td><td>${Math.round(n.z0)}–${Math.round(n.z1)}</td><td>${cutTxt(n)}</td></tr>`).join("");
   info = `<p>點表格裡的編號，或用上面的選單，可以單獨看一顆。</p><table><tr><th>編號</th><th>狀態</th><th>體積（µm³）</th><th>深度（µm）</th><th>是否完整</th></tr>${rows}</table>`;
 } else {
