@@ -70,7 +70,7 @@ const cellNote = (n, c) => `<p>半透明的外殼是這顆核所屬細胞的細�
   + `細胞膜在這裡指核膜外面、標註者認定為細胞邊界的那條暗線，這個認定還沒有用別的方法證實（詳見下方說明）。</p>`;
 
 // 粒線體與核仁：organelles.json（make_organelles.py）
-const seeIn = qs.get("in") === "1", NUC_OP = seeIn ? 0.3 : 1;                 // 網址 ?in=1＝確認過的核畫成半透明，才看得到核裡的核仁
+const seeIn = qs.get("in") !== "0", NUC_OP = seeIn ? 0.3 : 1;                 // 預設把確認過的核畫成半透明（12-28 標註者要求），才看得到核裡的核仁；網址 ?in=0＝不透明
 const MANY = "linear-gradient(90deg,#e0564f,#e6c84a,#4fc46a,#4a8fe0,#b05ad0)";   // 清單上的色塊：這一項裡每一塊各一色
 const MITO = MANY, MITO_OK = MANY, NCL = "#ffdc00", NCL_M = "#ff7a00";
 // 每一塊粒線體各一色：外形的 parts＝各塊的頂點數，依序取色相（黃金比例間隔），seed 讓不同組錯開
@@ -95,8 +95,8 @@ sel.append(g1, g2);
 const go = (id) => { const q = new URLSearchParams(location.search); if (id) q.set("n", id); else q.delete("n"); location.search = q.toString(); };
 sel.onchange = () => go(+sel.value);
 const chk = document.getElementById("cellchk"); chk.checked = showCells; chk.disabled = !Object.keys(CE.cells).length;
-const see = document.getElementById("seechk"); see.checked = seeIn; see.disabled = !Object.keys(OG.nucleolus).length;
-see.onchange = () => { const q = new URLSearchParams(location.search); if (see.checked) q.set("in", "1"); else q.delete("in"); location.search = q.toString(); };
+const see = document.getElementById("seechk"); see.checked = seeIn; 
+see.onchange = () => { const q = new URLSearchParams(location.search); if (see.checked) q.delete("in"); else q.set("in", "0"); location.search = q.toString(); };
 chk.onchange = () => { const q = new URLSearchParams(location.search); if (chk.checked) q.delete("cell"); else q.set("cell", "0"); location.search = q.toString(); };
 const order = [0, ...N.map((n) => n.id)], at = order.indexOf(cur);
 document.getElementById("prev").disabled = at <= 0; document.getElementById("next").disabled = at >= order.length - 1;
@@ -122,7 +122,7 @@ if (!cur) {
   if (allP.length) groups.splice(2, 0, { name: `核孔（程式找到的高信心核孔，共 ${allP.length / 3} 個，白點；每顆核可以分別勾選）`,
     items: N.filter((n) => n.pores).map((n) => poreItem(`核 ${n.id} 的核孔（${nPores(n)} 個）`, n.pores)) });
   const mk_ = Object.keys(OG.mito), nk_ = Object.keys(OG.nucleolus);
-  if (nk_.length) groups.splice(2, 0, { name: `核仁（黃色＝看圖圈的 ${nk_.filter((k) => OG.nucleolus[k].eye).length} 顆；橘色＝模型找的，預設不畫。在核裡面，要勾上方的「核畫成半透明」才看得到）`,
+  if (nk_.length) groups.splice(2, 0, { name: `核仁（黃色＝看圖圈的 ${nk_.filter((k) => OG.nucleolus[k].eye).length} 顆；橘色＝模型找的，預設不畫。在核裡面，上方的「核畫成半透明」要勾著才看得到（預設有勾））`,
     items: nk_.flatMap((k) => nclItems(k, OG.nucleolus[k])) });
   if (mk_.length) groups.splice(2, 0, { name: `粒線體（每一塊各一種顏色；分兩種來源：標註者判定的，和${OG.mito_model}找的。後者沒有人逐個檢查，預設不畫，可以逐顆細胞勾選）`,
     items: [...(OG.mito_judged ? [judgedItem()] : []), ...mk_.filter((k) => +k).map((k) => mitoItem(k, OG.mito[k], false)), ...(OG.mito["0"] ? [mitoItem("0", OG.mito["0"], false)] : [])] });
@@ -144,7 +144,7 @@ if (!cur) {
       + rows.map(([nm, c, o, cmp]) => `<tr><td><span class="sw2" style="background:${c}"></span>${nm}</td><td>${num(o.vol)}</td><td>${Math.round(o.z0)}–${Math.round(o.z1)}</td><td>${cmp ? pct(cmp.iou) : "—"}</td><td>${cmp ? num(cmp.removed) : "—"}</td><td>${cmp ? num(cmp.added) : "—"}</td></tr>`).join("") + `</table>`
       + (n.after ? "" : `<p>訓練後（第 ${D.round} 輪）：模型自己切的時候，在這顆核的位置沒有留下任何東西，所以沒有藍色的範圍可以比。</p>`)
       + (n.pores ? `<p>白點是程式在這顆核的核膜線上找到的高信心核孔，共 ${nPores(n)} 個：截斷暗線、夠亮、而且落在線上的亮點。它們大多沒有人確認過，數目也偏少（詳見下方說明）。要看清楚可以在右邊把半透明的範圍關掉。</p>` : "")
-      + `<p>不透明的是人工確認的範圍，半透明的是模型切的。重疊率＝兩個範圍共同的部分 ÷ 兩個範圍合起來的部分，100% 表示完全一樣。`
+      + `<p>${seeIn ? "和核同色、比較深的是人工確認的範圍，灰色和藍色是模型切的，全部畫成半透明；取消上方的「核畫成半透明」，人工確認的範圍會變回不透明" : "不透明的是人工確認的範圍，半透明的是模型切的"}。重疊率＝兩個範圍共同的部分 ÷ 兩個範圍合起來的部分，100% 表示完全一樣。`
       + (n.prop.round > 0 ? `「確認當時的提案」預設沒有畫出來，可以在右邊勾選。` : `這是第一顆被確認的核，確認當時的提案就是第 0 輪切的，所以只列一次。`) + `</p>`
       + `<p>「訓練後」那一列要保守看：模型訓練時已經看過這顆核的人工範圍，切得接近是應該的，不能當成它在沒看過的核上的表現。比較公平的數字是「確認當時的提案」那一列。</p>`;
   } else {
@@ -163,7 +163,7 @@ if (cur && (OG.nucleolus[cur] || OG.mito[cur])) {
   const o = OG.nucleolus[cur], m = OG.mito[cur];
   if (m) groups.splice(1, 0, { name: "這顆細胞裡的粒線體", items: [...(cur === 1 && OG.mito_judged ? [judgedItem()] : []), mitoItem(cur, m, !(cur === 1 && OG.mito_judged))] });
   if (o) groups.splice(1, 0, { name: "核仁", items: nclItems(cur, o) });
-  info += (o ? `<p>核仁：${o.eye ? `黃色是看圖圈出、標註者同意的核仁，${num(o.eye.vol)} µm³，佔這顆核的 ${o.eye.pct}%。` : "這顆核沒有看圖圈出的核仁。"}${o.model ? `橘色是模型認為是核仁的部分（${o.model.n} 塊，共 ${num(o.model.vol)} µm³），沒有人檢查${o.eye ? "，預設不畫" : ""}。` : ""}核仁在核裡面，要勾上方的「核畫成半透明」才看得到。</p>` : "")
+  info += (o ? `<p>核仁：${o.eye ? `黃色是看圖圈出、標註者同意的核仁，${num(o.eye.vol)} µm³，佔這顆核的 ${o.eye.pct}%。` : "這顆核沒有看圖圈出的核仁。"}${o.model ? `橘色是模型認為是核仁的部分（${o.model.n} 塊，共 ${num(o.model.vol)} µm³），沒有人檢查${o.eye ? "，預設不畫" : ""}。` : ""}核仁在核裡面，上方的「核畫成半透明」要勾著才看得到（預設有勾）。</p>` : "")
     + (m ? `<p>粒線體每一塊各畫一種顏色（顏色只用來區分不同塊，沒有別的意思）。${OG.mito_model}在這顆細胞的範圍裡找到 ${m.n} 塊，共 ${num(m.vol)} µm³，沒有人逐個檢查${cur === 1 ? "；標註者逐個判定為粒線體的 18 塊另外列一項。兩項的位置大多重疊，同時畫會互相蓋住，所以這裡預設只畫標註者判定的，模型找的可以在右邊勾選" : ""}。細胞的範圍${cellOf(cur) && cellOf(cur).confirmed ? "是人工確認的" : "是模型切的，還沒確認"}（詳見下方說明）。</p>` : "");
 }
 if (cur && cellOf(cur)) { const n = byId.get(cur), c = cellOf(cur); groups[0].items.push(cellItem(n, c, c.confirmed)); info = cellNote(n, c) + info; }
