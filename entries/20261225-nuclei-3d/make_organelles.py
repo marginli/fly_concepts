@@ -34,6 +34,20 @@ def mesh(m, faces, sigma=0.7):
     return {"v": np.round(v[:, ::-1].astype(float).ravel(), 1).tolist(), "f": np.asarray(f, dtype=int).ravel().tolist()}
 
 
+def mesh_parts(m, faces, minvox=20):
+    """每個相連的一塊各做一個外形再接起來；parts＝各塊的頂點數（demo.html 依它一塊一色）。小於 minvox 格的不畫。"""
+    lab, n = ndi.label(m); sz = np.bincount(lab.ravel()); V, F, parts, off = [], [], [], 0; tot = sz[1:][sz[1:] >= minvox].sum()
+    for i, sl in enumerate(ndi.find_objects(lab), 1):
+        if sz[i] < minvox: continue
+        p = np.pad(lab[sl] == i, 3).astype(np.float32); g = ndi.gaussian_filter(p, 0.7)
+        if g.max() <= 0.5: continue
+        v, f, _, _ = marching_cubes(g, 0.5, spacing=(Z_UM, XY_UM, XY_UM)); want = max(int(faces * sz[i] / tot), 80)
+        if len(f) > want: v, f = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_count=want)
+        v = v + (np.array([s.start for s in sl]) - 3) * np.array([Z_UM, XY_UM, XY_UM])
+        V.append(v[:, ::-1]); F.append(np.asarray(f) + off); parts.append(len(v)); off += len(v)
+    return {"v": np.round(np.concatenate(V).astype(float).ravel(), 1).tolist(), "f": np.concatenate(F).astype(int).ravel().tolist(), "parts": parts}
+
+
 def count(m, minvox=20):
     lab, n = ndi.label(m); return int((np.bincount(lab.ravel())[1:] >= minvox).sum())
 
@@ -44,11 +58,11 @@ M = binned(tifffile.imread(mito_f) > 0) & (nuc == 0)
 for c in [int(c) for c in np.unique(cel)[1:]] + [0]:
     m = M & (cel == c)
     if m.sum() < 200: continue
-    out["mito"][c] = {"vol": round(int(m.sum()) * VOX), "n": count(m), "mesh": mesh(m, 14000 if c else 40000)}
+    out["mito"][c] = {"vol": round(int(m.sum()) * VOX), "mesh": mesh_parts(m, 14000 if c else 40000)}; out["mito"][c]["n"] = len(out["mito"][c]["mesh"]["parts"])
     print("粒線體", "細胞 %d" % c if c else "不在任何細胞裡", out["mito"][c]["vol"], "µm³", out["mito"][c]["n"], "塊", flush=True)
 L = np.load("mito/ft/label.npy"); I = json.load(open("mito/ft/label.json")); full = np.zeros((Z, H * 6, W * 6), bool)
 full[:, I["Y0"]:I["Y0"] + L.shape[1], I["X0"]:I["X0"] + L.shape[2]] = (L == 1) | (L == 2); J = binned(full)
-out["mito_judged"] = {"vol": round(int(J.sum()) * VOX), "n": len(I["yes"]), "mesh": mesh(J, 14000)}
+out["mito_judged"] = {"vol": round(int(J.sum()) * VOX), "n": len(I["yes"]), "mesh": mesh_parts(J, 14000)}
 # 核仁
 cand = tifffile.imread("nucleolus/cand.tif"); meta = {o["id"]: o for o in json.load(open("nucleolus/cand.json"))["items"]}; mine = json.load(open("nucleolus/mine.json"))
 P = (np.load(prob_f) > 127) & (nuc > 0)
