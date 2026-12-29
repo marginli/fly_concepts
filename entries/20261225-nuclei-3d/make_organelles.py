@@ -7,7 +7,9 @@
           依所在的細胞（cells_binned.tif 的編號）分組，一組一個外形；不在任何細胞裡的另成一組。
           另外一組：標註者在細胞 1 判定為「是」的亮塊（mito/ft/label.npy 的 1、2）。
   核仁    nucleolus/cand.tif＋mine.json：看圖留下、標註者同意的；<prob npy>：我們自己的 3D U-Net 的機率圖（>127＝核仁，只取核內）。
-用法：/home/wanju/work/segmentation/fly/.venv/bin/python make_organelles.py <mito label tif> <mito 模型名稱> <nucleolus prob npy> <cells dir>
+          過濾（2026-12-30，只用在模型找的）：離任何一顆核的表面不到 <near µm> 的部分去掉（標註者的規則：貼著核膜的算核孔），
+          去掉之後不到 <min µm³> 的碎塊也去掉。兩個數字不給＝1.2、3；給 0＝不濾。
+用法：/home/wanju/work/segmentation/fly/.venv/bin/python make_organelles.py <mito label tif> <mito 模型名稱> <nucleolus prob npy> <cells dir> [near µm] [min µm³]
 """
 import json, os, sys
 import numpy as np, tifffile, fast_simplification
@@ -55,7 +57,13 @@ def count(m, minvox=20):
 
 out = {"mito_model": mito_name, "mito": {}, "nucleolus": {}}
 # 粒線體
-M = binned(tifffile.imread(mito_f) > 0) & (nuc == 0)
+NEAR = float(sys.argv[5]) if len(sys.argv) > 5 else 1.2; MINV = float(sys.argv[6]) if len(sys.argv) > 6 else 3.0
+M = binned(tifffile.imread(mito_f) > 0) & (nuc == 0); v0 = int(M.sum())
+if NEAR > 0: M &= ndi.distance_transform_edt(nuc == 0, sampling=(Z_UM, XY_UM, XY_UM)) >= NEAR
+v1 = int(M.sum())
+if MINV > 0:
+    lab, n = ndi.label(M); sz = np.bincount(lab.ravel()); sz[0] = 0; M = (sz * VOX >= MINV)[lab]; print("碎塊", int((sz[1:] * VOX < MINV).sum()), "個去掉，留", int((sz[1:] * VOX >= MINV).sum()), "塊")
+out["mito_filter"] = {"near_um": NEAR, "min_um3": MINV, "vol_before": round(v0 * VOX), "vol_near_removed": round((v0 - v1) * VOX), "vol_small_removed": round((v1 - int(M.sum())) * VOX), "vol_after": round(int(M.sum()) * VOX)}; print(out["mito_filter"], flush=True)
 for c in [int(c) for c in np.unique(cel)[1:]] + [0]:
     m = M & (cel == c)
     if m.sum() < 200: continue
