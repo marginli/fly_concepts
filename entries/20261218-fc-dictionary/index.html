@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../../lib/style.css?v=f052484e"></head><body><div class="wrap full">
 <p><a href="../../">← 回條目清單</a></p>
 <header><h1>FlyCircuit → MaleCNS 對照字典查詢</h1><p class="sub">2026-12-18　資料：FlyCircuit（光學顯微鏡單一神經元影像）＋ MaleCNS v1.0</p></header>
-<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=19f8c80a" style="width:100%;height:1200px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
+<p class="hint"><a href="demo.html" target="_blank">在新分頁全螢幕開啟 DEMO</a></p><iframe src="demo.html?v=9720c68e" style="width:100%;height:1200px;border:0" loading="lazy"></iframe><script>if(location.search){const f=document.querySelector("iframe");if(f)f.src+="&"+location.search.slice(1)}</script><script>addEventListener("message",e=>{if(e.data&&e.data.demoH)for(const f of document.querySelectorAll("iframe"))if(f.contentWindow===e.source)f.style.height=e.data.demoH==="screen"?"calc(100vh - 8px)":(e.data.demoH+4)+"px"})</script>
 <div class="desc"><h2>這個工具做什麼</h2>
 <p>FlyCircuit 是用光學顯微鏡拍的果蠅單一神經元影像庫，每個神經元有一個名稱，例如 VGlut-F-200431（品系－性別－編號）。品系是標記某一類神經元的基因改造果蠅株，名稱多半取自那類神經元送訊號用的化學物質（傳遞物質）的相關基因，例如 VGlut（麩胺酸）、Gad1（GABA）、Cha（乙醯膽鹼）。MaleCNS 是一隻雄蠅整個中樞神經的電子顯微鏡（EM）連結體：連結體就是描出每個神經元和它們之間每個連接的完整線路圖。MaleCNS 裡每個神經元都有細胞種類名稱，稱為 type。這個工具告訴你：一個 FlyCircuit 神經元最可能是 MaleCNS 的哪一種 type，以及這個答案大約多可信。</p>
 
@@ -43,7 +43,7 @@
 
 <h2>用之前要注意</h2>
 <ul>
-<li>「要多看一眼」欄的標記：每側一顆 type（左右腦各只有一顆，判對約 52%）、有 second_type（影像模型提出另一個答案）、答案改過（second_type 是 Cm25 的 61 列：研究者從中抽 15 列，把 FlyCircuit 骨架分別和原答案、Cm25 兩個 EM 神經元疊圖，圖上沒有標出哪一個是原答案；15 列都選 Cm25，所以這 61 列都改成 Cm25）、自動骨架（76 個神經元原本沒有 SWC，但 FlyCircuit 另外提供了已對齊標準腦的 3D 影像，程式從這份影像描出骨架；它們算在有骨架的 2.9 萬個裡；對照測試中，自動骨架和人工骨架得到相同答案的比例是 85.5%）、影像模型不支持而降級、需複查（可能是 EM 骨架太密使分數偏高）、易錯 type（已知常判錯的 type，例如 TmY14）、品系和傳遞物質不符（例如 Gad1 品系應是 GABA 神經元，答案卻是乙醯膽鹼神經元）。有標記的列，用前最好自己疊圖看一次。</li>
+<li>「要多看一眼」欄的標記：每側一顆 type（左右腦各只有一顆，判對約 52%）、有 second_type（影像模型提出另一個答案）、答案改過（second_type 是 Cm25 的 61 列：研究者從中抽 15 列，把 FlyCircuit 骨架分別和原答案、Cm25 兩個 EM 神經元疊圖，圖上沒有標出哪一個是原答案；15 列都選 Cm25，所以這 61 列都改成 Cm25）、自動骨架（76 個神經元原本沒有 SWC，但 FlyCircuit 另外提供了已對齊標準腦的 3D 影像，程式從這份影像描出骨架；它們算在有骨架的 2.9 萬個裡；對照測試中，自動骨架和人工骨架得到相同答案的比例是 85.5%）、影像模型不支持而降級、需複查（可能是 EM 骨架太密使分數偏高）、易錯 type（已知常判錯的 type，例如 TmY14）、品系和傳遞物質不符（只標在字典中的 Gad1 品系列。MaleCNS 的每個 type 都帶有預測的傳遞物質。Gad1 品系預期標到 GABA 神經元，答案卻是乙醯膽鹼神經元時就標。文獻顯示 FlyCircuit 的 Gad1 品系也標到大量乙醯膽鹼神經元，所以這個標記不代表答案錯）、Gad1 的 Fa 影像（標在每一個 Gad1 品系的 Fa 神經元。Fa 沒有骨架、答案本來就較不可靠，影像模型又大多判為乙醯膽鹼 type，原因和上一個標記相同）。有標記的列，用前最好自己確認一次：有骨架的疊圖看；Fa 沒有骨架，就把它的影像和字典「高」裡同一個 type 的 FlyCircuit 影像並排比對。</li>
 <li>字典「低」約一半判對，不表示是錯的，只是分數分不出是哪一半。</li>
 <li>MaleCNS 是雄蠅；雌蠅的神經元如果對到雌雄形狀不同的 type（展開後看 dimorphism 欄），可能配錯。</li>
 <li>這份對照是我們自己做的分析，不是 FlyCircuit 或 MaleCNS 的官方資料。</li>

@@ -166,8 +166,8 @@ function tags(r) {
   if (r.df) out.push(`<span class="tag red" title="EM 答案的骨架很密（一整團），而且密度版分數 dens_score < 0。盲測已判定的 31 列中 23 列判錯">需複查${r.cfo <= 2 && r.cf === 3 ? "，已降為「低」" : ""}</span>`);
   if (r.n != null && /不可靠|易錯/.test(NOTES[r.n])) out.push(`<span class="tag red">易錯 type</span>`);
   const ln = parseFc(r.f).line;
-  if (ln === "Gad1" && inDict(r) && r.nt === "acetylcholine") out.push(`<span class="tag red" title="Gad1 是 GABA 品系，答案卻是乙醯膽鹼神經元">品系和傳遞物質不符</span>`);
-  if (ln === "Gad1" && r.k === 1) out.push(`<span class="tag red" title="Gad1 品系的 Fa，被判到 type 的有 87% 是乙醯膽鹼 type，是已知的系統性錯誤">Gad1 Fa 常判錯</span>`);
+  if (ln === "Gad1" && inDict(r) && r.nt === "acetylcholine") out.push(`<span class="tag" title="Gad1 品系預期標到 GABA 神經元，答案（MaleCNS 的 type 帶有預測的傳遞物質）卻是乙醯膽鹼神經元。文獻顯示 FlyCircuit 的 Gad1 品系標記不專一，也標到大量乙醯膽鹼神經元，所以這不代表答案錯。用前照樣疊圖看形狀。">品系和傳遞物質不符</span>`);
+  if (ln === "Gad1" && r.k === 1) out.push(`<span class="tag" title="Gad1 品系的 Fa 影像：影像模型給的第 1 名 type 有 87% 是乙醯膽鹼 type；字典裡有骨架的 Gad1 神經元也有 76% 對到乙醯膽鹼。文獻顯示 Gad1 品系標記不專一，所以傳遞物質不符不代表答案錯。Fa 是放大的局部影像，沒有骨架、不能疊圖，答案本來就較不可靠；用前把影像和字典「高」裡同一個 type 的 FlyCircuit 影像並排比對。">Gad1 的 Fa 影像</span>`);
   return out.join("");
 }
 
