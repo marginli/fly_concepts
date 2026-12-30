@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高基氏染色的切割過程</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--mu:#5d6670;--ln:#dcd8cf;--cd:#fff;--ac:#2f6f9f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e3;--mu:#9aa1a9;--ln:#33373d;--cd:#1e2126;--ac:#7db3dc;--on:#10151a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{overflow-x:hidden;max-width:1100px;margin:0 auto;padding:4px 2px 20px}h2{font-size:1.25rem;margin:30px 0 6px}h2:first-child{margin-top:4px}p{margin:0 0 10px;max-width:46em}
+video{width:100%;display:block;border-radius:8px;background:#000}
+.cmp{position:relative;max-width:620px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#000}.cmp img{position:absolute;inset:0;width:100%;height:100%}
+input[type=range]{width:100%;max-width:620px;accent-color:var(--ac);height:32px}
+button{font:inherit;color:var(--fg);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:7px 14px;cursor:pointer;min-height:42px}button:hover:enabled{border-color:var(--ac)}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button[aria-pressed=true],button.go{background:var(--ac);color:var(--on);border-color:var(--ac)}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.case{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:16px}
+.pics{display:flex;flex-wrap:wrap;gap:12px;background:#000;border-radius:8px;padding:10px;justify-content:center;align-items:center;min-height:360px}
+.pics figure{margin:0;flex:1 1 260px;max-width:420px}.pics figure.w{flex-basis:100%;max-width:900px}.pics img{width:100%;display:block}.pics figcaption{color:#d8dce0;font-size:.92rem;text-align:center;padding-top:4px}
+#say{min-height:3.4em;margin:12px 0 0}#ans{margin-top:10px;padding:12px 14px;border-radius:8px;border:1px solid var(--ac)}#ans[hidden]{display:none}
+.key b{padding:0 6px;border-radius:4px;color:#111}
+ol{padding-left:1.5em;margin:0;max-width:46em}li{margin:4px 0}
+table{border-collapse:collapse;margin:6px 0}td,th{border-bottom:1px solid var(--ln);padding:6px 18px 6px 0;text-align:left;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style></head><body><div class="wrap">
+<h2>整塊影像</h2>
+<p>高基氏染色的 3D 影像裡，很多條神經纖維互相交錯。<b>切割</b>就是在電腦上把每一條纖維分開，各給一個<b>編號</b>。這些編號的紀錄叫做<b>標註</b>，每改完一輪就存成一版。</p>
+<p>影片先出現染到的纖維，再把每一條塗上顏色。一種顏色是一個編號，相近的顏色可能是不同編號。</p>
+<video controls muted playsinline loop preload="metadata" poster="img/poster.jpg" src="img/spin.mp4"></video>
+<h2>切割前和切割後</h2>
+<p>這是影像中間的一薄片。拖動下面的滑桿，左邊是原始影像，右邊是分開後的標註。</p>
+<div class="cmp"><img src="img/raw_slab.jpg" alt="原始影像：白色纖維互相交錯"><img id="top" src="img/lab_slab.jpg" alt="同一位置，每條纖維塗上不同顏色"></div>
+<input id="sl" type="range" min="0" max="100" value="50" aria-label="原始影像與標註的分界">
+<h2>換你判斷：橘色和藍色是同一條嗎？</h2>
+<p>切割時，最難的是決定兩段要不要接起來。每個例子先看原始影像。按「下一步」多看幾種圖，覺得夠了就選答案。</p>
+<div class="row" id="tabs"></div>
+<div class="case"><div class="pics" id="pics"></div>
+<p id="say" aria-live="polite"></p>
+<p class="key" id="key">圖上的顏色：<b style="background:#ff9320">橘</b>、<b style="background:#40a9ff">藍</b> 是要判斷的兩段；<b style="background:#35c24f">綠</b>（亮的）是有染到、但還沒標註的地方，周圍的暗綠是模糊的背景，可以不看；<b style="background:#9a9a9a">灰</b> 是其他纖維。小數字是編號，可以不看。</p>
+<div class="row"><button id="prev">上一步</button><button id="next" class="go">下一步</button></div>
+<div class="row"><button data-a="1">是同一條</button><button data-a="0">不是同一條</button></div>
+<div id="ans" hidden aria-live="polite"></div></div>
+<h2>整個過程的五個步驟</h2>
+<ol><li><b>拆開</b>：把混在同一個編號裡的纖維，分成一條一條。</li><li><b>接回</b>：找出中斷的地方，判斷兩邊是不是同一條。上面的例子就是這一步。</li><li><b>看細胞本體</b>：找出哪些編號有細胞的主體，並檢查有沒有兩顆黏在一起。</li><li><b>比對舊檔</b>：看前人以前怎麼分組，當成線索，再用圖確認。</li><li><b>檢查並存成新版</b>：確認只改了該改的地方，舊版全部保留。</li></ol>
+<h2>目前的結果</h2>
+<table><tr><td>254 → 861</td><td>編號數：前人的標註 → 第 13 版。變多是因為混在一起的纖維分開了；一個編號不等於一顆細胞。</td></tr><tr><td>28 處</td><td>第 9 到 11 版，找出斷口並接回的數量。更早的版本另外接了 14 處。</td></tr><tr><td>0 處</td><td>經過專家驗證的數量。所以還不知道整體有多準。</td></tr></table>
+</div><script>
+const $=i=>document.getElementById(i),I=(s,c,w)=>[s,c,w];
+const C=[
+{n:'例 1',a:0,s:[[[I('cross_raw','原始影像')],'中間亮成一團。看起來所有纖維都連在一起。'],
+ [[I('cross_raw','原始影像'),I('cross_col','上色後')],'上色後，橘色和藍色在中間碰在一起。看兩段各自往哪裡走。'],
+ [[I('ang_2_0','換一個角度：原始影像'),I('ang_3_0','同一個角度：上色後')],'把影像轉一個角度。橘色正對著觀看的方向，只剩短短一塊。在原始影像裡，它和藍色混成一片，很容易漏看。'],
+ [[I('cross_w','整條的樣子')],'縮小看整條。白圈是兩段相遇的地方。']],
+ t:'橘色和藍色各自直直穿過對方，只是在這裡交叉。所以相連的影像，不一定是同一條纖維。'},
+{n:'例 2',a:1,s:[[[I('weak_raw','原始影像')],'左上到右下有一條粗的，右邊還有一小段。'],
+ [[I('weak_raw','原始影像'),I('weak_col','上色後')],'橘色和藍色之間有一塊綠色。綠色表示這裡有染到，只是標註漏掉了。']],
+ t:'綠色把橘色和藍色連起來，藍色是橘色的分枝。標註斷開，不表示纖維真的斷開。'},
+{n:'例 3',a:1,s:[[[I('cont_raw','原始影像')],'中間有一條顆粒狀的纖維，從左邊走到右邊。'],
+ [[I('cont_raw','原始影像'),I('cont_col','上色後')],'標註在中間換了編號，所以分成橘色和藍色。'],
+ [[I('sec_cont','上排原始影像，下排上色。從左到右，沿著纖維往前走',1)],'這是橫切面：像切小黃瓜一樣，把纖維一片一片切開來看。大多只有一個亮點。第 5 格是換編號的地方，暫時像兩條，前後兩格又合成一個。']],
+ t:'原始影像裡的纖維沒有中斷，橫切面在換編號的前後也都只有一個亮點，所以是同一條。'},
+{n:'例 4',a:1,s:[[[I('branch_raw','原始影像')],'左邊一塊亮的，是一條粗纖維的截面。右邊有一條往上斜的纖維。'],
+ [[I('branch_raw','原始影像'),I('branch_col','上色後')],'橘色和藍色之間有一小塊亮綠色，也就是有染到、但沒有標註的地方。'],
+ [[I('branch_w','整條的樣子')],'縮小看整條。橘色往上下兩邊延伸，藍色停在橘色的側面。白圈是相接的地方。']],
+ t:'藍色停在橘色的側面，中間又有微弱的訊號，所以判斷藍色是橘色的分枝。中間的訊號很弱，因此把握只有中等。'},
+{n:'例 5',a:0,s:[[[I('far_raw','原始影像')],'左右兩段方向相同、粗細相近，中間有一個空隙。'],
+ [[I('far_raw','原始影像'),I('far_col','上色後')],'橘色屬於一顆細胞。藍色這一段屬於誰，還不知道。'],
+ [[I('sec_far','上排原始影像，下排上色。從左到右，由橘色走到藍色',1)],'第 4 到 6 格的中央幾乎全黑，表示空隙裡沒有染到的東西。'],
+ [[I('far79_raw','藍色的另一頭：原始影像'),I('far79_colp','同一處：上色後')],'追到藍色的另一頭。紫色是另一顆細胞。這裡的訊號連續，藍色停在紫色旁，沒有看到它從另一側長長地穿出去。這點和例 1 的交叉不同。'],[[I('far_w61','接給橘色細胞：中間是黑的'),I('far_w79p','接給紫色細胞：訊號連續')],'縮小看整體。兩張圖的藍色是同一段，只是觀看的角度不同。白圈是相接的地方；右圖的相接處被紫色擋住，要看上一張的放大圖。']],
+ t:'藍色比較可能屬於紫色那顆細胞。只看空隙附近會接錯，所以每次都要追到另一頭。紫色右側還有幾小塊藍色，還不能完全確定，所以把握是中等。'}];
+let c=0,k=0;
+function tab(){$('tabs').replaceChildren(...C.map((x,i)=>{const b=document.createElement('button');b.textContent=x.n;b.setAttribute('aria-pressed',i===c);b.onclick=()=>{c=i;k=0;tab();draw()};return b}))}
+function draw(){const s=C[c].s,[p,t]=s[k];$('pics').innerHTML=p.map(([f,q,w])=>`<figure class="${w?'w':''}"><img src="img/${f}.jpg" alt="${q}"><figcaption>${q}</figcaption></figure>`).join('');
+ $('say').textContent=`第 ${k+1} 張，共 ${s.length} 張：${t}`;$('prev').disabled=!k;$('next').disabled=k===s.length-1;$('key').style.visibility=k?'visible':'hidden';$('ans').hidden=true}
+$('prev').onclick=()=>{k--;draw()};$('next').onclick=()=>{k++;draw()};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=C[c],m=+b.dataset.a===x.a;k=x.s.length-1;draw();$('ans').hidden=false;
+ $('ans').innerHTML=`<b>AI 的判斷：${x.a?'是同一條':'不是同一條'}（${m?'和你一樣':'和你不同'}）。</b>${x.t}`});
+const sl=()=>{$('top').style.clipPath=`inset(0 0 0 ${$('sl').value}%)`};$('sl').oninput=sl;sl();tab();draw();
+C.forEach(x=>x.s.forEach(y=>y[0].forEach(z=>{new Image().src='img/'+z[0]+'.jpg'})));
+let H=0;const send=()=>{const h=Math.ceil(document.querySelector('.wrap').getBoundingClientRect().bottom+scrollY);if(h!==H&&parent!==window){H=h;parent.postMessage({demoH:h},'*')}};
+new ResizeObserver(send).observe(document.querySelector('.wrap'));addEventListener('load',send);
+</script></body></html>
